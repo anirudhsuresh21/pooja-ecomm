@@ -1,0 +1,43 @@
+{
+  "name": "Pooja Bhandar",
+  "short_name": "Pooja Bhandar",
+  "description": "Premium Indian religious commerce and sacred pooja services platform",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FDF8F0",
+  "theme_color": "#6B2737",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["shopping", "lifestyle", "spiritual"],
+  "lang": "en",
+  "dir": "ltr",
+  "shortcuts": [
+    {
+      "name": "Custom Kit Builder",
+      "short_name": "Kits",
+      "description": "Design custom pooja kit",
+      "url": "/kits",
+      "icons": [{ "src": "/icons/icon-192.svg", "sizes": "192x192" }]
+    },
+    {
+      "name": "Book a Pandit",
+      "short_name": "Pandits",
+      "description": "Find verified Vedic Pandits",
+      "url": "/pandits",
+      "icons": [{ "src": "/icons/icon-192.svg", "sizes": "192x192" }]
+    }
+  ]
+}

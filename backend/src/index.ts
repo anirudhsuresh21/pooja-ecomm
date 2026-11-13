@@ -1,0 +1,58 @@
+import 'express-async-errors';
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+import morgan from 'morgan';
+import rateLimit from 'express-rate-limit';
+import { connectDB } from './config/database';
+import { errorHandler } from './middleware/errorHandler';
+import { notFound } from './middleware/notFound';
+
+// Route imports
+import healthRouter from './routes/health';
+import authRouter from './routes/auth';
+import productRouter from './routes/products';
+import categoryRouter from './routes/categories';
+
+const app = express();
+
+// ─── Security & Utility Middleware ────────────────────────────────────────────
+app.use(helmet());
+app.use(cors({
+  origin: process.env.FRONTEND_URL || 'http://localhost:3000',
+  credentials: true,
+}));
+app.use(morgan('dev'));
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+
+// ─── Rate Limiting ────────────────────────────────────────────────────────────
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 200,
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+app.use('/api/', limiter);
+
+// ─── Routes ───────────────────────────────────────────────────────────────────
+app.use('/api/health', healthRouter);
+app.use('/api/auth', authRouter);
+app.use('/api/products', productRouter);
+app.use('/api/categories', categoryRouter);
+
+// ─── Error Handling ───────────────────────────────────────────────────────────
+app.use(notFound);
+app.use(errorHandler);
+
+// ─── Start ────────────────────────────────────────────────────────────────────
+const PORT = parseInt(process.env.PORT || '5000', 10);
+
+(async () => {
+  await connectDB();
+  app.listen(PORT, () => {
+    console.log(`🕉  Pooja Bhandar API running on port ${PORT} [${process.env.NODE_ENV}]`);
+  });
+})();
+
+export default app;

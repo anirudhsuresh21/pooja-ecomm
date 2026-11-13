@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <rect width="192" height="192" rx="36" fill="#6B2737"/>
+  <circle cx="96" cy="96" r="76" fill="none" stroke="#C9A84C" stroke-width="3"/>
+  <circle cx="96" cy="96" r="70" fill="#FDF8F0"/>
+  <!-- Om symbol -->
+  <text x="96" y="122" font-family="'Georgia', serif" font-size="78" font-weight="bold" fill="#E8640A" text-anchor="middle">ॐ</text>
+  <circle cx="96" cy="38" r="4" fill="#C9A84C"/>
+</svg>
