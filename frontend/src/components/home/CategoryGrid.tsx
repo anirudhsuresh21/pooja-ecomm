@@ -3,65 +3,76 @@
 import React from 'react';
 import Link from 'next/link';
 import { categories } from '@/lib/mockData';
+import { ArrowRight } from 'lucide-react';
 
 export default function CategoryGrid() {
   return (
-    <section className="py-10 md:py-14">
+    <section className="py-10 md:py-16">
       {/* Section header */}
-      <div className="mb-6 md:mb-8 text-center">
-        <div className="pb-divider mb-3">
-          <span className="om-decoration">ॐ</span>
+      <div className="mb-10 text-center">
+        <div className="pb-divider mb-3 flex items-center justify-center gap-3">
+          <span className="h-[1px] w-14 bg-amber-400/60" />
+          <span className="text-2xl text-amber-600 font-serif">ॐ</span>
+          <span className="h-[1px] w-14 bg-amber-400/60" />
         </div>
-        <h2 className="pb-section-title">Shop by Category</h2>
-        <p className="font-devanagari mt-1 text-sm" style={{ color: 'var(--gold)' }}>
-          श्रेणी के अनुसार खरीदें
+        <h2
+          className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight"
+          style={{ color: 'var(--maroon)' }}
+        >
+          Shop by Sacred Category
+        </h2>
+        <p
+          className="font-devanagari mt-1.5 text-sm sm:text-base font-medium"
+          style={{ color: 'var(--gold)' }}
+        >
+          पवित्र पूजा सामग्री एवं दिव्य वस्तुएं श्रेणी अनुसार चुनें
         </p>
       </div>
 
-      {/* Grid */}
-      <div className="grid grid-cols-4 gap-3 md:gap-4">
+      {/* Balanced 4 columns x 2 rows grid */}
+      <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
         {categories.map((category) => (
           <Link
             key={category.id}
             href={`/products?category=${category.slug}`}
-            className="group flex flex-col items-center rounded-xl p-3 md:p-5 transition-all duration-200 hover:scale-105 cursor-pointer"
+            className="group relative flex flex-col items-center justify-between rounded-2xl p-5 md:p-6 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl cursor-pointer border min-h-[175px] md:min-h-[195px] overflow-hidden"
             style={{
-              backgroundColor: category.color,
-              border: '1px solid var(--border)',
+              backgroundColor: category.color || '#FFFDF9',
+              borderColor: 'var(--border)',
               boxShadow: 'var(--shadow-sm)',
             }}
-            onMouseEnter={e => (e.currentTarget.style.boxShadow = 'var(--shadow-md)')}
-            onMouseLeave={e => (e.currentTarget.style.boxShadow = 'var(--shadow-sm)')}
             aria-label={`${category.name} — ${category.productCount} products`}
           >
-            {/* Icon */}
-            <span
-              className="mb-2 md:mb-3 select-none leading-none"
-              style={{ fontSize: 'clamp(1.5rem, 4vw, 2.25rem)' }}
-              aria-hidden="true"
-            >
-              {category.icon}
-            </span>
+            {/* Top decorative gradient sheen */}
+            <div
+              className="absolute top-0 left-0 right-0 h-1 transition-all duration-300 group-hover:h-1.5"
+              style={{ backgroundColor: 'var(--gold)' }}
+            />
 
-            {/* Name */}
-            <span
-              className="font-heading text-center leading-tight"
-              style={{
-                fontSize: 'clamp(0.6rem, 1.5vw, 0.8rem)',
-                color: 'var(--maroon)',
-                fontWeight: 700,
-              }}
-            >
-              {category.name}
-            </span>
+            {/* Emblem badge container */}
+            <div className="w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-white/95 border border-amber-200/70 shadow-sm flex items-center justify-center text-3xl md:text-4xl group-hover:scale-110 group-hover:border-amber-400 transition-all duration-300">
+              <span className="select-none leading-none filter drop-shadow-sm" aria-hidden="true">
+                {category.icon}
+              </span>
+            </div>
 
-            {/* Count */}
-            <span
-              className="mt-1 hidden sm:block"
-              style={{ fontSize: '0.65rem', color: 'var(--muted)' }}
-            >
-              {category.productCount} products
-            </span>
+            {/* Content info */}
+            <div className="flex flex-col items-center mt-3 w-full text-center">
+              <span
+                className="font-heading text-sm md:text-base font-bold leading-tight group-hover:text-amber-700 transition-colors"
+                style={{ color: 'var(--maroon)' }}
+              >
+                {category.name}
+              </span>
+              <div className="mt-2 flex items-center gap-1.5">
+                <span className="text-xs font-semibold text-amber-900/80 bg-amber-100/80 px-2.5 py-0.5 rounded-full border border-amber-200/50">
+                  {category.productCount} items
+                </span>
+                <span className="text-xs text-amber-700 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <ArrowRight size={13} />
+                </span>
+              </div>
+            </div>
           </Link>
         ))}
       </div>

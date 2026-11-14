@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useCallback, useEffect } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
 import Link from 'next/link';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import Image from 'next/image';
+import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
 
 interface HeroSlide {
   badge: string;
@@ -13,57 +14,55 @@ interface HeroSlide {
   subtitle: string;
   cta: string;
   ctaLink: string;
-  gradient: string;
-  emoji: string;
-  emojiLabel: string;
+  bgGradient: string;
+  image: string;
+  accentColor: string;
 }
 
 const slides: HeroSlide[] = [
   {
-    badge: 'Daily Essentials',
+    badge: 'Daily Devotion',
     title: 'Daily Pooja Essentials',
     titleHi: 'दैनिक पूजा सामग्री',
-    subtitle: 'Authentic products for your morning and evening devotion — sourced from India\'s finest artisans',
+    subtitle: 'Pure bilona cow ghee, organic cotton wicks, artisan brass diyas & natural dhoop sticks for your sacred rituals.',
     cta: 'Shop Samagri',
     ctaLink: '/products?category=pooja-samagri',
-    gradient: 'from-[#4A2C17] to-[#6B2737]',
-    emoji: '🪔',
-    emojiLabel: 'Diya lamp for daily pooja',
+    bgGradient: 'linear-gradient(135deg, #38120B 0%, #5B1E28 50%, #7A2433 100%)',
+    image: '/images/products/brass-deepak-diya-set-5.svg',
+    accentColor: '#E8640A',
   },
   {
-    badge: 'Festival Special',
-    title: 'Diwali Collections',
-    titleHi: 'दीपावली संग्रह',
-    subtitle: 'Celebrate the Festival of Lights with our curated Lakshmi-Ganesh sets, diyas & rangoli',
-    cta: 'Shop Diwali',
-    ctaLink: '/products?festival=diwali',
-    gradient: 'from-[#6B2737] to-[#8B1A1A]',
-    emoji: '🎁',
-    emojiLabel: 'Diwali gift collection',
+    badge: 'Festival Celebration',
+    title: 'Diwali & Festival Sets',
+    titleHi: 'दीपावली एवं पर्व संग्रह',
+    subtitle: 'Handcrafted Lakshmi-Ganesh idols, ornate brass thalis, decorative terracotta diyas & ceremonial hawan samagri.',
+    cta: 'Explore Festivals',
+    ctaLink: '/products?category=pooja-kits',
+    bgGradient: 'linear-gradient(135deg, #4A1220 0%, #6E1828 50%, #9E2F1A 100%)',
+    image: '/images/products/diwali-pooja-kit.svg',
+    accentColor: '#C9A84C',
   },
   {
-    badge: 'New',
+    badge: 'Tailored For You',
     title: 'Customize Your Pooja Kit',
     titleHi: 'अपनी पूजा किट बनाएं',
-    subtitle: 'Build your perfect pooja kit — choose your occasion, pick items & see live pricing',
-    cta: 'Build Your Kit',
+    subtitle: 'Pick your ceremony, choose authentic ingredients with zero filler, and get live transparent price recalculation.',
+    cta: 'Build Custom Kit',
     ctaLink: '/kits',
-    gradient: 'from-[#2C4A17] to-[#1A3A0A]',
-    emoji: '📿',
-    emojiLabel: 'Custom pooja kit builder',
+    bgGradient: 'linear-gradient(135deg, #241E14 0%, #42301B 50%, #6B491D 100%)',
+    image: '/images/products/daily-pooja-kit.svg',
+    accentColor: '#E2C776',
   },
 ];
 
 export default function HeroSlider() {
-  const autoplay = Autoplay({ delay: 5000, stopOnInteraction: false });
-
   const [emblaRef, emblaApi] = useEmblaCarousel(
-    { loop: true, duration: 30 },
-    [autoplay]
+    { loop: true, duration: 25 },
+    [Autoplay({ delay: 5500, stopOnInteraction: false })]
   );
 
-  const [selectedIndex, setSelectedIndex] = React.useState(0);
-  const [scrollSnaps, setScrollSnaps] = React.useState<number[]>([]);
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [scrollSnaps, setScrollSnaps] = useState<number[]>([]);
 
   const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
   const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
@@ -79,127 +78,137 @@ export default function HeroSlider() {
     setScrollSnaps(emblaApi.scrollSnapList());
     emblaApi.on('select', onSelect);
     onSelect();
-    return () => { emblaApi.off('select', onSelect); };
+    return () => {
+      emblaApi.off('select', onSelect);
+    };
   }, [emblaApi, onSelect]);
 
   return (
-    <section className="relative w-full overflow-hidden" aria-label="Hero slider">
+    <section className="relative w-full overflow-hidden shadow-md" aria-label="Hero slider">
       <div className="overflow-hidden" ref={emblaRef}>
         <div className="flex">
           {slides.map((slide, index) => (
             <div
               key={index}
-              className="relative flex-none w-full"
-              style={{ minHeight: '300px' }}
+              className="relative flex-none w-full select-none"
+              style={{
+                background: slide.bgGradient,
+                minHeight: '380px',
+              }}
             >
-              {/* Background Gradient */}
+              {/* Subtle background sacred pattern */}
               <div
-                className={`absolute inset-0 bg-gradient-to-br ${slide.gradient}`}
-                aria-hidden="true"
-              />
-
-              {/* Decorative pattern overlay */}
-              <div
-                className="absolute inset-0 opacity-5"
+                className="absolute inset-0 opacity-10 pointer-events-none"
                 style={{
-                  backgroundImage: `radial-gradient(circle at 20px 20px, rgba(201,168,76,0.8) 1px, transparent 0)`,
-                  backgroundSize: '40px 40px',
+                  backgroundImage: `radial-gradient(circle at 20px 20px, rgba(201,168,76,0.6) 1.5px, transparent 0)`,
+                  backgroundSize: '36px 36px',
                 }}
                 aria-hidden="true"
               />
 
-              {/* Om decoration top-right */}
+              {/* Watermark sacred Om symbol */}
               <div
-                className="absolute top-4 right-4 md:top-8 md:right-8 text-5xl md:text-7xl opacity-10 select-none"
+                className="absolute right-6 top-4 md:right-16 md:top-8 text-7xl md:text-9xl opacity-10 font-serif select-none pointer-events-none"
+                style={{ color: 'var(--gold)' }}
                 aria-hidden="true"
-                style={{ color: 'var(--gold)', fontFamily: 'serif' }}
               >
                 ॐ
               </div>
 
-              {/* Content */}
-              <div
-                className="relative pb-container flex flex-col md:flex-row items-center justify-between gap-6 md:gap-12"
-                style={{ minHeight: '300px', paddingTop: '2.5rem', paddingBottom: '2.5rem' }}
-              >
-                {/* Left — text */}
-                <div className="flex-1 text-center md:text-left">
+              {/* Main Slide Content */}
+              <div className="pb-container relative z-10 py-10 md:py-16 flex flex-col md:flex-row items-center justify-between gap-8 md:gap-12 min-h-[380px]">
+                {/* Left Column: Text & CTA */}
+                <div className="flex-1 text-center md:text-left max-w-2xl">
                   {/* Badge */}
-                  <span
-                    className="inline-block mb-3 px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase"
-                    style={{ backgroundColor: 'rgba(201,168,76,0.25)', color: 'var(--gold)' }}
-                  >
-                    {slide.badge}
-                  </span>
-
-                  {/* Heading */}
-                  <h1
-                    className="font-heading mb-1 leading-tight"
+                  <div className="inline-flex items-center gap-2 mb-3.5 px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase border"
                     style={{
-                      fontSize: 'clamp(1.75rem, 5vw, 3.25rem)',
-                      color: 'var(--cream)',
+                      background: 'rgba(255, 255, 255, 0.12)',
+                      borderColor: 'rgba(201, 168, 76, 0.4)',
+                      color: '#F9D584',
                     }}
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping" />
+                    {slide.badge}
+                  </div>
+
+                  {/* English Title */}
+                  <h1
+                    className="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-tight text-white mb-1.5"
+                    style={{ textShadow: '0 2px 8px rgba(0,0,0,0.4)' }}
                   >
                     {slide.title}
                   </h1>
+
+                  {/* Hindi Subheading */}
                   <p
-                    className="font-devanagari mb-3"
-                    style={{ color: 'var(--gold)', fontSize: 'clamp(0.9rem, 2vw, 1.2rem)' }}
+                    className="font-devanagari text-lg sm:text-xl font-medium mb-3.5"
+                    style={{ color: '#F7CB6A' }}
                   >
                     {slide.titleHi}
                   </p>
 
-                  {/* Subtitle */}
+                  {/* Subtitle description */}
                   <p
-                    className="mb-6 max-w-md mx-auto md:mx-0"
-                    style={{ color: 'rgba(253,248,240,0.8)', fontSize: 'clamp(0.85rem, 1.5vw, 1rem)', lineHeight: '1.65' }}
+                    className="text-sm sm:text-base text-amber-100/90 max-w-xl mx-auto md:mx-0 mb-6 leading-relaxed"
                   >
                     {slide.subtitle}
                   </p>
 
-                  {/* CTA */}
-                  <Link
-                    href={slide.ctaLink}
-                    className="btn-primary inline-flex items-center gap-2 text-sm md:text-base"
-                    style={{ backgroundColor: 'var(--saffron)' }}
-                  >
-                    {slide.cta}
-                    <ChevronRight size={16} />
-                  </Link>
+                  {/* Action buttons */}
+                  <div className="flex flex-wrap items-center justify-center md:justify-start gap-3.5">
+                    <Link
+                      href={slide.ctaLink}
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm md:text-base font-bold text-white transition-all duration-200 shadow-lg hover:shadow-xl hover:scale-105 active:scale-95"
+                      style={{
+                        background: 'linear-gradient(135deg, #E8640A 0%, #C94C05 100%)',
+                        border: '1px solid rgba(255,255,255,0.2)',
+                      }}
+                    >
+                      <span>{slide.cta}</span>
+                      <ArrowRight size={18} />
+                    </Link>
+
+                    <Link
+                      href="/kits"
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm md:text-base font-semibold text-white/90 bg-white/10 hover:bg-white/20 border border-white/20 transition-all duration-200 backdrop-blur-sm"
+                    >
+                      Custom Kit Builder
+                    </Link>
+                  </div>
                 </div>
 
-                {/* Right — decorative illustration */}
-                <div className="flex-shrink-0 flex items-center justify-center">
+                {/* Right Column: Hero Visual Artwork */}
+                <div className="shrink-0 flex items-center justify-center relative">
+                  {/* Decorative glowing backdrops */}
                   <div
-                    className="relative flex items-center justify-center rounded-full"
+                    className="absolute w-56 h-56 md:w-72 md:h-72 rounded-full blur-2xl opacity-30 pointer-events-none"
+                    style={{ background: slide.accentColor }}
+                    aria-hidden="true"
+                  />
+                  
+                  <div
+                    className="relative w-48 h-48 sm:w-60 sm:h-60 md:w-72 md:h-72 rounded-2xl flex items-center justify-center p-4 transition-transform duration-500 hover:rotate-1 hover:scale-105"
                     style={{
-                      width: 'clamp(140px, 20vw, 240px)',
-                      height: 'clamp(140px, 20vw, 240px)',
-                      background: 'rgba(255,255,255,0.08)',
-                      backdropFilter: 'blur(8px)',
-                      border: '2px solid rgba(201,168,76,0.3)',
+                      background: 'radial-gradient(circle, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 100%)',
+                      border: '1.5px solid rgba(201, 168, 76, 0.4)',
+                      boxShadow: '0 12px 32px rgba(0, 0, 0, 0.35)',
+                      backdropFilter: 'blur(6px)',
                     }}
                   >
-                    {/* Inner circle */}
-                    <div
-                      className="absolute inset-4 rounded-full flex items-center justify-center"
-                      style={{
-                        background: 'rgba(255,255,255,0.05)',
-                        border: '1px solid rgba(201,168,76,0.2)',
-                      }}
+                    <Image
+                      src={slide.image}
+                      alt={slide.title}
+                      width={220}
+                      height={220}
+                      unoptimized
+                      priority={index === 0}
+                      className="w-full h-full object-contain filter drop-shadow-[0_12px_24px_rgba(0,0,0,0.5)]"
                     />
-                    <span
-                      className="relative z-10 select-none"
-                      style={{ fontSize: 'clamp(4rem, 8vw, 7rem)', lineHeight: '1' }}
-                      aria-label={slide.emojiLabel}
-                    >
-                      {slide.emoji}
-                    </span>
                   </div>
                 </div>
               </div>
 
-              {/* Bottom decorative border */}
+              {/* Bottom decorative gold border line */}
               <div
                 className="absolute bottom-0 left-0 right-0 h-1"
                 style={{ background: 'linear-gradient(to right, transparent, var(--gold), transparent)' }}
@@ -210,43 +219,35 @@ export default function HeroSlider() {
         </div>
       </div>
 
-      {/* Prev / Next arrows */}
+      {/* Navigation Arrows */}
       <button
         onClick={scrollPrev}
-        className="absolute left-3 md:left-5 top-1/2 -translate-y-1/2 z-10 flex items-center justify-center rounded-full transition-all"
+        className="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 md:w-11 md:h-11 rounded-full flex items-center justify-center transition-all duration-200 text-white shadow-lg hover:scale-110 active:scale-95"
         style={{
-          width: '2.5rem',
-          height: '2.5rem',
-          background: 'rgba(107,39,55,0.7)',
-          border: '1px solid rgba(201,168,76,0.4)',
-          color: 'var(--cream)',
+          background: 'rgba(30, 15, 10, 0.65)',
+          border: '1px solid rgba(201, 168, 76, 0.5)',
+          backdropFilter: 'blur(4px)',
         }}
         aria-label="Previous slide"
-        onMouseEnter={e => (e.currentTarget.style.background = 'var(--saffron)')}
-        onMouseLeave={e => (e.currentTarget.style.background = 'rgba(107,39,55,0.7)')}
       >
-        <ChevronLeft size={18} />
+        <ChevronLeft size={20} />
       </button>
 
       <button
         onClick={scrollNext}
-        className="absolute right-3 md:right-5 top-1/2 -translate-y-1/2 z-10 flex items-center justify-center rounded-full transition-all"
+        className="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 md:w-11 md:h-11 rounded-full flex items-center justify-center transition-all duration-200 text-white shadow-lg hover:scale-110 active:scale-95"
         style={{
-          width: '2.5rem',
-          height: '2.5rem',
-          background: 'rgba(107,39,55,0.7)',
-          border: '1px solid rgba(201,168,76,0.4)',
-          color: 'var(--cream)',
+          background: 'rgba(30, 15, 10, 0.65)',
+          border: '1px solid rgba(201, 168, 76, 0.5)',
+          backdropFilter: 'blur(4px)',
         }}
         aria-label="Next slide"
-        onMouseEnter={e => (e.currentTarget.style.background = 'var(--saffron)')}
-        onMouseLeave={e => (e.currentTarget.style.background = 'rgba(107,39,55,0.7)')}
       >
-        <ChevronRight size={18} />
+        <ChevronRight size={20} />
       </button>
 
-      {/* Dot indicators */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2">
+      {/* Navigation Dots */}
+      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/30 backdrop-blur-sm border border-white/10">
         {scrollSnaps.map((_, index) => (
           <button
             key={index}
@@ -254,11 +255,9 @@ export default function HeroSlider() {
             aria-label={`Go to slide ${index + 1}`}
             className="rounded-full transition-all duration-300"
             style={{
-              width: index === selectedIndex ? '1.5rem' : '0.5rem',
-              height: '0.5rem',
-              backgroundColor: index === selectedIndex ? 'var(--gold)' : 'rgba(201,168,76,0.4)',
-              border: 'none',
-              cursor: 'pointer',
+              width: index === selectedIndex ? '1.5rem' : '0.45rem',
+              height: '0.45rem',
+              backgroundColor: index === selectedIndex ? '#F7CB6A' : 'rgba(255, 255, 255, 0.4)',
             }}
           />
         ))}

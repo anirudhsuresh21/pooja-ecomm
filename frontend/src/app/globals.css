@@ -1,5 +1,20 @@
 @import "tailwindcss";
 
+@theme {
+  --color-cream: #FDF8F0;
+  --color-cream-dark: #F5EDD8;
+  --color-saffron: #E8640A;
+  --color-saffron-light: #F97316;
+  --color-gold: #C9A84C;
+  --color-gold-light: #E2C776;
+  --color-maroon: #6B2737;
+  --color-maroon-dark: #4A1A26;
+  --color-brown: #4A2C17;
+  --color-brown-light: #7A4A2A;
+  --color-border: #E8D9C0;
+  --color-muted: #9B8B77;
+}
+
 /* ── Brand Tokens ───────────────────────────────────────────────────── */
 :root {
   --cream: #FDF8F0;
@@ -21,18 +36,6 @@
   --shadow-sm: 0 1px 3px rgba(74, 44, 23, 0.08);
   --shadow-md: 0 4px 16px rgba(74, 44, 23, 0.12);
   --shadow-lg: 0 8px 32px rgba(74, 44, 23, 0.16);
-  --color-cream: var(--cream);
-  --color-cream-dark: var(--cream-dark);
-  --color-saffron: var(--saffron);
-  --color-saffron-light: var(--saffron-light);
-  --color-gold: var(--gold);
-  --color-gold-light: var(--gold-light);
-  --color-maroon: var(--maroon);
-  --color-maroon-dark: var(--maroon-dark);
-  --color-brown: var(--brown);
-  --color-brown-light: var(--brown-light);
-  --color-border: var(--border);
-  --color-muted: var(--muted);
 }
 
 /* ── Base Resets & Typography ───────────────────────────────────────── */
