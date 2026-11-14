@@ -69,7 +69,7 @@ UserSchema.methods.comparePassword = async function (
 
 // Never return passwordHash in JSON output
 UserSchema.set('toJSON', {
-  transform(_doc, ret) {
+  transform(_doc, ret: any) {
     delete ret.passwordHash;
     return ret;
   },
