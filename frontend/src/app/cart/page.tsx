@@ -91,7 +91,7 @@ export default function CartPage() {
                     {/* Item Image */}
                     <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-stone-100 border border-stone-200 shrink-0">
                       {item.imageUrl ? (
-                        <Image src={item.imageUrl} alt={item.name} fill className="object-cover" />
+                        <Image src={item.imageUrl} alt={item.name} fill unoptimized className="object-cover" />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center text-2xl">
                           {isKit ? '📦' : '🪔'}

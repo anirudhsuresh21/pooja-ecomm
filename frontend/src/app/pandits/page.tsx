@@ -2,6 +2,7 @@
 
 import { useState, useMemo, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
+import Image from 'next/image';
 import {
   Star,
   MapPin,
@@ -155,11 +156,14 @@ function PanditBookingContent() {
             <div>
               {/* Header profile info */}
               <div className="flex items-start gap-3.5 mb-4">
-                <div
-                  className="w-16 h-16 rounded-full flex items-center justify-center font-heading font-bold text-xl text-white shadow-sm shrink-0"
-                  style={{ backgroundColor: 'var(--maroon)' }}
-                >
-                  {pandit.name.replace('Pt. ', '').slice(0, 2).toUpperCase()}
+                <div className="relative w-16 h-16 rounded-full overflow-hidden border-2 border-[var(--gold)] shadow-sm shrink-0 bg-amber-50">
+                  <Image
+                    src={pandit.photo}
+                    alt={pandit.name}
+                    fill
+                    unoptimized
+                    className="object-cover"
+                  />
                 </div>
 
                 <div className="flex-1 min-w-0">

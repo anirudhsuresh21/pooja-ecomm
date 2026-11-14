@@ -87,6 +87,7 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
             src={primaryImg.url}
             alt={primaryImg.alt || product.name}
             fill
+            unoptimized
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
             className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
             onError={() => setImgError(true)}

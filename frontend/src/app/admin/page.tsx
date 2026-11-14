@@ -97,7 +97,7 @@ export default function AdminDashboardPage() {
       price: parseInt(newProductPrice, 10) * 1.25,
       discountedPrice: parseInt(newProductPrice, 10),
       discountPercent: 20,
-      images: [{ url: 'https://images.unsplash.com/photo-1604999333679-b86d54738315?w=600&q=80', alt: newProductName, isPrimary: true }],
+      images: [{ url: '/images/products/brass-pooja-thali-set.svg', alt: newProductName, isPrimary: true }],
       categoryId: cat.id,
       categoryName: cat.name,
       tags: ['demo', 'new'],

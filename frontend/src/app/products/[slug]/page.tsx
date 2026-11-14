@@ -201,6 +201,7 @@ export default function ProductDetailPage({ params }: PageProps) {
               alt={product.images[selectedImageIndex]?.alt || product.name}
               fill
               priority
+              unoptimized
               sizes="(max-width: 1024px) 100vw, 50vw"
               className={`object-cover object-center transition-transform duration-300 ${
                 imgZoom ? 'scale-150' : 'hover:scale-105'
@@ -219,7 +220,7 @@ export default function ProductDetailPage({ params }: PageProps) {
                     selectedImageIndex === idx ? 'border-[var(--saffron)] ring-1 ring-[var(--saffron)]' : 'border-stone-200 opacity-70 hover:opacity-100'
                   }`}
                 >
-                  <Image src={img.url} alt={img.alt} fill className="object-cover" />
+                  <Image src={img.url} alt={img.alt} fill unoptimized className="object-cover" />
                 </button>
               ))}
             </div>
@@ -566,7 +567,7 @@ export default function ProductDetailPage({ params }: PageProps) {
               {/* Product 1 */}
               <div className="flex items-center gap-3 p-3 rounded-xl border bg-stone-50 max-w-xs">
                 <div className="relative w-14 h-14 rounded-lg overflow-hidden shrink-0 bg-stone-200">
-                  <Image src={product.images[0]?.url} alt={product.name} fill className="object-cover" />
+                  <Image src={product.images[0]?.url} alt={product.name} fill unoptimized className="object-cover" />
                 </div>
                 <div>
                   <span className="text-xs font-semibold text-stone-800 line-clamp-1">{product.name}</span>
@@ -579,7 +580,7 @@ export default function ProductDetailPage({ params }: PageProps) {
               {/* Product 2 */}
               <Link href={`/products/${bundleCompanion.slug}`} className="flex items-center gap-3 p-3 rounded-xl border bg-stone-50 max-w-xs hover:border-[var(--saffron)] transition-colors">
                 <div className="relative w-14 h-14 rounded-lg overflow-hidden shrink-0 bg-stone-200">
-                  <Image src={bundleCompanion.images[0]?.url} alt={bundleCompanion.name} fill className="object-cover" />
+                  <Image src={bundleCompanion.images[0]?.url} alt={bundleCompanion.name} fill unoptimized className="object-cover" />
                 </div>
                 <div>
                   <span className="text-xs font-semibold text-stone-800 line-clamp-1">{bundleCompanion.name}</span>

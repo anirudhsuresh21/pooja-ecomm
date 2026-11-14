@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { Star, MapPin, Award, ArrowRight } from 'lucide-react';
 import { pandits, formatPrice } from '@/lib/mockData';
 import { useLangStore } from '@/store/langStore';
@@ -49,11 +50,14 @@ export function PanditPromo() {
               <div>
                 {/* Top Profile */}
                 <div className="flex items-start gap-3.5 mb-3">
-                  <div
-                    className="w-14 h-14 rounded-full flex items-center justify-center font-heading font-bold text-lg text-white shrink-0 shadow-sm"
-                    style={{ backgroundColor: 'var(--maroon)' }}
-                  >
-                    {pandit.name.replace('Pt. ', '').slice(0, 2).toUpperCase()}
+                  <div className="relative w-14 h-14 rounded-full overflow-hidden border-2 border-[var(--gold)] shadow-sm shrink-0 bg-amber-50">
+                    <Image
+                      src={pandit.photo}
+                      alt={pandit.name}
+                      fill
+                      unoptimized
+                      className="object-cover"
+                    />
                   </div>
 
                   <div className="flex-1 min-w-0">
