@@ -1,129 +1,133 @@
 'use client';
 
+import React from 'react';
 import Link from 'next/link';
-import { ShieldCheck, Truck, UserCheck, RotateCcw } from 'lucide-react';
-import { useLangStore } from '@/store/langStore';
-import { t } from '@/lib/translations';
+import Image from 'next/image';
+import { ArrowRight } from 'lucide-react';
 
 export function Footer() {
-  const { lang } = useLangStore();
-
   return (
-    <footer className="mt-auto border-t" style={{ backgroundColor: 'var(--cream-dark)', borderColor: 'var(--border)' }}>
-      {/* Trust Badges Bar */}
-      <div className="border-b" style={{ borderColor: 'var(--border)', backgroundColor: 'rgba(201, 168, 76, 0.08)' }}>
-        <div className="pb-container py-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-            <div className="flex flex-col items-center p-2">
-              <ShieldCheck className="w-7 h-7 mb-2" style={{ color: 'var(--saffron)' }} />
-              <span className="font-heading font-semibold text-sm" style={{ color: 'var(--maroon)' }}>
-                {t('whyUs.1.title', lang)}
-              </span>
-              <span className="text-xs text-muted-foreground mt-0.5 line-clamp-2" style={{ color: 'var(--muted)' }}>
-                {t('whyUs.1.desc', lang)}
-              </span>
-            </div>
-            <div className="flex flex-col items-center p-2">
-              <Truck className="w-7 h-7 mb-2" style={{ color: 'var(--saffron)' }} />
-              <span className="font-heading font-semibold text-sm" style={{ color: 'var(--maroon)' }}>
-                {t('whyUs.2.title', lang)}
-              </span>
-              <span className="text-xs text-muted-foreground mt-0.5 line-clamp-2" style={{ color: 'var(--muted)' }}>
-                {t('whyUs.2.desc', lang)}
-              </span>
-            </div>
-            <div className="flex flex-col items-center p-2">
-              <UserCheck className="w-7 h-7 mb-2" style={{ color: 'var(--saffron)' }} />
-              <span className="font-heading font-semibold text-sm" style={{ color: 'var(--maroon)' }}>
-                {t('whyUs.3.title', lang)}
-              </span>
-              <span className="text-xs text-muted-foreground mt-0.5 line-clamp-2" style={{ color: 'var(--muted)' }}>
-                {t('whyUs.3.desc', lang)}
-              </span>
-            </div>
-            <div className="flex flex-col items-center p-2">
-              <RotateCcw className="w-7 h-7 mb-2" style={{ color: 'var(--saffron)' }} />
-              <span className="font-heading font-semibold text-sm" style={{ color: 'var(--maroon)' }}>
-                {t('whyUs.4.title', lang)}
-              </span>
-              <span className="text-xs text-muted-foreground mt-0.5 line-clamp-2" style={{ color: 'var(--muted)' }}>
-                {t('whyUs.4.desc', lang)}
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Footer Content */}
-      <div className="pb-container py-12">
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
-          {/* Brand info */}
-          <div className="md:col-span-2 space-y-3">
-            <Link href="/" className="inline-flex items-center gap-2">
-              <span className="text-2xl" style={{ color: 'var(--gold)' }}>ॐ</span>
-              <span className="font-heading font-bold text-2xl tracking-tight" style={{ color: 'var(--maroon)' }}>
-                Pooja <span style={{ color: 'var(--saffron)' }}>Bhandar</span>
+    <footer className="w-full bg-[#68171B] text-[#FAF7F0] pt-14 pb-8 border-t border-[#8F1D21]">
+      <div className="pb-container">
+        {/* Main 4-Column Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 md:gap-12 pb-12">
+          
+          {/* Column 1: Brand (4 cols) */}
+          <div className="lg:col-span-4 space-y-3">
+            <Link href="/" className="inline-flex items-center gap-2.5">
+              <div className="relative w-8 h-8 rounded-full overflow-hidden bg-white/10 p-0.5">
+                <Image
+                  src="/assets/pooja-bhandar-emblem.png"
+                  alt="Pooja Bhandar"
+                  fill
+                  className="object-contain"
+                />
+              </div>
+              <span className="font-serif text-2xl font-semibold tracking-tight text-white">
+                Pooja Bhandar
               </span>
             </Link>
-            <p className="text-xs sm:text-sm font-devanagari text-stone-600" style={{ color: 'var(--brown)' }}>
-              शुद्धता और श्रद्धा का विश्वास • Your premier destination for authentic pooja samagri, handcrafted brass items, customized kits, and verified Pandits.
+
+            <p className="text-xs font-semibold text-[#E5B56A] tracking-wider uppercase">
+              Rooted in faith. Connected by tradition.
             </p>
-            <div className="pt-2 text-xs" style={{ color: 'var(--muted)' }}>
-              <p>📍 Moradabad &bull; Varanasi &bull; Ayodhya &bull; Delhi</p>
-              <p className="mt-1">📞 Helpline: 1800-POOJA-00 (Mon-Sat, 8am-8pm)</p>
+
+            <p className="text-xs text-white/75 leading-relaxed max-w-sm">
+              From prayers learned at childhood to traditions shared with your children, we’re here for the moments that feel like home.
+            </p>
+          </div>
+
+          {/* Column 2: Explore (2.5 cols) */}
+          <div className="lg:col-span-3 space-y-3">
+            <h4 className="text-sm font-semibold tracking-wider text-white uppercase">
+              Explore
+            </h4>
+            <ul className="space-y-2 text-xs text-white/80">
+              <li>
+                <Link href="/products?category=pooja-samagri" className="hover:text-white hover:underline transition-colors">
+                  Pooja essentials
+                </Link>
+              </li>
+              <li>
+                <Link href="/products?category=fresh-flowers" className="hover:text-white hover:underline transition-colors">
+                  Fresh flowers
+                </Link>
+              </li>
+              <li>
+                <Link href="/kits" className="hover:text-white hover:underline transition-colors">
+                  Pooja kits
+                </Link>
+              </li>
+              <li>
+                <Link href="/products?category=pandit-cloth" className="hover:text-white hover:underline transition-colors">
+                  Pandit clothing
+                </Link>
+              </li>
+              <li>
+                <Link href="/products?category=festival-kits" className="hover:text-white hover:underline transition-colors">
+                  Festival collections
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 3: Let Us Help (2.5 cols) */}
+          <div className="lg:col-span-2 space-y-3">
+            <h4 className="text-sm font-semibold tracking-wider text-white uppercase">
+              Let us help
+            </h4>
+            <ul className="space-y-2 text-xs text-white/80">
+              <li>
+                <Link href="/account/orders" className="hover:text-white hover:underline transition-colors">
+                  My account & orders
+                </Link>
+              </li>
+              <li>
+                <Link href="/account" className="hover:text-white hover:underline transition-colors">
+                  Customer support
+                </Link>
+              </li>
+              <li>
+                <Link href="/account" className="hover:text-white hover:underline transition-colors">
+                  Delivery & returns
+                </Link>
+              </li>
+              <li>
+                <Link href="#story" className="hover:text-white hover:underline transition-colors">
+                  Our story
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 4: A Moment of Devotion (3 cols) */}
+          <div className="lg:col-span-3 space-y-3">
+            <h4 className="text-sm font-semibold tracking-wider text-white uppercase">
+              A moment of devotion
+            </h4>
+            <p className="text-xs text-white/80 leading-relaxed">
+              Make space for the rituals that bring you home.
+            </p>
+            <div className="pt-2">
+              <Link
+                href="/products"
+                className="inline-flex items-center gap-2 border border-white/40 text-white hover:bg-white/10 text-xs px-4 py-2 rounded-full transition-colors"
+              >
+                <span>Discover the collection</span>
+                <ArrowRight size={14} />
+              </Link>
             </div>
           </div>
 
-          {/* Quick links: Shop */}
-          <div>
-            <h3 className="font-heading font-semibold text-sm uppercase tracking-wider mb-3" style={{ color: 'var(--maroon)' }}>
-              {lang === 'hi' ? 'दुकान' : 'Shop'}
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm">
-              <li><Link href="/products" className="hover:underline" style={{ color: 'var(--brown)' }}>{t('nav.products', lang)}</Link></li>
-              <li><Link href="/kits" className="hover:underline" style={{ color: 'var(--brown)' }}>{t('nav.kits', lang)}</Link></li>
-              <li><Link href="/pandits" className="hover:underline" style={{ color: 'var(--brown)' }}>{t('nav.pandits', lang)}</Link></li>
-              <li><Link href="/products?category=brass-copper" className="hover:underline" style={{ color: 'var(--brown)' }}>Brass & Copper</Link></li>
-              <li><Link href="/products?category=diyas-lighting" className="hover:underline" style={{ color: 'var(--brown)' }}>Diyas & Lamps</Link></li>
-            </ul>
-          </div>
-
-          {/* Festivals */}
-          <div>
-            <h3 className="font-heading font-semibold text-sm uppercase tracking-wider mb-3" style={{ color: 'var(--maroon)' }}>
-              {t('section.festivals', lang)}
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm">
-              <li><Link href="/products?festival=diwali" className="hover:underline" style={{ color: 'var(--brown)' }}>Diwali 2026</Link></li>
-              <li><Link href="/products?festival=ganesh-chaturthi" className="hover:underline" style={{ color: 'var(--brown)' }}>Ganesh Chaturthi</Link></li>
-              <li><Link href="/products?festival=navratri" className="hover:underline" style={{ color: 'var(--brown)' }}>Navratri</Link></li>
-              <li><Link href="/products?festival=satyanarayan" className="hover:underline" style={{ color: 'var(--brown)' }}>Satyanarayan Vrat</Link></li>
-              <li><Link href="/products?festival=griha-pravesh" className="hover:underline" style={{ color: 'var(--brown)' }}>Griha Pravesh</Link></li>
-            </ul>
-          </div>
-
-          {/* Account & Administration */}
-          <div>
-            <h3 className="font-heading font-semibold text-sm uppercase tracking-wider mb-3" style={{ color: 'var(--maroon)' }}>
-              {t('nav.account', lang)}
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm">
-              <li><Link href="/account" className="hover:underline" style={{ color: 'var(--brown)' }}>{t('account.profile', lang)}</Link></li>
-              <li><Link href="/account/orders" className="hover:underline" style={{ color: 'var(--brown)' }}>{t('account.orders', lang)}</Link></li>
-              <li><Link href="/account/wishlist" className="hover:underline" style={{ color: 'var(--brown)' }}>{t('account.wishlist', lang)}</Link></li>
-              <li><Link href="/cart" className="hover:underline" style={{ color: 'var(--brown)' }}>{t('nav.cart', lang)}</Link></li>
-              <li className="pt-2"><Link href="/admin" className="inline-flex items-center gap-1 font-semibold text-xs px-2 py-1 rounded border" style={{ color: 'var(--maroon)', borderColor: 'var(--maroon)' }}>⚙️ {t('nav.admin', lang)} Demo</Link></li>
-            </ul>
-          </div>
         </div>
 
-        {/* Bottom copyright */}
-        <div className="mt-8 pt-6 border-t flex flex-col sm:flex-row items-center justify-between text-xs gap-3" style={{ borderColor: 'var(--border)', color: 'var(--muted)' }}>
-          <p>© 2026 Pooja Bhandar. All rights reserved. Handcrafted with devotion for Indian rituals.</p>
-          <div className="flex items-center gap-4">
-            <span>Phase 0 Interactive Demo MVP</span>
-            <span>•</span>
-            <span className="text-[var(--gold)]">ॐ नमः शिवाय</span>
+        {/* Bottom Copyright Strip */}
+        <div className="pt-8 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between text-[11px] text-white/60 gap-3 text-center sm:text-left">
+          <p>© 2026 Pooja Bhandar. All rights reserved. · Sample catalogue · Live payments and delivery not yet enabled.</p>
+          <div className="flex items-center gap-4 text-white/70">
+            <Link href="/privacy" className="hover:underline">Privacy</Link>
+            <span>·</span>
+            <Link href="/terms" className="hover:underline">Terms</Link>
           </div>
         </div>
       </div>

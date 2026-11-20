@@ -1,443 +1,295 @@
 'use client';
 
-import { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import {
-  ShoppingCart,
-  Heart,
-  User,
   Search,
+  Heart,
+  ShoppingBag,
+  User,
+  MapPin,
+  ChevronDown,
+  ArrowRight,
   Menu,
   X,
-  ChevronRight,
 } from 'lucide-react';
-import { t } from '@/lib/translations';
-import { useLangStore } from '@/store/langStore';
 import { useCartStore } from '@/store/cartStore';
 import { useWishlistStore } from '@/store/wishlistStore';
-import { products } from '@/lib/mockData';
-import type { Product } from '@/lib/mockData';
 
-// ── Nav Links ──────────────────────────────────────────────────────────────
-const NAV_LINKS: { key: string; href: string }[] = [
-  { key: 'nav.home', href: '/' },
-  { key: 'nav.products', href: '/products' },
-  { key: 'nav.kits', href: '/kits' },
-  { key: 'nav.pandits', href: '/pandits' },
-  { key: 'nav.festivals', href: '/festivals' },
+const CITIES = [
+  'Select location',
+  'Delhi NCR',
+  'Mumbai',
+  'Bengaluru',
+  'Pune',
+  'Varanasi',
+  'Ayodhya',
+  'Hyderabad',
+  'Chennai',
+  'Kolkata',
 ];
 
-// ── Search Dropdown ────────────────────────────────────────────────────────
-interface SearchDropdownProps {
-  query: string;
-  results: Product[];
-  onSelect: () => void;
-}
+const NAV_ITEMS = [
+  { label: 'Home', href: '/' },
+  { label: 'Shop All', href: '/products', hasDropdown: true },
+  { label: 'Samagri', href: '/products?category=pooja-samagri' },
+  { label: 'Pooja Kits', href: '/kits' },
+  { label: 'Fresh Flowers', href: '/products?category=fresh-flowers' },
+  { label: 'Pandit Cloth', href: '/products?category=pandit-cloth' },
+  { label: 'Festival Kits', href: '/products?category=festival-kits' },
+  { label: 'Pandit Booking', href: '/pandits' },
+  { label: 'About Us', href: '#story' },
+];
 
-function SearchDropdown({ query, results, onSelect }: SearchDropdownProps) {
-  if (!query || results.length === 0) return null;
-
-  return (
-    <div
-      className="absolute top-full left-0 right-0 mt-1 rounded-lg shadow-lg border z-50 overflow-hidden"
-      style={{ background: 'var(--card)', borderColor: 'var(--border)' }}
-    >
-      {results.slice(0, 6).map((product) => (
-        <Link
-          key={product.id}
-          href={`/products/${product.slug}`}
-          onClick={onSelect}
-          className="flex items-center gap-3 px-4 py-2.5 hover:bg-[var(--cream)] transition-colors"
-        >
-          <div
-            className="w-9 h-9 rounded shrink-0"
-            style={{
-              background: 'linear-gradient(135deg, var(--gold-light), var(--cream-dark))',
-            }}
-          />
-          <div className="min-w-0 flex-1">
-            <p className="text-sm font-medium line-clamp-1" style={{ color: 'var(--brown)' }}>
-              {product.name}
-            </p>
-            <p className="text-xs" style={{ color: 'var(--muted)' }}>
-              {product.categoryName} · ₹{product.discountedPrice}
-            </p>
-          </div>
-        </Link>
-      ))}
-      <Link
-        href={`/products?search=${encodeURIComponent(query)}`}
-        onClick={onSelect}
-        className="flex items-center justify-between px-4 py-2.5 text-sm font-medium border-t"
-        style={{ borderColor: 'var(--border)', color: 'var(--saffron)' }}
-      >
-        <span>See all results for &quot;{query}&quot;</span>
-        <ChevronRight size={14} />
-      </Link>
-    </div>
-  );
-}
-
-// ── Badge ──────────────────────────────────────────────────────────────────
-function CountBadge({ count }: { count: number }) {
-  if (count === 0) return null;
-  return (
-    <span
-      className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] rounded-full text-white text-[10px] font-bold flex items-center justify-center px-0.5"
-      style={{ backgroundColor: 'var(--saffron)' }}
-    >
-      {count > 99 ? '99+' : count}
-    </span>
-  );
-}
-
-// ── Main Header ────────────────────────────────────────────────────────────
 export function Header() {
   const pathname = usePathname();
-  const { lang, toggle } = useLangStore();
   const cartItems = useCartStore((s) => s.items);
-  const cartCount = cartItems.reduce((sum, i) => sum + i.quantity, 0);
-  const wishlistCount = useWishlistStore((s) => s.ids.length);
+  const wishlistIds = useWishlistStore((s) => s.ids);
 
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [selectedCity, setSelectedCity] = useState('Select location');
+  const [cityDropdownOpen, setCityDropdownOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [debouncedQuery, setDebouncedQuery] = useState('');
-  const [searchFocused, setSearchFocused] = useState(false);
-  const searchRef = useRef<HTMLDivElement>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Shadow on scroll
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 4);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  const cityDropdownRef = useRef<HTMLDivElement>(null);
 
-  // Debounce search input
+  // Close dropdown on click outside
   useEffect(() => {
-    const timer = setTimeout(() => setDebouncedQuery(searchQuery), 300);
-    return () => clearTimeout(timer);
-  }, [searchQuery]);
-
-  // Close search dropdown on outside click
-  useEffect(() => {
-    const handler = (e: MouseEvent) => {
-      if (searchRef.current && !searchRef.current.contains(e.target as Node)) {
-        setSearchFocused(false);
+    function handleClickOutside(e: MouseEvent) {
+      if (cityDropdownRef.current && !cityDropdownRef.current.contains(e.target as Node)) {
+        setCityDropdownOpen(false);
       }
-    };
-    document.addEventListener('mousedown', handler);
-    return () => document.removeEventListener('mousedown', handler);
+    }
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  // Close mobile menu on route change
-  useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [pathname]);
-
-  // Lock body scroll when mobile menu open
-  useEffect(() => {
-    document.body.style.overflow = mobileMenuOpen ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
-  }, [mobileMenuOpen]);
-
-  const searchResults = debouncedQuery.length >= 2
-    ? products.filter((p) =>
-        p.name.toLowerCase().includes(debouncedQuery.toLowerCase()) ||
-        p.categoryName.toLowerCase().includes(debouncedQuery.toLowerCase()) ||
-        p.tags.some((tag) => tag.toLowerCase().includes(debouncedQuery.toLowerCase()))
-      )
-    : [];
-
-  const clearSearch = useCallback(() => {
-    setSearchQuery('');
-    setDebouncedQuery('');
-    setSearchFocused(false);
-  }, []);
-
-  const isActive = (href: string) =>
-    href === '/' ? pathname === '/' : pathname.startsWith(href);
+  const totalCartCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
 
   return (
-    <>
-      <header
-        className="sticky top-0 z-40 bg-white transition-shadow duration-200"
-        style={{
-          borderBottom: '1px solid var(--border)',
-          boxShadow: scrolled ? 'var(--shadow-md)' : 'none',
-        }}
-      >
-        <div className="pb-container flex items-center gap-3 h-16 md:h-16">
-          {/* ── Logo ── */}
-          <Link
-            href="/"
-            className="font-heading flex items-center gap-1.5 shrink-0 text-xl"
-            aria-label="Pooja Bhandar - Home"
-          >
-            <span className="om-decoration text-2xl leading-none">ॐ</span>
-            <span>
-              <span style={{ color: 'var(--maroon)' }}>Pooja</span>
-              <span style={{ color: 'var(--saffron)' }}> Bhandar</span>
-            </span>
-          </Link>
+    <header className="w-full sticky top-0 z-50 shadow-sm">
+      {/* ── 1. Top Utility Header (White background) ── */}
+      <div className="bg-white border-b border-[#E8DFD2]">
+        <div className="pb-container flex items-center justify-between h-[80px] md:h-[86px] gap-3 md:gap-6">
+          
+          {/* Left: Brand Logo & Location */}
+          <div className="flex items-center gap-4 lg:gap-8 shrink-0">
+            {/* Logo */}
+            <Link href="/" className="flex items-center gap-3 group">
+              <div className="relative w-11 h-11 md:w-12 md:h-12 shrink-0">
+                <Image
+                  src="/assets/pooja-bhandar-emblem.png"
+                  alt="Pooja Bhandar Emblem"
+                  fill
+                  className="object-contain"
+                  priority
+                />
+              </div>
+              <div className="flex flex-col">
+                <span className="font-serif text-2xl md:text-[26px] font-semibold text-[#8F1D21] tracking-tight leading-none group-hover:text-[#70161A] transition-colors">
+                  pooja bhandar
+                </span>
+                <span className="text-[9px] md:text-[9.5px] font-bold text-[#B78332] tracking-[0.16em] uppercase mt-1">
+                  HAR POOJA KA AADHAR, POOJA BHANDAR
+                </span>
+              </div>
+            </Link>
 
-          {/* ── Search Bar (desktop) ── */}
-          <div ref={searchRef} className="hidden md:flex flex-1 mx-4 relative">
-            <div
-              className="flex items-center w-full rounded-lg border px-3 gap-2 transition-colors"
-              style={{
-                borderColor: searchFocused ? 'var(--saffron)' : 'var(--border)',
-                background: 'var(--cream)',
-              }}
-            >
-              <Search size={16} style={{ color: 'var(--muted)' }} />
-              <input
-                type="search"
-                className="flex-1 bg-transparent py-2 text-sm outline-none"
-                placeholder={t('nav.search', lang)}
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                onFocus={() => setSearchFocused(true)}
-                style={{ color: 'var(--brown)' }}
-                aria-label={t('nav.search', lang)}
-              />
-              {searchQuery && (
-                <button onClick={clearSearch} aria-label={t('common.close', lang)}>
-                  <X size={14} style={{ color: 'var(--muted)' }} />
-                </button>
+            {/* Deliver To Location Selector */}
+            <div className="hidden lg:block relative" ref={cityDropdownRef}>
+              <button
+                onClick={() => setCityDropdownOpen(!cityDropdownOpen)}
+                className="flex items-center gap-1.5 text-left text-xs py-1 px-2 rounded-lg hover:bg-[#FAF7F0] transition-colors border border-transparent hover:border-[#E8DFD2]"
+              >
+                <MapPin size={15} className="text-[#706862] shrink-0" />
+                <div className="flex flex-col leading-tight">
+                  <span className="text-[10px] text-[#706862]">Deliver to</span>
+                  <div className="flex items-center gap-1 font-semibold text-[#201B19]">
+                    <span>{selectedCity}</span>
+                    <ChevronDown size={13} className="text-[#706862]" />
+                  </div>
+                </div>
+              </button>
+
+              {cityDropdownOpen && (
+                <div className="absolute top-full left-0 mt-1 w-44 bg-white border border-[#E8DFD2] rounded-xl shadow-lg py-1.5 z-50 animate-in fade-in slide-in-from-top-1">
+                  {CITIES.map((city) => (
+                    <button
+                      key={city}
+                      onClick={() => {
+                        setSelectedCity(city);
+                        setCityDropdownOpen(false);
+                      }}
+                      className={`w-full text-left px-3.5 py-1.5 text-xs font-medium hover:bg-[#FAF7F0] transition-colors flex items-center justify-between ${
+                        selectedCity === city ? 'text-[#8F1D21] font-semibold bg-[#FAF7F0]' : 'text-[#201B19]'
+                      }`}
+                    >
+                      <span>{city}</span>
+                      {selectedCity === city && <span className="text-[#8F1D21]">✓</span>}
+                    </button>
+                  ))}
+                </div>
               )}
             </div>
-            {searchFocused && (
-              <SearchDropdown
-                query={debouncedQuery}
-                results={searchResults}
-                onSelect={clearSearch}
-              />
-            )}
           </div>
 
-          {/* ── Desktop Nav Links ── */}
-          <nav className="hidden lg:flex items-center gap-1 shrink-0">
-            {NAV_LINKS.map(({ key, href }) => (
-              <Link
-                key={key}
-                href={href}
-                className="px-3 py-1.5 text-sm font-medium rounded-md transition-colors"
-                style={{
-                  color: isActive(href) ? 'var(--saffron)' : 'var(--brown)',
-                  background: isActive(href) ? 'rgba(232,100,10,0.07)' : 'transparent',
-                }}
-              >
-                {t(key, lang)}
-              </Link>
-            ))}
-          </nav>
-
-          {/* ── Right Icons ── */}
-          <div className="flex items-center gap-1 ml-auto lg:ml-0 shrink-0">
-            {/* Language Toggle */}
-            <button
-              onClick={toggle}
-              className="hidden sm:flex items-center px-2.5 py-1.5 rounded-md text-xs font-semibold border transition-colors"
-              style={{
-                borderColor: 'var(--border)',
-                color: 'var(--maroon)',
+          {/* Center: Search Bar */}
+          <div className="hidden md:flex flex-1 max-w-xl mx-2">
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (searchQuery.trim()) {
+                  window.location.href = `/products?q=${encodeURIComponent(searchQuery)}`;
+                }
               }}
-              aria-label="Toggle language"
+              className="w-full relative flex items-center"
             >
-              {lang === 'en' ? 'हिं | EN' : 'EN | हिं'}
-            </button>
+              <div className="w-full flex items-center rounded-full bg-[#FAF7F0] border border-[#E8DFD2] px-4 py-2 text-xs md:text-sm focus-within:border-[#8F1D21] focus-within:bg-white transition-all shadow-inner">
+                <Search size={16} className="text-[#706862] mr-2.5 shrink-0" />
+                <input
+                  type="text"
+                  placeholder="Search flowers, pooja essentials, kits…"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full bg-transparent outline-none text-[#201B19] placeholder:text-[#706862]/70 text-xs md:text-sm"
+                />
+                <button
+                  type="submit"
+                  aria-label="Submit search"
+                  className="w-7 h-7 rounded-full flex items-center justify-center hover:bg-[#E8DFD2] transition-colors shrink-0 text-[#706862] hover:text-[#201B19]"
+                >
+                  <ArrowRight size={15} />
+                </button>
+              </div>
+            </form>
+          </div>
 
+          {/* Right: Wishlist, Sign in, Sign up, Cart */}
+          <div className="flex items-center gap-3 sm:gap-5 shrink-0 text-[#201B19]">
             {/* Wishlist */}
             <Link
               href="/account/wishlist"
-              className="relative p-2 rounded-md hover:bg-[var(--cream)] transition-colors"
-              aria-label={t('nav.wishlist', lang)}
+              className="p-1.5 rounded-full hover:bg-[#FAF7F0] transition-colors text-[#201B19] hover:text-[#8F1D21]"
+              aria-label="Wishlist"
             >
-              <Heart size={20} style={{ color: 'var(--brown)' }} />
-              <CountBadge count={wishlistCount} />
+              <Heart size={21} className="stroke-[1.6]" />
             </Link>
 
-            {/* Cart */}
+            {/* Auth links (Desktop) */}
+            <div className="hidden sm:flex items-center gap-3 text-xs md:text-[13px] font-medium">
+              <Link
+                href="/account"
+                className="flex items-center gap-1 hover:text-[#8F1D21] transition-colors"
+              >
+                <User size={16} className="text-[#706862]" />
+                <span>Sign in</span>
+              </Link>
+              <span className="text-[#E8DFD2]">|</span>
+              <Link
+                href="/account"
+                className="hover:text-[#8F1D21] transition-colors"
+              >
+                Sign up
+              </Link>
+            </div>
+
+            {/* Shopping Cart Bag */}
             <Link
               href="/cart"
-              className="relative p-2 rounded-md hover:bg-[var(--cream)] transition-colors"
-              aria-label={t('nav.cart', lang)}
+              className="relative p-1.5 rounded-full hover:bg-[#FAF7F0] transition-colors text-[#201B19]"
+              aria-label="Cart"
             >
-              <ShoppingCart size={20} style={{ color: 'var(--brown)' }} />
-              <CountBadge count={cartCount} />
+              <ShoppingBag size={21} className="stroke-[1.6]" />
+              <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#8F1D21] text-white text-[10px] font-bold flex items-center justify-center leading-none">
+                {totalCartCount}
+              </span>
             </Link>
 
-            {/* Account */}
-            <Link
-              href="/account"
-              className="hidden sm:flex p-2 rounded-md hover:bg-[var(--cream)] transition-colors"
-              aria-label={t('nav.account', lang)}
-            >
-              <User size={20} style={{ color: 'var(--brown)' }} />
-            </Link>
-
-            {/* Mobile hamburger */}
+            {/* Mobile Hamburger Menu Toggle */}
             <button
-              className="lg:hidden p-2 rounded-md hover:bg-[var(--cream)] transition-colors"
-              onClick={() => setMobileMenuOpen(true)}
-              aria-label="Open menu"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="md:hidden p-1.5 rounded-md hover:bg-[#FAF7F0] text-[#201B19]"
+              aria-label="Toggle menu"
             >
-              <Menu size={22} style={{ color: 'var(--brown)' }} />
+              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>
         </div>
 
-        {/* ── Mobile Search Bar ── */}
-        <div
-          className="md:hidden px-4 pb-3"
-          ref={searchFocused ? undefined : undefined}
-        >
-          <div ref={searchRef} className="relative">
-            <div
-              className="flex items-center w-full rounded-lg border px-3 gap-2"
-              style={{
-                borderColor: searchFocused ? 'var(--saffron)' : 'var(--border)',
-                background: 'var(--cream)',
-              }}
-            >
-              <Search size={15} style={{ color: 'var(--muted)' }} />
-              <input
-                type="search"
-                className="flex-1 bg-transparent py-2 text-sm outline-none"
-                placeholder={t('nav.search', lang)}
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                onFocus={() => setSearchFocused(true)}
-                style={{ color: 'var(--brown)' }}
-                aria-label={t('nav.search', lang)}
-              />
-              {searchQuery && (
-                <button onClick={clearSearch} aria-label={t('common.close', lang)}>
-                  <X size={14} style={{ color: 'var(--muted)' }} />
-                </button>
-              )}
-            </div>
-            {searchFocused && (
-              <SearchDropdown
-                query={debouncedQuery}
-                results={searchResults}
-                onSelect={clearSearch}
-              />
-            )}
+        {/* Mobile Search Input */}
+        <div className="md:hidden px-4 pb-3">
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (searchQuery.trim()) {
+                window.location.href = `/products?q=${encodeURIComponent(searchQuery)}`;
+              }
+            }}
+            className="flex items-center rounded-full bg-[#FAF7F0] border border-[#E8DFD2] px-3.5 py-1.5 text-xs"
+          >
+            <Search size={15} className="text-[#706862] mr-2 shrink-0" />
+            <input
+              type="text"
+              placeholder="Search flowers, pooja essentials, kits…"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full bg-transparent outline-none text-[#201B19] placeholder:text-[#706862]/70 text-xs"
+            />
+            <button type="submit" className="text-[#706862]">
+              <ArrowRight size={14} />
+            </button>
+          </form>
+        </div>
+      </div>
+
+      {/* ── 2. Primary Navigation Bar (Maroon background) ── */}
+      <nav className="bg-[#8F1D21] text-white">
+        <div className="pb-container">
+          <div className="hidden md:flex items-center justify-start gap-1 py-1 text-[13px] md:text-[13.5px] font-medium tracking-wide">
+            {NAV_ITEMS.map((item) => {
+              const isActive = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
+              return (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  className={`px-3 py-1.5 rounded transition-all duration-150 flex items-center gap-1 ${
+                    isActive
+                      ? 'bg-[#761519] border border-white/20 text-white font-semibold'
+                      : 'text-white/90 hover:text-white hover:bg-white/10'
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  {item.hasDropdown && <ChevronDown size={13} className="opacity-80" />}
+                </Link>
+              );
+            })}
           </div>
+
+          {/* Mobile Collapsible Navigation Drawer */}
+          {mobileMenuOpen && (
+            <div className="md:hidden py-3 border-t border-white/10 flex flex-col gap-1">
+              {NAV_ITEMS.map((item) => (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="px-3 py-2 rounded text-sm text-white/95 hover:bg-white/10 transition-colors"
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <div className="pt-2 mt-2 border-t border-white/10 flex items-center justify-between px-3 text-xs text-white/80">
+                <span>Deliver to: {selectedCity}</span>
+                <Link href="/account" onClick={() => setMobileMenuOpen(false)} className="underline">
+                  Sign in
+                </Link>
+              </div>
+            </div>
+          )}
         </div>
-      </header>
-
-      {/* ── Mobile Drawer ── */}
-      {/* Backdrop */}
-      <div
-        className={`fixed inset-0 z-50 transition-opacity duration-300 lg:hidden ${
-          mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
-        }`}
-        style={{ background: 'rgba(0,0,0,0.4)' }}
-        onClick={() => setMobileMenuOpen(false)}
-        aria-hidden="true"
-      />
-      {/* Drawer panel */}
-      <aside
-        className={`fixed top-0 left-0 h-full w-72 max-w-[85vw] z-50 flex flex-col shadow-xl transition-transform duration-300 lg:hidden ${
-          mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
-        }`}
-        style={{ background: 'var(--card)' }}
-        aria-label="Mobile menu"
-      >
-        {/* Drawer header */}
-        <div
-          className="flex items-center justify-between p-4 border-b"
-          style={{ borderColor: 'var(--border)' }}
-        >
-          <Link
-            href="/"
-            className="font-heading text-lg flex items-center gap-1.5"
-            onClick={() => setMobileMenuOpen(false)}
-          >
-            <span className="om-decoration text-xl">ॐ</span>
-            <span>
-              <span style={{ color: 'var(--maroon)' }}>Pooja</span>
-              <span style={{ color: 'var(--saffron)' }}> Bhandar</span>
-            </span>
-          </Link>
-          <button
-            onClick={() => setMobileMenuOpen(false)}
-            className="p-1.5 rounded-md hover:bg-[var(--cream)]"
-            aria-label={t('common.close', lang)}
-          >
-            <X size={20} style={{ color: 'var(--brown)' }} />
-          </button>
-        </div>
-
-        {/* Nav items */}
-        <nav className="flex-1 overflow-y-auto py-3">
-          {NAV_LINKS.map(({ key, href }) => (
-            <Link
-              key={key}
-              href={href}
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-between px-5 py-3 text-sm font-medium transition-colors"
-              style={{
-                color: isActive(href) ? 'var(--saffron)' : 'var(--brown)',
-                background: isActive(href) ? 'rgba(232,100,10,0.06)' : 'transparent',
-              }}
-            >
-              {t(key, lang)}
-              <ChevronRight size={16} style={{ color: 'var(--muted)' }} />
-            </Link>
-          ))}
-
-          <div
-            className="my-3 mx-5 h-px"
-            style={{ background: 'var(--border)' }}
-          />
-
-          <Link
-            href="/account"
-            onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center gap-3 px-5 py-3 text-sm font-medium transition-colors hover:bg-[var(--cream)]"
-            style={{ color: 'var(--brown)' }}
-          >
-            <User size={18} />
-            {t('nav.account', lang)}
-          </Link>
-          <Link
-            href="/account/wishlist"
-            onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center gap-3 px-5 py-3 text-sm font-medium transition-colors hover:bg-[var(--cream)]"
-            style={{ color: 'var(--brown)' }}
-          >
-            <Heart size={18} />
-            {t('nav.wishlist', lang)}
-            {wishlistCount > 0 && (
-              <span
-                className="ml-auto text-xs font-bold px-1.5 py-0.5 rounded-full text-white"
-                style={{ background: 'var(--saffron)' }}
-              >
-                {wishlistCount}
-              </span>
-            )}
-          </Link>
-        </nav>
-
-        {/* Drawer footer */}
-        <div
-          className="p-4 border-t"
-          style={{ borderColor: 'var(--border)' }}
-        >
-          <button
-            onClick={() => { toggle(); }}
-            className="w-full py-2 rounded-lg border text-sm font-semibold transition-colors"
-            style={{ borderColor: 'var(--border)', color: 'var(--maroon)' }}
-          >
-            {lang === 'en' ? '🌐 Switch to हिंदी' : '🌐 Switch to English'}
-          </button>
-        </div>
-      </aside>
-    </>
+      </nav>
+    </header>
   );
 }

@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
-import { AnnouncementBar } from '@/components/layout/AnnouncementBar';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { MobileNav } from '@/components/layout/MobileNav';
@@ -8,33 +7,15 @@ import { PwaRegister } from '@/components/PwaRegister';
 
 export const metadata: Metadata = {
   title: {
-    default: 'Pooja Bhandar — Authentic Hindu Pooja Samagri, Kits & Pandit Booking',
+    default: 'Pooja Bhandar — Har Pooja Ka Aadhar, Pooja Bhandar',
     template: '%s | Pooja Bhandar',
   },
   description:
-    'Premium Indian religious commerce platform for authentic pooja samagri, handcrafted brass and copper utensils, customizable pooja kits, festival collections, and verified Vedic Pandits.',
-  keywords: [
-    'pooja bhandar',
-    'pooja samagri',
-    'pooja kit',
-    'brass diya',
-    'copper kalash',
-    'diwali pooja kit',
-    'satyanarayan pooja',
-    'book pandit',
-    'vedic pandit',
-    'agarbatti',
-    'bilona ghee',
-  ],
+    'Everything you need for every sacred moment. Fresh flowers, authentic samagri, curated pooja kits, pandit clothing, and trusted Vedic pandit booking.',
   manifest: '/manifest.webmanifest',
   icons: {
-    icon: '/favicon.ico',
-    apple: '/icons/icon-192.svg',
-  },
-  appleWebApp: {
-    capable: true,
-    statusBarStyle: 'default',
-    title: 'Pooja Bhandar',
+    icon: '/assets/pooja-bhandar-emblem.png',
+    apple: '/assets/pooja-bhandar-emblem.png',
   },
 };
 
@@ -42,7 +23,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#6B2737',
+  themeColor: '#8F1D21',
 };
 
 export default function RootLayout({
@@ -52,9 +33,8 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="h-full">
-      <body className="min-h-full flex flex-col font-sans antialiased bg-[var(--cream)] text-[var(--brown)] selection:bg-[var(--gold-light)] selection:text-[var(--maroon)]">
+      <body className="min-h-full flex flex-col font-sans antialiased bg-[#FAF7F0] text-[#201B19] selection:bg-[#F3EBDD] selection:text-[#8F1D21]">
         <PwaRegister />
-        <AnnouncementBar />
         <Header />
         <main className="flex-1 pb-16 md:pb-0">{children}</main>
         <Footer />
