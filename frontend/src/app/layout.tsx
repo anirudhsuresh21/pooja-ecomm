@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
+import { AnnouncementBar } from '@/components/layout/AnnouncementBar';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { MobileNav } from '@/components/layout/MobileNav';
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
     template: '%s | Pooja Bhandar',
   },
   description:
-    'Everything you need for every sacred moment. Fresh flowers, authentic samagri, curated pooja kits, pandit clothing, and trusted Vedic pandit booking.',
+    'Everything you need for every sacred moment. Fresh flower daily subscriptions, authentic samagri, curated pooja kits, pandit clothing, and verified Vedic Pandit booking.',
   manifest: '/manifest.webmanifest',
   icons: {
     icon: '/assets/pooja-bhandar-emblem.png',
@@ -35,6 +36,7 @@ export default function RootLayout({
     <html lang="en" className="h-full">
       <body className="min-h-full flex flex-col font-sans antialiased bg-[#FAF7F0] text-[#201B19] selection:bg-[#F3EBDD] selection:text-[#8F1D21]">
         <PwaRegister />
+        <AnnouncementBar />
         <Header />
         <main className="flex-1 pb-16 md:pb-0">{children}</main>
         <Footer />

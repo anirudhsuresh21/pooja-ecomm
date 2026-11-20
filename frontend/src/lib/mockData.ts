@@ -1511,3 +1511,6 @@ export function searchProducts(query: string): Product[] {
       p.categoryName.toLowerCase().includes(q)
   );
 }
+
+// ─── RE-EXPORT FLOWER DATA & TYPES ───────────────────────────────────────────
+export * from './flowersData';

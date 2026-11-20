@@ -4,6 +4,7 @@ import { CategorySection } from '@/components/home/CategorySection';
 import { BrandShowcase } from '@/components/home/BrandShowcase';
 import { EssentialsGrid } from '@/components/home/EssentialsGrid';
 import { FlowerBand } from '@/components/home/FlowerBand';
+import { FlowerSubscriptionPromo } from '@/components/home/FlowerSubscriptionPromo';
 import { CuratedKitsGrid } from '@/components/home/CuratedKitsGrid';
 import { EditorialBanner } from '@/components/home/EditorialBanner';
 import { BrandNote } from '@/components/home/BrandNote';
@@ -28,6 +29,9 @@ export default function HomePage() {
 
       {/* 6. Fresh Flowers Feature Banner (Sage Green) */}
       <FlowerBand />
+
+      {/* 6B. Flower Subscription Promotion */}
+      <FlowerSubscriptionPromo />
 
       {/* 7. Thoughtfully Curated Pooja Kits (4 Product Cards) */}
       <CuratedKitsGrid />

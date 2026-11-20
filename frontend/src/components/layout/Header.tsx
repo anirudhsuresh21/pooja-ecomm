@@ -14,9 +14,13 @@ import {
   ArrowRight,
   Menu,
   X,
+  Globe,
 } from 'lucide-react';
 import { useCartStore } from '@/store/cartStore';
 import { useWishlistStore } from '@/store/wishlistStore';
+import { useLangStore } from '@/store/langStore';
+import { products } from '@/lib/mockData';
+import { flowerProducts } from '@/lib/flowersData';
 
 const CITIES = [
   'Select location',
@@ -31,35 +35,41 @@ const CITIES = [
   'Kolkata',
 ];
 
+// Exact 8 categories mandated in Section 3.C
 const NAV_ITEMS = [
-  { label: 'Home', href: '/' },
-  { label: 'Shop All', href: '/products', hasDropdown: true },
-  { label: 'Samagri', href: '/products?category=pooja-samagri' },
-  { label: 'Pooja Kits', href: '/kits' },
-  { label: 'Fresh Flowers', href: '/products?category=fresh-flowers' },
-  { label: 'Pandit Cloth', href: '/products?category=pandit-cloth' },
-  { label: 'Festival Kits', href: '/products?category=festival-kits' },
-  { label: 'Pandit Booking', href: '/pandits' },
-  { label: 'About Us', href: '#story' },
+  { label: 'Home', labelHi: 'होम', href: '/' },
+  { label: 'Flowers', labelHi: 'पुष्प सेवा', href: '/flowers', badge: 'Fresh Daily' },
+  { label: 'All Products', labelHi: 'सभी सामग्री', href: '/products' },
+  { label: 'Samagri', labelHi: 'पूजा सामग्री', href: '/products?category=pooja-samagri' },
+  { label: 'Pooja Kits', labelHi: 'पूजा किट', href: '/kits' },
+  { label: 'Pandit Clothes', labelHi: 'पंडित वस्त्र', href: '/products?category=pandit-cloth' },
+  { label: 'Pandit Booking', labelHi: 'पंडित बुकिंग', href: '/pandits' },
+  { label: 'About Us', labelHi: 'हमारे बारे में', href: '/about' },
 ];
 
 export function Header() {
   const pathname = usePathname();
   const cartItems = useCartStore((s) => s.items);
   const wishlistIds = useWishlistStore((s) => s.ids);
+  const { lang, toggle: toggleLang } = useLangStore();
 
   const [selectedCity, setSelectedCity] = useState('Select location');
   const [cityDropdownOpen, setCityDropdownOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [searchFocused, setSearchFocused] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const cityDropdownRef = useRef<HTMLDivElement>(null);
+  const searchContainerRef = useRef<HTMLDivElement>(null);
 
-  // Close dropdown on click outside
+  // Close dropdowns on click outside
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
       if (cityDropdownRef.current && !cityDropdownRef.current.contains(e.target as Node)) {
         setCityDropdownOpen(false);
+      }
+      if (searchContainerRef.current && !searchContainerRef.current.contains(e.target as Node)) {
+        setSearchFocused(false);
       }
     }
     document.addEventListener('mousedown', handleClickOutside);
@@ -68,17 +78,31 @@ export function Header() {
 
   const totalCartCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
 
+  // Search suggestions pool (products + flowers)
+  const searchResults = searchQuery.trim()
+    ? [
+        ...flowerProducts.filter((f) =>
+          f.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          f.nameHi.includes(searchQuery)
+        ).map((f) => ({ name: f.name, href: `/flowers/${f.slug}`, tag: 'Flowers' })),
+        ...products.filter((p) =>
+          p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          p.nameHi.includes(searchQuery)
+        ).map((p) => ({ name: p.name, href: `/products/${p.slug}`, tag: 'Pooja Items' })),
+      ].slice(0, 6)
+    : [];
+
   return (
-    <header className="w-full sticky top-0 z-50 shadow-sm">
-      {/* ── 1. Top Utility Header (White background) ── */}
+    <header className="w-full sticky top-0 z-50 shadow-sm bg-white">
+      {/* ── 1. Top Utility Header ── */}
       <div className="bg-white border-b border-[#E8DFD2]">
-        <div className="pb-container flex items-center justify-between h-[80px] md:h-[86px] gap-3 md:gap-6">
+        <div className="pb-container flex items-center justify-between h-[76px] md:h-[84px] gap-3 md:gap-6">
           
           {/* Left: Brand Logo & Location */}
-          <div className="flex items-center gap-4 lg:gap-8 shrink-0">
+          <div className="flex items-center gap-3 lg:gap-6 shrink-0">
             {/* Logo */}
-            <Link href="/" className="flex items-center gap-3 group">
-              <div className="relative w-11 h-11 md:w-12 md:h-12 shrink-0">
+            <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group">
+              <div className="relative w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 shrink-0">
                 <Image
                   src="/assets/pooja-bhandar-emblem.png"
                   alt="Pooja Bhandar Emblem"
@@ -88,10 +112,10 @@ export function Header() {
                 />
               </div>
               <div className="flex flex-col">
-                <span className="font-serif text-2xl md:text-[26px] font-semibold text-[#8F1D21] tracking-tight leading-none group-hover:text-[#70161A] transition-colors">
+                <span className="font-serif text-xl sm:text-2xl md:text-[26px] font-semibold text-[#8F1D21] tracking-tight leading-none group-hover:text-[#70161A] transition-colors">
                   pooja bhandar
                 </span>
-                <span className="text-[9px] md:text-[9.5px] font-bold text-[#B78332] tracking-[0.16em] uppercase mt-1">
+                <span className="text-[8.5px] sm:text-[9.5px] font-bold text-[#B78332] tracking-[0.16em] uppercase mt-1">
                   HAR POOJA KA AADHAR, POOJA BHANDAR
                 </span>
               </div>
@@ -135,8 +159,8 @@ export function Header() {
             </div>
           </div>
 
-          {/* Center: Search Bar */}
-          <div className="hidden md:flex flex-1 max-w-xl mx-2">
+          {/* Center: Search Bar with Live Suggestions Dropdown */}
+          <div className="hidden md:flex flex-1 max-w-lg lg:max-w-xl mx-2 relative" ref={searchContainerRef}>
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -153,6 +177,7 @@ export function Header() {
                   placeholder="Search flowers, pooja essentials, kits…"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
+                  onFocus={() => setSearchFocused(true)}
                   className="w-full bg-transparent outline-none text-[#201B19] placeholder:text-[#706862]/70 text-xs md:text-sm"
                 />
                 <button
@@ -164,38 +189,67 @@ export function Header() {
                 </button>
               </div>
             </form>
+
+            {/* Live Search Suggestions Dropdown */}
+            {searchFocused && searchResults.length > 0 && (
+              <div className="absolute top-full left-0 right-0 mt-1.5 bg-white border border-[#E8DFD2] rounded-xl shadow-xl overflow-hidden z-50 animate-in fade-in slide-in-from-top-1">
+                <div className="px-3 py-1.5 bg-[#FAF7F0] text-[10px] font-bold text-[#706862] tracking-wider uppercase border-b border-[#E8DFD2]">
+                  Suggested Sacred Items
+                </div>
+                {searchResults.map((item, idx) => (
+                  <Link
+                    key={idx}
+                    href={item.href}
+                    onClick={() => setSearchFocused(false)}
+                    className="flex items-center justify-between px-3.5 py-2 hover:bg-[#FAF7F0] text-xs transition-colors border-b last:border-0 border-[#E8DFD2]/40"
+                  >
+                    <span className="font-medium text-[#201B19]">{item.name}</span>
+                    <span className="text-[10px] text-[#B78332] bg-[#FAF0E0] px-2 py-0.5 rounded-full font-semibold">
+                      {item.tag}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
 
-          {/* Right: Wishlist, Sign in, Sign up, Cart */}
-          <div className="flex items-center gap-3 sm:gap-5 shrink-0 text-[#201B19]">
+          {/* Right Actions: Language Toggle, Wishlist, Sign in/up, Cart */}
+          <div className="flex items-center gap-2 sm:gap-4 shrink-0 text-[#201B19]">
+            
+            {/* Language Selector */}
+            <button
+              onClick={toggleLang}
+              className="flex items-center gap-1 text-[11px] font-semibold text-[#8F1D21] bg-[#FAF7F0] hover:bg-[#F3EBDD] border border-[#E8DFD2] px-2.5 py-1.5 rounded-full transition-colors"
+              title="Toggle Hindi / English language"
+            >
+              <Globe size={13} className="text-[#B78332]" />
+              <span>{lang === 'hi' ? 'EN' : 'हिन्दी'}</span>
+            </button>
+
             {/* Wishlist */}
             <Link
               href="/account/wishlist"
-              className="p-1.5 rounded-full hover:bg-[#FAF7F0] transition-colors text-[#201B19] hover:text-[#8F1D21]"
+              className="relative p-1.5 rounded-full hover:bg-[#FAF7F0] transition-colors text-[#201B19] hover:text-[#8F1D21]"
               aria-label="Wishlist"
             >
               <Heart size={21} className="stroke-[1.6]" />
+              {wishlistIds.length > 0 && (
+                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#B78332] text-white text-[10px] font-bold flex items-center justify-center leading-none">
+                  {wishlistIds.length}
+                </span>
+              )}
             </Link>
 
-            {/* Auth links (Desktop) */}
-            <div className="hidden sm:flex items-center gap-3 text-xs md:text-[13px] font-medium">
-              <Link
-                href="/account"
-                className="flex items-center gap-1 hover:text-[#8F1D21] transition-colors"
-              >
-                <User size={16} className="text-[#706862]" />
-                <span>Sign in</span>
-              </Link>
-              <span className="text-[#E8DFD2]">|</span>
-              <Link
-                href="/account"
-                className="hover:text-[#8F1D21] transition-colors"
-              >
-                Sign up
-              </Link>
-            </div>
+            {/* Account Link */}
+            <Link
+              href="/account"
+              className="hidden sm:flex items-center gap-1.5 text-xs md:text-[13px] font-medium hover:text-[#8F1D21] transition-colors p-1"
+            >
+              <User size={17} className="text-[#706862]" />
+              <span>Sign in</span>
+            </Link>
 
-            {/* Shopping Cart Bag */}
+            {/* Cart Bag */}
             <Link
               href="/cart"
               className="relative p-1.5 rounded-full hover:bg-[#FAF7F0] transition-colors text-[#201B19]"
@@ -213,13 +267,13 @@ export function Header() {
               className="md:hidden p-1.5 rounded-md hover:bg-[#FAF7F0] text-[#201B19]"
               aria-label="Toggle menu"
             >
-              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+              {mobileMenuOpen ? <X size={23} /> : <Menu size={23} />}
             </button>
           </div>
         </div>
 
         {/* Mobile Search Input */}
-        <div className="md:hidden px-4 pb-3">
+        <div className="md:hidden px-4 pb-2.5">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -244,30 +298,35 @@ export function Header() {
         </div>
       </div>
 
-      {/* ── 2. Primary Navigation Bar (Maroon background) ── */}
+      {/* ── 2. Primary Navigation Bar (Maroon #8F1D21) ── */}
       <nav className="bg-[#8F1D21] text-white">
         <div className="pb-container">
           <div className="hidden md:flex items-center justify-start gap-1 py-1 text-[13px] md:text-[13.5px] font-medium tracking-wide">
             {NAV_ITEMS.map((item) => {
               const isActive = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
+              const label = lang === 'hi' ? item.labelHi : item.label;
               return (
                 <Link
                   key={item.label}
                   href={item.href}
-                  className={`px-3 py-1.5 rounded transition-all duration-150 flex items-center gap-1 ${
+                  className={`px-3 py-1.5 rounded transition-all duration-150 flex items-center gap-1.5 relative ${
                     isActive
                       ? 'bg-[#761519] border border-white/20 text-white font-semibold'
                       : 'text-white/90 hover:text-white hover:bg-white/10'
                   }`}
                 >
-                  <span>{item.label}</span>
-                  {item.hasDropdown && <ChevronDown size={13} className="opacity-80" />}
+                  <span>{label}</span>
+                  {item.badge && (
+                    <span className="text-[9px] font-bold text-[#201B19] bg-[#E5B56A] px-1.5 py-0.2 rounded-full uppercase tracking-tight">
+                      {item.badge}
+                    </span>
+                  )}
                 </Link>
               );
             })}
           </div>
 
-          {/* Mobile Collapsible Navigation Drawer */}
+          {/* Mobile Collapsible Drawer */}
           {mobileMenuOpen && (
             <div className="md:hidden py-3 border-t border-white/10 flex flex-col gap-1">
               {NAV_ITEMS.map((item) => (
@@ -275,9 +334,14 @@ export function Header() {
                   key={item.label}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="px-3 py-2 rounded text-sm text-white/95 hover:bg-white/10 transition-colors"
+                  className="px-3 py-2 rounded text-sm text-white/95 hover:bg-white/10 transition-colors flex items-center justify-between"
                 >
-                  {item.label}
+                  <span>{lang === 'hi' ? item.labelHi : item.label}</span>
+                  {item.badge && (
+                    <span className="text-[10px] font-bold text-[#201B19] bg-[#E5B56A] px-2 py-0.5 rounded-full">
+                      {item.badge}
+                    </span>
+                  )}
                 </Link>
               ))}
               <div className="pt-2 mt-2 border-t border-white/10 flex items-center justify-between px-3 text-xs text-white/80">

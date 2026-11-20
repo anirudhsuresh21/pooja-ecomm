@@ -1,0 +1,365 @@
+'use client';
+
+import React, { useState, useMemo } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import {
+  Sparkles,
+  Search,
+  SlidersHorizontal,
+  ArrowUpDown,
+  Filter,
+  X,
+  Clock,
+  ShieldCheck,
+  CalendarHeart,
+} from 'lucide-react';
+import { flowerCategories, flowerProducts, FlowerProduct } from '@/lib/flowersData';
+import { FlowerCard } from '@/components/flowers/FlowerCard';
+import { Breadcrumbs } from '@/components/common/Breadcrumbs';
+
+export default function FlowersPage() {
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc' | 'rating'>('featured');
+  const [priceRange, setPriceRange] = useState<'all' | 'under100' | '100to300' | 'above300'>('all');
+
+  // Filter & Sort Logic
+  const filteredFlowers = useMemo(() => {
+    return flowerProducts
+      .filter((flower) => {
+        // Category Filter
+        if (selectedCategory !== 'all' && flower.categoryId !== selectedCategory) {
+          return false;
+        }
+
+        // Search Query
+        if (searchQuery.trim()) {
+          const q = searchQuery.toLowerCase();
+          const matchName = flower.name.toLowerCase().includes(q);
+          const matchNameHi = flower.nameHi.toLowerCase().includes(q);
+          const matchCat = flower.categoryName.toLowerCase().includes(q);
+          const matchDeity = flower.deityOffering?.some((d) => d.toLowerCase().includes(q));
+          if (!matchName && !matchNameHi && !matchCat && !matchDeity) {
+            return false;
+          }
+        }
+
+        // Price Filter
+        if (priceRange === 'under100' && flower.discountedPrice >= 100) return false;
+        if (priceRange === '100to300' && (flower.discountedPrice < 100 || flower.discountedPrice > 300)) return false;
+        if (priceRange === 'above300' && flower.discountedPrice <= 300) return false;
+
+        return true;
+      })
+      .sort((a, b) => {
+        if (sortBy === 'price-asc') return a.discountedPrice - b.discountedPrice;
+        if (sortBy === 'price-desc') return b.discountedPrice - a.discountedPrice;
+        if (sortBy === 'rating') return b.rating - a.rating;
+        return 0; // featured default
+      });
+  }, [selectedCategory, searchQuery, sortBy, priceRange]);
+
+  const activeCategoryObj = flowerCategories.find((c) => c.id === selectedCategory);
+
+  return (
+    <div className="bg-[#FAF7F0] min-h-screen text-[#201B19]">
+      {/* Breadcrumb Header */}
+      <div className="border-b border-[#E8DFD2] bg-[#F7F2E7]/70 py-3.5">
+        <div className="pb-container">
+          <Breadcrumbs
+            items={[
+              { label: 'Home', href: '/' },
+              { label: 'Sacred Flowers & Floral Offerings', href: '/flowers' },
+              ...(activeCategoryObj
+                ? [{ label: activeCategoryObj.name, href: `/flowers?category=${activeCategoryObj.id}` }]
+                : []),
+            ]}
+          />
+        </div>
+      </div>
+
+      {/* Page Hero Banner */}
+      <div className="relative bg-[#8F1D21] text-white py-10 sm:py-14 overflow-hidden border-b border-[#E8DFD2]">
+        <div className="absolute inset-0 bg-[radial-gradient(#B78332_1px,transparent_1px)] [background-size:20px_20px] opacity-15 pointer-events-none" />
+        
+        <div className="pb-container relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E5B56A] uppercase tracking-widest mb-2 bg-black/20 px-3 py-1 rounded-full backdrop-blur-xs">
+              <Sparkles size={13} />
+              <span>DAWN HARVEST FRESHNESS • 4:00 AM HARVEST</span>
+            </div>
+            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-white leading-tight">
+              Sacred Fresh Flowers for Daily Pooja
+            </h1>
+            <p className="text-sm sm:text-base text-stone-200 mt-2 font-normal leading-relaxed">
+              Consecrated marigold strings, fragrant mogra, pure lotus, and Bilva patra picked at dawn and delivered fresh to your altar across 12 sacred floral categories.
+            </p>
+          </div>
+
+          {/* Quick Stats Pill */}
+          <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 flex items-center gap-4 text-xs shrink-0">
+            <div className="flex items-center gap-2">
+              <Clock size={18} className="text-[#E5B56A]" />
+              <div>
+                <p className="font-bold text-white">6:00 – 7:30 AM</p>
+                <p className="text-stone-300 text-[10px]">Morning Aarti Slot</p>
+              </div>
+            </div>
+            <div className="h-8 w-px bg-white/20" />
+            <div className="flex items-center gap-2">
+              <ShieldCheck size={18} className="text-[#16A34A]" />
+              <div>
+                <p className="font-bold text-white">100% Unblemished</p>
+                <p className="text-stone-300 text-[10px]">Deity-Worthy Blooms</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Content Area: 2 Columns */}
+      <div className="pb-container py-8 sm:py-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          {/* ══════════════════════════════════════════════════════════════════
+              LEFT SIDEBAR: 12 FLOWER CATEGORIES
+             ══════════════════════════════════════════════════════════════════ */}
+          <aside className="lg:col-span-3 space-y-6">
+            <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#E8DFD2] shadow-sm">
+              <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#E8DFD2]">
+                <h3 className="font-serif text-base font-bold text-[#201B19] flex items-center gap-2">
+                  <Filter size={16} className="text-[#8F1D21]" />
+                  <span>Flower Categories</span>
+                </h3>
+                {selectedCategory !== 'all' && (
+                  <button
+                    onClick={() => setSelectedCategory('all')}
+                    className="text-[11px] text-[#8F1D21] hover:underline font-semibold"
+                  >
+                    Reset
+                  </button>
+                )}
+              </div>
+
+              {/* All Flowers Button */}
+              <button
+                onClick={() => setSelectedCategory('all')}
+                className={`w-full flex items-center justify-between p-2.5 rounded-xl text-xs font-semibold transition-all mb-1.5 ${
+                  selectedCategory === 'all'
+                    ? 'bg-[#8F1D21] text-white shadow-sm'
+                    : 'text-stone-700 hover:bg-[#FAF7F0]'
+                }`}
+              >
+                <span className="flex items-center gap-2.5">
+                  <span className="text-base">🌸</span>
+                  <span>All Sacred Offerings</span>
+                </span>
+                <span
+                  className={`text-[10px] px-2 py-0.5 rounded-full ${
+                    selectedCategory === 'all' ? 'bg-white/20 text-white' : 'bg-stone-100 text-stone-500'
+                  }`}
+                >
+                  {flowerProducts.length}
+                </span>
+              </button>
+
+              {/* 12 Category List */}
+              <div className="space-y-1">
+                {flowerCategories.map((cat) => {
+                  const isSelected = selectedCategory === cat.id;
+                  return (
+                    <button
+                      key={cat.id}
+                      onClick={() => setSelectedCategory(cat.id)}
+                      className={`w-full flex items-center justify-between p-2 rounded-xl text-xs transition-all text-left group ${
+                        isSelected
+                          ? 'bg-[#FCECE8] text-[#8F1D21] font-bold border border-[#8F1D21]/30 shadow-xs'
+                          : 'text-stone-700 hover:bg-[#FAF7F0] hover:text-[#201B19]'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        {/* Circular Thumbnail Icon */}
+                        <div
+                          className={`w-8 h-8 rounded-full overflow-hidden shrink-0 flex items-center justify-center p-1 border transition-all ${
+                            isSelected
+                              ? 'border-[#8F1D21] bg-white'
+                              : 'border-stone-200 bg-stone-50 group-hover:border-stone-300'
+                          }`}
+                        >
+                          <Image
+                            src={cat.image}
+                            alt={cat.name}
+                            width={24}
+                            height={24}
+                            className="object-contain"
+                          />
+                        </div>
+                        <div className="truncate">
+                          <p className="truncate leading-tight">{cat.name}</p>
+                          <p className="text-[10px] text-stone-400 group-hover:text-stone-500 truncate">
+                            {cat.nameHi}
+                          </p>
+                        </div>
+                      </div>
+
+                      <span
+                        className={`text-[10px] px-1.5 py-0.5 rounded-full shrink-0 ml-1.5 ${
+                          isSelected
+                            ? 'bg-[#8F1D21] text-white'
+                            : 'bg-stone-100 text-stone-500'
+                        }`}
+                      >
+                        {cat.productCount}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Subscription Upsell Card in Sidebar */}
+            <div className="bg-[#FAF0E0] rounded-2xl p-5 border border-[#E5B56A]/60 shadow-sm text-center relative overflow-hidden">
+              <div className="w-10 h-10 rounded-full bg-[#8F1D21] text-white flex items-center justify-center mx-auto mb-3 shadow-md">
+                <CalendarHeart size={20} />
+              </div>
+              <h4 className="font-serif text-sm font-bold text-[#201B19] mb-1">
+                Daily Mandir Subscription
+              </h4>
+              <p className="text-xs text-[#706862] leading-relaxed mb-4">
+                Fresh flower basket delivered every dawn to your door with up to 20% savings.
+              </p>
+              <button
+                onClick={() => setSelectedCategory('daily-flower')}
+                className="w-full bg-[#8F1D21] hover:bg-[#721619] text-white text-xs font-semibold py-2.5 px-4 rounded-xl shadow-sm transition-all"
+              >
+                Explore Daily Flowers
+              </button>
+            </div>
+          </aside>
+
+          {/* ══════════════════════════════════════════════════════════════════
+              RIGHT COLUMN: SEARCH, FILTERS & PRODUCT GRID
+             ══════════════════════════════════════════════════════════════════ */}
+          <main className="lg:col-span-9 space-y-6">
+            
+            {/* Filter & Search Bar */}
+            <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#E8DFD2] shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+              
+              {/* Search Box */}
+              <div className="relative flex-1">
+                <Search
+                  size={16}
+                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none"
+                />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search marigold, mogra, lotus, bilva patra, deity..."
+                  className="w-full pl-9 pr-8 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-200 bg-[#FAF7F0] focus:outline-none focus:ring-1 focus:ring-[#8F1D21] focus:border-[#8F1D21] transition-all"
+                />
+                {searchQuery && (
+                  <button
+                    onClick={() => setSearchQuery('')}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600"
+                  >
+                    <X size={14} />
+                  </button>
+                )}
+              </div>
+
+              {/* Controls Group */}
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                {/* Price Filter Dropdown / Selector */}
+                <div className="flex items-center gap-1.5 text-xs bg-[#FAF7F0] border border-stone-200 rounded-xl px-2.5 py-1.5">
+                  <span className="text-stone-500 font-medium">Price:</span>
+                  <select
+                    value={priceRange}
+                    onChange={(e) => setPriceRange(e.target.value as any)}
+                    className="bg-transparent text-xs font-bold text-[#201B19] focus:outline-none cursor-pointer"
+                  >
+                    <option value="all">All Prices</option>
+                    <option value="under100">Under ₹100</option>
+                    <option value="100to300">₹100 – ₹300</option>
+                    <option value="above300">Above ₹300</option>
+                  </select>
+                </div>
+
+                {/* Sort Selector */}
+                <div className="flex items-center gap-1.5 text-xs bg-[#FAF7F0] border border-stone-200 rounded-xl px-2.5 py-1.5">
+                  <ArrowUpDown size={13} className="text-stone-500" />
+                  <select
+                    value={sortBy}
+                    onChange={(e) => setSortBy(e.target.value as any)}
+                    className="bg-transparent text-xs font-bold text-[#201B19] focus:outline-none cursor-pointer"
+                  >
+                    <option value="featured">Featured / Best</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="rating">Highest Rated</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            {/* Results Header Status */}
+            <div className="flex items-center justify-between text-xs text-stone-500 px-1">
+              <span>
+                Showing <strong>{filteredFlowers.length}</strong> fresh flower{' '}
+                {filteredFlowers.length === 1 ? 'item' : 'items'}
+                {activeCategoryObj && ` in ${activeCategoryObj.name}`}
+              </span>
+
+              {(selectedCategory !== 'all' || searchQuery || priceRange !== 'all') && (
+                <button
+                  onClick={() => {
+                    setSelectedCategory('all');
+                    setSearchQuery('');
+                    setPriceRange('all');
+                  }}
+                  className="text-[#8F1D21] font-semibold hover:underline flex items-center gap-1"
+                >
+                  <X size={12} />
+                  <span>Clear All Filters</span>
+                </button>
+              )}
+            </div>
+
+            {/* Flower Products Grid */}
+            {filteredFlowers.length > 0 ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {filteredFlowers.map((flower) => (
+                  <FlowerCard key={flower.id} flower={flower} />
+                ))}
+              </div>
+            ) : (
+              /* Empty State */
+              <div className="bg-white rounded-3xl p-10 text-center border border-[#E8DFD2] space-y-4">
+                <div className="w-16 h-16 rounded-full bg-[#FAF0E0] text-[#B78332] flex items-center justify-center mx-auto text-2xl">
+                  🌸
+                </div>
+                <h3 className="font-serif text-lg font-bold text-[#201B19]">
+                  No floral offerings found
+                </h3>
+                <p className="text-xs text-stone-500 max-w-sm mx-auto">
+                  We couldn&apos;t find any flowers matching your current filter criteria. Try resetting filters or searching for different blooms.
+                </p>
+                <button
+                  onClick={() => {
+                    setSelectedCategory('all');
+                    setSearchQuery('');
+                    setPriceRange('all');
+                  }}
+                  className="bg-[#8F1D21] text-white text-xs font-semibold px-5 py-2.5 rounded-full shadow-sm hover:bg-[#721619] transition-colors"
+                >
+                  View All Flowers
+                </button>
+              </div>
+            )}
+          </main>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -3,52 +3,72 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, Flame, BookOpen } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 interface CategoryItem {
   name: string;
+  nameHi: string;
   subtitle: string;
   href: string;
-  image?: string;
-  isCustomIcon?: boolean;
+  image: string;
 }
 
 const CATEGORIES: CategoryItem[] = [
   {
+    name: 'Flowers',
+    nameHi: 'पुष्प सेवा',
+    subtitle: 'Daily morning harvest',
+    href: '/flowers',
+    image: '/assets/categories/garland.jpg',
+  },
+  {
     name: 'Samagri',
-    subtitle: 'Daily devotion',
+    nameHi: 'पूजा सामग्री',
+    subtitle: 'Daily devotion staples',
     href: '/products?category=pooja-samagri',
     image: '/assets/categories/samagri.jpg',
   },
   {
     name: 'Pooja Kits',
-    subtitle: 'Thoughtfully curated',
+    nameHi: 'पूजा किट',
+    subtitle: 'Complete ritual boxes',
     href: '/kits',
     image: '/assets/categories/pooja-kit.jpg',
   },
   {
-    name: 'Fresh Flowers',
-    subtitle: "Nature's offerings",
-    href: '/products?category=fresh-flowers',
-    image: '/assets/categories/garland.jpg',
-  },
-  {
-    name: 'Pandit Cloth',
-    subtitle: 'Woven in tradition',
+    name: 'Pandit Clothes',
+    nameHi: 'पंडित वस्त्र',
+    subtitle: 'Pure cotton dhotis & gamchas',
     href: '/products?category=pandit-cloth',
     image: '/assets/categories/priest-cloth.jpg',
   },
   {
-    name: 'Festival Kits',
-    subtitle: 'Celebrate together',
-    href: '/products?category=festival-kits',
+    name: 'Brass & Copper',
+    nameHi: 'पीतल व तांबा बर्तन',
+    subtitle: 'Handcrafted sacred utensils',
+    href: '/products?category=brass-copper',
+    image: '/assets/products/plain-white-pandit-clothing-set.jpg',
+  },
+  {
+    name: 'Diyas & Lighting',
+    nameHi: 'दीपक व आरती',
+    subtitle: 'Akhand deepaks & oil lamps',
+    href: '/products?category=diyas-lighting',
     image: '/assets/categories/diwali-kit.jpg',
   },
   {
-    name: 'Pandit Booking',
-    subtitle: "For your family's sacred moments",
-    href: '/pandits',
-    isCustomIcon: true,
+    name: 'Idols & Murtis',
+    nameHi: 'मूर्तियां व विग्रह',
+    subtitle: 'Consecrated sacred idols',
+    href: '/products?category=idols-murtis',
+    image: '/assets/products/ganesh-pooja-kit.jpg',
+  },
+  {
+    name: 'Pooja Accessories',
+    nameHi: 'पूजा सहायक सामग्री',
+    subtitle: 'Thalis, bells, aasans & urlis',
+    href: '/products?category=accessories',
+    image: '/assets/products/aasan-cloth.jpg',
   },
 ];
 
@@ -75,8 +95,8 @@ export function CategorySection() {
           </Link>
         </div>
 
-        {/* 6 Circular Categories Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5 md:gap-6">
+        {/* 8 Circular Categories Grid */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4 md:gap-5">
           {CATEGORIES.map((cat) => (
             <Link
               key={cat.name}
@@ -84,30 +104,23 @@ export function CategorySection() {
               className="group flex flex-col items-center text-center cursor-pointer"
             >
               {/* Circular Thumbnail Container */}
-              <div className="relative w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 rounded-full overflow-hidden shadow-sm group-hover:shadow-md transition-all duration-300 group-hover:scale-105 border border-[#E8DFD2] bg-white flex items-center justify-center">
-                {cat.image ? (
+              <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden shadow-sm group-hover:shadow-md transition-all duration-300 group-hover:scale-105 border border-[#E8DFD2] bg-white flex items-center justify-center p-1">
+                <div className="relative w-full h-full rounded-full overflow-hidden">
                   <Image
                     src={cat.image}
                     alt={cat.name}
                     fill
                     className="object-cover object-center group-hover:scale-110 transition-transform duration-500"
                   />
-                ) : (
-                  <div className="w-full h-full bg-[#FCECE8] flex flex-col items-center justify-center text-[#B78332]">
-                    <div className="relative">
-                      <Flame size={28} className="text-[#8F1D21] mb-1 fill-[#8F1D21]/20" />
-                      <BookOpen size={24} className="text-[#B78332]" />
-                    </div>
-                  </div>
-                )}
+                </div>
               </div>
 
               {/* Title & Subtitle */}
-              <div className="mt-3.5 flex flex-col items-center">
-                <span className="text-sm font-semibold text-[#201B19] group-hover:text-[#8F1D21] transition-colors leading-tight">
+              <div className="mt-3 flex flex-col items-center">
+                <span className="text-xs sm:text-[13px] font-semibold text-[#201B19] group-hover:text-[#8F1D21] transition-colors leading-tight">
                   {cat.name}
                 </span>
-                <span className="text-xs text-[#706862] mt-0.5 leading-snug">
+                <span className="text-[10px] text-[#706862] mt-0.5 leading-tight line-clamp-1">
                   {cat.subtitle}
                 </span>
               </div>

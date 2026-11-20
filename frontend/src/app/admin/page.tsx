@@ -25,9 +25,11 @@ import {
   formatPrice,
 } from '@/lib/mockData';
 import type { Product } from '@/lib/mockData';
+import { useSubscriptionStore } from '@/store/subscriptionStore';
 
 export default function AdminDashboardPage() {
-  const [activeTab, setActiveTab] = useState<'overview' | 'products' | 'orders' | 'pandits' | 'bookings'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'products' | 'orders' | 'pandits' | 'bookings' | 'subscriptions'>('overview');
+  const subscriptions = useSubscriptionStore((s) => s.subscriptions);
 
   // Working state for products (allows toggling stock in demo)
   const [productList, setProductList] = useState<Product[]>(initialProducts);
@@ -161,6 +163,7 @@ export default function AdminDashboardPage() {
           { key: 'overview', label: 'Dashboard Overview', icon: TrendingUp },
           { key: 'products', label: `Products (${totalProducts})`, icon: Package },
           { key: 'orders', label: `Orders (${totalOrdersCount})`, icon: ShoppingBag },
+          { key: 'subscriptions', label: `Flower Plans (${subscriptions.length})`, icon: Layers },
           { key: 'pandits', label: 'Pandits (6)', icon: Users },
           { key: 'bookings', label: `Bookings (${allBookings.length})`, icon: Calendar },
         ].map((tab) => {
@@ -502,6 +505,91 @@ export default function AdminDashboardPage() {
               </table>
             </div>
           )}
+        </div>
+      )}
+
+      {/* TAB: FLOWER SUBSCRIPTIONS */}
+      {activeTab === 'subscriptions' && (
+        <div className="bg-white rounded-2xl border p-5 shadow-sm space-y-4" style={{ borderColor: 'var(--border)' }}>
+          <div className="flex items-center justify-between">
+            <h3 className="font-heading font-bold text-base sm:text-lg" style={{ color: 'var(--maroon)' }}>
+              Active Daily Flower Subscriptions & Dawn Delivery Routes
+            </h3>
+            <span className="text-xs bg-emerald-50 text-emerald-800 font-bold px-3 py-1 rounded-full border border-emerald-200">
+              {subscriptions.filter((s) => s.status === 'active').length} Active Routes
+            </span>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-stone-50 border-b text-stone-600">
+                <tr>
+                  <th className="p-3 font-semibold">Sub ID</th>
+                  <th className="p-3 font-semibold">Flower / Offering</th>
+                  <th className="p-3 font-semibold">Devotee</th>
+                  <th className="p-3 font-semibold">Daily Quantity</th>
+                  <th className="p-3 font-semibold">Delivery Window</th>
+                  <th className="p-3 font-semibold">Progress</th>
+                  <th className="p-3 font-semibold">Plan Total</th>
+                  <th className="p-3 font-semibold">Status</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-stone-100">
+                {subscriptions.map((sub) => (
+                  <tr key={sub.id} className="hover:bg-stone-50/50">
+                    <td className="p-3 font-mono font-bold text-[#8F1D21]">{sub.id}</td>
+                    <td className="p-3 font-medium text-stone-900">{sub.productName}</td>
+                    <td className="p-3 text-stone-600">
+                      <div>
+                        <p className="font-semibold text-stone-800">{sub.deliveryAddress.fullName}</p>
+                        <p className="text-[10px] text-stone-400">{sub.deliveryAddress.phone}</p>
+                        <p className="text-[10px] text-stone-400 truncate max-w-[150px]">{sub.deliveryAddress.addressLine}</p>
+                      </div>
+                    </td>
+                    <td className="p-3 font-semibold text-stone-800">
+                      {sub.quantity} {sub.quantityUnit} / day
+                    </td>
+                    <td className="p-3 text-stone-600">
+                      <p className="font-medium">{sub.timeSlot}</p>
+                      <p className="text-[10px] text-stone-400 capitalize">{sub.frequency}</p>
+                    </td>
+                    <td className="p-3">
+                      <div className="flex items-center gap-2">
+                        <div className="w-16 h-1.5 rounded-full bg-stone-100 overflow-hidden">
+                          <div
+                            className="h-full bg-emerald-600"
+                            style={{
+                              width: `${Math.min(
+                                100,
+                                Math.round((sub.deliveriesCompleted / (sub.totalDeliveries || 30)) * 100)
+                              )}%`,
+                            }}
+                          />
+                        </div>
+                        <span className="text-[10px] text-stone-500">
+                          {sub.deliveriesCompleted}/{sub.totalDeliveries || 30}
+                        </span>
+                      </div>
+                    </td>
+                    <td className="p-3 font-bold text-[#8F1D21]">₹{sub.pricing.finalTotal}</td>
+                    <td className="p-3">
+                      <span
+                        className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                          sub.status === 'active'
+                            ? 'bg-emerald-100 text-emerald-800'
+                            : sub.status === 'paused'
+                            ? 'bg-amber-100 text-amber-800'
+                            : 'bg-stone-100 text-stone-600'
+                        }`}
+                      >
+                        {sub.status.toUpperCase()}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
 
