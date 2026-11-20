@@ -18,6 +18,7 @@ import { useCartStore } from '@/store/cartStore';
 import { formatPrice } from '@/lib/mockData';
 import { useLangStore } from '@/store/langStore';
 import { t } from '@/lib/translations';
+import { PageHeader } from '@/components/common/PageHeader';
 
 export default function CartPage() {
   const { lang } = useLangStore();
@@ -45,37 +46,54 @@ export default function CartPage() {
 
   if (items.length === 0) {
     return (
-      <div className="pb-container py-16 text-center">
-        <div className="w-20 h-20 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center mx-auto mb-5">
-          <ShoppingBag size={36} />
+      <div className="min-h-screen bg-[#FAF7F0]">
+        <PageHeader
+          breadcrumbs={[
+            { label: 'Cart', href: '/cart' },
+          ]}
+          badge="YOUR SACRED ORDER"
+          title="Shopping Cart"
+          subtitle="Your pooja basket is currently waiting to be filled with sacred samagri."
+        />
+        <div className="pb-container py-16 text-center">
+          <div className="w-20 h-20 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center mx-auto mb-5">
+            <ShoppingBag size={36} />
+          </div>
+          <h2 className="font-heading font-bold text-2xl sm:text-3xl mb-2" style={{ color: 'var(--maroon)' }}>
+            {t('cart.empty', lang)}
+          </h2>
+          <p className="text-xs sm:text-sm text-stone-500 max-w-sm mx-auto mb-6">
+            {t('cart.emptyDesc', lang)}. Discover our sacred diyas, authentic copper items, and customizable kits.
+          </p>
+          <Link href="/products" className="btn-primary text-sm py-2.5 px-6 font-semibold inline-flex items-center gap-2">
+            <span>{t('cart.continueShopping', lang)}</span>
+            <ArrowRight size={16} />
+          </Link>
         </div>
-        <h1 className="font-heading font-bold text-2xl sm:text-3xl mb-2" style={{ color: 'var(--maroon)' }}>
-          {t('cart.empty', lang)}
-        </h1>
-        <p className="text-xs sm:text-sm text-stone-500 max-w-sm mx-auto mb-6">
-          {t('cart.emptyDesc', lang)}. Discover our sacred diyas, authentic copper items, and customizable kits.
-        </p>
-        <Link href="/products" className="btn-primary text-sm py-2.5 px-6 font-semibold inline-flex items-center gap-2">
-          <span>{t('cart.continueShopping', lang)}</span>
-          <ArrowRight size={16} />
-        </Link>
       </div>
     );
   }
 
   return (
-    <div className="pb-container py-6 sm:py-10">
-      <div className="mb-6 flex items-center justify-between">
-        <h1 className="font-heading font-bold text-2xl sm:text-3xl" style={{ color: 'var(--maroon)' }}>
-          {t('cart.title', lang)} ({items.reduce((acc, i) => acc + i.quantity, 0)})
-        </h1>
-        <button
-          onClick={clearCart}
-          className="text-xs text-stone-400 hover:text-red-600 transition-colors underline"
-        >
-          Clear All
-        </button>
-      </div>
+    <div className="min-h-screen bg-[#FAF7F0]">
+      <PageHeader
+        breadcrumbs={[
+          { label: 'Cart', href: '/cart' },
+        ]}
+        badge="YOUR SACRED ORDER"
+        title="Shopping Cart"
+        subtitle={`Review your handpicked spiritual essentials, kits, and sacred items (${items.reduce((acc, i) => acc + i.quantity, 0)} items).`}
+        rightAction={
+          <button
+            onClick={clearCart}
+            className="text-xs text-stone-500 hover:text-red-700 transition-colors underline font-medium"
+          >
+            Clear Cart
+          </button>
+        }
+      />
+
+      <div className="pb-container py-8 sm:py-10">
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Column (8 cols): Items List */}
@@ -282,5 +300,6 @@ export default function CartPage() {
         </div>
       </div>
     </div>
+  </div>
   );
 }

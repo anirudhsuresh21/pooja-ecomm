@@ -77,14 +77,13 @@ export function FlowerDetailClient({ flower, relatedFlowers }: FlowerDetailClien
   return (
     <div className="bg-[#FAF7F0] min-h-screen text-[#201B19]">
       {/* Breadcrumbs */}
-      <div className="border-b border-[#E8DFD2] bg-[#F7F2E7]/70 py-3.5">
+      <div className="border-b border-[#E8DFD2] bg-[#F7F2E7]/70 py-3">
         <div className="pb-container">
           <Breadcrumbs
             items={[
-              { label: 'Home', href: '/' },
               { label: 'Flowers', href: '/flowers' },
               { label: flower.categoryName, href: `/flowers?category=${flower.categoryId}` },
-              { label: flower.name, href: `/flowers/${flower.slug}` },
+              { label: flower.name },
             ]}
           />
         </div>

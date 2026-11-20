@@ -21,6 +21,7 @@ import type { PoojaKit, KitComponent } from '@/lib/mockData';
 import { useCartStore } from '@/store/cartStore';
 import { useLangStore } from '@/store/langStore';
 import { t } from '@/lib/translations';
+import { PageHeader } from '@/components/common/PageHeader';
 
 interface EditableComponent extends KitComponent {
   enabled: boolean;
@@ -188,19 +189,16 @@ export default function KitBuilderPage() {
   const optionalComponents = Object.values(componentsState).filter((c) => !c.isMandatory);
 
   return (
-    <div className="pb-container py-6 sm:py-10">
-      {/* Page Header */}
-      <div className="text-center max-w-2xl mx-auto mb-8">
-        <div className="pb-divider mb-2">
-          <span className="om-decoration">ॐ</span>
-        </div>
-        <h1 className="font-heading font-bold text-2xl sm:text-3xl md:text-4xl" style={{ color: 'var(--maroon)' }}>
-          {t('kit.builder', lang)}
-        </h1>
-        <p className="text-xs sm:text-sm text-stone-600 mt-2">
-          Select an auspicious occasion, customize each mandatory and optional component, watch live prices update, and order your handcrafted bundle in 1 click.
-        </p>
-      </div>
+    <div className="bg-[#FAF7F0] min-h-screen text-[#201B19]">
+      {/* Unified Page Header */}
+      <PageHeader
+        eyebrow="HANDCRAFTED SACRED BUNDLES"
+        title={t('kit.builder', lang)}
+        subtitle="Select an auspicious occasion, customize each mandatory and optional component, watch live prices update, and order in 1 click."
+        breadcrumbs={[{ label: 'Pooja Kits', href: '/kits' }]}
+      />
+
+      <div className="pb-container py-8 sm:py-12">
 
       {/* Step 1: Predefined Kit Selector Tabs */}
       <div className="mb-8">
@@ -515,5 +513,6 @@ export default function KitBuilderPage() {
         </div>
       </div>
     </div>
+  </div>
   );
 }

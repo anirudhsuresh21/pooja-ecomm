@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import { flowerCategories, flowerProducts, FlowerProduct } from '@/lib/flowersData';
 import { FlowerCard } from '@/components/flowers/FlowerCard';
-import { Breadcrumbs } from '@/components/common/Breadcrumbs';
+import { PageHeader } from '@/components/common/PageHeader';
 
 export default function FlowersPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -64,59 +64,37 @@ export default function FlowersPage() {
 
   return (
     <div className="bg-[#FAF7F0] min-h-screen text-[#201B19]">
-      {/* Breadcrumb Header */}
-      <div className="border-b border-[#E8DFD2] bg-[#F7F2E7]/70 py-3.5">
-        <div className="pb-container">
-          <Breadcrumbs
-            items={[
-              { label: 'Home', href: '/' },
-              { label: 'Sacred Flowers & Floral Offerings', href: '/flowers' },
-              ...(activeCategoryObj
-                ? [{ label: activeCategoryObj.name, href: `/flowers?category=${activeCategoryObj.id}` }]
-                : []),
-            ]}
-          />
-        </div>
-      </div>
-
-      {/* Page Hero Banner */}
-      <div className="relative bg-[#8F1D21] text-white py-10 sm:py-14 overflow-hidden border-b border-[#E8DFD2]">
-        <div className="absolute inset-0 bg-[radial-gradient(#B78332_1px,transparent_1px)] [background-size:20px_20px] opacity-15 pointer-events-none" />
-        
-        <div className="pb-container relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E5B56A] uppercase tracking-widest mb-2 bg-black/20 px-3 py-1 rounded-full backdrop-blur-xs">
-              <Sparkles size={13} />
-              <span>DAWN HARVEST FRESHNESS • 4:00 AM HARVEST</span>
-            </div>
-            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-white leading-tight">
-              Sacred Fresh Flowers for Daily Pooja
-            </h1>
-            <p className="text-sm sm:text-base text-stone-200 mt-2 font-normal leading-relaxed">
-              Consecrated marigold strings, fragrant mogra, pure lotus, and Bilva patra picked at dawn and delivered fresh to your altar across 12 sacred floral categories.
-            </p>
-          </div>
-
-          {/* Quick Stats Pill */}
-          <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 flex items-center gap-4 text-xs shrink-0">
+      {/* Unified Page Header */}
+      <PageHeader
+        eyebrow="DAWN HARVEST FRESHNESS • 4:00 AM HARVEST"
+        title={activeCategoryObj ? `${activeCategoryObj.name} (${activeCategoryObj.nameHi})` : "Sacred Fresh Flowers for Daily Pooja"}
+        subtitle="Consecrated marigold strings, fragrant mogra, pure lotus, and Bilva patra picked at dawn and delivered fresh across 12 sacred floral categories."
+        breadcrumbs={[
+          { label: 'Sacred Flowers & Floral Offerings', href: '/flowers' },
+          ...(activeCategoryObj
+            ? [{ label: activeCategoryObj.name, href: `/flowers?category=${activeCategoryObj.id}` }]
+            : []),
+        ]}
+        rightAction={
+          <div className="bg-white rounded-2xl p-3 sm:p-3.5 border border-[#E8DFD2] shadow-sm flex items-center gap-3 sm:gap-4 text-xs">
             <div className="flex items-center gap-2">
-              <Clock size={18} className="text-[#E5B56A]" />
+              <Clock size={16} className="text-[#B78332]" />
               <div>
-                <p className="font-bold text-white">6:00 – 7:30 AM</p>
-                <p className="text-stone-300 text-[10px]">Morning Aarti Slot</p>
+                <p className="font-bold text-[#201B19]">6:00 – 7:30 AM</p>
+                <p className="text-[#706862] text-[10px]">Morning Aarti Slot</p>
               </div>
             </div>
-            <div className="h-8 w-px bg-white/20" />
+            <div className="h-6 w-px bg-[#E8DFD2]" />
             <div className="flex items-center gap-2">
-              <ShieldCheck size={18} className="text-[#16A34A]" />
+              <ShieldCheck size={16} className="text-[#16A34A]" />
               <div>
-                <p className="font-bold text-white">100% Unblemished</p>
-                <p className="text-stone-300 text-[10px]">Deity-Worthy Blooms</p>
+                <p className="font-bold text-[#201B19]">100% Deity Worthy</p>
+                <p className="text-[#706862] text-[10px]">Unblemished Blooms</p>
               </div>
             </div>
           </div>
-        </div>
-      </div>
+        }
+      />
 
       {/* Main Content Area: 2 Columns */}
       <div className="pb-container py-8 sm:py-12">

@@ -13,42 +13,19 @@ import {
   Award,
   Flower2,
 } from 'lucide-react';
-import { Breadcrumbs } from '@/components/common/Breadcrumbs';
+import { PageHeader } from '@/components/common/PageHeader';
 
 export default function AboutPage() {
   return (
     <div className="bg-[#FAF7F0] min-h-screen text-[#201B19]">
-      {/* Breadcrumb Header */}
-      <div className="border-b border-[#E8DFD2] bg-[#F7F2E7]/70 py-3.5">
-        <div className="pb-container">
-          <Breadcrumbs
-            items={[
-              { label: 'Home', href: '/' },
-              { label: 'About Pooja Bhandar', href: '/about' },
-            ]}
-          />
-        </div>
-      </div>
-
-      {/* Hero Banner */}
-      <div className="relative bg-[#8F1D21] text-white py-14 sm:py-20 overflow-hidden border-b border-[#E8DFD2]">
-        <div className="absolute inset-0 bg-[radial-gradient(#B78332_1px,transparent_1px)] [background-size:24px_24px] opacity-15 pointer-events-none" />
-        
-        <div className="pb-container relative z-10 text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E5B56A] uppercase tracking-widest bg-black/20 px-3.5 py-1.5 rounded-full backdrop-blur-xs">
-            <Sparkles size={14} />
-            <span>HAR POOJA KA AADHAR • हर पूजा का आधार</span>
-          </div>
-
-          <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl font-normal tracking-tight text-white leading-tight">
-            Rooted in Faith. Connected by Tradition.
-          </h1>
-
-          <p className="text-sm sm:text-lg text-stone-200 leading-relaxed font-normal max-w-2xl mx-auto">
-            From prayers learned in childhood to sacred milestones shared with loved ones, Pooja Bhandar preserves the purity and authenticity of Indian spiritual traditions.
-          </p>
-        </div>
-      </div>
+      <PageHeader
+        breadcrumbs={[
+          { label: 'About Us', href: '/about' },
+        ]}
+        badge="HAR POOJA KA AADHAR • हर पूजा का आधार"
+        title="Rooted in Faith. Connected by Tradition."
+        subtitle="From prayers learned in childhood to sacred milestones shared with loved ones, Pooja Bhandar preserves the purity and authenticity of Indian spiritual traditions."
+      />
 
       {/* Main Narrative Section */}
       <div className="pb-container py-12 sm:py-16 space-y-16">

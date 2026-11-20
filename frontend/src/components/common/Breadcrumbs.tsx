@@ -14,8 +14,13 @@ interface BreadcrumbsProps {
 }
 
 export function Breadcrumbs({ items }: BreadcrumbsProps) {
+  // Normalize items to ensure 'Home' is never duplicated
+  const normalizedItems = items.filter(
+    (item) => item && item.label && item.label.toLowerCase() !== 'home'
+  );
+
   return (
-    <nav aria-label="Breadcrumb" className="py-3 text-xs text-[#706862]">
+    <nav aria-label="Breadcrumb" className="py-2.5 text-xs text-[#706862]">
       <ol className="flex items-center flex-wrap gap-1.5">
         <li>
           <Link
@@ -26,12 +31,12 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
             <span>Home</span>
           </Link>
         </li>
-        {items.map((item, index) => {
-          const isLast = index === items.length - 1;
+        {normalizedItems.map((item, index) => {
+          const isLast = index === normalizedItems.length - 1;
           return (
             <React.Fragment key={index}>
               <li>
-                <ChevronRight size={12} className="text-[#E8DFD2]" />
+                <ChevronRight size={12} className="text-[#B78332]/50" />
               </li>
               <li>
                 {isLast || !item.href ? (

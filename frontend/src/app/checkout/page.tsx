@@ -9,6 +9,7 @@ import { formatPrice } from '@/lib/mockData';
 import { generateOrderId } from '@/lib/utils';
 import { useLangStore } from '@/store/langStore';
 import { t } from '@/lib/translations';
+import { PageHeader } from '@/components/common/PageHeader';
 
 const INDIAN_STATES = [
   'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Delhi',
@@ -121,15 +122,18 @@ export default function CheckoutPage() {
   };
 
   return (
-    <div className="pb-container py-6 sm:py-10">
-      <div className="mb-6">
-        <Link href="/cart" className="text-xs font-semibold text-stone-500 hover:text-stone-800 flex items-center gap-1 mb-2">
-          <ArrowLeft size={14} /> Back to Shopping Cart
-        </Link>
-        <h1 className="font-heading font-bold text-2xl sm:text-3xl" style={{ color: 'var(--maroon)' }}>
-          {t('checkout.title', lang)}
-        </h1>
-      </div>
+    <div className="min-h-screen bg-[#FAF7F0]">
+      <PageHeader
+        breadcrumbs={[
+          { label: 'Cart', href: '/cart' },
+          { label: 'Checkout', href: '/checkout' },
+        ]}
+        badge="SECURE CHECKOUT"
+        title="Place Your Sacred Order"
+        subtitle="Complete your shipping address and confirm your devotional order."
+      />
+
+      <div className="pb-container py-8 sm:py-10">
 
       {/* Prominent Demo Mode Disclaimer Banner */}
       <div className="mb-8 p-4 rounded-xl bg-amber-50 border border-amber-300 flex items-start gap-3 text-amber-900 text-xs sm:text-sm">
@@ -369,6 +373,7 @@ export default function CheckoutPage() {
           </div>
         </div>
       </form>
+      </div>
     </div>
   );
 }

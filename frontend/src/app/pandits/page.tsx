@@ -19,6 +19,7 @@ import { pandits, formatPrice } from '@/lib/mockData';
 import type { Pandit } from '@/lib/mockData';
 import { useLangStore } from '@/store/langStore';
 import { t } from '@/lib/translations';
+import { PageHeader } from '@/components/common/PageHeader';
 
 function PanditBookingContent() {
   const searchParams = useSearchParams();
@@ -90,19 +91,23 @@ function PanditBookingContent() {
   };
 
   return (
-    <div className="pb-container py-6 sm:py-10">
-      {/* Page Header */}
-      <div className="text-center max-w-2xl mx-auto mb-8">
-        <div className="pb-divider mb-2">
-          <span className="om-decoration">ॐ</span>
-        </div>
-        <h1 className="font-heading font-bold text-2xl sm:text-3xl md:text-4xl" style={{ color: 'var(--maroon)' }}>
-          {t('section.bookPandit', lang)}
-        </h1>
-        <p className="text-xs sm:text-sm text-stone-600 mt-2">
-          Connect with experienced, background-verified Vedic Pandits for Griha Pravesh, Satyanarayan Vrat, Vivah ceremonies, Rudrabhishek, and festival rituals.
-        </p>
-      </div>
+    <div className="min-h-screen bg-[#FAF7F0]">
+      <PageHeader
+        breadcrumbs={[
+          { label: 'Book a Pandit', href: '/pandits' },
+        ]}
+        badge="VERIFIED VEDIC ACHARYAS"
+        title={t('section.bookPandit', lang)}
+        subtitle="Connect with experienced, background-verified Vedic Pandits for Griha Pravesh, Satyanarayan Vrat, Vivah ceremonies, Rudrabhishek, and festival rituals."
+        rightAction={
+          <div className="flex items-center gap-2 bg-white/80 backdrop-blur-sm border border-[#E8DFD2] px-3.5 py-1.5 rounded-full text-xs text-[#8F1D21] font-medium shadow-sm">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#B78332]" />
+            <span>100% Background Verified</span>
+          </div>
+        }
+      />
+
+      <div className="pb-container py-8 sm:py-10">
 
       {/* Directory Filter Bar */}
       <div className="bg-white p-4 rounded-xl border mb-8 flex flex-wrap items-center justify-between gap-4 text-xs shadow-sm" style={{ borderColor: 'var(--border)' }}>
@@ -422,6 +427,7 @@ function PanditBookingContent() {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }
