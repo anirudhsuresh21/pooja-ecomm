@@ -56,12 +56,12 @@ function PanditBookingContent() {
       />
 
       <div className="pb-container py-8 sm:py-12">
-        {/* Step-by-Step Vedic Ceremony Booking Banner */}
+        {/* Vedic Ceremony Booking Banner */}
         <div className="mb-10 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-[#F4ECE1] via-white to-[#FCECE8] border border-[#E8DFD2] shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2 text-center md:text-left">
             <div className="inline-flex items-center gap-1.5 text-[10px] font-bold text-[#B78332] uppercase tracking-[0.16em] bg-white px-2.5 py-1 rounded-full border border-[#E8DFD2]">
               <Sparkles size={12} />
-              <span>4-STEP DEDICATED CEREMONY BOOKING</span>
+              <span>VEDIC CEREMONY & PANDIT BOOKING</span>
             </div>
             <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#8F1D21]">
               Plan Your Vedic Ceremony with Complete Samagri
@@ -75,7 +75,7 @@ function PanditBookingContent() {
             href="/pandits/book"
             className="btn-primary py-3.5 px-8 text-xs sm:text-sm font-bold rounded-full shadow-lg hover:shadow-xl transition-all shrink-0 flex items-center gap-2"
           >
-            <span>Start Ceremony Booking</span>
+            <span>Browse Ceremonies & Book</span>
             <ArrowRight size={16} />
           </Link>
         </div>

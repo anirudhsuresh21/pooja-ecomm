@@ -54,7 +54,7 @@ export const vedicCeremonies: VedicCeremony[] = [
     priceWithoutSamagri: 3100,
     priceWithSamagri: 4999,
     description: 'Comprehensive housewarming ritual with Vastu Purush invocation, Navagraha homam, and auspicious milk boiling.',
-    image: '/assets/categories/griha-pravesh.jpg',
+    image: '/images/festivals/griha-pravesh.svg',
     deities: ['Vastu Purush', 'Lord Ganesha', 'Navagraha', 'Kuldevta'],
     samagriList: [
       'Copper Kalash with Nariyal & Red Cloth',
@@ -82,7 +82,7 @@ export const vedicCeremonies: VedicCeremony[] = [
     priceWithoutSamagri: 2500,
     priceWithSamagri: 3899,
     description: 'Potent Vedic chanting of Sri Rudram with continuous 11-ingredient abhishek over the sacred Shiva Lingam.',
-    image: '/assets/products/marble-finish-ganesha-idol.jpg',
+    image: '/assets/fresh-flowers-market.jpg',
     deities: ['Lord Shiva', 'Goddess Parvati', 'Nandi Dev'],
     samagriList: [
       'Fresh Bilva Patra (Bel Patra - 108 leaves)',
@@ -134,7 +134,7 @@ export const vedicCeremonies: VedicCeremony[] = [
     priceWithoutSamagri: 2500,
     priceWithSamagri: 3999,
     description: 'Auspicious Deepavali night adoration of Sri Mahalakshmi, Ganesha, and Lord Kuber for annual wealth & luck.',
-    image: '/assets/products/diwali-pooja-kit.jpg',
+    image: '/assets/categories/diwali-kit.jpg',
     deities: ['Maa Lakshmi', 'Lord Ganesha', 'Lord Kuber'],
     samagriList: [
       'Fresh Pink Lotus Flowers (Pair)',
@@ -159,7 +159,7 @@ export const vedicCeremonies: VedicCeremony[] = [
     priceWithoutSamagri: 4100,
     priceWithSamagri: 6499,
     description: 'Chanting of 700 verses of Devi Mahatmyam followed by sacred havan with 108 ahutis for divine protection.',
-    image: '/assets/products/navratri-pooja-thali-set.jpg',
+    image: '/images/products/navratri-pooja-thali-set.svg',
     deities: ['Maa Durga', 'Maa Kali', 'Maa Saraswati'],
     samagriList: [
       'Red Chunari & Shringar Kit (Bangles, Bindi, Alta, Sindoor)',
@@ -182,7 +182,7 @@ export const vedicCeremonies: VedicCeremony[] = [
     priceWithoutSamagri: 3100,
     priceWithSamagri: 4699,
     description: 'Vedic planetary remedy to appease serpent energies and alleviate obstacles in career, marriage, and health.',
-    image: '/assets/products/copper-havan-kund-small.jpg',
+    image: '/images/products/copper-havan-kund-small.svg',
     deities: ['Nag Devta', 'Lord Shiva', 'Rahu', 'Ketu'],
     samagriList: [
       'Nag-Nagin Pair (Clay or Copper sacred symbol)',
@@ -226,7 +226,7 @@ export const vedicCeremonies: VedicCeremony[] = [
     priceWithoutSamagri: 2500,
     priceWithSamagri: 3799,
     description: 'Sacred baby naming ceremony with astrological nakshatra calculation, followed by ceremonial first hair offering.',
-    image: '/assets/products/brass-bell-ghanti.jpg',
+    image: '/assets/products/ganesh-kit-curated.jpg',
     deities: ['Lord Ganesha', 'Goddess Saraswati', 'Kuldevta'],
     samagriList: [
       'Silver/Brass Plate for Rice Name Inscription',
@@ -247,7 +247,7 @@ export const vedicCeremonies: VedicCeremony[] = [
     priceWithoutSamagri: 2700,
     priceWithSamagri: 4199,
     description: 'Invoking Ganesha and Lakshmi for business abundance, customer growth, and warding off evil eye (nazar).',
-    image: '/assets/categories/accessories.jpg',
+    image: '/assets/products/ganesh-flower-collection.jpg',
     deities: ['Lord Ganesha', 'Maa Lakshmi', 'Lord Kuber'],
     samagriList: [
       'New Cash Box & Account Book (Bahi Khata) blessing',
