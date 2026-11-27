@@ -124,7 +124,7 @@ export function PanditPromo() {
                 </div>
 
                 <Link
-                  href={`/pandits?selected=${pandit.id}`}
+                  href={`/pandits/book?pandit=${pandit.id}`}
                   className="btn-primary text-xs py-1.5 px-3.5 rounded-lg shadow-sm"
                 >
                   {t('pandit.book', lang)}

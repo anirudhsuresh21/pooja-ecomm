@@ -7,7 +7,6 @@ import { Heart, Sparkles, Repeat, ShoppingCart, Check } from 'lucide-react';
 import { FlowerProduct } from '@/lib/flowersData';
 import { useCartStore } from '@/store/cartStore';
 import { useWishlistStore } from '@/store/wishlistStore';
-import { FlowerSubscriptionModal } from './FlowerSubscriptionModal';
 
 interface FlowerCardProps {
   flower: FlowerProduct;
@@ -17,7 +16,6 @@ export function FlowerCard({ flower }: FlowerCardProps) {
   const [selectedQty, setSelectedQty] = useState<number>(
     flower.defaultQuantity || flower.availableQuantities[0] || 50
   );
-  const [isSubModalOpen, setIsSubModalOpen] = useState(false);
   const [isAddedToCart, setIsAddedToCart] = useState(false);
 
   const addItem = useCartStore((s) => s.addItem);
@@ -185,15 +183,14 @@ export function FlowerCard({ flower }: FlowerCardProps) {
 
           {/* Dual Action Buttons: Subscribe & Quick Buy */}
           <div className="pt-1 grid grid-cols-2 gap-2">
-            {/* Subscribe Action */}
-            <button
-              type="button"
-              onClick={() => setIsSubModalOpen(true)}
+            {/* Subscribe Action - Navigates to dedicated product detail page */}
+            <Link
+              href={`/flowers/${flower.slug}`}
               className="w-full inline-flex items-center justify-center gap-1.5 bg-[#FCECE8] hover:bg-[#F9DBD5] text-[#8F1D21] border border-[#8F1D21]/30 text-xs font-bold py-2.5 px-3 rounded-xl transition-all shadow-xs"
             >
               <Repeat size={13} className="shrink-0" />
               <span>Subscribe</span>
-            </button>
+            </Link>
 
             {/* Quick Add To Cart */}
             <button
@@ -220,14 +217,6 @@ export function FlowerCard({ flower }: FlowerCardProps) {
           </div>
         </div>
       </div>
-
-      {/* Subscription Modal Instance */}
-      <FlowerSubscriptionModal
-        product={flower}
-        isOpen={isSubModalOpen}
-        onClose={() => setIsSubModalOpen(false)}
-        initialQuantity={selectedQty}
-      />
     </>
   );
 }

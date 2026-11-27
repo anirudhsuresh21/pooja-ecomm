@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   Sparkles,
   ShieldCheck,
@@ -18,7 +19,6 @@ import {
 } from 'lucide-react';
 import { FlowerProduct, calculateSubscriptionPrice, subscriptionDurations } from '@/lib/flowersData';
 import { FlowerCard } from '@/components/flowers/FlowerCard';
-import { FlowerSubscriptionModal } from '@/components/flowers/FlowerSubscriptionModal';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { useCartStore } from '@/store/cartStore';
 import { useWishlistStore } from '@/store/wishlistStore';
@@ -35,8 +35,8 @@ export function FlowerDetailClient({ flower, relatedFlowers }: FlowerDetailClien
   );
   const [purchaseMode, setPurchaseMode] = useState<'one-time' | 'subscription'>('subscription');
   const [selectedDuration, setSelectedDuration] = useState<number>(30); // 30 days default
-  const [isSubModalOpen, setIsSubModalOpen] = useState(false);
   const [isAddedToCart, setIsAddedToCart] = useState(false);
+  const router = useRouter();
 
   const addItem = useCartStore((s) => s.addItem);
   const wishlistIds = useWishlistStore((s) => s.ids);
@@ -72,6 +72,21 @@ export function FlowerDetailClient({ flower, relatedFlowers }: FlowerDetailClien
 
     setIsAddedToCart(true);
     setTimeout(() => setIsAddedToCart(false), 2000);
+  };
+
+  const handleSetupSubscription = () => {
+    addItem({
+      id: `sub-${flower.id}-${selectedDuration}`,
+      name: `Dawn Flower Subscription: ${flower.name} (${selectedDuration} Days)`,
+      price: subPricing.finalTotal,
+      originalPrice: subPricing.baseAmount,
+      image: activeImage,
+      category: 'Subscription',
+      inStock: true,
+      unit: `${selectedQty} ${flower.quantityUnit} / day (${selectedDuration} days)`,
+    } as any);
+
+    router.push('/cart');
   };
 
   return (
@@ -324,10 +339,10 @@ export function FlowerDetailClient({ flower, relatedFlowers }: FlowerDetailClien
                     <span className="text-[10px] font-bold text-[#16A34A]">Free Delivery</span>
                   </div>
 
-                  {/* Main Action Button */}
+                  {/* Main Action Button - Adds to cart and navigates to checkout */}
                   <button
                     type="button"
-                    onClick={() => setIsSubModalOpen(true)}
+                    onClick={handleSetupSubscription}
                     className="w-full bg-[#8F1D21] hover:bg-[#721619] text-white font-bold py-3.5 px-6 rounded-full shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 text-sm"
                   >
                     <Repeat size={16} />
@@ -458,14 +473,6 @@ export function FlowerDetailClient({ flower, relatedFlowers }: FlowerDetailClien
           </div>
         )}
       </div>
-
-      {/* Subscription Modal Instance */}
-      <FlowerSubscriptionModal
-        product={flower}
-        isOpen={isSubModalOpen}
-        onClose={() => setIsSubModalOpen(false)}
-        initialQuantity={selectedQty}
-      />
     </div>
   );
 }
