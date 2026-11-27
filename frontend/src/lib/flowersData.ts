@@ -93,6 +93,28 @@ export interface FlowerSubscriptionRecord {
 
 export const flowerCategories: FlowerCategory[] = [
   {
+    id: 'loose-flower',
+    name: 'Loose Flower',
+    nameHi: 'खुले पूजा फूल',
+    slug: 'loose-flower',
+    icon: '🌼',
+    image: '/assets/flowers/loose-flower.svg',
+    description: 'Fresh unthreaded sacred loose flowers for daily temple devotion, aarti, and puja thali.',
+    descriptionHi: 'दैनिक देव अर्चना, थाली सज्जा और प्रातः काल पूजा के लिए ताजे खुले पवित्र पुष्प (गेंदा, शेवंती, गुलाब, मोगरा, चमेली, रजनीगंधा)।',
+    productCount: 12,
+  },
+  {
+    id: 'loose-flower-petals',
+    name: 'Loose Flower Petals',
+    nameHi: 'खुले फूलों की पंखुड़ियां',
+    slug: 'loose-flower-petals',
+    icon: '🌸',
+    image: '/assets/flowers/loose-flower-petals.svg',
+    description: 'Delicate hand-separated fresh flower petals for deity abhishek, havan ahuti, pushpanjali, and sacred floral rangoli.',
+    descriptionHi: 'देव अभिषेक, हवन आहुति, पुष्पांजलि और शुभ रंगोली के लिए ताजे खुले फूलों की स्वच्छ पंखुड़ियां।',
+    productCount: 9,
+  },
+  {
     id: 'mix-flower',
     name: 'Mix Flower',
     nameHi: 'मिश्रित पूजा पुष्प',
@@ -282,6 +304,1180 @@ export const deliverySchedules: DeliveryScheduleOption[] = [
 // ─── AUTHENTIC FLOWER PRODUCTS ──────────────────────────────────────────────
 
 export const flowerProducts: FlowerProduct[] = [
+  {
+  "id": "flw-loose-yellow-marigold",
+  "name": "Yellow Marigold (Peela Genda)",
+  "nameHi": "पीला गेंदा खुला फूल",
+  "slug": "yellow-marigold-loose-flower",
+  "categoryId": "loose-flower",
+  "categoryName": "Loose Flower",
+  "shortDescription": "Fresh radiant yellow marigold blooms consecrated for Lord Vishnu, Ganesha, and Brihaspati.",
+  "description": "Freshly plucked vibrant yellow marigold flowers selected for intact symmetry and vibrant hue. Marigold represents purity, surrender, and auspiciousness. Essential for daily puja, thali decoration, and archana.",
+  "price": 40,
+  "discountedPrice": 32,
+  "discountPercent": 20,
+  "images": [
+    {
+      "url": "/assets/fresh-flowers-market.jpg",
+      "alt": "Yellow Marigold Loose Flower",
+      "isPrimary": true
+    },
+    {
+      "url": "/assets/flowers/loose-flower.svg",
+      "alt": "Yellow Marigold",
+      "isPrimary": false
+    }
+  ],
+  "availableQuantities": [
+    25,
+    50,
+    100,
+    200
+  ],
+  "defaultQuantity": 50,
+  "quantityUnit": "flowers",
+  "isSubscriptionAvailable": true,
+  "freshnessGuarantee": "Plucked 4:00 AM • Delivered by 7:00 AM",
+  "rating": 4.9,
+  "reviewCount": 184,
+  "stock": 150,
+  "availability": "in_stock",
+  "tags": [
+    "loose-flower",
+    "yellow-marigold",
+    "genda",
+    "daily",
+    "vishnu",
+    "ganesha"
+  ],
+  "deityOffering": [
+    "Vishnu",
+    "Ganesha",
+    "Brihaspati",
+    "Surya"
+  ],
+  "complementaryProductIds": [
+    "flw-petal-yellow-marigold",
+    "flw-leaf-tulsi",
+    "prod-1"
+  ]
+},
+
+  {
+  "id": "flw-loose-orange-marigold",
+  "name": "Orange Marigold (Narangi Genda)",
+  "nameHi": "नारंगी गेंदा खुला फूल",
+  "slug": "orange-marigold-loose-flower",
+  "categoryId": "loose-flower",
+  "categoryName": "Loose Flower",
+  "shortDescription": "Deep saffron-orange marigold flowers sacred to Lord Hanuman, Ganesha, and Surya Dev.",
+  "description": "Auspicious fiery orange marigold blooms harvested at sunrise. Deep saffron hue invokes devotion, courage, and divine radiance during daily aarti and festival pujas.",
+  "price": 40,
+  "discountedPrice": 32,
+  "discountPercent": 20,
+  "images": [
+    {
+      "url": "/assets/fresh-flowers-market.jpg",
+      "alt": "Orange Marigold Loose Flower",
+      "isPrimary": true
+    },
+    {
+      "url": "/assets/flowers/loose-flower.svg",
+      "alt": "Orange Marigold",
+      "isPrimary": false
+    }
+  ],
+  "availableQuantities": [
+    25,
+    50,
+    100,
+    200
+  ],
+  "defaultQuantity": 50,
+  "quantityUnit": "flowers",
+  "isSubscriptionAvailable": true,
+  "freshnessGuarantee": "Plucked 4:00 AM • Delivered by 7:00 AM",
+  "rating": 4.8,
+  "reviewCount": 156,
+  "stock": 140,
+  "availability": "in_stock",
+  "tags": [
+    "loose-flower",
+    "orange-marigold",
+    "genda",
+    "hanuman",
+    "ganesha"
+  ],
+  "deityOffering": [
+    "Hanuman",
+    "Ganesha",
+    "Surya",
+    "Durga"
+  ],
+  "complementaryProductIds": [
+    "flw-petal-orange-marigold",
+    "flw-leaf-durva",
+    "prod-2"
+  ]
+},
+
+  {
+  "id": "flw-loose-red-marigold",
+  "name": "Red Marigold (Lal Genda)",
+  "nameHi": "लाल गेंदा खुला फूल",
+  "slug": "red-marigold-loose-flower",
+  "categoryId": "loose-flower",
+  "categoryName": "Loose Flower",
+  "shortDescription": "Rare crimson-red marigold blooms for Shakti, Durga Mata, and Surya Dev worship.",
+  "description": "Rare and sacred crimson red marigold flowers known for their rich velvet texture and intense auspicious color. Especially powerful for Durga Saptashati path, Chandi Havan, and Tuesday Hanuman puja.",
+  "price": 45,
+  "discountedPrice": 36,
+  "discountPercent": 20,
+  "images": [
+    {
+      "url": "/assets/fresh-flowers-market.jpg",
+      "alt": "Red Marigold Loose Flower",
+      "isPrimary": true
+    },
+    {
+      "url": "/assets/flowers/loose-flower.svg",
+      "alt": "Red Marigold",
+      "isPrimary": false
+    }
+  ],
+  "availableQuantities": [
+    25,
+    50,
+    100,
+    200
+  ],
+  "defaultQuantity": 50,
+  "quantityUnit": "flowers",
+  "isSubscriptionAvailable": true,
+  "freshnessGuarantee": "Plucked 4:00 AM • Delivered by 7:00 AM",
+  "rating": 4.9,
+  "reviewCount": 92,
+  "stock": 85,
+  "availability": "in_stock",
+  "tags": [
+    "loose-flower",
+    "red-marigold",
+    "durga",
+    "shakti",
+    "surya"
+  ],
+  "deityOffering": [
+    "Durga",
+    "Surya",
+    "Kali",
+    "Hanuman"
+  ],
+  "complementaryProductIds": [
+    "flw-petal-red-marigold",
+    "flw-loose-red-rose",
+    "prod-7"
+  ]
+},
+
+  {
+  "id": "flw-loose-white-shevanti",
+  "name": "White Shevanti (Safed Guldaudi)",
+  "nameHi": "सफेद शेवंती खुला फूल (गुलदाउदी)",
+  "slug": "white-shevanti-loose-flower",
+  "categoryId": "loose-flower",
+  "categoryName": "Loose Flower",
+  "shortDescription": "Spotless white chrysanthemum blooms sacred to Lord Shiva, Saraswati, and Chandra Dev.",
+  "description": "Pristine white Shevanti (Chrysanthemum) flowers picked in morning dew. The pure white petals symbolize sattva guna, divine peace, and intellect. Deeply favored for Monday Shiva puja, Saraswati Vandana, and Shani Shanti rituals.",
+  "price": 50,
+  "discountedPrice": 40,
+  "discountPercent": 20,
+  "images": [
+    {
+      "url": "/assets/flowers/loose-flower.svg",
+      "alt": "White Shevanti Loose Flower",
+      "isPrimary": true
+    },
+    {
+      "url": "/assets/flowers/loose-flower.svg",
+      "alt": "White Shevanti",
+      "isPrimary": false
+    }
+  ],
+  "availableQuantities": [
+    25,
+    50,
+    100,
+    200
+  ],
+  "defaultQuantity": 50,
+  "quantityUnit": "flowers",
+  "isSubscriptionAvailable": true,
+  "freshnessGuarantee": "Plucked 4:00 AM • Delivered by 7:00 AM",
+  "rating": 4.8,
+  "reviewCount": 110,
+  "stock": 95,
+  "availability": "in_stock",
+  "tags": [
+    "loose-flower",
+    "white-shevanti",
+    "shevanti",
+    "shiva",
+    "saraswati"
+  ],
+  "deityOffering": [
+    "Shiva",
+    "Saraswati",
+    "Chandra",
+    "Shani"
+  ],
+  "complementaryProductIds": [
+    "flw-petal-white-shevanti",
+    "flw-leaf-belpatra"
+  ]
+},
+
+  {
+  "id": "flw-loose-pink-shevanti",
+  "name": "Pink Shevanti (Gulabi Sevanti)",
+  "nameHi": "गुलाबी शेवंती खुला फूल",
+  "slug": "pink-shevanti-loose-flower",
+  "categoryId": "loose-flower",
+  "categoryName": "Loose Flower",
+  "shortDescription": "Delicate rosy-pink Shevanti blooms beloved by Goddess Lakshmi and Maa Durga.",
+  "description": "Fresh pink Shevanti flowers representing beauty, devotion, and feminine shakti. Perfect for Friday Lakshmi puja, Navratri garland making, and decorative pooja thalis.",
+  "price": 50,
+  "discountedPrice": 40,
+  "discountPercent": 20,
+  "images": [
+    {
+      "url": "/assets/flowers/loose-flower.svg",
+      "alt": "Pink Shevanti Loose Flower",
+      "isPrimary": true
+    },
+    {
+      "url": "/assets/flowers/loose-flower.svg",
+      "alt": "Pink Shevanti",
+      "isPrimary": false
+    }
+  ],
+  "availableQuantities": [
+    25,
+    50,
+    100,
+    200
+  ],
+  "defaultQuantity": 50,
+  "quantityUnit": "flowers",
+  "isSubscriptionAvailable": true,
+  "freshnessGuarantee": "Plucked 4:00 AM • Delivered by 7:00 AM",
+  "rating": 4.7,
+  "reviewCount": 78,
+  "stock": 90,
+  "availability": "in_stock",
+  "tags": [
+    "loose-flower",
+    "pink-shevanti",
+    "shevanti",
+    "lakshmi",
+    "durga"
+  ],
+  "deityOffering": [
+    "Lakshmi",
+    "Durga",
+    "Goddess"
+  ],
+  "complementaryProductIds": [
+    "flw-petal-pink-shevanti",
+    "flw-loose-red-rose"
+  ]
+},
+
+  {
+  "id": "flw-loose-purple-shevanti",
+  "name": "Purple Shevanti (Baingani Sevanti)",
+  "nameHi": "बैंगनी शेवंती खुला फूल",
+  "slug": "purple-shevanti-loose-flower",
+  "categoryId": "loose-flower",
+  "categoryName": "Loose Flower",
+  "shortDescription": "Auspicious purple Shevanti flowers specially offered to Lord Shani Dev and Lord Shiva.",
+  "description": "Unique royal purple Shevanti blooms harvested with utmost care. Purple flowers resonate with Saturn (Shani Dev) and spiritual transcendence in Shaivite traditions.",
+  "price": 55,
+  "discountedPrice": 44,
+  "discountPercent": 20,
+  "images": [
+    {
+      "url": "/assets/flowers/loose-flower.svg",
+      "alt": "Purple Shevanti Loose Flower",
+      "isPrimary": true
+    },
+    {
+      "url": "/assets/flowers/loose-flower.svg",
+      "alt": "Purple Shevanti",
+      "isPrimary": false
+    }
+  ],
+  "availableQuantities": [
+    25,
+    50,
+    100,
+    200
+  ],
+  "defaultQuantity": 50,
+  "quantityUnit": "flowers",
+  "isSubscriptionAvailable": true,
+  "freshnessGuarantee": "Plucked 4:00 AM • Delivered by 7:00 AM",
+  "rating": 4.8,
+  "reviewCount": 64,
+  "stock": 70,
+  "availability": "in_stock",
+  "tags": [
+    "loose-flower",
+    "purple-shevanti",
+    "shani",
+    "shiva"
+  ],
+  "deityOffering": [
+    "Shani",
+    "Shiva",
+    "Bhairav"
+  ],
+  "complementaryProductIds": [
+    "flw-petal-purple-shevanti",
+    "flw-daily-aparajita"
+  ]
+},
+
+  {
+  "id": "flw-loose-red-shevanti",
+  "name": "Red Shevanti (Lal Sevanti)",
+  "nameHi": "लाल शेवंती खुला फूल",
+  "slug": "red-shevanti-loose-flower",
+  "categoryId": "loose-flower",
+  "categoryName": "Loose Flower",
+  "shortDescription": "Deep fiery-red Shevanti flowers ideal for Navratri, Chandi Havan, and Mangal Dev archana.",
+  "description": "Stunning bright red Shevanti blooms grown in chemical-free farms. Their intense red hue signifies spiritual energy, making them ideal for Devi worship and yagya offerings.",
+  "price": 50,
+  "discountedPrice": 40,
+  "discountPercent": 20,
+  "images": [
+    {
+      "url": "/assets/flowers/loose-flower.svg",
+      "alt": "Red Shevanti Loose Flower",
+      "isPrimary": true
+    },
+    {
+      "url": "/assets/flowers/loose-flower.svg",
+      "alt": "Red Shevanti",
+      "isPrimary": false
+    }
+  ],
+  "availableQuantities": [
+    25,
+    50,
+    100,
+    200
+  ],
+  "defaultQuantity": 50,
+  "quantityUnit": "flowers",
+  "isSubscriptionAvailable": true,
+  "freshnessGuarantee": "Plucked 4:00 AM • Delivered by 7:00 AM",
+  "rating": 4.9,
+  "reviewCount": 88,
+  "stock": 80,
+  "availability": "in_stock",
+  "tags": [
+    "loose-flower",
+    "red-shevanti",
+    "durga",
+    "kali",
+    "mangal"
+  ],
+  "deityOffering": [
+    "Durga",
+    "Kali",
+    "Mangal"
+  ],
+  "complementaryProductIds": [
+    "flw-petal-red-shevanti",
+    "flw-loose-red-rose"
+  ]
+},
+
+  {
+  "id": "flw-loose-yellow-shevanti",
+  "name": "Yellow Shevanti (Peeli Sevanti)",
+  "nameHi": "पीली शेवंती खुला फूल",
+  "slug": "yellow-shevanti-loose-flower",
+  "categoryId": "loose-flower",
+  "categoryName": "Loose Flower",
+  "shortDescription": "Bright golden-yellow Shevanti blossoms sacred to Lord Brihaspati and Lord Vishnu.",
+  "description": "Crisp, sunny yellow Shevanti blooms representing knowledge, prosperity, and divine joy. Widely used for Thursday Guru Brihaspati puja and Satyanarayan archana.",
+  "price": 50,
+  "discountedPrice": 40,
+  "discountPercent": 20,
+  "images": [
+    {
+      "url": "/assets/flowers/loose-flower.svg",
+      "alt": "Yellow Shevanti Loose Flower",
+      "isPrimary": true
+    },
+    {
+      "url": "/assets/flowers/loose-flower.svg",
+      "alt": "Yellow Shevanti",
+      "isPrimary": false
+    }
+  ],
+  "availableQuantities": [
+    25,
+    50,
+    100,
+    200
+  ],
+  "defaultQuantity": 50,
+  "quantityUnit": "flowers",
+  "isSubscriptionAvailable": true,
+  "freshnessGuarantee": "Plucked 4:00 AM • Delivered by 7:00 AM",
+  "rating": 4.8,
+  "reviewCount": 96,
+  "stock": 110,
+  "availability": "in_stock",
+  "tags": [
+    "loose-flower",
+    "yellow-shevanti",
+    "brihaspati",
+    "vishnu"
+  ],
+  "deityOffering": [
+    "Brihaspati",
+    "Vishnu",
+    "Surya"
+  ],
+  "complementaryProductIds": [
+    "flw-petal-yellow-shevanti",
+    "flw-loose-yellow-marigold"
+  ]
+},
+
+  {
+  "id": "flw-loose-red-rose",
+  "name": "Desi Red Rose (Lal Desi Gulab)",
+  "nameHi": "देशी लाल गुलाब खुला फूल",
+  "slug": "red-rose-loose-flower",
+  "categoryId": "loose-flower",
+  "categoryName": "Loose Flower",
+  "shortDescription": "Fragrant native Indian red roses picked at dawn with natural essential oils for Lakshmi and Hanumanji.",
+  "description": "Unblemished, organic Desi Red Roses filled with sweet, soothing fragrance. Desi roses possess therapeutic and spiritual vibrations that sanctify any altar. Essential for Lakshmi, Hanuman, and Durga offerings.",
+  "price": 60,
+  "discountedPrice": 48,
+  "discountPercent": 20,
+  "images": [
+    {
+      "url": "/assets/fresh-flowers-market.jpg",
+      "alt": "Desi Red Rose Loose Flower",
+      "isPrimary": true
+    },
+    {
+      "url": "/assets/flowers/loose-flower.svg",
+      "alt": "Red Rose",
+      "isPrimary": false
+    }
+  ],
+  "availableQuantities": [
+    25,
+    50,
+    100,
+    200
+  ],
+  "defaultQuantity": 25,
+  "quantityUnit": "flowers",
+  "isSubscriptionAvailable": true,
+  "freshnessGuarantee": "Plucked 4:00 AM • Delivered by 7:00 AM",
+  "rating": 4.9,
+  "reviewCount": 240,
+  "stock": 120,
+  "availability": "in_stock",
+  "tags": [
+    "loose-flower",
+    "red-rose",
+    "gulab",
+    "lakshmi",
+    "hanuman"
+  ],
+  "deityOffering": [
+    "Lakshmi",
+    "Hanuman",
+    "Durga",
+    "Krishna",
+    "Vishnu"
+  ],
+  "complementaryProductIds": [
+    "flw-petal-red-rose",
+    "flw-loose-mogra"
+  ]
+},
+
+  {
+  "id": "flw-loose-mogra",
+  "name": "Madurai Mogra Buds (Mogra Pushp)",
+  "nameHi": "सुगंधित मदुरै मोगरा फूल",
+  "slug": "mogra-loose-flower",
+  "categoryId": "loose-flower",
+  "categoryName": "Loose Flower",
+  "shortDescription": "Heavily scented pristine white Mogra blossoms loved by Lord Shiva and Goddess Lakshmi.",
+  "description": "Pure white Madurai Mogra buds that slowly open and release an enchanting divine fragrance through the morning prayer hours. Highly cherished for Shiva abhishekam, Sri Yantra pooja, and summer sandhya aarti.",
+  "price": 70,
+  "discountedPrice": 56,
+  "discountPercent": 20,
+  "images": [
+    {
+      "url": "/assets/flowers/loose-flower.svg",
+      "alt": "Madurai Mogra Loose Flower",
+      "isPrimary": true
+    },
+    {
+      "url": "/assets/flowers/loose-flower.svg",
+      "alt": "Mogra Buds",
+      "isPrimary": false
+    }
+  ],
+  "availableQuantities": [
+    100,
+    250,
+    500
+  ],
+  "defaultQuantity": 100,
+  "quantityUnit": "grams",
+  "isSubscriptionAvailable": true,
+  "freshnessGuarantee": "Plucked 4:00 AM • Delivered by 7:00 AM",
+  "rating": 5,
+  "reviewCount": 295,
+  "stock": 80,
+  "availability": "in_stock",
+  "tags": [
+    "loose-flower",
+    "mogra",
+    "jasmine",
+    "shiva",
+    "lakshmi"
+  ],
+  "deityOffering": [
+    "Shiva",
+    "Lakshmi",
+    "Vishnu",
+    "Saraswati"
+  ],
+  "complementaryProductIds": [
+    "flw-loose-jasmin",
+    "flw-leaf-belpatra"
+  ]
+},
+
+  {
+  "id": "flw-loose-jasmin",
+  "name": "Fragrant Jasmine (Chameli / Jasmin)",
+  "nameHi": "पवित्र चमेली पुष्प खुला फूल",
+  "slug": "jasmin-loose-flower",
+  "categoryId": "loose-flower",
+  "categoryName": "Loose Flower",
+  "shortDescription": "Divine, sweet-scented Jasmine flowers consecrated for Lord Hanuman, Shiva, and evening sandhya.",
+  "description": "Handpicked fresh fragrant Jasmine (Chameli) blooms. Jasmine oil and fresh flowers are among the most revered offerings for Lord Hanuman on Tuesdays and Saturdays.",
+  "price": 65,
+  "discountedPrice": 52,
+  "discountPercent": 20,
+  "images": [
+    {
+      "url": "/assets/flowers/loose-flower.svg",
+      "alt": "Fragrant Jasmine Loose Flower",
+      "isPrimary": true
+    },
+    {
+      "url": "/assets/flowers/loose-flower.svg",
+      "alt": "Jasmine Flower",
+      "isPrimary": false
+    }
+  ],
+  "availableQuantities": [
+    100,
+    250,
+    500
+  ],
+  "defaultQuantity": 100,
+  "quantityUnit": "grams",
+  "isSubscriptionAvailable": true,
+  "freshnessGuarantee": "Plucked 4:00 AM • Delivered by 7:00 AM",
+  "rating": 4.9,
+  "reviewCount": 168,
+  "stock": 90,
+  "availability": "in_stock",
+  "tags": [
+    "loose-flower",
+    "jasmin",
+    "chameli",
+    "hanuman",
+    "shiva"
+  ],
+  "deityOffering": [
+    "Hanuman",
+    "Shiva",
+    "Saraswati",
+    "Ganga"
+  ],
+  "complementaryProductIds": [
+    "flw-loose-mogra",
+    "flw-loose-orange-marigold"
+  ]
+},
+
+  {
+  "id": "flw-loose-tuberose",
+  "name": "Sacred Tuberose (Rajnigandha)",
+  "nameHi": "पवित्र रजनीगंधा पुष्प (ट्यूबरोज़)",
+  "slug": "tuberose-rajnigandha-loose-flower",
+  "categoryId": "loose-flower",
+  "categoryName": "Loose Flower",
+  "shortDescription": "Celestial tuberose florets with intoxicating spiritual fragrance for Sri Krishna and Lord Vishnu.",
+  "description": "Fresh individual Rajnigandha (Tuberose) pearl-white florets. Its long-lasting sweet heavenly aroma purifies temple air and invites divine serenity. A sacred staple for Lord Krishna, Lord Vishnu, and evening bhajan offerings.",
+  "price": 75,
+  "discountedPrice": 60,
+  "discountPercent": 20,
+  "images": [
+    {
+      "url": "/assets/flowers/loose-flower.svg",
+      "alt": "Sacred Tuberose Loose Flower",
+      "isPrimary": true
+    },
+    {
+      "url": "/assets/flowers/loose-flower.svg",
+      "alt": "Tuberose Rajnigandha",
+      "isPrimary": false
+    }
+  ],
+  "availableQuantities": [
+    100,
+    250,
+    500
+  ],
+  "defaultQuantity": 100,
+  "quantityUnit": "grams",
+  "isSubscriptionAvailable": true,
+  "freshnessGuarantee": "Plucked 4:00 AM • Delivered by 7:00 AM",
+  "rating": 4.9,
+  "reviewCount": 142,
+  "stock": 75,
+  "availability": "in_stock",
+  "tags": [
+    "loose-flower",
+    "tuberose",
+    "rajnigandha",
+    "krishna",
+    "vishnu"
+  ],
+  "deityOffering": [
+    "Krishna",
+    "Vishnu",
+    "Shiva",
+    "Lakshmi"
+  ],
+  "complementaryProductIds": [
+    "flw-loose-mogra",
+    "flw-leaf-tulsi"
+  ]
+},
+
+  {
+  "id": "flw-petal-yellow-marigold",
+  "name": "Yellow Marigold Petals (Genda Pankhudi)",
+  "nameHi": "पीले गेंदे की खुली पंखुड़ियां",
+  "slug": "yellow-marigold-loose-petals",
+  "categoryId": "loose-flower-petals",
+  "categoryName": "Loose Flower Petals",
+  "shortDescription": "Freshly separated bright yellow marigold petals for pushpanjali, paduka archana, and rangoli.",
+  "description": "Clean, gently hand-separated yellow marigold petals free of dust and stems. Perfect for showering deities during pushpanjali, preparing mandir rangoli, or floating in sacred brass urlis.",
+  "price": 45,
+  "discountedPrice": 36,
+  "discountPercent": 20,
+  "images": [
+    {
+      "url": "/assets/fresh-flowers-market.jpg",
+      "alt": "Yellow Marigold Loose Petals",
+      "isPrimary": true
+    },
+    {
+      "url": "/assets/flowers/loose-flower-petals.svg",
+      "alt": "Yellow Petals",
+      "isPrimary": false
+    }
+  ],
+  "availableQuantities": [
+    100,
+    250,
+    500,
+    1000
+  ],
+  "defaultQuantity": 250,
+  "quantityUnit": "grams",
+  "isSubscriptionAvailable": true,
+  "freshnessGuarantee": "Cleaned and separated 4:30 AM",
+  "rating": 4.9,
+  "reviewCount": 134,
+  "stock": 160,
+  "availability": "in_stock",
+  "tags": [
+    "loose-flower-petals",
+    "yellow-marigold",
+    "petals",
+    "rangoli",
+    "archana"
+  ],
+  "deityOffering": [
+    "Vishnu",
+    "Ganesha",
+    "Brihaspati"
+  ],
+  "complementaryProductIds": [
+    "flw-petal-orange-marigold",
+    "flw-petal-red-rose"
+  ]
+},
+
+  {
+  "id": "flw-petal-orange-marigold",
+  "name": "Orange Marigold Petals (Narangi Pankhudi)",
+  "nameHi": "नारंगी गेंदे की खुली पंखुड़ियां",
+  "slug": "orange-marigold-loose-petals",
+  "categoryId": "loose-flower-petals",
+  "categoryName": "Loose Flower Petals",
+  "shortDescription": "Consecrated saffron-orange marigold petals for Hanuman aarti and festive floral designs.",
+  "description": "Vibrant orange marigold petals with deep saffron intensity. Specially prepared for decorating ceremonial alters, wedding mandaps, and evening aartis.",
+  "price": 45,
+  "discountedPrice": 36,
+  "discountPercent": 20,
+  "images": [
+    {
+      "url": "/assets/fresh-flowers-market.jpg",
+      "alt": "Orange Marigold Loose Petals",
+      "isPrimary": true
+    },
+    {
+      "url": "/assets/flowers/loose-flower-petals.svg",
+      "alt": "Orange Petals",
+      "isPrimary": false
+    }
+  ],
+  "availableQuantities": [
+    100,
+    250,
+    500,
+    1000
+  ],
+  "defaultQuantity": 250,
+  "quantityUnit": "grams",
+  "isSubscriptionAvailable": true,
+  "freshnessGuarantee": "Cleaned and separated 4:30 AM",
+  "rating": 4.8,
+  "reviewCount": 112,
+  "stock": 140,
+  "availability": "in_stock",
+  "tags": [
+    "loose-flower-petals",
+    "orange-marigold",
+    "petals",
+    "hanuman"
+  ],
+  "deityOffering": [
+    "Hanuman",
+    "Ganesha",
+    "Surya"
+  ],
+  "complementaryProductIds": [
+    "flw-petal-yellow-marigold",
+    "flw-petal-red-marigold"
+  ]
+},
+
+  {
+  "id": "flw-petal-red-marigold",
+  "name": "Red Marigold Petals (Lal Genda Pankhudi)",
+  "nameHi": "लाल गेंदे की खुली पंखुड़ियां",
+  "slug": "red-marigold-loose-petals",
+  "categoryId": "loose-flower-petals",
+  "categoryName": "Loose Flower Petals",
+  "shortDescription": "Crimson-red marigold petals for Durga puja, yagya ahuti, and Devi sthapana.",
+  "description": "Rare velvet crimson marigold petals meticulously separated for sacred rites. The rich color enhances havan ahuti, Durga puja archana, and auspicious doorway swastik art.",
+  "price": 49,
+  "discountedPrice": 39,
+  "discountPercent": 20,
+  "images": [
+    {
+      "url": "/assets/fresh-flowers-market.jpg",
+      "alt": "Red Marigold Loose Petals",
+      "isPrimary": true
+    },
+    {
+      "url": "/assets/flowers/loose-flower-petals.svg",
+      "alt": "Red Marigold Petals",
+      "isPrimary": false
+    }
+  ],
+  "availableQuantities": [
+    100,
+    250,
+    500
+  ],
+  "defaultQuantity": 250,
+  "quantityUnit": "grams",
+  "isSubscriptionAvailable": true,
+  "freshnessGuarantee": "Cleaned and separated 4:30 AM",
+  "rating": 4.9,
+  "reviewCount": 76,
+  "stock": 90,
+  "availability": "in_stock",
+  "tags": [
+    "loose-flower-petals",
+    "red-marigold",
+    "petals",
+    "durga",
+    "havan"
+  ],
+  "deityOffering": [
+    "Durga",
+    "Surya",
+    "Kali"
+  ],
+  "complementaryProductIds": [
+    "flw-petal-red-rose",
+    "flw-loose-red-shevanti"
+  ]
+},
+
+  {
+  "id": "flw-petal-white-shevanti",
+  "name": "White Shevanti Petals (Sevanti Pankhudi)",
+  "nameHi": "सफेद शेवंती की खुली पंखुड़ियां",
+  "slug": "white-shevanti-loose-petals",
+  "categoryId": "loose-flower-petals",
+  "categoryName": "Loose Flower Petals",
+  "shortDescription": "Soft, pure white Shevanti petals for Shiva Jalabhishek and Saraswati puja offerings.",
+  "description": "Pure unblemished white chrysanthemum petals that float gracefully in water vessels and urli bowls. Highly reverenced for Shiva Jalabhishek and Saraswati archana.",
+  "price": 55,
+  "discountedPrice": 44,
+  "discountPercent": 20,
+  "images": [
+    {
+      "url": "/assets/flowers/loose-flower-petals.svg",
+      "alt": "White Shevanti Loose Petals",
+      "isPrimary": true
+    },
+    {
+      "url": "/assets/flowers/loose-flower-petals.svg",
+      "alt": "White Petals",
+      "isPrimary": false
+    }
+  ],
+  "availableQuantities": [
+    100,
+    250,
+    500
+  ],
+  "defaultQuantity": 250,
+  "quantityUnit": "grams",
+  "isSubscriptionAvailable": true,
+  "freshnessGuarantee": "Cleaned and separated 4:30 AM",
+  "rating": 4.8,
+  "reviewCount": 88,
+  "stock": 100,
+  "availability": "in_stock",
+  "tags": [
+    "loose-flower-petals",
+    "white-shevanti",
+    "petals",
+    "shiva"
+  ],
+  "deityOffering": [
+    "Shiva",
+    "Saraswati",
+    "Chandra"
+  ],
+  "complementaryProductIds": [
+    "flw-petal-pink-shevanti",
+    "flw-leaf-belpatra"
+  ]
+},
+
+  {
+  "id": "flw-petal-pink-shevanti",
+  "name": "Pink Shevanti Petals (Gulabi Pankhudi)",
+  "nameHi": "गुलाबी शेवंती की खुली पंखुड़ियां",
+  "slug": "pink-shevanti-loose-petals",
+  "categoryId": "loose-flower-petals",
+  "categoryName": "Loose Flower Petals",
+  "shortDescription": "Rosy pink petals for Lakshmi puja, Sri Yantra archana, and festive thali ornamentation.",
+  "description": "Delicate pastel pink Shevanti petals providing a graceful divine aesthetic for Sri Suktam path, Lakshmi Abhishek, and temple floral carpets.",
+  "price": 55,
+  "discountedPrice": 44,
+  "discountPercent": 20,
+  "images": [
+    {
+      "url": "/assets/flowers/loose-flower-petals.svg",
+      "alt": "Pink Shevanti Loose Petals",
+      "isPrimary": true
+    },
+    {
+      "url": "/assets/flowers/loose-flower-petals.svg",
+      "alt": "Pink Petals",
+      "isPrimary": false
+    }
+  ],
+  "availableQuantities": [
+    100,
+    250,
+    500
+  ],
+  "defaultQuantity": 250,
+  "quantityUnit": "grams",
+  "isSubscriptionAvailable": true,
+  "freshnessGuarantee": "Cleaned and separated 4:30 AM",
+  "rating": 4.8,
+  "reviewCount": 72,
+  "stock": 95,
+  "availability": "in_stock",
+  "tags": [
+    "loose-flower-petals",
+    "pink-shevanti",
+    "petals",
+    "lakshmi"
+  ],
+  "deityOffering": [
+    "Lakshmi",
+    "Durga",
+    "Goddess"
+  ],
+  "complementaryProductIds": [
+    "flw-petal-red-rose",
+    "flw-petal-white-shevanti"
+  ]
+},
+
+  {
+  "id": "flw-petal-purple-shevanti",
+  "name": "Purple Shevanti Petals (Baingani Pankhudi)",
+  "nameHi": "बैंगनी शेवंती की खुली पंखुड़ियां",
+  "slug": "purple-shevanti-loose-petals",
+  "categoryId": "loose-flower-petals",
+  "categoryName": "Loose Flower Petals",
+  "shortDescription": "Deep purple petals specifically used for Shani Graha shanti and Bhairav archana.",
+  "description": "Lustrous purple Shevanti petals picked for specialized Saturn shanti rituals and Shiva temple deepotsav ceremonies.",
+  "price": 59,
+  "discountedPrice": 47,
+  "discountPercent": 20,
+  "images": [
+    {
+      "url": "/assets/flowers/loose-flower-petals.svg",
+      "alt": "Purple Shevanti Loose Petals",
+      "isPrimary": true
+    },
+    {
+      "url": "/assets/flowers/loose-flower-petals.svg",
+      "alt": "Purple Petals",
+      "isPrimary": false
+    }
+  ],
+  "availableQuantities": [
+    100,
+    250,
+    500
+  ],
+  "defaultQuantity": 250,
+  "quantityUnit": "grams",
+  "isSubscriptionAvailable": true,
+  "freshnessGuarantee": "Cleaned and separated 4:30 AM",
+  "rating": 4.7,
+  "reviewCount": 54,
+  "stock": 80,
+  "availability": "in_stock",
+  "tags": [
+    "loose-flower-petals",
+    "purple-shevanti",
+    "petals",
+    "shani"
+  ],
+  "deityOffering": [
+    "Shani",
+    "Shiva",
+    "Bhairav"
+  ],
+  "complementaryProductIds": [
+    "flw-petal-white-shevanti",
+    "flw-daily-aparajita"
+  ]
+},
+
+  {
+  "id": "flw-petal-red-shevanti",
+  "name": "Red Shevanti Petals (Lal Sevanti Pankhudi)",
+  "nameHi": "लाल शेवंती की खुली पंखुड़ियां",
+  "slug": "red-shevanti-loose-petals",
+  "categoryId": "loose-flower-petals",
+  "categoryName": "Loose Flower Petals",
+  "shortDescription": "Bright scarlet Shevanti petals for Chandi Havan ahuti, Kali puja, and Mangal stotra recitation.",
+  "description": "Vivid red Shevanti petals full of life and color. Ideal for offering 108 names of Maa Durga and decorating Devi peetham.",
+  "price": 55,
+  "discountedPrice": 44,
+  "discountPercent": 20,
+  "images": [
+    {
+      "url": "/assets/flowers/loose-flower-petals.svg",
+      "alt": "Red Shevanti Loose Petals",
+      "isPrimary": true
+    },
+    {
+      "url": "/assets/flowers/loose-flower-petals.svg",
+      "alt": "Red Shevanti Petals",
+      "isPrimary": false
+    }
+  ],
+  "availableQuantities": [
+    100,
+    250,
+    500
+  ],
+  "defaultQuantity": 250,
+  "quantityUnit": "grams",
+  "isSubscriptionAvailable": true,
+  "freshnessGuarantee": "Cleaned and separated 4:30 AM",
+  "rating": 4.8,
+  "reviewCount": 68,
+  "stock": 85,
+  "availability": "in_stock",
+  "tags": [
+    "loose-flower-petals",
+    "red-shevanti",
+    "petals",
+    "durga"
+  ],
+  "deityOffering": [
+    "Durga",
+    "Kali",
+    "Mangal"
+  ],
+  "complementaryProductIds": [
+    "flw-petal-red-rose",
+    "flw-petal-red-marigold"
+  ]
+},
+
+  {
+  "id": "flw-petal-yellow-shevanti",
+  "name": "Yellow Shevanti Petals (Peeli Pankhudi)",
+  "nameHi": "पीली शेवंती की खुली पंखुड़ियां",
+  "slug": "yellow-shevanti-loose-petals",
+  "categoryId": "loose-flower-petals",
+  "categoryName": "Loose Flower Petals",
+  "shortDescription": "Lustrous yellow chrysanthemum petals for Guru Brihaspati and Satyanarayan floral offering.",
+  "description": "Radiant golden yellow chrysanthemum petals chosen for Satyanarayan Katha, Brihaspati Vrat, and temple entrance flower carpets.",
+  "price": 55,
+  "discountedPrice": 44,
+  "discountPercent": 20,
+  "images": [
+    {
+      "url": "/assets/flowers/loose-flower-petals.svg",
+      "alt": "Yellow Shevanti Loose Petals",
+      "isPrimary": true
+    },
+    {
+      "url": "/assets/flowers/loose-flower-petals.svg",
+      "alt": "Yellow Shevanti Petals",
+      "isPrimary": false
+    }
+  ],
+  "availableQuantities": [
+    100,
+    250,
+    500
+  ],
+  "defaultQuantity": 250,
+  "quantityUnit": "grams",
+  "isSubscriptionAvailable": true,
+  "freshnessGuarantee": "Cleaned and separated 4:30 AM",
+  "rating": 4.9,
+  "reviewCount": 94,
+  "stock": 110,
+  "availability": "in_stock",
+  "tags": [
+    "loose-flower-petals",
+    "yellow-shevanti",
+    "petals",
+    "brihaspati"
+  ],
+  "deityOffering": [
+    "Brihaspati",
+    "Vishnu",
+    "Surya"
+  ],
+  "complementaryProductIds": [
+    "flw-petal-yellow-marigold",
+    "flw-petal-white-shevanti"
+  ]
+},
+
+  {
+  "id": "flw-petal-red-rose",
+  "name": "Desi Red Rose Petals (Gulab Pankhudi)",
+  "nameHi": "ताजे देशी लाल गुलाब की पंखुड़ियां",
+  "slug": "fresh-red-rose-loose-petals",
+  "categoryId": "loose-flower-petals",
+  "categoryName": "Loose Flower Petals",
+  "shortDescription": "Unadulterated fresh desi rose petals with divine natural fragrance for Mahalakshmi abhishekam.",
+  "description": "Fragrant and pure Indian desi rose petals packed with natural rose attar scent. Essential for bathing deity murtis during abhishekam, preparing panchamrit bhog, showering the deities during aarti, and creating fragrant room diffusers.",
+  "price": 59,
+  "discountedPrice": 47,
+  "discountPercent": 20,
+  "images": [
+    {
+      "url": "/assets/flowers/loose-flower-petals.svg",
+      "alt": "Desi Red Rose Loose Petals",
+      "isPrimary": true
+    },
+    {
+      "url": "/assets/fresh-flowers-market.jpg",
+      "alt": "Red Rose Petals",
+      "isPrimary": false
+    }
+  ],
+  "availableQuantities": [
+    100,
+    250,
+    500,
+    1000
+  ],
+  "defaultQuantity": 250,
+  "quantityUnit": "grams",
+  "isSubscriptionAvailable": true,
+  "freshnessGuarantee": "Plucked 4:00 AM • Natural Rose Scent",
+  "rating": 4.9,
+  "reviewCount": 310,
+  "stock": 150,
+  "availability": "in_stock",
+  "tags": [
+    "loose-flower-petals",
+    "red-rose",
+    "petals",
+    "gulab",
+    "lakshmi"
+  ],
+  "deityOffering": [
+    "Lakshmi",
+    "Vishnu",
+    "Durga",
+    "Krishna",
+    "Hanuman"
+  ],
+  "complementaryProductIds": [
+    "flw-petal-yellow-marigold",
+    "flw-loose-mogra"
+  ]
+},
+
   // 1. Mix Flower
   {
     id: 'flw-mix-daily',
@@ -385,7 +1581,7 @@ export const flowerProducts: FlowerProduct[] = [
     discountedPrice: 28,
     discountPercent: 20,
     images: [
-      { url: '/assets/products/marigold-garland.jpg', alt: 'Marigold Blooms', isPrimary: true },
+      { url: '/assets/fresh-flowers-market.jpg', alt: 'Marigold Blooms', isPrimary: true },
       { url: '/assets/flowers/daily-flower.svg', alt: 'Genda Flowers', isPrimary: false },
     ],
     availableQuantities: [25, 50, 100, 200],
@@ -474,7 +1670,7 @@ export const flowerProducts: FlowerProduct[] = [
     discountPercent: 20,
     images: [
       { url: '/assets/categories/garland.jpg', alt: 'Marigold Garland 4ft', isPrimary: true },
-      { url: '/assets/products/marigold-garland.jpg', alt: 'Traditional Mala', isPrimary: false },
+      { url: '/assets/fresh-flowers-market.jpg', alt: 'Traditional Mala', isPrimary: false },
     ],
     availableQuantities: [1, 2, 5, 10],
     defaultQuantity: 1,

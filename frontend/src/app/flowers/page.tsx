@@ -68,7 +68,7 @@ export default function FlowersPage() {
       <PageHeader
         eyebrow="DAWN HARVEST FRESHNESS • 4:00 AM HARVEST"
         title={activeCategoryObj ? `${activeCategoryObj.name} (${activeCategoryObj.nameHi})` : "Sacred Fresh Flowers for Daily Pooja"}
-        subtitle="Consecrated marigold strings, fragrant mogra, pure lotus, and Bilva patra picked at dawn and delivered fresh across 12 sacred floral categories."
+        subtitle="Consecrated marigold strings, fragrant mogra, pure lotus, and Bilva patra picked at dawn and delivered fresh across sacred floral categories."
         breadcrumbs={[
           { label: 'Sacred Flowers & Floral Offerings', href: '/flowers' },
           ...(activeCategoryObj
