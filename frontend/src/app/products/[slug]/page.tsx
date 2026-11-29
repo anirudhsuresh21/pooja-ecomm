@@ -32,12 +32,14 @@ import {
 } from '@/lib/mockData';
 import type { Product } from '@/lib/mockData';
 import { ProductCard } from '@/components/products/ProductCard';
+import { ProductReviewsSection } from '@/components/products/ProductReviewsSection';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { useCartStore } from '@/store/cartStore';
 import { useWishlistStore } from '@/store/wishlistStore';
 import { useRecentlyViewedStore } from '@/store/recentlyViewedStore';
 import { useLangStore } from '@/store/langStore';
 import { t } from '@/lib/translations';
+import { getApiProductBySlug } from '@/lib/api';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -48,11 +50,48 @@ export default function ProductDetailPage({ params }: PageProps) {
   const { slug } = resolvedParams;
   const { lang } = useLangStore();
 
-  const product = getProductBySlug(slug);
+  const mockProduct = getProductBySlug(slug);
+  const [product, setProduct] = useState<Product | null>(mockProduct || null);
+  const [loading, setLoading] = useState<boolean>(!mockProduct);
 
-  if (!product) {
-    notFound();
-  }
+  useEffect(() => {
+    if (!mockProduct) {
+      getApiProductBySlug(slug)
+        .then((res) => {
+          if (res?.data) {
+            const p = res.data;
+            const formatted: Product = {
+              id: p.slug || p._id,
+              name: p.name,
+              nameHi: p.name,
+              slug: p.slug,
+              description: p.description,
+              shortDescription: p.shortDescription || p.description,
+              price: p.price,
+              discountedPrice: p.discountedPrice || p.price,
+              discountPercent: p.discountPercent || 0,
+              images: p.images?.map((img: any) => ({ url: typeof img === 'string' ? img : img.url, alt: p.name, isPrimary: true })) || [{ url: 'https://images.unsplash.com/photo-1609766857041-ed402ea8069a?w=600&q=80', alt: p.name, isPrimary: true }],
+              categoryId: p.category?.slug || 'pooja-samagri',
+              categoryName: p.category?.name || 'Pooja Samagri',
+              rating: p.rating || 4.9,
+              reviewCount: p.reviewCount || 25,
+              availability: (p.stock ?? 50) > 0 ? 'in_stock' : 'out_of_stock',
+              stock: p.stock ?? 50,
+              isBestseller: p.isFeatured || false,
+              isFeatured: p.isFeatured || false,
+              isTrending: false,
+              tags: p.tags || ['pooja'],
+              specifications: p.specifications || [{ key: 'Purity', value: '100% Vedic Standard' }],
+              complementaryProductIds: [],
+              relatedKitIds: [],
+            };
+            setProduct(formatted);
+          }
+        })
+        .catch(() => {})
+        .finally(() => setLoading(false));
+    }
+  }, [slug, mockProduct]);
 
   // State
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
@@ -69,7 +108,7 @@ export default function ProductDetailPage({ params }: PageProps) {
   const { toggle, isWishlisted } = useWishlistStore();
   const { ids: recentlyViewedIds, addProduct: addRecentlyViewed } = useRecentlyViewedStore();
 
-  const wishlisted = isWishlisted(product.id);
+  const wishlisted = product ? isWishlisted(product.id) : false;
 
   // Track recently viewed
   useEffect(() => {
@@ -78,9 +117,21 @@ export default function ProductDetailPage({ params }: PageProps) {
     }
   }, [product, addRecentlyViewed]);
 
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-[#FAF7F0] flex items-center justify-center text-xs text-stone-500">
+        Loading sacred product details...
+      </div>
+    );
+  }
+
+  if (!product) {
+    notFound();
+  }
+
   // Dynamic recommendations
   const recommendedProducts = getRecommendedProducts(product, 4);
-  const complementaryProducts = product.complementaryProductIds
+  const complementaryProducts = (product.complementaryProductIds || [])
     .map((id) => getProductById(id))
     .filter((p): p is Product => Boolean(p));
 
@@ -512,6 +563,14 @@ export default function ProductDetailPage({ params }: PageProps) {
             </div>
           </div>
         )}
+
+        {/* Verified Customer Reviews & Testimonials Section */}
+        <ProductReviewsSection
+          productId={product.slug || product.id}
+          productName={product.name}
+          initialRating={product.rating}
+          initialReviewsCount={product.reviewCount || 38}
+        />
 
         {/* Recommended Products Carousel/Grid */}
         {recommendedProducts.length > 0 && (

@@ -13,6 +13,7 @@ import { useCartStore, CartItem } from '@/store/cartStore';
 import { useUserStore, SavedAddress } from '@/store/userStore';
 import { generateOrderId } from '@/lib/utils';
 import { formatPrice } from '@/lib/mockData';
+import { placeAuthoritativeOrder, validateCouponCode } from '@/lib/api';
 
 export interface UnifiedCheckoutProps {
   customItems?: CartItem[];
@@ -73,6 +74,34 @@ export function UnifiedCheckoutLayout({
   const [error, setError] = useState<string | null>(null);
   const [confirmedOrderId, setConfirmedOrderId] = useState<string | null>(null);
 
+  // Dynamic Coupon State
+  const [appliedCoupon, setAppliedCoupon] = useState<{ code: string; discountAmount: number; description: string } | null>(null);
+  const [couponError, setCouponError] = useState<string | null>(null);
+
+  const handleApplyCoupon = async (code: string) => {
+    setCouponError(null);
+    try {
+      const res = await validateCouponCode(code, rawSubtotal);
+      if (res.success) {
+        setAppliedCoupon({
+          code: res.code,
+          discountAmount: res.discountAmount,
+          description: res.description,
+        });
+      }
+    } catch (err: any) {
+      setCouponError(err.message || 'Invalid or expired promo code.');
+    }
+  };
+
+  const handleRemoveCoupon = () => {
+    setAppliedCoupon(null);
+    setCouponError(null);
+  };
+
+  const effectiveDiscount = appliedCoupon?.discountAmount || 0;
+  const effectiveTotal = Math.max(0, rawSubtotal - effectiveDiscount + rawShipping);
+
   // Check types of items in cart
   const hasCeremony = items.some((i) => i.type === 'pandit' || !!i.panditDetails);
   const hasSubscription = items.some((i) => i.type === 'subscription' || !!i.subscriptionDetails);
@@ -102,23 +131,8 @@ export function UnifiedCheckoutLayout({
     setIsSubmitting(true);
 
     try {
-      const orderId = generateOrderId();
+      let orderId = generateOrderId();
       const orderPayload = {
-        id: orderId,
-        date: new Date().toISOString().split('T')[0],
-        createdAt: new Date().toISOString(),
-        items: items.map((i) => ({
-          productId: i.id,
-          name: i.name,
-          price: i.price,
-          qty: i.quantity,
-          type: i.type,
-          variant: i.variant,
-          kitDetails: i.kitDetails,
-          subscriptionDetails: i.subscriptionDetails,
-          panditDetails: i.panditDetails,
-          clothesDetails: i.clothesDetails,
-        })),
         customer: {
           name: fullName,
           phone,
@@ -131,19 +145,53 @@ export function UnifiedCheckoutLayout({
           deliveryInstructions,
           bookingNotes,
         },
-        pricing: {
-          subtotal: rawSubtotal,
-          shipping: rawShipping,
-          total: rawTotal,
-        },
-        status: 'Confirmed',
-        paymentStatus: 'Paid (Simulated Demo)',
+        items: items.map((i) => ({
+          productId: i.id,
+          name: i.name,
+          price: i.price,
+          qty: i.quantity,
+          type: i.type,
+          variant: i.variant,
+          kitDetails: i.kitDetails,
+          subscriptionDetails: i.subscriptionDetails,
+          panditDetails: i.panditDetails,
+          clothesDetails: i.clothesDetails,
+        })),
+        discountCode: appliedCoupon?.code,
+        paymentMethod: 'Simulated Demo UPI',
       };
 
-      // Persist in localStorage orders
+      // 1. Persist to live MongoDB Atlas
+      try {
+        const apiRes = await placeAuthoritativeOrder(orderPayload);
+        if (apiRes?.order?.orderNumber) {
+          orderId = apiRes.order.orderNumber;
+        }
+      } catch (apiErr: any) {
+        console.warn('Backend order call notice:', apiErr.message);
+      }
+
+      // 2. Persist in local storage for fast instant load & offline
       if (typeof window !== 'undefined') {
+        const localRecord = {
+          id: orderId,
+          date: new Date().toISOString().split('T')[0],
+          createdAt: new Date().toISOString(),
+          items: orderPayload.items,
+          customer: orderPayload.customer,
+          shippingAddress: selectedAddress,
+          deliveryPreferences: orderPayload.deliveryPreferences,
+          pricing: {
+            subtotal: rawSubtotal,
+            discount: effectiveDiscount,
+            shipping: rawShipping,
+            total: effectiveTotal,
+          },
+          status: 'Confirmed',
+          paymentStatus: 'Paid (Simulated Demo)',
+        };
         const existing = JSON.parse(localStorage.getItem('pb-orders') || '[]');
-        existing.unshift(orderPayload);
+        existing.unshift(localRecord);
         localStorage.setItem('pb-orders', JSON.stringify(existing));
       }
 
@@ -313,11 +361,16 @@ export function UnifiedCheckoutLayout({
             {/* 4. Price Calculation Breakdown */}
             <PriceBreakdown
               subtotal={rawSubtotal}
+              discount={effectiveDiscount}
               deliveryCharge={rawShipping}
-              total={rawTotal}
+              total={effectiveTotal}
               isSubscription={hasSubscription}
               subscriptionDeliveries={subDetails?.deliveriesCount}
               pricePerDelivery={subDetails?.pricePerDelivery}
+              appliedCoupon={appliedCoupon}
+              onApplyCoupon={handleApplyCoupon}
+              onRemoveCoupon={handleRemoveCoupon}
+              couponError={couponError}
             />
 
             {/* 5. Checkout Action Button */}
@@ -331,7 +384,7 @@ export function UnifiedCheckoutLayout({
                 <span>
                   {isSubmitting
                     ? 'Consecrating & Placing Order...'
-                    : `Confirm & Place Order • ${formatPrice(rawTotal)}`}
+                    : `Confirm & Place Order • ${formatPrice(effectiveTotal)}`}
                 </span>
               </button>
 

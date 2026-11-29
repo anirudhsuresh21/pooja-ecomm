@@ -2,10 +2,12 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Package, ArrowLeft, Clock, ShoppingBag } from 'lucide-react';
+import { Package, ArrowLeft, Clock, ShoppingBag, Truck } from 'lucide-react';
 import { demoOrders, formatPrice } from '@/lib/mockData';
 import { useLangStore } from '@/store/langStore';
 import { t } from '@/lib/translations';
+import { getDevoteeOrders } from '@/lib/api';
+import { useUserStore } from '@/store/userStore';
 
 interface OrderItem {
   name: string;
@@ -28,16 +30,39 @@ interface OrderRecord {
 
 export default function MyOrdersPage() {
   const { lang } = useLangStore();
+  const { user } = useUserStore();
   const [orders, setOrders] = useState<OrderRecord[]>([]);
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const localOrders: OrderRecord[] = JSON.parse(localStorage.getItem('pb-orders') || '[]');
-      // Merge local orders with pre-existing sample demo orders
-      const combined = [...localOrders, ...demoOrders];
-      setOrders(combined);
-    }
-  }, []);
+    const localOrders: OrderRecord[] =
+      typeof window !== 'undefined'
+        ? JSON.parse(localStorage.getItem('pb-orders') || '[]')
+        : [];
+
+    const phone = user?.phone || '9876543210';
+    getDevoteeOrders(phone)
+      .then((res) => {
+        if (res?.orders && res.orders.length > 0) {
+          const apiMapped: OrderRecord[] = res.orders.map((o: any) => ({
+            id: o.orderNumber || o._id,
+            date: new Date(o.createdAt).toISOString().split('T')[0],
+            items: o.items.map((it: any) => ({ name: it.name, qty: it.qty, price: it.price })),
+            subtotal: o.pricing?.subtotal || 0,
+            shipping: o.pricing?.deliveryCharge || 0,
+            total: o.pricing?.finalTotal || 0,
+            status: o.status?.toLowerCase() || 'confirmed',
+            customer: o.customer,
+            shippingAddress: o.shippingAddress,
+          }));
+          const seen = new Set(apiMapped.map((m) => m.id));
+          const remainingLocal = localOrders.filter((l) => !seen.has(l.id));
+          setOrders([...apiMapped, ...remainingLocal, ...demoOrders]);
+        } else {
+          setOrders([...localOrders, ...demoOrders]);
+        }
+      })
+      .catch(() => setOrders([...localOrders, ...demoOrders]));
+  }, [user]);
 
   const getStatusBadge = (status: string) => {
     switch (status) {
@@ -122,10 +147,16 @@ export default function MyOrdersPage() {
                   ))}
                 </div>
 
-                {/* Footer Meta */}
-                <div className="pt-3 border-t border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between text-[11px] text-stone-500 gap-2">
+                {/* Footer Meta & Track CTA */}
+                <div className="pt-3 border-t border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between text-[11px] text-stone-500 gap-3">
                   <span>Shipping Address: {dest}</span>
-                  <span className="text-emerald-700 font-semibold">Demo Order — Simulated Delivery</span>
+                  <Link
+                    href={`/account/orders/${ord.id}`}
+                    className="btn-primary text-xs py-1.5 px-3.5 rounded-xl font-bold flex items-center gap-1.5 self-start sm:self-auto shadow-2xs"
+                  >
+                    <Truck size={13} />
+                    <span>Track Status & Invoice →</span>
+                  </Link>
                 </div>
               </div>
             );

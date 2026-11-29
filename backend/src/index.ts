@@ -17,6 +17,10 @@ import categoryRouter from './routes/categories';
 import checkoutRouter from './routes/checkout';
 import uploadRouter from './routes/upload';
 import campaignsRouter from './routes/campaigns';
+import reviewsRouter from './routes/reviews';
+import couponsRouter from './routes/coupons';
+import panditsRouter from './routes/pandits';
+import subscriptionsRouter from './routes/subscriptions';
 
 const app = express();
 
@@ -47,6 +51,10 @@ app.use('/api/categories', categoryRouter);
 app.use('/api/checkout', checkoutRouter);
 app.use('/api/upload', uploadRouter);
 app.use('/api/campaigns', campaignsRouter);
+app.use('/api/reviews', reviewsRouter);
+app.use('/api/coupons', couponsRouter);
+app.use('/api/pandits', panditsRouter);
+app.use('/api/subscriptions', subscriptionsRouter);
 
 // ─── Error Handling ───────────────────────────────────────────────────────────
 app.use(notFound);

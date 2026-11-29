@@ -1,7 +1,7 @@
 'use client';
 
-import React from 'react';
-import { ShieldCheck, Tag, Sparkles, CheckCircle2 } from 'lucide-react';
+import React, { useState } from 'react';
+import { ShieldCheck, Tag, Sparkles, CheckCircle2, X, ArrowRight } from 'lucide-react';
 import { formatPrice } from '@/lib/mockData';
 
 interface PriceBreakdownProps {
@@ -14,6 +14,10 @@ interface PriceBreakdownProps {
   isSubscription?: boolean;
   subscriptionDeliveries?: number;
   pricePerDelivery?: number;
+  appliedCoupon?: { code: string; discountAmount: number; description: string } | null;
+  onApplyCoupon?: (code: string) => Promise<void>;
+  onRemoveCoupon?: () => void;
+  couponError?: string | null;
 }
 
 export function PriceBreakdown({
@@ -26,7 +30,26 @@ export function PriceBreakdown({
   isSubscription = false,
   subscriptionDeliveries,
   pricePerDelivery,
+  appliedCoupon,
+  onApplyCoupon,
+  onRemoveCoupon,
+  couponError,
 }: PriceBreakdownProps) {
+  const [inputCode, setInputCode] = useState('');
+  const [isApplying, setIsApplying] = useState(false);
+
+  const handleApply = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!inputCode.trim() || !onApplyCoupon) return;
+    setIsApplying(true);
+    try {
+      await onApplyCoupon(inputCode.trim().toUpperCase());
+      setInputCode('');
+    } finally {
+      setIsApplying(false);
+    }
+  };
+
   return (
     <div className="bg-white p-5 rounded-2xl border border-[#E8DFD2] shadow-2xs space-y-4">
       <div className="flex items-center gap-2 pb-2 border-b border-stone-100">
@@ -38,6 +61,57 @@ export function PriceBreakdown({
           100% Transparent
         </span>
       </div>
+
+      {/* Sacred Promo Code Input */}
+      {onApplyCoupon && (
+        <div className="space-y-2">
+          {!appliedCoupon ? (
+            <form onSubmit={handleApply} className="flex gap-2">
+              <div className="relative flex-1">
+                <Tag size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
+                <input
+                  type="text"
+                  placeholder="Promo Code (e.g. VEDIC10, FESTIVAL100)"
+                  value={inputCode}
+                  onChange={(e) => setInputCode(e.target.value)}
+                  className="w-full pl-9 pr-3 py-2 text-xs border border-stone-200 rounded-xl uppercase tracking-wider focus:outline-none focus:border-[#8F1D21]"
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={isApplying || !inputCode.trim()}
+                className="px-4 py-2 bg-[#8F1D21] text-white text-xs font-bold rounded-xl hover:bg-[#72171A] transition-all disabled:opacity-50 shrink-0"
+              >
+                {isApplying ? 'Applying...' : 'Apply'}
+              </button>
+            </form>
+          ) : (
+            <div className="flex items-center justify-between p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
+                <div>
+                  <span className="font-bold text-emerald-800 tracking-wider uppercase">{appliedCoupon.code}</span>
+                  <p className="text-[10px] text-emerald-700">{appliedCoupon.description}</p>
+                </div>
+              </div>
+              {onRemoveCoupon && (
+                <button
+                  type="button"
+                  onClick={onRemoveCoupon}
+                  className="p-1 hover:bg-emerald-100 rounded text-stone-500 hover:text-stone-800"
+                  title="Remove coupon"
+                >
+                  <X size={14} />
+                </button>
+              )}
+            </div>
+          )}
+
+          {couponError && (
+            <p className="text-[11px] text-red-600 font-medium pl-1">{couponError}</p>
+          )}
+        </div>
+      )}
 
       <div className="space-y-2 text-xs">
         <div className="flex items-center justify-between text-stone-600">

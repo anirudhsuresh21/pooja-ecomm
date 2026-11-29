@@ -220,13 +220,23 @@ function PanditBookingContent() {
                   </span>
                 </div>
 
-                <Link
-                  href={`/pandits/book?pandit=${pandit.id}`}
-                  className="btn-primary text-xs py-2 px-4 font-bold shadow-sm flex items-center gap-1.5 rounded-xl"
-                >
-                  <Calendar size={14} />
-                  <span>{t('pandit.book', lang)}</span>
-                </Link>
+                <div className="flex items-center gap-2">
+                  <Link
+                    href={`/pandits/${pandit.id}`}
+                    className="py-2 px-3 text-xs font-semibold text-stone-700 hover:text-stone-900 border border-stone-200 rounded-xl hover:bg-white transition-all flex items-center gap-1 shadow-2xs"
+                  >
+                    <span>View more</span>
+                    <ArrowRight size={13} />
+                  </Link>
+
+                  <Link
+                    href={`/pandits/${pandit.id}`}
+                    className="btn-primary text-xs py-2 px-3.5 font-bold shadow-sm flex items-center gap-1.5 rounded-xl"
+                  >
+                    <Calendar size={13} />
+                    <span>{t('pandit.book', lang)}</span>
+                  </Link>
+                </div>
               </div>
             </div>
           ))}

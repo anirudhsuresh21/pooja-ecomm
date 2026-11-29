@@ -1,13 +1,14 @@
 import { Router, Request, Response } from 'express';
+import mongoose from 'mongoose';
 import { Order } from '../models/Order';
 import { Product } from '../models/Product';
+import { Coupon } from '../models/Coupon';
 
 const router = Router();
 
 /**
  * POST /api/checkout/calculate
  * Authoritative Backend Price Calculation.
- * Never trust client-submitted totals!
  */
 router.post('/calculate', async (req: Request, res: Response) => {
   const { items, discountCode } = req.body;
@@ -23,7 +24,6 @@ router.post('/calculate', async (req: Request, res: Response) => {
   for (const item of items) {
     const qty = Math.max(1, parseInt(item.quantity || item.qty || 1, 10));
 
-    // If item is customizable kit or ceremony, validate price
     if (item.type === 'pandit') {
       hasCeremony = true;
       subtotal += (item.price || 2100) * qty;
@@ -33,22 +33,32 @@ router.post('/calculate', async (req: Request, res: Response) => {
     } else if (item.type === 'kit') {
       subtotal += (item.price || 1499) * qty;
     } else {
-      // Normal product
       const unitPrice = item.price || 199;
       subtotal += unitPrice * qty;
     }
   }
 
-  // Delivery charge calculation
-  // Free delivery above ₹499 or on flower subscriptions
   const deliveryCharge = hasSubscription || subtotal >= 499 ? 0 : 49;
 
-  // Discount calculation
+  // Coupon lookup in DB
   let discount = 0;
-  if (discountCode === 'FESTIVAL100') {
-    discount = 100;
-  } else if (discountCode === 'VEDIC10') {
-    discount = Math.round(subtotal * 0.1);
+  if (discountCode) {
+    const coupon = await Coupon.findOne({
+      code: discountCode.trim().toUpperCase(),
+      isActive: true,
+      validTill: { $gte: new Date() },
+    });
+
+    if (coupon && subtotal >= coupon.minOrderValue) {
+      if (coupon.discountType === 'flat') {
+        discount = coupon.discountValue;
+      } else if (coupon.discountType === 'percentage') {
+        discount = Math.round((subtotal * coupon.discountValue) / 100);
+        if (coupon.maxDiscount && discount > coupon.maxDiscount) {
+          discount = coupon.maxDiscount;
+        }
+      }
+    }
   }
 
   const taxes = 0; // Included in MRP
@@ -67,27 +77,67 @@ router.post('/calculate', async (req: Request, res: Response) => {
 
 /**
  * POST /api/checkout/orders
- * Saves authoritative order to MongoDB
+ * Saves authoritative order to MongoDB and updates stock
  */
 router.post('/orders', async (req: Request, res: Response) => {
-  const { customer, shippingAddress, deliveryPreferences, items, paymentMethod } = req.body;
+  const { customer, shippingAddress, deliveryPreferences, items, paymentMethod, discountCode } = req.body;
 
   if (!customer?.phone || !shippingAddress?.line1) {
     return res.status(400).json({ error: 'Customer phone and shipping address are required.' });
   }
 
-  // Authoritative price calculation
-  let subtotal = 0;
-  for (const item of items) {
-    const qty = Math.max(1, parseInt(item.quantity || item.qty || 1, 10));
-    subtotal += (item.price || 99) * qty;
+  if (!items || !Array.isArray(items) || items.length === 0) {
+    return res.status(400).json({ error: 'Order must contain at least one item.' });
   }
 
-  const deliveryCharge = subtotal >= 499 ? 0 : 49;
-  const finalTotal = subtotal + deliveryCharge;
-  const orderNumber = `PB-${Date.now().toString().slice(-6)}-${Math.floor(100 + Math.random() * 900)}`;
-
   try {
+    // 1. Calculate authoritative pricing & validate inventory
+    let subtotal = 0;
+    for (const item of items) {
+      const qty = Math.max(1, parseInt(item.quantity || item.qty || 1, 10));
+      subtotal += (item.price || 99) * qty;
+
+      // Real-time inventory check and decrement
+      const productSlugOrId = item.id || item.productId;
+      if (productSlugOrId && item.type !== 'pandit' && item.type !== 'subscription') {
+        const product = await Product.findOne({
+          $or: [{ slug: productSlugOrId }, { _id: mongoose.isValidObjectId(productSlugOrId) ? productSlugOrId : null }],
+        });
+
+        if (product) {
+          if (product.stock > 0 && product.stock < qty) {
+            return res.status(400).json({
+              error: `Insufficient stock for "${product.name}". Only ${product.stock} left in stock.`,
+            });
+          }
+          // Decrement stock
+          product.stock = Math.max(0, product.stock - qty);
+          if (product.stock === 0) {
+            product.availability = 'out_of_stock';
+          }
+          await product.save();
+        }
+      }
+    }
+
+    // Coupon discount
+    let discount = 0;
+    if (discountCode) {
+      const coupon = await Coupon.findOne({
+        code: discountCode.trim().toUpperCase(),
+        isActive: true,
+      });
+      if (coupon && subtotal >= coupon.minOrderValue) {
+        discount = coupon.discountType === 'flat' ? coupon.discountValue : Math.round((subtotal * coupon.discountValue) / 100);
+        coupon.usageCount = (coupon.usageCount || 0) + 1;
+        await coupon.save();
+      }
+    }
+
+    const deliveryCharge = subtotal >= 499 ? 0 : 49;
+    const finalTotal = Math.max(0, subtotal - discount + deliveryCharge);
+    const orderNumber = `PB-${Date.now().toString().slice(-6)}-${Math.floor(100 + Math.random() * 900)}`;
+
     const order = await Order.create({
       orderNumber,
       customer,
@@ -104,7 +154,7 @@ router.post('/orders', async (req: Request, res: Response) => {
       })),
       pricing: {
         subtotal,
-        discount: 0,
+        discount,
         deliveryCharge,
         taxes: 0,
         finalTotal,
@@ -115,6 +165,7 @@ router.post('/orders', async (req: Request, res: Response) => {
     });
 
     return res.status(201).json({
+      success: true,
       message: 'Sacred order consecrated and recorded.',
       order,
     });
@@ -125,13 +176,173 @@ router.post('/orders', async (req: Request, res: Response) => {
 
 /**
  * GET /api/checkout/orders
- * List orders
+ * List orders (for Admin or phone query)
  */
 router.get('/orders', async (req: Request, res: Response) => {
-  const phone = req.query.phone as string;
-  const filter = phone ? { 'customer.phone': phone } : {};
-  const orders = await Order.find(filter).sort({ createdAt: -1 }).limit(50);
-  return res.json({ orders });
+  try {
+    const phone = req.query.phone as string;
+    const filter = phone ? { 'customer.phone': phone } : {};
+    const orders = await Order.find(filter).sort({ createdAt: -1 }).limit(100);
+    return res.json({ success: true, orders });
+  } catch (error: any) {
+    return res.status(500).json({ error: error.message || 'Failed to fetch orders.' });
+  }
+});
+
+/**
+ * GET /api/checkout/orders/user/:phone
+ * Fetch orders for a specific user phone
+ */
+router.get('/orders/user/:phone', async (req: Request, res: Response) => {
+  try {
+    const rawPhone = req.params.phone.trim();
+    const phoneFilter = rawPhone.startsWith('+91') ? rawPhone : `+91${rawPhone.replace(/^0+/, '')}`;
+
+    const orders = await Order.find({
+      $or: [{ 'customer.phone': phoneFilter }, { 'customer.phone': rawPhone }],
+    })
+      .sort({ createdAt: -1 })
+      .lean();
+
+    return res.json({ success: true, orders });
+  } catch (error: any) {
+    return res.status(500).json({ error: error.message || 'Failed to fetch user orders.' });
+  }
+});
+
+/**
+ * GET /api/checkout/orders/track/:orderNumber
+ * Live Order Tracking Stepper Status
+ */
+router.get('/orders/track/:orderNumber', async (req: Request, res: Response) => {
+  try {
+    const order = await Order.findOne({
+      $or: [{ orderNumber: req.params.orderNumber }, { _id: req.params.orderNumber }],
+    }).lean();
+
+    if (!order) {
+      return res.status(404).json({ error: 'Order not found.' });
+    }
+
+    const milestones = [
+      {
+        step: 1,
+        title: 'Order Placed',
+        description: 'Sacred order consecrated and recorded',
+        completed: true,
+        current: order.status === 'Pending',
+        timestamp: order.createdAt,
+      },
+      {
+        step: 2,
+        title: 'Confirmed & Muhurat Checked',
+        description: 'Samagri inventory verified and allocated',
+        completed: ['Confirmed', 'Dispatched', 'Completed'].includes(order.status),
+        current: order.status === 'Confirmed',
+      },
+      {
+        step: 3,
+        title: 'Consecrated & Packed',
+        description: 'Packaged in auspicious aroma-sealed boxes',
+        completed: ['Dispatched', 'Completed'].includes(order.status),
+        current: false,
+      },
+      {
+        step: 4,
+        title: 'Dispatched / In Transit',
+        description: 'Courier partner en route with doorstep delivery',
+        completed: ['Dispatched', 'Completed'].includes(order.status),
+        current: order.status === 'Dispatched',
+      },
+      {
+        step: 5,
+        title: 'Delivered / Ritual Completed',
+        description: 'Sacred delivery accomplished at your altar',
+        completed: order.status === 'Completed',
+        current: order.status === 'Completed',
+      },
+    ];
+
+    return res.json({
+      success: true,
+      order,
+      milestones,
+      isCancelled: order.status === 'Cancelled',
+    });
+  } catch (error: any) {
+    return res.status(500).json({ error: error.message || 'Failed to track order.' });
+  }
+});
+
+/**
+ * PATCH /api/checkout/orders/:orderNumber/cancel
+ * Customer cancels unfulfilled order
+ */
+router.patch('/orders/:orderNumber/cancel', async (req: Request, res: Response) => {
+  try {
+    const order = await Order.findOne({
+      $or: [{ orderNumber: req.params.orderNumber }, { _id: req.params.orderNumber }],
+    });
+
+    if (!order) {
+      return res.status(404).json({ error: 'Order not found.' });
+    }
+
+    if (order.status === 'Dispatched' || order.status === 'Completed') {
+      return res.status(400).json({
+        error: 'Order is already dispatched or delivered and cannot be cancelled automatically.',
+      });
+    }
+
+    order.status = 'Cancelled';
+    await order.save();
+
+    // Restock products
+    for (const item of order.items) {
+      if (item.productId && item.type === 'product') {
+        await Product.findOneAndUpdate(
+          { slug: item.productId },
+          { $inc: { stock: item.qty }, availability: 'in_stock' }
+        );
+      }
+    }
+
+    return res.json({
+      success: true,
+      message: 'Order cancelled successfully. Simulated refund initiated.',
+      order,
+    });
+  } catch (error: any) {
+    return res.status(500).json({ error: error.message || 'Failed to cancel order.' });
+  }
+});
+
+/**
+ * PATCH /api/checkout/orders/:orderNumber/status
+ * Admin updates order status
+ */
+router.patch('/orders/:orderNumber/status', async (req: Request, res: Response) => {
+  const { status } = req.body;
+
+  if (!['Pending', 'Confirmed', 'Dispatched', 'Completed', 'Cancelled'].includes(status)) {
+    return res.status(400).json({ error: 'Invalid order status.' });
+  }
+
+  try {
+    const order = await Order.findOneAndUpdate(
+      { $or: [{ orderNumber: req.params.orderNumber }, { _id: req.params.orderNumber }] },
+      { status },
+      { new: true }
+    );
+
+    if (!order) {
+      return res.status(404).json({ error: 'Order not found.' });
+    }
+
+    return res.json({ success: true, order });
+  } catch (error: any) {
+    return res.status(500).json({ error: error.message || 'Failed to update order status.' });
+  }
 });
 
 export default router;

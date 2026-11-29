@@ -38,6 +38,8 @@ import {
   initialBrandCampaigns,
   BrandCampaign,
 } from '@/lib/brandsData';
+import { ImageKitUploadWidget } from '@/components/admin/ImageKitUploadWidget';
+import { getAdminOrdersList, updateOrderStatusAdmin } from '@/lib/api';
 
 export default function AdminDashboardPage() {
   const [activeTab, setActiveTab] = useState<
@@ -79,12 +81,36 @@ export default function AdminDashboardPage() {
   const [newProductCategory, setNewProductCategory] = useState(categories[0].id);
   const [newProductPrice, setNewProductPrice] = useState('499');
   const [newProductStock, setNewProductStock] = useState('50');
+  const [newProductImage, setNewProductImage] = useState('https://images.unsplash.com/photo-1609766857041-ed402ea8069a?w=600&q=80');
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const localOrders = JSON.parse(localStorage.getItem('pb-orders') || '[]');
-      setAllOrders([...localOrders, ...demoOrders]);
+    // 1. Fetch live orders from MongoDB backend
+    getAdminOrdersList()
+      .then((res) => {
+        if (res?.orders && res.orders.length > 0) {
+          const mapped = res.orders.map((o: any) => ({
+            id: o.orderNumber || o._id,
+            orderNumber: o.orderNumber || o._id,
+            customer: o.customer,
+            date: new Date(o.createdAt).toISOString().split('T')[0],
+            items: o.items,
+            total: o.pricing?.finalTotal || 0,
+            status: o.status || 'Confirmed',
+          }));
+          setAllOrders(mapped);
+        } else if (typeof window !== 'undefined') {
+          const localOrders = JSON.parse(localStorage.getItem('pb-orders') || '[]');
+          setAllOrders([...localOrders, ...demoOrders]);
+        }
+      })
+      .catch(() => {
+        if (typeof window !== 'undefined') {
+          const localOrders = JSON.parse(localStorage.getItem('pb-orders') || '[]');
+          setAllOrders([...localOrders, ...demoOrders]);
+        }
+      });
 
+    if (typeof window !== 'undefined') {
       const localBookings = JSON.parse(localStorage.getItem('pb-bookings') || '[]');
       setAllBookings(localBookings);
 
@@ -94,6 +120,20 @@ export default function AdminDashboardPage() {
       }
     }
   }, []);
+
+  const handleUpdateOrderStatus = async (orderId: string, newStatus: string) => {
+    try {
+      await updateOrderStatusAdmin(orderId, newStatus);
+      setAllOrders((prev) =>
+        prev.map((o) => (o.orderNumber === orderId || o.id === orderId ? { ...o, status: newStatus } : o))
+      );
+    } catch (err: any) {
+      console.warn('Status update notice:', err.message);
+      setAllOrders((prev) =>
+        prev.map((o) => (o.orderNumber === orderId || o.id === orderId ? { ...o, status: newStatus } : o))
+      );
+    }
+  };
 
   const saveCampaigns = (updated: BrandCampaign[]) => {
     setCampaignsList(updated);
@@ -206,16 +246,16 @@ export default function AdminDashboardPage() {
       name: newProductName,
       nameHi: newProductName,
       slug: newProductName.toLowerCase().replace(/\s+/g, '-'),
-      shortDescription: 'Demo added product item',
-      description: 'Handcrafted religious item added via Admin demo interface.',
+      shortDescription: 'Sacred religious offering',
+      description: 'Handcrafted religious item added via Admin interface.',
       price: parseInt(newProductPrice, 10) * 1.25,
       discountedPrice: parseInt(newProductPrice, 10),
       discountPercent: 20,
-      images: [{ url: '/images/products/brass-pooja-thali-set.svg', alt: newProductName, isPrimary: true }],
+      images: [{ url: newProductImage, alt: newProductName, isPrimary: true }],
       categoryId: cat.id,
       categoryName: cat.name,
-      tags: ['demo', 'new'],
-      specifications: [{ key: 'Status', value: 'New Demo Addition' }],
+      tags: ['new', 'sacred'],
+      specifications: [{ key: 'Status', value: 'Fresh Addition' }],
       availability: 'in_stock',
       stock: parseInt(newProductStock, 10),
       rating: 5.0,
@@ -226,6 +266,23 @@ export default function AdminDashboardPage() {
       complementaryProductIds: [],
       relatedKitIds: [],
     };
+
+    // Save to live MongoDB Atlas
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+    fetch(`${apiBase}/api/products`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: newProductName,
+        price: parseInt(newProductPrice, 10),
+        discountedPrice: parseInt(newProductPrice, 10),
+        description: 'Handcrafted religious item added via Admin interface.',
+        shortDescription: 'Sacred pooja item.',
+        category: cat.id,
+        stock: parseInt(newProductStock, 10),
+        images: [{ url: newProductImage, isPrimary: true }],
+      }),
+    }).catch((err) => console.warn('Product create notice:', err));
 
     setProductList([newProd, ...productList]);
     setShowAddModal(false);
@@ -533,9 +590,17 @@ export default function AdminDashboardPage() {
                     <td className="py-3 text-stone-600">{ord.items?.length || 1} items</td>
                     <td className="py-3 font-bold text-stone-900">{formatPrice(ord.total)}</td>
                     <td className="py-3 text-right">
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
-                        {ord.status}
-                      </span>
+                      <select
+                        value={ord.status || 'Confirmed'}
+                        onChange={(e) => handleUpdateOrderStatus(ord.id || ord.orderNumber, e.target.value)}
+                        className="px-2.5 py-1 rounded-xl text-[11px] font-bold border border-stone-200 bg-white text-stone-800 shadow-2xs cursor-pointer focus:outline-none focus:border-[#8F1D21]"
+                      >
+                        <option value="Pending">Pending</option>
+                        <option value="Confirmed">Confirmed</option>
+                        <option value="Dispatched">Dispatched</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Cancelled">Cancelled</option>
+                      </select>
                     </td>
                   </tr>
                 ))}
@@ -915,6 +980,14 @@ export default function AdminDashboardPage() {
                 </div>
               </div>
 
+              {/* ImageKit Direct CDN Upload */}
+              <div className="pt-1">
+                <ImageKitUploadWidget
+                  onUploadSuccess={(url) => setNewProductImage(url)}
+                  label="Product Photo (ImageKit Cloud)"
+                />
+              </div>
+
               <div className="pt-3 flex gap-2 justify-end">
                 <button
                   type="button"
@@ -1038,7 +1111,7 @@ export default function AdminDashboardPage() {
                 </div>
 
                 <div>
-                  <label className="font-bold text-stone-700 block mb-1">Banner Image Asset *</label>
+                  <label className="font-bold text-stone-700 block mb-1">Select Preset Banner</label>
                   <select
                     value={newCampBanner}
                     onChange={(e) => setNewCampBanner(e.target.value)}
@@ -1051,6 +1124,16 @@ export default function AdminDashboardPage() {
                     <option value="/assets/categories/diwali-kit.jpg">Diwali Kit Festive Setup</option>
                   </select>
                 </div>
+              </div>
+
+              {/* ImageKit Direct Banner Upload */}
+              <div>
+                <ImageKitUploadWidget
+                  onUploadSuccess={(url) => setNewCampBanner(url)}
+                  initialUrl={newCampBanner.startsWith('http') ? newCampBanner : ''}
+                  label="Or Upload Custom Banner to ImageKit Cloud"
+                  folder="/pooja-bhandar/campaigns"
+                />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

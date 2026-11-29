@@ -27,22 +27,25 @@ export interface SubscriptionDetail {
 export interface PanditBookingDetail {
   panditId: string;
   panditName: string;
-  panditPhoto: string;
-  experience: number;
-  rating: number;
-  verification: string;
+  panditPhoto?: string;
+  experience?: number | string;
+  rating?: number;
+  verification?: string;
   languages?: string[];
-  ceremonyId: string;
+  ceremonyId?: string;
   ceremonyName: string;
-  serviceDate: string;
-  timeSlot: string;
-  venueAddress: string;
-  pincode: string;
-  language: string;
-  isWithSamagri: boolean;
+  serviceDate?: string;
+  date?: string;
+  timeSlot?: string;
+  venueAddress?: string;
+  location?: string;
+  pincode?: string;
+  language?: string;
+  isWithSamagri?: boolean;
+  withSamagri?: boolean;
   samagriList?: string[];
-  dakshinaPrice: number;
-  samagriCost: number;
+  dakshinaPrice?: number;
+  samagriCost?: number;
   description?: string;
 }
 

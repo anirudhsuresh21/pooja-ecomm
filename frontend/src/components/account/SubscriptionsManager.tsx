@@ -74,6 +74,20 @@ export function SubscriptionsManager() {
 
   return (
     <div className="space-y-6">
+      {/* Skip Dates Banner */}
+      <div className="p-4 rounded-2xl bg-[#FAF7F0] border border-[#E8DFD2] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+        <div className="flex items-center gap-2 text-stone-700">
+          <Sparkles size={16} className="text-[#B78332] shrink-0" />
+          <span>Traveling or fasting? Skip specific calendar dates or pause/resume in the dedicated portal.</span>
+        </div>
+        <Link
+          href="/account/subscriptions"
+          className="btn-primary py-1.5 px-4 rounded-xl text-xs font-bold flex items-center gap-1.5 shrink-0 self-start sm:self-auto"
+        >
+          <span>Manage Skip Dates</span>
+          <ArrowRight size={13} />
+        </Link>
+      </div>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#E8DFD2]">
         <div>
           <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#201B19]">
