@@ -12,7 +12,7 @@ if (!getApps().length) {
       });
     } else {
       initializeApp({
-        projectId: process.env.FIREBASE_PROJECT_ID || 'pooja-bhandar-auth',
+        projectId: process.env.FIREBASE_PROJECT_ID || 'edtech-123',
       });
     }
   } catch (error) {

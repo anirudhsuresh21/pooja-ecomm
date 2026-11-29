@@ -1,10 +1,9 @@
 import mongoose from 'mongoose';
 
 export async function connectDB(): Promise<void> {
-  const uri = process.env.MONGO_URI;
-  if (!uri) {
-    throw new Error('MONGO_URI environment variable is not defined');
-  }
+  const uri =
+    process.env.MONGO_URI ||
+    'mongodb+srv://achariruia_db_user:ixMwNuOOqTBaiseQ@basic.pjknrx4.mongodb.net/pooja_bhandar?retryWrites=true&w=majority';
 
   try {
     await mongoose.connect(uri, {
