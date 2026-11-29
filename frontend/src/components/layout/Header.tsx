@@ -19,6 +19,8 @@ import {
 import { useCartStore } from '@/store/cartStore';
 import { useWishlistStore } from '@/store/wishlistStore';
 import { useLangStore } from '@/store/langStore';
+import { useUserStore } from '@/store/userStore';
+import { MobileOtpModal } from '@/components/auth/MobileOtpModal';
 import { products } from '@/lib/mockData';
 import { flowerProducts } from '@/lib/flowersData';
 
@@ -52,12 +54,19 @@ export function Header() {
   const cartItems = useCartStore((s) => s.items);
   const wishlistIds = useWishlistStore((s) => s.ids);
   const { lang, toggle: toggleLang } = useLangStore();
+  const { user, logout } = useUserStore();
 
   const [selectedCity, setSelectedCity] = useState('Select location');
   const [cityDropdownOpen, setCityDropdownOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [showAuthModal, setShowAuthModal] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const cityDropdownRef = useRef<HTMLDivElement>(null);
   const searchContainerRef = useRef<HTMLDivElement>(null);
@@ -240,14 +249,25 @@ export function Header() {
               )}
             </Link>
 
-            {/* Account Link */}
-            <Link
-              href="/account"
-              className="hidden sm:flex items-center gap-1.5 text-xs md:text-[13px] font-medium hover:text-[#8F1D21] transition-colors p-1"
-            >
-              <User size={17} className="text-[#706862]" />
-              <span>Sign in</span>
-            </Link>
+            {/* Account / Mobile Sign in Link */}
+            {mounted && user?.isLoggedIn ? (
+              <Link
+                href="/account"
+                className="hidden sm:flex items-center gap-1.5 text-xs md:text-[13px] font-medium hover:text-[#8F1D21] transition-colors p-1"
+              >
+                <User size={17} className="text-[#8F1D21]" />
+                <span className="font-semibold text-stone-900">{user.name.split(' ')[0]}</span>
+              </Link>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setShowAuthModal(true)}
+                className="hidden sm:flex items-center gap-1.5 text-xs md:text-[13px] font-medium hover:text-[#8F1D21] transition-colors p-1"
+              >
+                <User size={17} className="text-[#706862]" />
+                <span>Sign in</span>
+              </button>
+            )}
 
             {/* Cart Bag */}
             <Link
@@ -354,6 +374,12 @@ export function Header() {
           )}
         </div>
       </nav>
+
+      {/* 100% Mobile Phone OTP Authentication Modal */}
+      <MobileOtpModal
+        isOpen={showAuthModal}
+        onClose={() => setShowAuthModal(false)}
+      />
     </header>
   );
 }

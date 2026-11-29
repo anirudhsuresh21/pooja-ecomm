@@ -13,6 +13,9 @@ import healthRouter from './routes/health';
 import authRouter from './routes/auth';
 import productRouter from './routes/products';
 import categoryRouter from './routes/categories';
+import checkoutRouter from './routes/checkout';
+import uploadRouter from './routes/upload';
+import campaignsRouter from './routes/campaigns';
 
 const app = express();
 
@@ -40,6 +43,9 @@ app.use('/api/health', healthRouter);
 app.use('/api/auth', authRouter);
 app.use('/api/products', productRouter);
 app.use('/api/categories', categoryRouter);
+app.use('/api/checkout', checkoutRouter);
+app.use('/api/upload', uploadRouter);
+app.use('/api/campaigns', campaignsRouter);
 
 // ─── Error Handling ───────────────────────────────────────────────────────────
 app.use(notFound);

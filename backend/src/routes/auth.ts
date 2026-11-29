@@ -1,83 +1,119 @@
-import { Router } from 'express';
-import { body, validationResult } from 'express-validator';
-import jwt from 'jsonwebtoken';
+import { Router, Request, Response } from 'express';
 import { User } from '../models/User';
-import { createError } from '../middleware/errorHandler';
-import { Request, Response, NextFunction } from 'express';
+import { verifyFirebasePhoneToken } from '../config/firebase';
+import { requireAuth, AuthenticatedRequest } from '../middleware/auth';
 
 const router = Router();
 
-function signToken(userId: string): string {
-  const secret = process.env.JWT_SECRET;
-  if (!secret) throw new Error('JWT_SECRET not configured');
-  const expiresIn = (process.env.JWT_EXPIRES_IN || '7d') as jwt.SignOptions['expiresIn'];
-  return jwt.sign({ id: userId }, secret, {
-    expiresIn,
-  });
-}
+/**
+ * POST /api/auth/verify-otp
+ * Pure Mobile Phone OTP Authentication (No email/password allowed).
+ * Accepts either:
+ * - { idToken: string } from Firebase Phone Auth client SDK
+ * - { phone: string, otp: string } for simulated dev OTP verification (e.g. 123456)
+ */
+router.post('/verify-otp', async (req: Request, res: Response) => {
+  const { idToken, phone, otp, name } = req.body;
 
-// POST /api/auth/register
-router.post(
-  '/register',
-  [
-    body('name').trim().notEmpty().withMessage('Name is required'),
-    body('email').isEmail().normalizeEmail().withMessage('Valid email required'),
-    body('password')
-      .isLength({ min: 8 })
-      .withMessage('Password must be at least 8 characters'),
-  ],
-  async (req: Request, res: Response, next: NextFunction) => {
-    const errors = validationResult(req);
-    if (!errors.isEmpty()) {
-      return next(createError(errors.array()[0].msg, 400));
+  let verifiedPhone = '';
+  let firebaseUid = '';
+
+  if (idToken) {
+    try {
+      const decoded = await verifyFirebasePhoneToken(idToken);
+      verifiedPhone = decoded.phone_number || '';
+      firebaseUid = decoded.uid;
+    } catch (err: any) {
+      return res.status(400).json({ error: 'Invalid Firebase phone OTP token.' });
     }
-
-    const { name, email, password } = req.body as {
-      name: string;
-      email: string;
-      password: string;
-    };
-
-    const existing = await User.findOne({ email });
-    if (existing) return next(createError('Email already registered', 409));
-
-    const user = await User.create({
-      name,
-      email,
-      passwordHash: password, // pre-save hook hashes it
+  } else if (phone && otp) {
+    // Development / Demo OTP verification
+    const cleaned = phone.replace(/\D/g, '').slice(-10);
+    if (cleaned.length !== 10) {
+      return res.status(400).json({ error: 'Please enter a valid 10-digit mobile number.' });
+    }
+    // Accept valid 6-digit OTP (e.g. 123456 or matching demo test)
+    if (otp.length !== 6) {
+      return res.status(400).json({ error: 'Please enter a valid 6-digit OTP code.' });
+    }
+    verifiedPhone = `+91${cleaned}`;
+    firebaseUid = `dev-firebase-${cleaned}`;
+  } else {
+    return res.status(400).json({
+      error: 'Authentication failed. Please provide phone number and OTP code.',
     });
-
-    const token = signToken((user._id as mongoose.Types.ObjectId).toString());
-    res.status(201).json({ success: true, data: { token, user } });
   }
-);
 
-// POST /api/auth/login
-router.post(
-  '/login',
-  [
-    body('email').isEmail().normalizeEmail(),
-    body('password').notEmpty(),
-  ],
-  async (req: Request, res: Response, next: NextFunction) => {
-    const errors = validationResult(req);
-    if (!errors.isEmpty()) {
-      return next(createError('Invalid credentials', 400));
-    }
-
-    const { email, password } = req.body as { email: string; password: string };
-    const user = await User.findOne({ email, isActive: true });
-    if (!user) return next(createError('Invalid credentials', 401));
-
-    const valid = await user.comparePassword(password);
-    if (!valid) return next(createError('Invalid credentials', 401));
-
-    const token = signToken((user._id as mongoose.Types.ObjectId).toString());
-    res.json({ success: true, data: { token, user } });
+  // Find or create devotee record in MongoDB
+  let user = await User.findOne({ phone: verifiedPhone });
+  if (!user) {
+    user = await User.create({
+      phone: verifiedPhone,
+      firebaseUid,
+      name: name?.trim() || 'Devotee',
+      role: 'customer',
+      isActive: true,
+      addresses: [],
+    });
   }
-);
+
+  // Simulated session token (or JWT)
+  const sessionToken = `demo-devotee-token-${verifiedPhone}`;
+
+  return res.json({
+    message: 'Mobile OTP verified successfully. Welcome to Pooja Bhandar.',
+    token: sessionToken,
+    user: {
+      id: user._id,
+      phone: user.phone,
+      name: user.name,
+      role: user.role,
+      addresses: user.addresses,
+    },
+  });
+});
+
+/**
+ * GET /api/auth/me
+ * Retrieves authenticated devotee profile
+ */
+router.get('/me', requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+  return res.json({
+    user: req.user,
+  });
+});
+
+/**
+ * POST /api/auth/addresses
+ * Add a saved address
+ */
+router.post('/addresses', requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+  const user = req.user!;
+  const { label, fullName, phone, line1, line2, city, state, pincode, landmark, isDefault } = req.body;
+
+  if (!line1 || !pincode || !city) {
+    return res.status(400).json({ error: 'Incomplete address details.' });
+  }
+
+  if (isDefault) {
+    user.addresses.forEach((a) => (a.isDefault = false));
+  }
+
+  user.addresses.push({
+    label: label || 'Home',
+    fullName: fullName || user.name,
+    phone: phone || user.phone,
+    line1,
+    line2,
+    city,
+    state: state || 'Uttar Pradesh',
+    pincode,
+    landmark,
+    isDefault: isDefault ?? (user.addresses.length === 0),
+  });
+
+  await user.save();
+  return res.json({ message: 'Address saved successfully', addresses: user.addresses });
+});
 
 export default router;
-
-// Need to import mongoose for ObjectId type usage above
-import mongoose from 'mongoose';

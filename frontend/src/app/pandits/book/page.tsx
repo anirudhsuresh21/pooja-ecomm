@@ -95,11 +95,32 @@ function PanditProductDetail() {
   const handleAddToCart = () => {
     addItem({
       id: `ceremony-${ceremony.id}-${selectedPanditId}-${samagriOption}`,
-      type: 'product',
+      type: 'pandit',
       name: `${ceremony.name} (${currentPandit.name} • ${isWithSamagri ? 'With Samagri' : 'Dakshina Only'})`,
       price: finalPrice,
       imageUrl: ceremony.image,
       quantity: 1,
+      panditDetails: {
+        panditId: currentPandit.id,
+        panditName: currentPandit.name,
+        panditPhoto: currentPandit.photo,
+        experience: currentPandit.experience,
+        rating: currentPandit.rating,
+        verification: 'Verified Gurukul Acharya',
+        languages: currentPandit.languages || ['Hindi', 'Sanskrit'],
+        ceremonyId: ceremony.id,
+        ceremonyName: ceremony.name,
+        serviceDate: bookingDate || new Date().toISOString().split('T')[0],
+        timeSlot,
+        venueAddress: `${addressLine}, ${city}`,
+        pincode,
+        language,
+        isWithSamagri,
+        samagriList: ceremony.samagriList,
+        dakshinaPrice,
+        samagriCost,
+        description: ceremony.description,
+      },
     });
     setIsAddedNotice(true);
     setTimeout(() => setIsAddedNotice(false), 2500);
@@ -108,11 +129,32 @@ function PanditProductDetail() {
   const handleBuyNow = () => {
     addItem({
       id: `ceremony-${ceremony.id}-${selectedPanditId}-${samagriOption}`,
-      type: 'product',
+      type: 'pandit',
       name: `${ceremony.name} (${currentPandit.name} • ${isWithSamagri ? 'With Samagri' : 'Dakshina Only'})`,
       price: finalPrice,
       imageUrl: ceremony.image,
       quantity: 1,
+      panditDetails: {
+        panditId: currentPandit.id,
+        panditName: currentPandit.name,
+        panditPhoto: currentPandit.photo,
+        experience: currentPandit.experience,
+        rating: currentPandit.rating,
+        verification: 'Verified Gurukul Acharya',
+        languages: currentPandit.languages || ['Hindi', 'Sanskrit'],
+        ceremonyId: ceremony.id,
+        ceremonyName: ceremony.name,
+        serviceDate: bookingDate || new Date().toISOString().split('T')[0],
+        timeSlot,
+        venueAddress: `${addressLine}, ${city}`,
+        pincode,
+        language,
+        isWithSamagri,
+        samagriList: ceremony.samagriList,
+        dakshinaPrice,
+        samagriCost,
+        description: ceremony.description,
+      },
     });
 
     // Save ceremony booking record
@@ -134,7 +176,7 @@ function PanditProductDetail() {
     const existing = JSON.parse(localStorage.getItem('pb-bookings') || '[]');
     localStorage.setItem('pb-bookings', JSON.stringify([record, ...existing]));
 
-    router.push('/checkout');
+    router.push('/checkout?type=pandit');
   };
 
   return (

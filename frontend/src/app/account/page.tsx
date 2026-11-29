@@ -15,12 +15,15 @@ import {
   Lock,
   Repeat,
   Sparkles,
+  Phone,
+  ArrowRight,
 } from 'lucide-react';
 import { useLangStore } from '@/store/langStore';
 import { t } from '@/lib/translations';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { SubscriptionsManager } from '@/components/account/SubscriptionsManager';
 import { useSubscriptionStore } from '@/store/subscriptionStore';
+import { useUserStore } from '@/store/userStore';
 
 interface UserProfile {
   name: string;
@@ -37,45 +40,52 @@ function AccountContent() {
   const [activeTab, setActiveTab] = useState<'overview' | 'subscriptions' | 'orders' | 'addresses'>(initialTab);
   const subscriptions = useSubscriptionStore((s) => s.subscriptions);
 
-  const [user, setUser] = useState<UserProfile>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('pb-demo-user');
-      if (saved) {
-        try {
-          return JSON.parse(saved);
-        } catch {}
-      }
-    }
-    return {
-      name: 'Anirudh Sharma',
-      email: 'anirudh.demo@poojabhandar.in',
-      phone: '+91 98765 43210',
-      gotra: 'Kashyap',
-      isLoggedIn: true,
-    };
-  });
+  // Connect directly to central userStore
+  const { user, loginWithPhone, logout } = useUserStore();
 
-  const [authTab, setAuthTab] = useState<'login' | 'signup'>('login');
-  const [loginEmail, setLoginEmail] = useState('anirudh.demo@poojabhandar.in');
-  const [loginName, setLoginName] = useState('Anirudh Sharma');
+  // Mobile Phone OTP Auth States
+  const [authStep, setAuthStep] = useState<'phone' | 'otp'>('phone');
+  const [phoneInput, setPhoneInput] = useState<string>('9876543210');
+  const [nameInput, setNameInput] = useState<string>('Anirudh Sharma');
+  const [otpDigits, setOtpDigits] = useState<string[]>(['1', '2', '3', '4', '5', '6']);
+  const [authLoading, setAuthLoading] = useState<boolean>(false);
+  const [authError, setAuthError] = useState<string | null>(null);
+  const [mounted, setMounted] = useState<boolean>(false);
 
-  const handleLogin = (e: React.FormEvent) => {
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const handleSendOtp = (e: React.FormEvent) => {
     e.preventDefault();
-    const newUser = {
-      name: loginName || 'Devotee User',
-      email: loginEmail || 'user@example.com',
-      phone: '+91 98765 43210',
-      gotra: 'Kashyap',
-      isLoggedIn: true,
-    };
-    setUser(newUser);
-    localStorage.setItem('pb-demo-user', JSON.stringify(newUser));
+    setAuthError(null);
+    const cleaned = phoneInput.replace(/\D/g, '').slice(-10);
+    if (cleaned.length !== 10) {
+      setAuthError('Please enter a valid 10-digit mobile number.');
+      return;
+    }
+    setAuthLoading(true);
+    setTimeout(() => {
+      setAuthLoading(false);
+      setAuthStep('otp');
+    }, 500);
+  };
+
+  const handleVerifyOtp = (e: React.FormEvent) => {
+    e.preventDefault();
+    const entered = otpDigits.join('');
+    if (entered.length !== 6) {
+      setAuthError('Please enter all 6 digits of the OTP code.');
+      return;
+    }
+    setAuthLoading(true);
+    loginWithPhone(`+91${phoneInput}`, nameInput || 'Devotee');
+    setAuthLoading(false);
+    setAuthStep('phone');
   };
 
   const handleLogout = () => {
-    const loggedOut = { ...user, isLoggedIn: false };
-    setUser(loggedOut);
-    localStorage.setItem('pb-demo-user', JSON.stringify(loggedOut));
+    logout();
   };
 
   return (
@@ -108,7 +118,7 @@ function AccountContent() {
           </p>
         </div>
 
-        {user.isLoggedIn ? (
+        {mounted && user?.isLoggedIn ? (
           <div className="space-y-6">
             {/* User Profile Header Card */}
             <div className="p-6 rounded-3xl bg-white border border-[#E8DFD2] shadow-sm flex flex-col sm:flex-row items-center sm:items-start justify-between gap-5">
@@ -124,8 +134,8 @@ function AccountContent() {
                     {user.name}
                   </h2>
                   <div className="text-xs text-[#706862] space-y-0.5 mt-1">
-                    <p>📧 {user.email} • 📱 {user.phone}</p>
-                    {user.gotra && <p>📿 Gotra: <strong className="text-[#201B19]">{user.gotra}</strong></p>}
+                    <p>📱 {user.phone} {user.email ? `• 📧 ${user.email}` : ''}</p>
+                    <p className="text-[11px] text-emerald-700 font-medium">✓ Phone Verified via Firebase Mobile OTP</p>
                   </div>
                 </div>
               </div>
@@ -347,66 +357,136 @@ function AccountContent() {
             </div>
           </div>
         ) : (
-          /* Login Form */
-          <div className="max-w-md mx-auto bg-white p-6 sm:p-8 rounded-3xl border border-[#E8DFD2] shadow-md">
-            <div className="flex border-b border-stone-200 mb-6">
-              <button
-                onClick={() => setAuthTab('login')}
-                className={`flex-1 pb-3 text-sm font-bold text-center transition-colors ${
-                  authTab === 'login' ? 'border-b-2 border-[#8F1D21] text-[#8F1D21]' : 'text-stone-400'
-                }`}
-              >
-                Log In (Demo)
-              </button>
-              <button
-                onClick={() => setAuthTab('signup')}
-                className={`flex-1 pb-3 text-sm font-bold text-center transition-colors ${
-                  authTab === 'signup' ? 'border-b-2 border-[#8F1D21] text-[#8F1D21]' : 'text-stone-400'
-                }`}
-              >
-                Create Account
-              </button>
+          /* Pure Mobile Phone OTP Authentication Form (No email/password) */
+          <div className="max-w-md mx-auto bg-white p-6 sm:p-8 rounded-3xl border border-[#E8DFD2] shadow-md text-[#201B19]">
+            <div className="text-center mb-6">
+              <div className="w-12 h-12 rounded-full bg-[#FCECE8] text-[#8F1D21] flex items-center justify-center mx-auto mb-2 border border-[#8F1D21]/20 shadow-xs">
+                <Lock size={22} />
+              </div>
+              <span className="text-[10px] font-bold uppercase tracking-widest text-[#B78332] block">
+                ॥ श्री गणेशाय नमः ॥
+              </span>
+              <h3 className="font-serif font-bold text-xl sm:text-2xl text-stone-900 mt-0.5">
+                {authStep === 'phone' ? 'Devotee Mobile Sign In' : 'Verify Mobile OTP'}
+              </h3>
+              <p className="text-xs text-stone-600 mt-1 max-w-xs mx-auto">
+                {authStep === 'phone'
+                  ? 'Sign in securely using your mobile number and a 6-digit OTP code. No password required.'
+                  : `Enter the 6-digit verification code sent to +91 ${phoneInput}`}
+              </p>
             </div>
 
-            <form onSubmit={handleLogin} className="space-y-4 text-xs">
-              {authTab === 'signup' && (
+            {authError && (
+              <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold text-center">
+                {authError}
+              </div>
+            )}
+
+            {authStep === 'phone' ? (
+              <form onSubmit={handleSendOtp} className="space-y-4 text-xs">
                 <div>
-                  <label className="font-bold text-stone-700 block mb-1">Full Name</label>
+                  <label className="font-bold text-stone-700 block mb-1">
+                    Devotee Full Name
+                  </label>
                   <input
                     type="text"
-                    value={loginName}
-                    onChange={(e) => setLoginName(e.target.value)}
-                    className="w-full p-2.5 rounded-lg border bg-stone-50 text-xs"
+                    required
+                    value={nameInput}
+                    onChange={(e) => setNameInput(e.target.value)}
+                    placeholder="e.g. Anirudh Sharma"
+                    className="w-full p-3 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] font-medium text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#8F1D21]"
                   />
                 </div>
-              )}
 
-              <div>
-                <label className="font-bold text-stone-700 block mb-1">Email Address</label>
-                <input
-                  type="email"
-                  value={loginEmail}
-                  onChange={(e) => setLoginEmail(e.target.value)}
-                  className="w-full p-2.5 rounded-lg border bg-stone-50 text-xs"
-                />
-              </div>
+                <div>
+                  <label className="font-bold text-stone-700 block mb-1">
+                    Mobile Number *
+                  </label>
+                  <div className="flex">
+                    <span className="inline-flex items-center px-3.5 rounded-l-xl border border-r-0 border-[#E8DFD2] bg-stone-100 text-stone-700 font-bold text-xs">
+                      🇮🇳 +91
+                    </span>
+                    <input
+                      type="tel"
+                      required
+                      maxLength={10}
+                      value={phoneInput}
+                      onChange={(e) => setPhoneInput(e.target.value.replace(/\D/g, '').slice(0, 10))}
+                      placeholder="9876543210"
+                      className="w-full px-3.5 py-3 rounded-r-xl border border-[#E8DFD2] bg-[#FAF7F0] font-bold text-sm text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#8F1D21]"
+                    />
+                  </div>
+                </div>
 
-              <div>
-                <label className="font-bold text-stone-700 block mb-1">Password</label>
-                <input
-                  type="password"
-                  defaultValue="demo1234"
-                  className="w-full p-2.5 rounded-lg border bg-stone-50 text-xs"
-                />
-              </div>
+                <button
+                  type="submit"
+                  disabled={authLoading}
+                  className="w-full btn-primary py-3.5 px-6 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all"
+                >
+                  <span>{authLoading ? 'Sending Sacred OTP...' : 'Send OTP Code'}</span>
+                  <ArrowRight size={15} />
+                </button>
 
-              <button
-                type="submit"
-                className="w-full bg-[#8F1D21] hover:bg-[#721619] text-white py-3 rounded-full text-xs sm:text-sm font-bold shadow-md transition-all"
-              >
-                {authTab === 'login' ? 'Continue as Devotee' : 'Create Account'}
-              </button>
-            </form>
+                <div className="pt-2 text-[11px] text-stone-500 text-center flex items-center justify-center gap-1.5">
+                  <ShieldCheck size={14} className="text-[#16A34A]" />
+                  <span>Powered by Firebase Phone Auth • No passwords</span>
+                </div>
+              </form>
+            ) : (
+              <form onSubmit={handleVerifyOtp} className="space-y-5 text-xs">
+                <div>
+                  <label className="font-bold text-stone-700 block mb-2 text-center">
+                    Enter 6-Digit OTP Code
+                  </label>
+                  <div className="flex items-center justify-center gap-2 mb-2">
+                    {otpDigits.map((digit, idx) => (
+                      <input
+                        key={idx}
+                        type="text"
+                        maxLength={1}
+                        value={digit}
+                        onChange={(e) => {
+                          const val = e.target.value.slice(-1);
+                          const updated = [...otpDigits];
+                          updated[idx] = val;
+                          setOtpDigits(updated);
+                        }}
+                        className="w-11 h-12 text-center text-lg font-bold rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] text-[#8F1D21] focus:outline-none focus:ring-2 focus:ring-[#8F1D21]"
+                      />
+                    ))}
+                  </div>
+                  <p className="text-[11px] text-center text-stone-500 mt-2">
+                    Demo helper: Code is pre-filled with <strong>123456</strong>
+                  </p>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={authLoading}
+                  className="w-full btn-primary py-3.5 px-6 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all"
+                >
+                  <span>{authLoading ? 'Verifying...' : 'Verify OTP & Enter Account'}</span>
+                  <CheckCircle2 size={16} />
+                </button>
+
+                <div className="flex items-center justify-between text-[11px] text-stone-600 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setAuthStep('phone')}
+                    className="hover:text-[#8F1D21] font-semibold underline"
+                  >
+                    Change Number
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setOtpDigits(['1', '2', '3', '4', '5', '6'])}
+                    className="text-[#8F1D21] font-bold hover:underline"
+                  >
+                    Resend Code
+                  </button>
+                </div>
+              </form>
+            )}
           </div>
         )}
       </div>

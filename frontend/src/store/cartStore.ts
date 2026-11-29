@@ -2,15 +2,79 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 
+export interface KitComponentDetail {
+  productId: string;
+  name: string;
+  qty: number;
+  price?: number;
+  isMandatory?: boolean;
+  imageUrl?: string;
+}
+
+export interface SubscriptionDetail {
+  durationDays: number;
+  durationLabel: string;
+  frequency: string;
+  quantity: number;
+  quantityUnit: string;
+  startDate: string;
+  deliveriesCount: number;
+  pricePerDelivery: number;
+  totalCommitment: number;
+  subscriptionDiscount?: number;
+}
+
+export interface PanditBookingDetail {
+  panditId: string;
+  panditName: string;
+  panditPhoto: string;
+  experience: number;
+  rating: number;
+  verification: string;
+  languages?: string[];
+  ceremonyId: string;
+  ceremonyName: string;
+  serviceDate: string;
+  timeSlot: string;
+  venueAddress: string;
+  pincode: string;
+  language: string;
+  isWithSamagri: boolean;
+  samagriList?: string[];
+  dakshinaPrice: number;
+  samagriCost: number;
+  description?: string;
+}
+
+export interface ClothesDetail {
+  size: string;
+  material?: string;
+  color?: string;
+}
+
 export interface CartItem {
-  id: string; // product id OR kit id
-  type: 'product' | 'kit';
+  id: string; // product id OR kit id OR ceremony id OR subscription id
+  type: 'product' | 'kit' | 'subscription' | 'pandit' | 'clothes';
   name: string;
   imageUrl: string;
-  price: number; // unit price
+  price: number; // unit price or final booking price
   quantity: number;
-  // for kits
+  variant?: string;
+  originalPrice?: number;
+  discount?: number;
+  category?: string;
+
+  // Rich workflow specific details
   kitComponents?: { productId: string; name: string; qty: number }[];
+  kitDetails?: {
+    occasion?: string;
+    kitType?: string;
+    components: KitComponentDetail[];
+    kitDiscount?: number;
+  };
+  subscriptionDetails?: SubscriptionDetail;
+  panditDetails?: PanditBookingDetail;
+  clothesDetails?: ClothesDetail;
 }
 
 interface CartState {

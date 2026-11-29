@@ -148,13 +148,16 @@ export default function KitBuilderPage() {
   }, [componentsState]);
 
   // Add customized kit to cart
-  const handleAddKitToCart = () => {
+  const handleAddKitToCart = (checkoutNow: boolean = false) => {
     const activeComponentsList = Object.values(componentsState)
       .filter((c) => c.enabled)
       .map((c) => ({
         productId: c.productId,
         name: c.productName,
         qty: c.userQty,
+        price: c.price,
+        isMandatory: c.isMandatory,
+        imageUrl: '/assets/products/kumkum.jpg',
       }));
 
     addItem({
@@ -164,11 +167,25 @@ export default function KitBuilderPage() {
       imageUrl: activeKit.imageUrl,
       price: livePrice,
       quantity: 1,
-      kitComponents: activeComponentsList,
+      kitComponents: activeComponentsList.map((c) => ({
+        productId: c.productId,
+        name: c.name,
+        qty: c.qty,
+      })),
+      kitDetails: {
+        occasion: activeKit.name,
+        kitType: 'Custom Sacred Bundle',
+        components: activeComponentsList,
+        kitDiscount: 150,
+      },
     });
 
-    setCartAdded(true);
-    setTimeout(() => setCartAdded(false), 2000);
+    if (checkoutNow) {
+      window.location.href = '/checkout?type=kit';
+    } else {
+      setCartAdded(true);
+      setTimeout(() => setCartAdded(false), 2000);
+    }
   };
 
   // Save kit to LocalStorage
@@ -470,7 +487,7 @@ export default function KitBuilderPage() {
             {/* Action Buttons */}
             <div className="space-y-2.5">
               <button
-                onClick={handleAddKitToCart}
+                onClick={() => handleAddKitToCart(false)}
                 className={`btn-primary w-full py-3 text-sm font-bold flex items-center justify-center gap-2 shadow-md transition-all ${
                   cartAdded ? 'bg-emerald-600' : ''
                 }`}
@@ -487,6 +504,13 @@ export default function KitBuilderPage() {
                     <span>{t('kit.addToCart', lang)}</span>
                   </>
                 )}
+              </button>
+
+              <button
+                onClick={() => handleAddKitToCart(true)}
+                className="w-full py-3 text-xs font-bold rounded-xl border-2 border-[#8F1D21] text-[#8F1D21] hover:bg-[#FCECE8] transition-all flex items-center justify-center gap-2"
+              >
+                <span>Customize & Checkout Now</span>
               </button>
 
               <button

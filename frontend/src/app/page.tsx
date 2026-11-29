@@ -1,45 +1,57 @@
 import { HeroCarousel } from '@/components/home/HeroCarousel';
-import { TrustBar } from '@/components/home/TrustBar';
+import { EssentialsGrid } from '@/components/home/EssentialsGrid';
+import { BrandLogoCarousel } from '@/components/home/BrandLogoCarousel';
+import { BrandAdCarousel } from '@/components/home/BrandAdCarousel';
 import { CategorySection } from '@/components/home/CategorySection';
 import { BrandShowcase } from '@/components/home/BrandShowcase';
-import { EssentialsGrid } from '@/components/home/EssentialsGrid';
 import { FlowerBand } from '@/components/home/FlowerBand';
 import { FlowerSubscriptionPromo } from '@/components/home/FlowerSubscriptionPromo';
 import { CuratedKitsGrid } from '@/components/home/CuratedKitsGrid';
+import { FestivalCollections } from '@/components/home/FestivalCollections';
+import { PanditPromo } from '@/components/home/PanditPromo';
+import { ReviewsSection } from '@/components/home/ReviewsSection';
+import { TrustBar } from '@/components/home/TrustBar';
 import { EditorialBanner } from '@/components/home/EditorialBanner';
 import { BrandNote } from '@/components/home/BrandNote';
 
 export default function HomePage() {
   return (
     <div className="flex flex-col w-full bg-[#FAF7F0] overflow-hidden">
-      {/* 1. Hero Carousel */}
+      {/* 3. Main Hero Image Carousel */}
       <HeroCarousel />
 
-      {/* 2. Trust & Value Propositions Bar */}
-      <TrustBar />
-
-      {/* 3. Shop by Category (6 Circular Tiles) */}
-      <CategorySection />
-
-      {/* 4. Brand Showcase: Fragrances that feel like home */}
-      <BrandShowcase />
-
-      {/* 5. Essentials for your sacred space (4 Product Cards) */}
+      {/* 4. Initial Featured Product Section (Essentials for Sacred Devotion) */}
       <EssentialsGrid />
 
-      {/* 6. Fresh Flowers Feature Banner (Sage Green) */}
-      <FlowerBand />
+      {/* 5. Brand Logo Carousel (Familiar Trusted Brands) */}
+      <BrandLogoCarousel />
 
-      {/* 6B. Flower Subscription Promotion */}
+      {/* 6. Brand Advertising Carousel (Large Promotional Campaigns - Immediately Below Brand Logo Carousel) */}
+      <BrandAdCarousel />
+
+      {/* 7. Remaining Product and Category Sections */}
+      <CategorySection />
+      <BrandShowcase />
+
+      {/* 8. Flower Subscription Promotion */}
+      <FlowerBand />
       <FlowerSubscriptionPromo />
 
-      {/* 7. Thoughtfully Curated Pooja Kits (4 Product Cards) */}
+      {/* 9. Pooja Kit Promotion */}
       <CuratedKitsGrid />
 
-      {/* 8. Editorial Banner: Some moments deserve a sacred beginning (Panoramic Diyas) */}
-      <EditorialBanner />
+      {/* 10. Festival Collections */}
+      <FestivalCollections />
 
-      {/* 9. Brand Devotion Story Note */}
+      {/* 11. Pandit Booking Promotion */}
+      <PanditPromo />
+
+      {/* 12. Customer Reviews */}
+      <ReviewsSection />
+
+      {/* 13. Trust Sections */}
+      <TrustBar />
+      <EditorialBanner />
       <BrandNote />
     </div>
   );

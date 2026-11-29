@@ -1,78 +1,80 @@
 import mongoose, { Schema, Document } from 'mongoose';
-import bcrypt from 'bcryptjs';
+
+export interface IUserAddress {
+  _id?: mongoose.Types.ObjectId;
+  label: 'Home' | 'Office' | 'Mandir' | 'Other';
+  fullName: string;
+  phone: string;
+  line1: string;
+  line2?: string;
+  city: string;
+  state: string;
+  pincode: string;
+  landmark?: string;
+  isDefault: boolean;
+}
 
 export interface IUser extends Document {
+  phone: string; // Primary Auth Identifier (E.164 e.g. +919876543210)
+  firebaseUid?: string;
   name: string;
-  email: string;
-  passwordHash: string;
-  phone?: string;
+  email?: string;
   role: 'customer' | 'admin';
-  addresses: Array<{
-    label: string;
-    line1: string;
-    line2?: string;
-    city: string;
-    state: string;
-    pincode: string;
-    country: string;
-    isDefault: boolean;
-  }>;
+  addresses: IUserAddress[];
   wishlist: mongoose.Types.ObjectId[];
   isActive: boolean;
   createdAt: Date;
   updatedAt: Date;
-  comparePassword(candidate: string): Promise<boolean>;
 }
 
-const AddressSchema = new Schema({
-  label: { type: String, required: true },
+const AddressSchema = new Schema<IUserAddress>({
+  label: { type: String, enum: ['Home', 'Office', 'Mandir', 'Other'], default: 'Home' },
+  fullName: { type: String, required: true },
+  phone: { type: String, required: true },
   line1: { type: String, required: true },
   line2: String,
   city: { type: String, required: true },
   state: { type: String, required: true },
   pincode: { type: String, required: true },
-  country: { type: String, default: 'India' },
+  landmark: String,
   isDefault: { type: Boolean, default: false },
 });
 
 const UserSchema = new Schema<IUser>(
   {
-    name: { type: String, required: true, trim: true },
-    email: {
+    phone: {
       type: String,
       required: true,
       unique: true,
-      lowercase: true,
+      trim: true,
+      index: true,
+    },
+    firebaseUid: {
+      type: String,
+      index: true,
+      sparse: true,
+    },
+    name: {
+      type: String,
+      default: 'Devotee',
       trim: true,
     },
-    passwordHash: { type: String, required: true },
-    phone: { type: String, trim: true },
-    role: { type: String, enum: ['customer', 'admin'], default: 'customer' },
+    email: {
+      type: String,
+      lowercase: true,
+      trim: true,
+      sparse: true,
+    },
+    role: {
+      type: String,
+      enum: ['customer', 'admin'],
+      default: 'customer',
+    },
     addresses: [AddressSchema],
     wishlist: [{ type: Schema.Types.ObjectId, ref: 'Product' }],
     isActive: { type: Boolean, default: true },
   },
   { timestamps: true }
 );
-
-UserSchema.pre('save', async function (next) {
-  if (!this.isModified('passwordHash')) return next();
-  this.passwordHash = await bcrypt.hash(this.passwordHash, 12);
-  next();
-});
-
-UserSchema.methods.comparePassword = async function (
-  candidate: string
-): Promise<boolean> {
-  return bcrypt.compare(candidate, this.passwordHash);
-};
-
-// Never return passwordHash in JSON output
-UserSchema.set('toJSON', {
-  transform(_doc, ret: any) {
-    delete ret.passwordHash;
-    return ret;
-  },
-});
 
 export const User = mongoose.model<IUser>('User', UserSchema);

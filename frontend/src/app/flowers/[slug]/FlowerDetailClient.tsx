@@ -77,16 +77,29 @@ export function FlowerDetailClient({ flower, relatedFlowers }: FlowerDetailClien
   const handleSetupSubscription = () => {
     addItem({
       id: `sub-${flower.id}-${selectedDuration}`,
+      type: 'subscription',
       name: `Dawn Flower Subscription: ${flower.name} (${selectedDuration} Days)`,
       price: subPricing.finalTotal,
+      imageUrl: activeImage,
+      quantity: 1,
       originalPrice: subPricing.baseAmount,
-      image: activeImage,
-      category: 'Subscription',
-      inStock: true,
-      unit: `${selectedQty} ${flower.quantityUnit} / day (${selectedDuration} days)`,
-    } as any);
+      discount: subPricing.discountAmount,
+      category: 'Flower Subscription',
+      subscriptionDetails: {
+        durationDays: selectedDuration,
+        durationLabel: `${selectedDuration} Days (${subPricing.activeDeliveryDays} Drops)`,
+        frequency: 'daily',
+        quantity: selectedQty,
+        quantityUnit: flower.quantityUnit,
+        startDate: new Date().toISOString().split('T')[0],
+        deliveriesCount: subPricing.activeDeliveryDays,
+        pricePerDelivery: subPricing.costPerDelivery,
+        totalCommitment: subPricing.finalTotal,
+        subscriptionDiscount: subPricing.discountPercent,
+      },
+    });
 
-    router.push('/cart');
+    router.push('/checkout?type=subscription');
   };
 
   return (

@@ -16,6 +16,13 @@ import {
   Layers,
   ArrowUpRight,
   Eye,
+  Megaphone,
+  Trash2,
+  ArrowUp,
+  ArrowDown,
+  Sparkles,
+  Tag,
+  Clock,
 } from 'lucide-react';
 import {
   products as initialProducts,
@@ -26,9 +33,16 @@ import {
 } from '@/lib/mockData';
 import type { Product } from '@/lib/mockData';
 import { useSubscriptionStore } from '@/store/subscriptionStore';
+import {
+  familiarBrands,
+  initialBrandCampaigns,
+  BrandCampaign,
+} from '@/lib/brandsData';
 
 export default function AdminDashboardPage() {
-  const [activeTab, setActiveTab] = useState<'overview' | 'products' | 'orders' | 'pandits' | 'bookings' | 'subscriptions'>('overview');
+  const [activeTab, setActiveTab] = useState<
+    'overview' | 'products' | 'orders' | 'pandits' | 'bookings' | 'subscriptions' | 'campaigns'
+  >('overview');
   const subscriptions = useSubscriptionStore((s) => s.subscriptions);
 
   // Working state for products (allows toggling stock in demo)
@@ -40,6 +54,24 @@ export default function AdminDashboardPage() {
 
   // Bookings state
   const [allBookings, setAllBookings] = useState<any[]>([]);
+
+  // Brand Campaigns State
+  const [campaignsList, setCampaignsList] = useState<BrandCampaign[]>(initialBrandCampaigns);
+  const [showAddCampaignModal, setShowAddCampaignModal] = useState(false);
+  const [previewCampaign, setPreviewCampaign] = useState<BrandCampaign | null>(null);
+
+  // New Campaign Form State
+  const [newCampBrandId, setNewCampBrandId] = useState<string>('phool');
+  const [newCampHeadline, setNewCampHeadline] = useState<string>('');
+  const [newCampHeadlineHi, setNewCampHeadlineHi] = useState<string>('');
+  const [newCampDescription, setNewCampDescription] = useState<string>('');
+  const [newCampOfferTag, setNewCampOfferTag] = useState<string>('');
+  const [newCampBanner, setNewCampBanner] = useState<string>('/assets/fresh-flowers-market.jpg');
+  const [newCampCtaText, setNewCampCtaText] = useState<string>('Shop Sacred Collection');
+  const [newCampCtaUrl, setNewCampCtaUrl] = useState<string>('/products');
+  const [newCampStartDate, setNewCampStartDate] = useState<string>('2026-11-01');
+  const [newCampEndDate, setNewCampEndDate] = useState<string>('2026-12-31');
+  const [newCampBadge, setNewCampBadge] = useState<string>('FESTIVAL SPECIAL');
 
   // Add Product modal state
   const [showAddModal, setShowAddModal] = useState(false);
@@ -55,8 +87,88 @@ export default function AdminDashboardPage() {
 
       const localBookings = JSON.parse(localStorage.getItem('pb-bookings') || '[]');
       setAllBookings(localBookings);
+
+      const localCampaigns = JSON.parse(localStorage.getItem('pb-brand-campaigns') || 'null');
+      if (localCampaigns && Array.isArray(localCampaigns)) {
+        setCampaignsList(localCampaigns);
+      }
     }
   }, []);
+
+  const saveCampaigns = (updated: BrandCampaign[]) => {
+    setCampaignsList(updated);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('pb-brand-campaigns', JSON.stringify(updated));
+    }
+  };
+
+  const handleToggleCampaignActive = (id: string) => {
+    const updated = campaignsList.map((c) =>
+      c.id === id ? { ...c, isActive: !c.isActive } : c
+    );
+    saveCampaigns(updated);
+  };
+
+  const handleMoveCampaign = (index: number, direction: 'up' | 'down') => {
+    if (
+      (direction === 'up' && index === 0) ||
+      (direction === 'down' && index === campaignsList.length - 1)
+    ) {
+      return;
+    }
+    const targetIdx = direction === 'up' ? index - 1 : index + 1;
+    const updated = [...campaignsList];
+    const temp = updated[index];
+    updated[index] = updated[targetIdx];
+    updated[targetIdx] = temp;
+    // update order field
+    updated.forEach((c, idx) => {
+      c.order = idx + 1;
+    });
+    saveCampaigns(updated);
+  };
+
+  const handleDeleteCampaign = (id: string) => {
+    if (confirm('Delete this brand campaign?')) {
+      const updated = campaignsList.filter((c) => c.id !== id);
+      saveCampaigns(updated);
+    }
+  };
+
+  const handleAddCampaignSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newCampHeadline.trim()) return;
+
+    const brand = familiarBrands.find((b) => b.id === newCampBrandId) || familiarBrands[0];
+    const newCamp: BrandCampaign = {
+      id: `camp-${Date.now()}`,
+      brandId: brand.id,
+      brandName: brand.name,
+      brandLogoText: brand.logoText,
+      headline: newCampHeadline,
+      headlineHi: newCampHeadlineHi || undefined,
+      description: newCampDescription || 'Special promotional campaign blessed for your sacred rituals.',
+      offerTag: newCampOfferTag || 'Special Festival Offer',
+      bannerDesktop: newCampBanner,
+      bannerMobile: newCampBanner,
+      ctaText: newCampCtaText || 'Explore Collection',
+      ctaUrl: newCampCtaUrl || '/products',
+      startDate: newCampStartDate,
+      endDate: newCampEndDate,
+      isActive: true,
+      order: campaignsList.length + 1,
+      badge: newCampBadge || 'VERIFIED BRAND',
+      accentColor: brand.logoBg,
+    };
+
+    saveCampaigns([...campaignsList, newCamp]);
+    setShowAddCampaignModal(false);
+    // Reset form
+    setNewCampHeadline('');
+    setNewCampHeadlineHi('');
+    setNewCampDescription('');
+    setNewCampOfferTag('');
+  };
 
   // Filtered products for admin table
   const displayedProducts = productList.filter((p) => {
@@ -148,19 +260,30 @@ export default function AdminDashboardPage() {
           </h1>
         </div>
 
-        <button
-          onClick={() => setShowAddModal(true)}
-          className="btn-primary text-xs py-2 px-4 font-semibold flex items-center gap-1.5 self-start sm:self-auto shadow-sm"
-        >
-          <Plus size={15} />
-          <span>Add New Product</span>
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => setShowAddCampaignModal(true)}
+            className="btn-secondary text-xs py-2 px-3.5 font-semibold flex items-center gap-1.5 shadow-2xs"
+          >
+            <Megaphone size={14} className="text-[#8F1D21]" />
+            <span>New Brand Campaign</span>
+          </button>
+
+          <button
+            onClick={() => setShowAddModal(true)}
+            className="btn-primary text-xs py-2 px-4 font-semibold flex items-center gap-1.5 shadow-sm"
+          >
+            <Plus size={15} />
+            <span>Add New Product</span>
+          </button>
+        </div>
       </div>
 
       {/* Admin Navigation Tabs */}
       <div className="flex border-b border-stone-200 gap-2 sm:gap-6 overflow-x-auto mb-8 text-xs sm:text-sm">
         {[
           { key: 'overview', label: 'Dashboard Overview', icon: TrendingUp },
+          { key: 'campaigns', label: `Brand Campaigns (${campaignsList.length})`, icon: Megaphone },
           { key: 'products', label: `Products (${totalProducts})`, icon: Package },
           { key: 'orders', label: `Orders (${totalOrdersCount})`, icon: ShoppingBag },
           { key: 'subscriptions', label: `Flower Plans (${subscriptions.length})`, icon: Layers },
@@ -593,6 +716,149 @@ export default function AdminDashboardPage() {
         </div>
       )}
 
+      {/* TAB: BRAND ADVERTISING CAMPAIGNS */}
+      {activeTab === 'campaigns' && (
+        <div className="space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-[#E8DFD2]">
+            <div>
+              <div className="flex items-center gap-2">
+                <Megaphone size={18} className="text-[#8F1D21]" />
+                <h3 className="font-serif font-bold text-lg text-stone-900">
+                  Homepage Brand Advertising Management
+                </h3>
+              </div>
+              <p className="text-xs text-stone-500 mt-1">
+                Configure promotional campaigns, schedules, and CTAs displayed in the homepage carousel below Brand Logos.
+              </p>
+            </div>
+
+            <button
+              onClick={() => setShowAddCampaignModal(true)}
+              className="btn-primary text-xs py-2 px-4 font-bold flex items-center gap-1.5 self-start sm:self-auto shrink-0 shadow-sm"
+            >
+              <Plus size={15} />
+              <span>Create Campaign</span>
+            </button>
+          </div>
+
+          {/* Campaigns Table */}
+          <div className="bg-white rounded-2xl border border-[#E8DFD2] overflow-hidden shadow-xs">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead className="bg-[#FAF7F0] border-b border-[#E8DFD2] text-stone-600 uppercase tracking-wider text-[11px] font-bold">
+                  <tr>
+                    <th className="p-3.5">Order</th>
+                    <th className="p-3.5">Brand</th>
+                    <th className="p-3.5">Campaign Headline</th>
+                    <th className="p-3.5">Offer Tag</th>
+                    <th className="p-3.5">Validity Schedule</th>
+                    <th className="p-3.5">Status</th>
+                    <th className="p-3.5 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-stone-100">
+                  {campaignsList.map((camp, idx) => (
+                    <tr key={camp.id} className="hover:bg-stone-50 transition-colors">
+                      <td className="p-3.5">
+                        <div className="flex items-center gap-1">
+                          <span className="font-mono font-bold text-stone-700 w-4">
+                            {camp.order}
+                          </span>
+                          <div className="flex flex-col">
+                            <button
+                              onClick={() => handleMoveCampaign(idx, 'up')}
+                              disabled={idx === 0}
+                              className="text-stone-400 hover:text-stone-800 disabled:opacity-20"
+                              title="Move Up"
+                            >
+                              <ArrowUp size={11} />
+                            </button>
+                            <button
+                              onClick={() => handleMoveCampaign(idx, 'down')}
+                              disabled={idx === campaignsList.length - 1}
+                              className="text-stone-400 hover:text-stone-800 disabled:opacity-20"
+                              title="Move Down"
+                            >
+                              <ArrowDown size={11} />
+                            </button>
+                          </div>
+                        </div>
+                      </td>
+
+                      <td className="p-3.5">
+                        <div className="flex items-center gap-2">
+                          <span
+                            className="px-2 py-0.5 rounded text-[10px] font-bold text-white font-serif tracking-wider"
+                            style={{ backgroundColor: camp.accentColor || '#8F1D21' }}
+                          >
+                            {camp.brandLogoText}
+                          </span>
+                          <span className="font-bold text-stone-800">{camp.brandName}</span>
+                        </div>
+                      </td>
+
+                      <td className="p-3.5 max-w-xs">
+                        <p className="font-semibold text-stone-900 line-clamp-1">
+                          {camp.headline}
+                        </p>
+                        <p className="text-[11px] text-stone-500 line-clamp-1 mt-0.5">
+                          {camp.description}
+                        </p>
+                      </td>
+
+                      <td className="p-3.5">
+                        <span className="bg-[#FAF7F0] text-[#B78332] font-semibold text-[11px] px-2 py-0.5 rounded border border-[#E8DFD2]">
+                          {camp.offerTag}
+                        </span>
+                      </td>
+
+                      <td className="p-3.5 text-stone-600">
+                        <div className="flex items-center gap-1 text-[11px]">
+                          <Calendar size={11} className="text-stone-400" />
+                          <span>{camp.startDate} to {camp.endDate}</span>
+                        </div>
+                      </td>
+
+                      <td className="p-3.5">
+                        <button
+                          onClick={() => handleToggleCampaignActive(camp.id)}
+                          className={`text-[10px] font-bold px-2.5 py-1 rounded-full border transition-all ${
+                            camp.isActive
+                              ? 'bg-emerald-50 text-[#16A34A] border-emerald-200'
+                              : 'bg-stone-100 text-stone-500 border-stone-200'
+                          }`}
+                        >
+                          {camp.isActive ? 'ACTIVE' : 'INACTIVE'}
+                        </button>
+                      </td>
+
+                      <td className="p-3.5 text-right">
+                        <div className="flex items-center justify-end gap-2">
+                          <button
+                            onClick={() => setPreviewCampaign(camp)}
+                            className="p-1.5 hover:bg-[#FAF7F0] rounded-lg text-stone-600 hover:text-[#8F1D21] transition-colors"
+                            title="Preview Banner"
+                          >
+                            <Eye size={15} />
+                          </button>
+                          <button
+                            onClick={() => handleDeleteCampaign(camp.id)}
+                            className="p-1.5 hover:bg-red-50 rounded-lg text-stone-400 hover:text-red-600 transition-colors"
+                            title="Delete Campaign"
+                          >
+                            <Trash2 size={15} />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Add Product Modal */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
@@ -665,6 +931,243 @@ export default function AdminDashboardPage() {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+      {/* Add Campaign Modal */}
+      {showAddCampaignModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div className="bg-white rounded-3xl shadow-2xl p-6 sm:p-8 w-full max-w-xl max-h-[90vh] overflow-y-auto border border-[#E8DFD2]">
+            <div className="flex items-center justify-between pb-3 border-b border-stone-200 mb-4">
+              <div className="flex items-center gap-2">
+                <Megaphone size={20} className="text-[#8F1D21]" />
+                <h3 className="font-serif font-bold text-lg text-stone-900">
+                  Create Brand Advertising Campaign
+                </h3>
+              </div>
+              <button
+                onClick={() => setShowAddCampaignModal(false)}
+                className="text-stone-400 hover:text-stone-800 text-sm font-bold"
+              >
+                ✕
+              </button>
+            </div>
+
+            <form onSubmit={handleAddCampaignSubmit} className="space-y-3.5 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="font-bold text-stone-700 block mb-1">Select Brand *</label>
+                  <select
+                    value={newCampBrandId}
+                    onChange={(e) => setNewCampBrandId(e.target.value)}
+                    className="w-full p-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] font-semibold"
+                  >
+                    {familiarBrands.map((b) => (
+                      <option key={b.id} value={b.id}>
+                        {b.name} ({b.category})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="font-bold text-stone-700 block mb-1">Badge Callout *</label>
+                  <input
+                    type="text"
+                    required
+                    value={newCampBadge}
+                    onChange={(e) => setNewCampBadge(e.target.value)}
+                    placeholder="e.g. FESTIVAL SPECIAL"
+                    className="w-full p-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] font-medium"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="font-bold text-stone-700 block mb-1">
+                  Promotional Headline (English) *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={newCampHeadline}
+                  onChange={(e) => setNewCampHeadline(e.target.value)}
+                  placeholder="e.g. Sacred Fragrance Born From Consecrated Flowers"
+                  className="w-full p-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] font-medium text-stone-900"
+                />
+              </div>
+
+              <div>
+                <label className="font-bold text-stone-700 block mb-1">
+                  Devanagari Sub-heading (Hindi - Optional)
+                </label>
+                <input
+                  type="text"
+                  value={newCampHeadlineHi}
+                  onChange={(e) => setNewCampHeadlineHi(e.target.value)}
+                  placeholder="e.g. पवित्र मंदिर पुष्पों से निर्मित सुगंध"
+                  className="w-full p-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] font-medium"
+                />
+              </div>
+
+              <div>
+                <label className="font-bold text-stone-700 block mb-1">
+                  Campaign Description *
+                </label>
+                <textarea
+                  rows={2}
+                  required
+                  value={newCampDescription}
+                  onChange={(e) => setNewCampDescription(e.target.value)}
+                  placeholder="Detail the special collection, artisan background, or spiritual authenticity..."
+                  className="w-full p-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] font-medium"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="font-bold text-stone-700 block mb-1">Offer Tag / Discount *</label>
+                  <input
+                    type="text"
+                    required
+                    value={newCampOfferTag}
+                    onChange={(e) => setNewCampOfferTag(e.target.value)}
+                    placeholder="e.g. Flat 25% Off + Free Diya Wicks"
+                    className="w-full p-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] font-bold text-[#B78332]"
+                  />
+                </div>
+
+                <div>
+                  <label className="font-bold text-stone-700 block mb-1">Banner Image Asset *</label>
+                  <select
+                    value={newCampBanner}
+                    onChange={(e) => setNewCampBanner(e.target.value)}
+                    className="w-full p-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] font-medium"
+                  >
+                    <option value="/assets/fresh-flowers-market.jpg">Fresh Flowers Market (Green)</option>
+                    <option value="/assets/panoramic-diya-banner.jpg">Panoramic Diyas (Gold & Maroon)</option>
+                    <option value="/assets/categories/samagri.jpg">Vedic Samagri & Ghee Altar</option>
+                    <option value="/assets/hero-sacred-home.jpg">Hero Sacred Home Mandap</option>
+                    <option value="/assets/categories/diwali-kit.jpg">Diwali Kit Festive Setup</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="font-bold text-stone-700 block mb-1">CTA Button Text *</label>
+                  <input
+                    type="text"
+                    required
+                    value={newCampCtaText}
+                    onChange={(e) => setNewCampCtaText(e.target.value)}
+                    className="w-full p-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] font-medium"
+                  />
+                </div>
+
+                <div>
+                  <label className="font-bold text-stone-700 block mb-1">Destination URL *</label>
+                  <input
+                    type="text"
+                    required
+                    value={newCampCtaUrl}
+                    onChange={(e) => setNewCampCtaUrl(e.target.value)}
+                    className="w-full p-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] font-medium"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="font-bold text-stone-700 block mb-1">Campaign Start Date *</label>
+                  <input
+                    type="date"
+                    required
+                    value={newCampStartDate}
+                    onChange={(e) => setNewCampStartDate(e.target.value)}
+                    className="w-full p-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] font-medium"
+                  />
+                </div>
+
+                <div>
+                  <label className="font-bold text-stone-700 block mb-1">Campaign End Date *</label>
+                  <input
+                    type="date"
+                    required
+                    value={newCampEndDate}
+                    onChange={(e) => setNewCampEndDate(e.target.value)}
+                    className="w-full p-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] font-medium"
+                  />
+                </div>
+              </div>
+
+              <div className="pt-3 flex gap-2 justify-end border-t border-stone-100">
+                <button
+                  type="button"
+                  onClick={() => setShowAddCampaignModal(false)}
+                  className="px-4 py-2 rounded-xl border border-stone-300 text-stone-600 font-semibold"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="btn-primary px-5 py-2 rounded-xl font-bold text-xs"
+                >
+                  Publish Campaign to Homepage
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Banner Preview Modal */}
+      {previewCampaign && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md">
+          <div className="bg-stone-900 rounded-3xl shadow-2xl p-6 sm:p-8 w-full max-w-3xl text-white border border-stone-700 space-y-4">
+            <div className="flex items-center justify-between pb-2 border-b border-stone-700">
+              <span className="text-xs uppercase tracking-wider text-amber-400 font-bold">
+                Homepage Banner Live Preview
+              </span>
+              <button
+                onClick={() => setPreviewCampaign(null)}
+                className="text-stone-400 hover:text-white font-bold"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="relative rounded-2xl overflow-hidden p-6 sm:p-8 min-h-[300px] flex items-center">
+              <img
+                src={previewCampaign.bannerDesktop}
+                alt={previewCampaign.headline}
+                className="absolute inset-0 w-full h-full object-cover filter brightness-[0.4]"
+              />
+              <div className="relative z-10 max-w-xl space-y-3">
+                <div className="flex items-center gap-2">
+                  <span
+                    className="px-2.5 py-0.5 rounded text-xs font-bold font-serif text-white tracking-wider"
+                    style={{ backgroundColor: previewCampaign.accentColor || '#8F1D21' }}
+                  >
+                    {previewCampaign.brandLogoText}
+                  </span>
+                  <span className="text-[10px] font-bold uppercase tracking-wider bg-[#B78332] text-white px-2 py-0.5 rounded-full">
+                    {previewCampaign.badge}
+                  </span>
+                </div>
+                <h3 className="font-serif font-bold text-xl sm:text-2xl text-white leading-tight">
+                  {previewCampaign.headline}
+                </h3>
+                <p className="text-xs text-stone-200 line-clamp-2">
+                  {previewCampaign.description}
+                </p>
+                <div className="pt-2">
+                  <span className="btn-primary text-xs py-2 px-5 rounded-xl font-bold inline-block">
+                    {previewCampaign.ctaText}
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       )}
