@@ -113,3 +113,12 @@ h1, h2, h3, h4, .font-serif, .font-heading {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* ── Auto-scroll Animations ─────────────────────────────────────────── */
+@keyframes progressFast {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+.animate-progress-fast {
+  animation: progressFast 3.5s linear forwards;
+}

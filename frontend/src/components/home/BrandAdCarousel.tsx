@@ -10,7 +10,8 @@ import {
   ArrowRight,
   Tag,
   Clock,
-  ShieldCheck,
+  Play,
+  Pause,
 } from 'lucide-react';
 import { BrandCampaign, getActiveCampaigns } from '@/lib/brandsData';
 
@@ -37,12 +38,12 @@ export function BrandAdCarousel() {
     setCurrentIndex((prev) => (prev - 1 + total) % total);
   }, [total]);
 
-  // Auto sliding (5 seconds), pauses on hover
+  // Auto sliding every 3.5 seconds, pauses on hover
   useEffect(() => {
     if (isPaused || total <= 1) return;
     const interval = setInterval(() => {
       nextSlide();
-    }, 5000);
+    }, 3500);
     return () => clearInterval(interval);
   }, [isPaused, nextSlide, total]);
 
@@ -83,15 +84,30 @@ export function BrandAdCarousel() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Banner Card Container */}
         <div className="relative rounded-3xl overflow-hidden border border-[#E8DFD2] bg-stone-900 shadow-xl min-h-[380px] sm:min-h-[440px] flex items-center">
-          {/* Background Banner Image */}
-          <div className="absolute inset-0 z-0">
+          {/* Animated Auto-Scroll Progress Bar */}
+          <div className="absolute top-0 left-0 right-0 h-1 bg-white/10 z-30 overflow-hidden">
+            <div
+              key={`progress-${currentIndex}-${isPaused}`}
+              className={`h-full bg-gradient-to-r from-[#D4AF37] to-[#FFDF78] ${
+                !isPaused ? 'animate-progress-fast' : 'w-full opacity-60'
+              }`}
+              style={{
+                animationDuration: '3.5s',
+                animationTimingFunction: 'linear',
+                animationFillMode: 'forwards',
+              }}
+            />
+          </div>
+
+          {/* Background Banner Image with Smooth Crossfade */}
+          <div key={`bg-${current.id}`} className="absolute inset-0 z-0 animate-in fade-in duration-500">
             <Image
               src={current.bannerDesktop || '/assets/panoramic-diya-banner.jpg'}
               alt={current.headline}
               fill
               priority
               sizes="(max-width: 768px) 100vw, 1280px"
-              className="object-cover transition-all duration-700 filter brightness-[0.45] sm:brightness-[0.4]"
+              className="object-cover filter brightness-[0.45] sm:brightness-[0.4]"
             />
             {/* Rich devotional gradient overlays */}
             <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-transparent z-1" />
@@ -99,7 +115,10 @@ export function BrandAdCarousel() {
           </div>
 
           {/* Banner Content (Foreground) */}
-          <div className="relative z-10 max-w-2xl p-6 sm:p-10 lg:p-14 text-white space-y-4">
+          <div
+            key={`content-${current.id}`}
+            className="relative z-10 max-w-2xl p-6 sm:p-10 lg:p-14 text-white space-y-4 animate-in fade-in slide-in-from-left-2 duration-500"
+          >
             {/* Brand Logo & Campaign Badge */}
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="bg-[#8F1D21] text-white px-3 py-1 rounded-lg font-serif font-black text-xs tracking-widest border border-white/20 shadow-md">
@@ -109,8 +128,13 @@ export function BrandAdCarousel() {
                 <Sparkles size={11} />
                 <span>{current.badge}</span>
               </span>
-              <span className="text-[11px] text-stone-300 font-medium">
+              <span className="text-[11px] text-stone-300 font-medium flex items-center gap-1">
                 • {current.brandName} Official Campaign
+                {isPaused && (
+                  <span className="bg-white/20 text-[10px] px-1.5 py-0.5 rounded text-white ml-1">
+                    (Paused on hover)
+                  </span>
+                )}
               </span>
             </div>
 
@@ -177,7 +201,7 @@ export function BrandAdCarousel() {
             </>
           )}
 
-          {/* Pagination Indicators (Bottom Right) */}
+          {/* Pagination Indicators with Auto-Scroll status */}
           {total > 1 && (
             <div className="absolute bottom-5 right-6 z-20 flex items-center gap-2 bg-black/50 px-3 py-1.5 rounded-full backdrop-blur-md border border-white/20">
               {campaigns.map((_, idx) => (

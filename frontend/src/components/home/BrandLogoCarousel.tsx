@@ -1,29 +1,57 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ChevronLeft, ChevronRight, Sparkles, ArrowRight, ShieldCheck } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Sparkles, ArrowRight } from 'lucide-react';
 import { familiarBrands } from '@/lib/brandsData';
 
 export function BrandLogoCarousel() {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const [isPaused, setIsPaused] = useState<boolean>(false);
 
   const scroll = (direction: 'left' | 'right') => {
     if (scrollContainerRef.current) {
-      const offset = direction === 'left' ? -320 : 320;
+      const offset = direction === 'left' ? -300 : 300;
       scrollContainerRef.current.scrollBy({ left: offset, behavior: 'smooth' });
     }
   };
 
+  // Continuous auto-scroll interval (every 2.8 seconds)
+  useEffect(() => {
+    if (isPaused) return;
+
+    const interval = setInterval(() => {
+      if (scrollContainerRef.current) {
+        const { scrollLeft, scrollWidth, clientWidth } = scrollContainerRef.current;
+        // When reaching near the end, loop smoothly back to beginning
+        if (scrollLeft + clientWidth >= scrollWidth - 30) {
+          scrollContainerRef.current.scrollTo({ left: 0, behavior: 'smooth' });
+        } else {
+          scrollContainerRef.current.scrollBy({ left: 280, behavior: 'smooth' });
+        }
+      }
+    }, 2800);
+
+    return () => clearInterval(interval);
+  }, [isPaused]);
+
+  // Repeat brands to provide smooth continuous scrolling
+  const displayBrands = [...familiarBrands, ...familiarBrands];
+
   return (
-    <section className="w-full py-8 bg-[#F5EFE6] border-y border-[#E8DFD2]">
+    <section
+      className="w-full py-8 bg-[#F5EFE6] border-y border-[#E8DFD2]"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      aria-label="Trusted Heritage Brands"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex items-center justify-between mb-5">
           <div>
             <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#B78332]">
               <Sparkles size={12} />
-              <span>Trusted Heritage Brands</span>
+              <span>Trusted Heritage Brands • Auto-Scrolling</span>
             </div>
             <h3 className="font-serif font-bold text-xl sm:text-2xl text-stone-900 mt-0.5">
               Sacred Traditions You Recognize
@@ -54,9 +82,9 @@ export function BrandLogoCarousel() {
           className="flex items-center gap-4 overflow-x-auto scrollbar-none scroll-smooth pb-2"
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
         >
-          {familiarBrands.map((brand) => (
+          {displayBrands.map((brand, index) => (
             <Link
-              key={brand.id}
+              key={`${brand.id}-${index}`}
               href={brand.destinationUrl}
               className="shrink-0 group flex items-center gap-3.5 bg-white px-5 py-3.5 rounded-2xl border border-[#E8DFD2] hover:border-[#8F1D21] hover:shadow-md transition-all duration-300 min-w-[240px]"
             >
