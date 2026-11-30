@@ -12,6 +12,10 @@ export function MobileNav() {
   const { lang } = useLangStore();
   const cartItemCount = useCartStore((s) => s.itemCount());
 
+  if (pathname?.startsWith('/admin')) {
+    return null;
+  }
+
   const items = [
     { label: t('nav.home', lang), href: '/', icon: Home },
     { label: t('nav.products', lang), href: '/products', icon: Grid3X3 },
@@ -29,7 +33,7 @@ export function MobileNav() {
       {items.map((item) => {
         const Icon = item.icon;
         const isActive =
-          item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
+          item.href === '/' ? pathname === '/' : (pathname?.startsWith(item.href) ?? false);
 
         return (
           <Link

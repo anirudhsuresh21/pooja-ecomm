@@ -35,7 +35,7 @@ interface UserProfile {
 
 function AccountContent() {
   const searchParams = useSearchParams();
-  const initialTab = searchParams.get('tab') === 'subscriptions' ? 'subscriptions' : 'overview';
+  const initialTab = searchParams?.get('tab') === 'subscriptions' ? 'subscriptions' : 'overview';
 
   const [activeTab, setActiveTab] = useState<'overview' | 'subscriptions' | 'orders' | 'addresses'>(initialTab);
   const subscriptions = useSubscriptionStore((s) => s.subscriptions);

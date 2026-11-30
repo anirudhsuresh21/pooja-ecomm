@@ -22,7 +22,7 @@ interface OrderRecord {
 
 function OrderConfirmationContent() {
   const searchParams = useSearchParams();
-  const orderId = searchParams.get('id');
+  const orderId = searchParams?.get('id');
   const { lang } = useLangStore();
   const [order, setOrder] = useState<OrderRecord | null>(null);
 

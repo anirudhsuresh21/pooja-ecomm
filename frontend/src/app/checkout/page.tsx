@@ -6,7 +6,7 @@ import { UnifiedCheckoutLayout } from '@/components/checkout';
 
 function CheckoutPageContent() {
   const searchParams = useSearchParams();
-  const checkoutType = searchParams.get('type') as any;
+  const checkoutType = searchParams?.get('type') as any;
 
   return (
     <div className="min-h-screen bg-[#FAF7F0] pb-16">
