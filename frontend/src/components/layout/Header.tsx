@@ -101,10 +101,6 @@ export function Header() {
       ].slice(0, 6)
     : [];
 
-  if (pathname?.startsWith('/admin')) {
-    return null;
-  }
-
   return (
     <header className="w-full sticky top-0 z-50 shadow-sm bg-white">
       {/* ── 1. Top Utility Header ── */}
@@ -327,7 +323,7 @@ export function Header() {
         <div className="pb-container">
           <div className="hidden md:flex items-center justify-start gap-1 py-1 text-[13px] md:text-[13.5px] font-medium tracking-wide">
             {NAV_ITEMS.map((item) => {
-              const isActive = item.href === '/' ? pathname === '/' : (pathname?.startsWith(item.href) ?? false);
+              const isActive = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
               const label = lang === 'hi' ? item.labelHi : item.label;
               return (
                 <Link

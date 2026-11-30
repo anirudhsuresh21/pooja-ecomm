@@ -63,10 +63,10 @@ function ProductCatalogContent() {
   }, []);
 
   // Filters State
-  const initialCategory = searchParams?.get('category') || '';
-  const initialSearch = searchParams?.get('search') || '';
-  const initialFestival = searchParams?.get('festival') || '';
-  const initialFilter = searchParams?.get('filter') || '';
+  const initialCategory = searchParams.get('category') || '';
+  const initialSearch = searchParams.get('search') || '';
+  const initialFestival = searchParams.get('festival') || '';
+  const initialFilter = searchParams.get('filter') || '';
 
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
   const [searchQuery, setSearchQuery] = useState<string>(initialSearch);
@@ -78,8 +78,8 @@ function ProductCatalogContent() {
 
   // Sync with searchParams if navigated
   useEffect(() => {
-    if (searchParams?.get('category')) setSelectedCategory(searchParams.get('category') || '');
-    if (searchParams?.get('search')) setSearchQuery(searchParams.get('search') || '');
+    if (searchParams.get('category')) setSelectedCategory(searchParams.get('category') || '');
+    if (searchParams.get('search')) setSearchQuery(searchParams.get('search') || '');
   }, [searchParams]);
 
   // Materials available across products

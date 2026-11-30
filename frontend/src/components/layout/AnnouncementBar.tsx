@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
-import { usePathname } from 'next/navigation';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useLangStore } from '@/store/langStore';
 
@@ -27,7 +26,6 @@ const ANNOUNCEMENTS = [
 const CYCLE_INTERVAL_MS = 5000;
 
 export function AnnouncementBar() {
-  const pathname = usePathname();
   const { lang } = useLangStore();
   const [current, setCurrent] = useState(0);
   const [visible, setVisible] = useState(true);
@@ -47,7 +45,7 @@ export function AnnouncementBar() {
     return () => clearInterval(id);
   }, [next, paused]);
 
-  if (!visible || pathname?.startsWith('/admin')) return null;
+  if (!visible) return null;
 
   return (
     <aside

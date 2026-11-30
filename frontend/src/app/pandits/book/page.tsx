@@ -38,8 +38,8 @@ function PanditProductDetail() {
   const router = useRouter();
   const addItem = useCartStore((s) => s.addItem);
 
-  const paramPanditId = searchParams?.get('pandit');
-  const paramCeremonyId = searchParams?.get('ceremony');
+  const paramPanditId = searchParams.get('pandit');
+  const paramCeremonyId = searchParams.get('ceremony');
 
   // Selected Ceremony & Pandit
   const [selectedCeremonyId, setSelectedCeremonyId] = useState<string>(

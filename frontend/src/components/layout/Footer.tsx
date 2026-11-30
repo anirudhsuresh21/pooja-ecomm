@@ -3,16 +3,9 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { usePathname } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
 
 export function Footer() {
-  const pathname = usePathname();
-
-  if (pathname?.startsWith('/admin')) {
-    return null;
-  }
-
   return (
     <footer className="w-full bg-[#68171B] text-[#FAF7F0] pt-14 pb-8 border-t border-[#8F1D21]">
       <div className="pb-container">
