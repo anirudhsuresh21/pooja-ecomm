@@ -20,7 +20,7 @@ export async function connectDB(): Promise<void> {
   const attemptConnect = async () => {
     try {
       await mongoose.connect(uri, {
-        serverSelectionTimeoutMS: 8000,
+        serverSelectionTimeoutMS: process.env.VERCEL ? 4500 : 8000,
       });
       console.log('✅  MongoDB connected');
     } catch (error: any) {

@@ -24,6 +24,7 @@ import subscriptionsRouter from './routes/subscriptions';
 import adminRouter from './routes/admin';
 
 const app = express();
+app.set('trust proxy', 1);
 
 // ─── Security & Utility Middleware ────────────────────────────────────────────
 app.use(helmet());
@@ -50,9 +51,16 @@ app.use(morgan('dev'));
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
-// Ensure MongoDB connection is ready on Vercel serverless cold starts
-app.use('/api', async (_req, _res, next) => {
-  await connectDB();
+// Ensure MongoDB connection is ready on Vercel serverless cold starts (skip for /api/health)
+app.use('/api', async (req, _res, next) => {
+  if (req.path === '/health' || req.path === '/health/') {
+    return next();
+  }
+  try {
+    await connectDB();
+  } catch (err) {
+    console.error('MongoDB connectDB middleware error:', err);
+  }
   next();
 });
 

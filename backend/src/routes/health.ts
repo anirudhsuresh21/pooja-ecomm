@@ -12,6 +12,7 @@ router.get('/', async (_req: Request, res: Response) => {
       service: 'Pooja Bhandar API',
       version: '1.0.0',
       database: dbStatus,
+      mongoConfigured: Boolean(process.env.MONGO_URI),
       timestamp: new Date().toISOString(),
     },
   });
