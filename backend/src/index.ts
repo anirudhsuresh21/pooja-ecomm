@@ -21,6 +21,7 @@ import reviewsRouter from './routes/reviews';
 import couponsRouter from './routes/coupons';
 import panditsRouter from './routes/pandits';
 import subscriptionsRouter from './routes/subscriptions';
+import adminRouter from './routes/admin';
 
 const app = express();
 
@@ -55,6 +56,7 @@ app.use('/api/reviews', reviewsRouter);
 app.use('/api/coupons', couponsRouter);
 app.use('/api/pandits', panditsRouter);
 app.use('/api/subscriptions', subscriptionsRouter);
+app.use('/api/admin', adminRouter);
 
 // ─── Error Handling ───────────────────────────────────────────────────────────
 app.use(notFound);

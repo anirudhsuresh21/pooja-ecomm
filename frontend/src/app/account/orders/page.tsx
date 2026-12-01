@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Package, ArrowLeft, Clock, ShoppingBag, Truck } from 'lucide-react';
-import { demoOrders, formatPrice } from '@/lib/mockData';
+import { formatPrice } from '@/lib/mockData';
 import { useLangStore } from '@/store/langStore';
 import { t } from '@/lib/translations';
 import { getDevoteeOrders } from '@/lib/api';
@@ -33,14 +33,18 @@ export default function MyOrdersPage() {
   const { user } = useUserStore();
   const [orders, setOrders] = useState<OrderRecord[]>([]);
 
-  useEffect(() => {
+  const fetchOrders = () => {
     const localOrders: OrderRecord[] =
       typeof window !== 'undefined'
         ? JSON.parse(localStorage.getItem('pb-orders') || '[]')
         : [];
 
-    const phone = user?.phone || '9876543210';
-    getDevoteeOrders(phone)
+    if (!user?.phone) {
+      setOrders(localOrders);
+      return;
+    }
+
+    getDevoteeOrders(user.phone)
       .then((res) => {
         if (res?.orders && res.orders.length > 0) {
           const apiMapped: OrderRecord[] = res.orders.map((o: any) => ({
@@ -56,12 +60,24 @@ export default function MyOrdersPage() {
           }));
           const seen = new Set(apiMapped.map((m) => m.id));
           const remainingLocal = localOrders.filter((l) => !seen.has(l.id));
-          setOrders([...apiMapped, ...remainingLocal, ...demoOrders]);
+          setOrders([...apiMapped, ...remainingLocal]);
         } else {
-          setOrders([...localOrders, ...demoOrders]);
+          setOrders(localOrders);
         }
       })
-      .catch(() => setOrders([...localOrders, ...demoOrders]));
+      .catch(() => setOrders(localOrders));
+  };
+
+  useEffect(() => {
+    fetchOrders();
+
+    const handleSync = () => fetchOrders();
+    window.addEventListener('pb-order-status-updated', handleSync);
+    window.addEventListener('storage', handleSync);
+    return () => {
+      window.removeEventListener('pb-order-status-updated', handleSync);
+      window.removeEventListener('storage', handleSync);
+    };
   }, [user]);
 
   const getStatusBadge = (status: string) => {

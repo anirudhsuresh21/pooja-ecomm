@@ -44,7 +44,7 @@ export function CustomerInformationForm({
               disabled={disabled}
               value={fullName}
               onChange={(e) => onChangeName(e.target.value)}
-              placeholder="e.g. Anirudh Sharma"
+              placeholder="Enter your full name"
               className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] font-medium text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#8F1D21]"
             />
             <User size={15} className="absolute left-3 top-3 text-stone-400" />
@@ -70,7 +70,7 @@ export function CustomerInformationForm({
                   const cleaned = e.target.value.replace(/\D/g, '').slice(0, 10);
                   onChangePhone(cleaned);
                 }}
-                placeholder="9876543210"
+                placeholder="10-digit mobile number"
                 className="w-full px-3 py-2.5 rounded-r-xl border border-[#E8DFD2] bg-[#FAF7F0] font-semibold text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#8F1D21]"
               />
             </div>

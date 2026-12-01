@@ -175,7 +175,7 @@ export function ProductReviewsSection({
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="e.g. Anirudh Sharma"
+                placeholder="Enter your name"
                 className="w-full px-3 py-2 text-xs border border-stone-200 rounded-xl focus:outline-none focus:border-[#8F1D21]"
               />
             </div>

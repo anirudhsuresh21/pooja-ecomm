@@ -1,9 +1,11 @@
-// Service Worker for Pooja Bhandar PWA (Network-First Strategy for HTML)
-const CACHE_NAME = 'pooja-bhandar-cache-v3';
+// Service Worker for Pooja Bhandar PWA
+const CACHE_NAME = 'pooja-bhandar-cache-v4';
 
 const STATIC_ASSETS = [
+  '/',
   '/offline',
   '/manifest.webmanifest',
+  '/assets/pooja-bhandar-emblem.png',
   '/icons/icon-192.svg',
   '/icons/icon-512.svg',
 ];
@@ -11,7 +13,7 @@ const STATIC_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(STATIC_ASSETS);
+      return cache.addAll(STATIC_ASSETS).catch(() => {});
     })
   );
   self.skipWaiting();
@@ -35,7 +37,14 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
-  // Network-First for HTML page navigations (Prevents stale cached pages on direct load / refresh)
+  const url = new URL(event.request.url);
+
+  // Never cache backend API requests
+  if (url.pathname.startsWith('/api/') || url.origin !== self.location.origin) {
+    return;
+  }
+
+  // Network-First for HTML page navigations
   if (event.request.mode === 'navigate') {
     event.respondWith(
       fetch(event.request)
@@ -58,13 +67,15 @@ self.addEventListener('fetch', (event) => {
   // Stale-While-Revalidate for static assets
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
-      const fetchPromise = fetch(event.request).then((networkResponse) => {
-        if (networkResponse && networkResponse.status === 200) {
-          const clone = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-        }
-        return networkResponse;
-      }).catch(() => null);
+      const fetchPromise = fetch(event.request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.status === 200) {
+            const clone = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return networkResponse;
+        })
+        .catch(() => cachedResponse);
 
       return cachedResponse || fetchPromise;
     })

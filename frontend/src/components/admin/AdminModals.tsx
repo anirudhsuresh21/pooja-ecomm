@@ -1,0 +1,316 @@
+'use client';
+
+import React, { useState } from 'react';
+import { X, Plus, Megaphone } from 'lucide-react';
+import { ImageKitUploadWidget } from '@/components/admin/ImageKitUploadWidget';
+import { familiarBrands } from '@/lib/brandsData';
+
+export function AddProductModal({
+  open,
+  categories,
+  onClose,
+  onCreate,
+}: {
+  open: boolean;
+  categories: Array<{ _id?: string; id?: string; slug?: string; name: string }>;
+  onClose: () => void;
+  onCreate: (payload: {
+    name: string;
+    category: string;
+    price: number;
+    stock: number;
+    imageUrl: string;
+    description: string;
+  }) => Promise<void>;
+}) {
+  const [name, setName] = useState('');
+  const [category, setCategory] = useState(categories[0]?._id || categories[0]?.slug || categories[0]?.id || 'pooja-samagri');
+  const [price, setPrice] = useState('499');
+  const [stock, setStock] = useState('50');
+  const [imageUrl, setImageUrl] = useState('https://images.unsplash.com/photo-1609766857041-ed402ea8069a?w=600&q=80');
+  const [description, setDescription] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+
+  if (!open) return null;
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim()) return;
+    setSubmitting(true);
+    try {
+      await onCreate({
+        name: name.trim(),
+        category,
+        price: Number(price) || 299,
+        stock: Number(stock) || 0,
+        imageUrl,
+        description: description.trim() || name.trim(),
+      });
+      setName('');
+      setDescription('');
+      onClose();
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-xs">
+      <div className="bg-white rounded-3xl shadow-2xl w-full max-w-lg border border-[#EDE4D8] overflow-hidden">
+        <div className="bg-[#FAF6F0] px-6 py-4 border-b border-[#EDE4D8] flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <Plus size={18} className="text-[#EA580C]" />
+            <h3 className="font-serif font-bold text-lg text-[#201B19]">Add New Product</h3>
+          </div>
+          <button type="button" onClick={onClose} className="text-[#7C6F66] hover:text-[#201B19] cursor-pointer">
+            <X size={18} />
+          </button>
+        </div>
+
+        <form onSubmit={handleSubmit} className="p-6 space-y-4 text-xs">
+          <div>
+            <label className="block font-bold text-[#5C4E46] mb-1">Product Name</label>
+            <input
+              type="text"
+              required
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="e.g. Pure Brass Akhand Diya (Medium)"
+              className="w-full px-3 py-2.5 rounded-xl border border-[#EDE4D8] bg-[#FAF6F0] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#68171B]"
+            />
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="block font-bold text-[#5C4E46] mb-1">Category</label>
+              <select
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+                className="w-full px-3 py-2.5 rounded-xl border border-[#EDE4D8] bg-[#FAF6F0] focus:bg-white focus:outline-none"
+              >
+                {categories.map((c) => (
+                  <option key={c._id || c.id || c.slug} value={c._id || c.slug || c.id}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="block font-bold text-[#5C4E46] mb-1">Price (₹)</label>
+              <input
+                type="number"
+                min={1}
+                required
+                value={price}
+                onChange={(e) => setPrice(e.target.value)}
+                className="w-full px-3 py-2.5 rounded-xl border border-[#EDE4D8] bg-[#FAF6F0] focus:bg-white focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="block font-bold text-[#5C4E46] mb-1">Initial Stock Units</label>
+              <input
+                type="number"
+                min={0}
+                required
+                value={stock}
+                onChange={(e) => setStock(e.target.value)}
+                className="w-full px-3 py-2.5 rounded-xl border border-[#EDE4D8] bg-[#FAF6F0] focus:bg-white focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="block font-bold text-[#5C4E46] mb-1">Short Description</label>
+              <input
+                type="text"
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                placeholder="Handcrafted temple grade..."
+                className="w-full px-3 py-2.5 rounded-xl border border-[#EDE4D8] bg-[#FAF6F0] focus:bg-white focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="block font-bold text-[#5C4E46] mb-1">Product Image</label>
+            <ImageKitUploadWidget
+              initialUrl={imageUrl}
+              onUploadSuccess={(url) => setImageUrl(url)}
+            />
+          </div>
+
+          <div className="pt-3 flex justify-end gap-2 border-t border-[#F3EDE3]">
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-4 py-2 rounded-xl border border-[#EDE4D8] text-[#5C4E46] font-semibold cursor-pointer"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={submitting}
+              className="bg-[#EA580C] hover:bg-[#D94E07] text-white px-5 py-2 rounded-xl font-bold cursor-pointer disabled:opacity-60"
+            >
+              {submitting ? 'Saving...' : 'Create Product'}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
+
+export function AddCampaignModal({
+  open,
+  onClose,
+  onCreate,
+}: {
+  open: boolean;
+  onClose: () => void;
+  onCreate: (payload: any) => Promise<void>;
+}) {
+  const [brandId, setBrandId] = useState('phool');
+  const [headline, setHeadline] = useState('');
+  const [description, setDescription] = useState('');
+  const [offerTag, setOfferTag] = useState('FESTIVAL10');
+  const [badge, setBadge] = useState('FESTIVAL SPECIAL');
+  const [bannerDesktop, setBannerDesktop] = useState('/assets/fresh-flowers-market.jpg');
+  const [submitting, setSubmitting] = useState(false);
+
+  if (!open) return null;
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!headline.trim()) return;
+    setSubmitting(true);
+    try {
+      const brand = familiarBrands.find((b) => b.id === brandId) || familiarBrands[0];
+      await onCreate({
+        brandId,
+        brandName: brand.name,
+        brandLogoText: brand.logoText,
+        accentColor: brand.logoBg || '#8F1D21',
+        headline: headline.trim(),
+        description: description.trim() || headline.trim(),
+        offerTag,
+        badge,
+        bannerDesktop,
+        ctaText: 'Shop Sacred Collection',
+        ctaUrl: '/products',
+        startDate: new Date().toISOString().split('T')[0],
+        endDate: '2027-12-31',
+        isActive: true,
+      });
+      setHeadline('');
+      setDescription('');
+      onClose();
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-xs">
+      <div className="bg-white rounded-3xl shadow-2xl w-full max-w-lg border border-[#EDE4D8] overflow-hidden">
+        <div className="bg-[#FAF6F0] px-6 py-4 border-b border-[#EDE4D8] flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <Megaphone size={18} className="text-[#68171B]" />
+            <h3 className="font-serif font-bold text-lg text-[#201B19]">Create Brand Campaign</h3>
+          </div>
+          <button type="button" onClick={onClose} className="text-[#7C6F66] hover:text-[#201B19] cursor-pointer">
+            <X size={18} />
+          </button>
+        </div>
+
+        <form onSubmit={handleSubmit} className="p-6 space-y-4 text-xs">
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="block font-bold text-[#5C4E46] mb-1">Partner Brand</label>
+              <select
+                value={brandId}
+                onChange={(e) => setBrandId(e.target.value)}
+                className="w-full px-3 py-2.5 rounded-xl border border-[#EDE4D8] bg-[#FAF6F0]"
+              >
+                {familiarBrands.map((b) => (
+                  <option key={b.id} value={b.id}>
+                    {b.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="block font-bold text-[#5C4E46] mb-1">Badge Label</label>
+              <input
+                type="text"
+                value={badge}
+                onChange={(e) => setBadge(e.target.value)}
+                className="w-full px-3 py-2.5 rounded-xl border border-[#EDE4D8] bg-[#FAF6F0]"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="block font-bold text-[#5C4E46] mb-1">Campaign Headline</label>
+            <input
+              type="text"
+              required
+              value={headline}
+              onChange={(e) => setHeadline(e.target.value)}
+              placeholder="e.g. Temple-Grade Natural Agarbatti Collection"
+              className="w-full px-3 py-2.5 rounded-xl border border-[#EDE4D8] bg-[#FAF6F0]"
+            />
+          </div>
+
+          <div>
+            <label className="block font-bold text-[#5C4E46] mb-1">Description</label>
+            <textarea
+              rows={2}
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              placeholder="Promotional highlights..."
+              className="w-full px-3 py-2.5 rounded-xl border border-[#EDE4D8] bg-[#FAF6F0]"
+            />
+          </div>
+
+          <div>
+            <label className="block font-bold text-[#5C4E46] mb-1">Offer Tag / Promo Code</label>
+            <input
+              type="text"
+              value={offerTag}
+              onChange={(e) => setOfferTag(e.target.value)}
+              className="w-full px-3 py-2.5 rounded-xl border border-[#EDE4D8] bg-[#FAF6F0]"
+            />
+          </div>
+
+          <div>
+            <label className="block font-bold text-[#5C4E46] mb-1">Banner Image</label>
+            <ImageKitUploadWidget
+              initialUrl={bannerDesktop}
+              onUploadSuccess={(url) => setBannerDesktop(url)}
+            />
+          </div>
+
+          <div className="pt-3 flex justify-end gap-2 border-t border-[#F3EDE3]">
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-4 py-2 rounded-xl border border-[#EDE4D8] text-[#5C4E46] font-semibold cursor-pointer"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={submitting}
+              className="bg-[#EA580C] hover:bg-[#D94E07] text-white px-5 py-2 rounded-xl font-bold cursor-pointer disabled:opacity-60"
+            >
+              {submitting ? 'Publishing...' : 'Publish Campaign'}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}

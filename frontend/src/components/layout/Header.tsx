@@ -15,6 +15,10 @@ import {
   Menu,
   X,
   Globe,
+  Package,
+  Bell,
+  LogOut,
+  Layers,
 } from 'lucide-react';
 import { useCartStore } from '@/store/cartStore';
 import { useWishlistStore } from '@/store/wishlistStore';
@@ -58,6 +62,7 @@ export function Header() {
 
   const [selectedCity, setSelectedCity] = useState('Select location');
   const [cityDropdownOpen, setCityDropdownOpen] = useState(false);
+  const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -69,13 +74,23 @@ export function Header() {
   }, []);
 
   const cityDropdownRef = useRef<HTMLDivElement>(null);
+  const profileDropdownRef = useRef<HTMLDivElement>(null);
   const searchContainerRef = useRef<HTMLDivElement>(null);
+
+  // Close dropdowns on route change
+  useEffect(() => {
+    setProfileDropdownOpen(false);
+    setCityDropdownOpen(false);
+  }, [pathname]);
 
   // Close dropdowns on click outside
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
       if (cityDropdownRef.current && !cityDropdownRef.current.contains(e.target as Node)) {
         setCityDropdownOpen(false);
+      }
+      if (profileDropdownRef.current && !profileDropdownRef.current.contains(e.target as Node)) {
+        setProfileDropdownOpen(false);
       }
       if (searchContainerRef.current && !searchContainerRef.current.contains(e.target as Node)) {
         setSearchFocused(false);
@@ -249,25 +264,164 @@ export function Header() {
               )}
             </Link>
 
-            {/* Account / Mobile Sign in Link */}
-            {mounted && user?.isLoggedIn ? (
-              <Link
-                href="/account"
-                className="hidden sm:flex items-center gap-1.5 text-xs md:text-[13px] font-medium hover:text-[#8F1D21] transition-colors p-1"
-              >
-                <User size={17} className="text-[#8F1D21]" />
-                <span className="font-semibold text-stone-900">{user.name.split(' ')[0]}</span>
-              </Link>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setShowAuthModal(true)}
-                className="hidden sm:flex items-center gap-1.5 text-xs md:text-[13px] font-medium hover:text-[#8F1D21] transition-colors p-1"
-              >
-                <User size={17} className="text-[#706862]" />
-                <span>Sign in</span>
-              </button>
-            )}
+            {/* ── Flipkart-style "Your Account" Profile Dropdown ── */}
+            <div className="relative" ref={profileDropdownRef}>
+              {mounted && user?.isLoggedIn ? (
+                <button
+                  type="button"
+                  onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}
+                  className="flex items-center gap-1.5 text-xs md:text-[13px] font-medium hover:text-[#8F1D21] transition-colors p-1 rounded-lg hover:bg-[#FAF7F0]"
+                  aria-expanded={profileDropdownOpen}
+                  aria-label="User account menu"
+                >
+                  <div className="w-6 h-6 rounded-full bg-[#8F1D21] text-white flex items-center justify-center text-[10px] font-bold">
+                    {user.name ? user.name[0].toUpperCase() : 'U'}
+                  </div>
+                  <span className="font-semibold text-stone-900">{user.name.split(' ')[0]}</span>
+                  <ChevronDown
+                    size={14}
+                    className={`text-stone-400 transition-transform duration-200 ${
+                      profileDropdownOpen ? 'rotate-180 text-[#8F1D21]' : ''
+                    }`}
+                  />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}
+                  className="flex items-center gap-1.5 text-xs md:text-[13px] font-medium hover:text-[#8F1D21] transition-colors p-1 rounded-lg hover:bg-[#FAF7F0]"
+                  aria-expanded={profileDropdownOpen}
+                  aria-label="Account login menu"
+                >
+                  <User size={18} className="text-[#706862]" />
+                  <span>Sign in</span>
+                  <ChevronDown
+                    size={14}
+                    className={`text-stone-400 transition-transform duration-200 ${
+                      profileDropdownOpen ? 'rotate-180 text-[#8F1D21]' : ''
+                    }`}
+                  />
+                </button>
+              )}
+
+              {/* Floating Menu Popover (Flipkart Style) */}
+              {profileDropdownOpen && (
+                <div className="absolute right-0 top-full mt-2 w-64 rounded-2xl bg-white shadow-2xl border border-stone-200/90 py-2 z-50 text-stone-800 animate-in fade-in slide-in-from-top-1 duration-150">
+                  {/* Top Header */}
+                  <div className="px-4 py-2.5 border-b border-stone-100 flex items-center justify-between">
+                    <div>
+                      <h4 className="font-bold text-stone-900 text-[13px]">
+                        Your Account
+                      </h4>
+                      {user?.isLoggedIn && (
+                        <p className="text-[11px] text-stone-500 truncate max-w-[170px]">
+                          {user.phone}
+                        </p>
+                      )}
+                    </div>
+                    {user?.isLoggedIn && (
+                      <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
+                        Verified
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Guest Sign-in Promotion */}
+                  {!user?.isLoggedIn && (
+                    <div className="p-3 mx-2 my-1.5 bg-[#FAF7F0] rounded-xl border border-[#E8DFD2]/70 text-xs">
+                      <p className="font-bold text-stone-800 text-[12px]">Namaste Devotee 🙏</p>
+                      <p className="text-[11px] text-stone-500 mt-0.5 leading-snug">
+                        Sign in to access your sacred orders, addresses & flower subscriptions.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setProfileDropdownOpen(false);
+                          setShowAuthModal(true);
+                        }}
+                        className="w-full mt-2.5 btn-primary py-2 px-3 rounded-xl font-bold text-xs shadow-2xs flex items-center justify-center gap-1.5"
+                      >
+                        <User size={13} />
+                        <span>Sign In with Mobile</span>
+                      </button>
+                    </div>
+                  )}
+
+                  {/* Menu Items (Excluding coupons, supercoin, plus zone, cards, gift cards as instructed) */}
+                  <div className="py-1 text-xs">
+                    <Link
+                      href="/account"
+                      onClick={() => setProfileDropdownOpen(false)}
+                      className="flex items-center gap-3 px-4 py-2.5 hover:bg-[#FAF7F0] hover:text-[#8F1D21] transition-colors"
+                    >
+                      <User size={16} className="text-[#8F1D21] shrink-0" />
+                      <span className="font-medium">My Profile</span>
+                    </Link>
+
+                    <Link
+                      href="/account/orders"
+                      onClick={() => setProfileDropdownOpen(false)}
+                      className="flex items-center gap-3 px-4 py-2.5 hover:bg-[#FAF7F0] hover:text-[#8F1D21] transition-colors"
+                    >
+                      <Package size={16} className="text-stone-600 shrink-0" />
+                      <span className="font-medium">Orders</span>
+                    </Link>
+
+                    <Link
+                      href="/account?tab=subscriptions"
+                      onClick={() => setProfileDropdownOpen(false)}
+                      className="flex items-center gap-3 px-4 py-2.5 hover:bg-[#FAF7F0] hover:text-[#8F1D21] transition-colors"
+                    >
+                      <Layers size={16} className="text-[#B78332] shrink-0" />
+                      <span className="font-medium">Daily Subscriptions</span>
+                    </Link>
+
+                    <Link
+                      href="/account?tab=addresses"
+                      onClick={() => setProfileDropdownOpen(false)}
+                      className="flex items-center gap-3 px-4 py-2.5 hover:bg-[#FAF7F0] hover:text-[#8F1D21] transition-colors"
+                    >
+                      <MapPin size={16} className="text-stone-600 shrink-0" />
+                      <span className="font-medium">Saved Addresses</span>
+                    </Link>
+
+                    <Link
+                      href="/account/wishlist"
+                      onClick={() => setProfileDropdownOpen(false)}
+                      className="flex items-center gap-3 px-4 py-2.5 hover:bg-[#FAF7F0] hover:text-[#8F1D21] transition-colors"
+                    >
+                      <Heart size={16} className="text-[#8F1D21] shrink-0" />
+                      <span className="font-medium">Wishlist</span>
+                    </Link>
+
+                    <Link
+                      href="/account"
+                      onClick={() => setProfileDropdownOpen(false)}
+                      className="flex items-center gap-3 px-4 py-2.5 hover:bg-[#FAF7F0] hover:text-[#8F1D21] transition-colors"
+                    >
+                      <Bell size={16} className="text-stone-600 shrink-0" />
+                      <span className="font-medium">Notifications</span>
+                    </Link>
+
+                    {user?.isLoggedIn && (
+                      <div className="pt-1 mt-1 border-t border-stone-100">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setProfileDropdownOpen(false);
+                            logout();
+                          }}
+                          className="w-full flex items-center gap-3 px-4 py-2.5 text-stone-700 hover:bg-rose-50 hover:text-rose-700 transition-colors text-left font-medium"
+                        >
+                          <LogOut size={16} className="text-stone-500 shrink-0" />
+                          <span>Logout</span>
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
 
             {/* Cart Bag */}
             <Link

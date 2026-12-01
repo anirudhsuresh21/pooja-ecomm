@@ -32,6 +32,7 @@ import { PageHeader } from '@/components/common/PageHeader';
 import { pandits, formatPrice, Pandit } from '@/lib/mockData';
 import { vedicCeremonies, getCeremonyById, VedicCeremony } from '@/lib/ceremoniesData';
 import { useCartStore } from '@/store/cartStore';
+import { useUserStore } from '@/store/userStore';
 
 function PanditProductDetail() {
   const searchParams = useSearchParams();
@@ -57,18 +58,35 @@ function PanditProductDetail() {
     return pandits.find((p) => p.id === selectedPanditId) || pandits[0];
   }, [selectedPanditId]);
 
-  // Options State
+  // Connect to central userStore
+  const { user, addresses } = useUserStore();
+  const defaultAddr = addresses.find((a) => a.isDefault) || addresses[0];
+
+  // Options State (Clean dynamic defaults, no hardcoded devotee details)
   const [samagriOption, setSamagriOption] = useState<'with-samagri' | 'without-samagri'>('with-samagri');
   const [bookingDate, setBookingDate] = useState<string>('');
   const [timeSlot, setTimeSlot] = useState<string>('Morning Muhurat (07:00 AM – 09:30 AM)');
   const [language, setLanguage] = useState<string>('Hindi');
-  const [customerName, setCustomerName] = useState<string>('Anirudh Sharma');
-  const [customerPhone, setCustomerPhone] = useState<string>('9876543210');
-  const [addressLine, setAddressLine] = useState<string>('B-42, Devotee Enclave, Sector 15');
-  const [city, setCity] = useState<string>('Noida');
-  const [pincode, setPincode] = useState<string>('201301');
+  const [customerName, setCustomerName] = useState<string>(user?.name || '');
+  const [customerPhone, setCustomerPhone] = useState<string>(user?.phone ? user.phone.replace('+91', '').trim() : '');
+  const [addressLine, setAddressLine] = useState<string>(defaultAddr?.line1 || '');
+  const [city, setCity] = useState<string>(defaultAddr?.city || '');
+  const [pincode, setPincode] = useState<string>(defaultAddr?.pincode || '');
   const [isAddedNotice, setIsAddedNotice] = useState<boolean>(false);
   const [selectedMediaIndex, setSelectedMediaIndex] = useState<number>(0);
+
+  // Sync with user details
+  React.useEffect(() => {
+    if (user) {
+      if (user.name) setCustomerName(user.name);
+      if (user.phone) setCustomerPhone(user.phone.replace('+91', '').trim());
+    }
+    if (defaultAddr) {
+      if (defaultAddr.line1) setAddressLine(defaultAddr.line1);
+      if (defaultAddr.city) setCity(defaultAddr.city);
+      if (defaultAddr.pincode) setPincode(defaultAddr.pincode);
+    }
+  }, [user, defaultAddr]);
 
   // Set default booking date safely on client mount to avoid hydration mismatch
   React.useEffect(() => {

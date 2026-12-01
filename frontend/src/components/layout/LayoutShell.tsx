@@ -1,0 +1,27 @@
+'use client';
+
+import React from 'react';
+import { usePathname } from 'next/navigation';
+import { AnnouncementBar } from '@/components/layout/AnnouncementBar';
+import { Header } from '@/components/layout/Header';
+import { Footer } from '@/components/layout/Footer';
+import { MobileNav } from '@/components/layout/MobileNav';
+
+export function LayoutShell({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const isAdminRoute = pathname?.startsWith('/admin');
+
+  if (isAdminRoute) {
+    return <main className="min-h-screen">{children}</main>;
+  }
+
+  return (
+    <>
+      <AnnouncementBar />
+      <Header />
+      <main className="flex-1 pb-16 md:pb-0">{children}</main>
+      <Footer />
+      <MobileNav />
+    </>
+  );
+}

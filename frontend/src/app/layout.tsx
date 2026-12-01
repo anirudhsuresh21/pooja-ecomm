@@ -1,10 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
-import { AnnouncementBar } from '@/components/layout/AnnouncementBar';
-import { Header } from '@/components/layout/Header';
-import { Footer } from '@/components/layout/Footer';
-import { MobileNav } from '@/components/layout/MobileNav';
 import { PwaRegister } from '@/components/PwaRegister';
+import { LayoutShell } from '@/components/layout/LayoutShell';
 
 export const metadata: Metadata = {
   title: {
@@ -14,6 +11,11 @@ export const metadata: Metadata = {
   description:
     'Everything you need for every sacred moment. Fresh flower daily subscriptions, authentic samagri, curated pooja kits, pandit clothing, and verified Vedic Pandit booking.',
   manifest: '/manifest.webmanifest',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'default',
+    title: 'Pooja Bhandar',
+  },
   icons: {
     icon: '/assets/pooja-bhandar-emblem.png',
     apple: '/assets/pooja-bhandar-emblem.png',
@@ -33,14 +35,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="h-full">
-      <body className="min-h-full flex flex-col font-sans antialiased bg-[#FAF7F0] text-[#201B19] selection:bg-[#F3EBDD] selection:text-[#8F1D21]">
+    <html lang="en" className="h-full" suppressHydrationWarning>
+      <body className="min-h-full flex flex-col font-sans antialiased bg-[#FAF7F0] text-[#201B19] selection:bg-[#F3EBDD] selection:text-[#8F1D21]" suppressHydrationWarning>
         <PwaRegister />
-        <AnnouncementBar />
-        <Header />
-        <main className="flex-1 pb-16 md:pb-0">{children}</main>
-        <Footer />
-        <MobileNav />
+        <LayoutShell>{children}</LayoutShell>
       </body>
     </html>
   );

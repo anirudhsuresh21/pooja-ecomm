@@ -224,6 +224,10 @@ router.get('/orders/track/:orderNumber', async (req: Request, res: Response) => 
       return res.status(404).json({ error: 'Order not found.' });
     }
 
+    const isDelivered = ['Completed', 'Delivered'].includes(order.status);
+    const isDispatchedOrBeyond = ['Dispatched', 'Completed', 'Delivered'].includes(order.status);
+    const isConfirmedOrBeyond = ['Confirmed', 'Dispatched', 'Completed', 'Delivered'].includes(order.status);
+
     const milestones = [
       {
         step: 1,
@@ -237,29 +241,29 @@ router.get('/orders/track/:orderNumber', async (req: Request, res: Response) => 
         step: 2,
         title: 'Confirmed & Muhurat Checked',
         description: 'Samagri inventory verified and allocated',
-        completed: ['Confirmed', 'Dispatched', 'Completed'].includes(order.status),
+        completed: isConfirmedOrBeyond,
         current: order.status === 'Confirmed',
       },
       {
         step: 3,
         title: 'Consecrated & Packed',
         description: 'Packaged in auspicious aroma-sealed boxes',
-        completed: ['Dispatched', 'Completed'].includes(order.status),
+        completed: isDispatchedOrBeyond,
         current: false,
       },
       {
         step: 4,
         title: 'Dispatched / In Transit',
         description: 'Courier partner en route with doorstep delivery',
-        completed: ['Dispatched', 'Completed'].includes(order.status),
+        completed: isDispatchedOrBeyond,
         current: order.status === 'Dispatched',
       },
       {
         step: 5,
         title: 'Delivered / Ritual Completed',
         description: 'Sacred delivery accomplished at your altar',
-        completed: order.status === 'Completed',
-        current: order.status === 'Completed',
+        completed: isDelivered,
+        current: isDelivered,
       },
     ];
 
@@ -288,7 +292,7 @@ router.patch('/orders/:orderNumber/cancel', async (req: Request, res: Response) 
       return res.status(404).json({ error: 'Order not found.' });
     }
 
-    if (order.status === 'Dispatched' || order.status === 'Completed') {
+    if (['Dispatched', 'Completed', 'Delivered'].includes(order.status)) {
       return res.status(400).json({
         error: 'Order is already dispatched or delivered and cannot be cancelled automatically.',
       });
@@ -322,16 +326,23 @@ router.patch('/orders/:orderNumber/cancel', async (req: Request, res: Response) 
  * Admin updates order status
  */
 router.patch('/orders/:orderNumber/status', async (req: Request, res: Response) => {
-  const { status } = req.body;
+  const { status, trackingNumber, courierPartner, adminNotes } = req.body;
 
-  if (!['Pending', 'Confirmed', 'Dispatched', 'Completed', 'Cancelled'].includes(status)) {
-    return res.status(400).json({ error: 'Invalid order status.' });
+  const validStatuses = ['Pending', 'Confirmed', 'Packed', 'Dispatched', 'Delivered', 'Completed', 'Cancelled'];
+  if (status && !validStatuses.includes(status)) {
+    return res.status(400).json({ error: `Invalid order status. Must be one of: ${validStatuses.join(', ')}` });
   }
 
   try {
+    const updatePayload: any = {};
+    if (status) updatePayload.status = status;
+    if (trackingNumber !== undefined) updatePayload.trackingNumber = trackingNumber;
+    if (courierPartner !== undefined) updatePayload.courierPartner = courierPartner;
+    if (adminNotes !== undefined) updatePayload.adminNotes = adminNotes;
+
     const order = await Order.findOneAndUpdate(
       { $or: [{ orderNumber: req.params.orderNumber }, { _id: req.params.orderNumber }] },
-      { status },
+      updatePayload,
       { new: true }
     );
 

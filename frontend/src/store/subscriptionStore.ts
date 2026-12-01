@@ -14,77 +14,10 @@ interface SubscriptionState {
   updateAddress: (id: string, newAddress: FlowerSubscriptionRecord['deliveryAddress']) => void;
 }
 
-const INITIAL_DEMO_SUBSCRIPTIONS: FlowerSubscriptionRecord[] = [
-  {
-    id: 'SUB-2026-88412',
-    productId: 'flw-mix-daily',
-    productName: 'Daily Devotion Mix Blooms (Pooja Pushp)',
-    productImage: '/assets/fresh-flowers-market.jpg',
-    quantity: 50,
-    quantityUnit: 'flowers',
-    durationDays: 30,
-    durationLabel: '1 Month (30 Days)',
-    frequency: 'daily',
-    timeSlot: 'Morning (6:00 AM – 7:30 AM)',
-    startDate: '2026-11-21',
-    nextDeliveryDate: 'Tomorrow at 6:30 AM',
-    deliveriesCompleted: 14,
-    totalDeliveries: 30,
-    status: 'active',
-    createdAt: '2026-11-07',
-    deliveryAddress: {
-      fullName: 'Anirudh Devotee',
-      phone: '+91 98765 43210',
-      addressLine: 'Flat 402, Shanti Niketan, Temple Road',
-      city: 'Delhi NCR',
-      state: 'Delhi',
-      pincode: '110001',
-    },
-    pricing: {
-      baseAmount: 1170,
-      discountAmount: 234,
-      deliveryFee: 0,
-      finalTotal: 936,
-    },
-  },
-  {
-    id: 'SUB-2026-44109',
-    productId: 'flw-leaf-belpatra',
-    productName: 'Fresh Bilva Patra (Set of 21 Tri-Leaf)',
-    productImage: '/assets/flowers/green-leaf.svg',
-    quantity: 21,
-    quantityUnit: 'leaves',
-    durationDays: 14,
-    durationLabel: '14 Days (Fortnight)',
-    frequency: 'daily',
-    timeSlot: 'Morning (6:00 AM – 7:30 AM)',
-    startDate: '2026-11-15',
-    nextDeliveryDate: 'Tomorrow at 6:30 AM',
-    deliveriesCompleted: 6,
-    totalDeliveries: 14,
-    status: 'active',
-    createdAt: '2026-11-15',
-    deliveryAddress: {
-      fullName: 'Anirudh Devotee',
-      phone: '+91 98765 43210',
-      addressLine: 'Flat 402, Shanti Niketan, Temple Road',
-      city: 'Delhi NCR',
-      state: 'Delhi',
-      pincode: '110001',
-    },
-    pricing: {
-      baseAmount: 406,
-      discountAmount: 41,
-      deliveryFee: 49,
-      finalTotal: 414,
-    },
-  },
-];
-
 export const useSubscriptionStore = create<SubscriptionState>()(
   persist(
     (set) => ({
-      subscriptions: INITIAL_DEMO_SUBSCRIPTIONS,
+      subscriptions: [],
 
       addSubscription: (subData) => {
         const id = `SUB-2026-${Math.floor(10000 + Math.random() * 90000)}`;
@@ -145,7 +78,14 @@ export const useSubscriptionStore = create<SubscriptionState>()(
     }),
     {
       name: 'pb-subscriptions',
+      version: 2,
       storage: createJSONStorage(() => localStorage),
+      migrate: (persistedState: any, version: number) => {
+        if (version < 2) {
+          return { subscriptions: [] };
+        }
+        return persistedState;
+      },
     }
   )
 );

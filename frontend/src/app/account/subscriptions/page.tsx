@@ -46,68 +46,26 @@ export default function MyFlowerSubscriptionsPage() {
   const [selectedSkipDate, setSelectedSkipDate] = useState('');
   const [actionMessage, setActionMessage] = useState<string | null>(null);
 
-  const phone = user?.phone || '9876543210';
+  const phone = user?.phone || '';
 
   useEffect(() => {
     let mounted = true;
+    if (!phone) {
+      setSubscriptions([]);
+      setLoading(false);
+      return;
+    }
+
     getDevoteeSubscriptions(phone)
       .then((res) => {
         if (mounted && res?.subscriptions && res.subscriptions.length > 0) {
           setSubscriptions(res.subscriptions);
         } else if (mounted) {
-          // Sample mock subscription for demo
-          setSubscriptions([
-            {
-              _id: 'sub-demo-1',
-              subscriptionNumber: 'SUB-849201-108',
-              flowerName: 'Fresh Orange Marigold Loose Flowers (Daily Altar Drop)',
-              frequency: 'daily',
-              dailyGrams: 250,
-              startDate: '2026-11-20',
-              status: 'active',
-              pausedDates: ['2026-12-05'],
-              pricePerDelivery: 39,
-              completedDeliveries: 9,
-              totalDeliveries: 30,
-              shippingAddress: {
-                line1: 'B-42, Sector 15',
-                city: 'Noida',
-                state: 'Uttar Pradesh',
-                pincode: '201301',
-              },
-              deliveries: [
-                { date: '2026-11-29', status: 'Delivered', deliveredAt: '06:15 AM' },
-                { date: '2026-11-30', status: 'Scheduled' },
-                { date: '2026-12-01', status: 'Scheduled' },
-              ],
-            },
-          ]);
+          setSubscriptions([]);
         }
       })
       .catch(() => {
-        if (mounted) {
-          setSubscriptions([
-            {
-              _id: 'sub-demo-1',
-              subscriptionNumber: 'SUB-849201-108',
-              flowerName: 'Fresh Orange Marigold Loose Flowers (Daily Altar Drop)',
-              frequency: 'daily',
-              dailyGrams: 250,
-              startDate: '2026-11-20',
-              status: 'active',
-              pausedDates: ['2026-12-05'],
-              pricePerDelivery: 39,
-              completedDeliveries: 9,
-              totalDeliveries: 30,
-              shippingAddress: {
-                line1: 'B-42, Sector 15',
-                city: 'Noida',
-                state: 'Uttar Pradesh',
-                pincode: '201301',
-              },
-            },
-          ]);
-        }
+        if (mounted) setSubscriptions([]);
       })
       .finally(() => {
         if (mounted) setLoading(false);

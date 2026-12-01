@@ -22,15 +22,18 @@ export interface UserProfile {
   phone: string;
   name: string;
   email?: string;
+  gotra?: string;
   role: 'customer' | 'admin';
   isLoggedIn: boolean;
+  isProfileComplete: boolean;
 }
 
 interface UserState {
   user: UserProfile | null;
   addresses: SavedAddress[];
   setUser: (user: UserProfile | null) => void;
-  loginWithPhone: (phone: string, name?: string) => void;
+  loginWithPhone: (phone: string, existingName?: string) => { isNewUser: boolean };
+  updateProfile: (details: { name: string; email?: string; gotra?: string }) => void;
   logout: () => void;
   addAddress: (addr: Omit<SavedAddress, 'id'>) => SavedAddress;
   editAddress: (id: string, addr: Partial<SavedAddress>) => void;
@@ -39,76 +42,58 @@ interface UserState {
   getDefaultAddress: () => SavedAddress | undefined;
 }
 
-const INITIAL_DEMO_ADDRESSES: SavedAddress[] = [
-  {
-    id: 'addr-home-1',
-    label: 'Home',
-    fullName: 'Anirudh Sharma',
-    phone: '9876543210',
-    line1: 'B-42, Devotee Enclave, Near Shiv Temple',
-    line2: 'Sector 15',
-    city: 'Noida',
-    state: 'Uttar Pradesh',
-    pincode: '201301',
-    landmark: 'Opposite Community Center',
-    isDefault: true,
-  },
-  {
-    id: 'addr-work-2',
-    label: 'Office',
-    fullName: 'Anirudh Sharma',
-    phone: '9876543210',
-    line1: 'Tower B, 4th Floor, Tech Boulevard',
-    line2: 'Sector 127',
-    city: 'Noida',
-    state: 'Uttar Pradesh',
-    pincode: '201304',
-    landmark: 'Near Express Highway',
-    isDefault: false,
-  },
-  {
-    id: 'addr-mandir-3',
-    label: 'Mandir',
-    fullName: 'Sharma Family Altar',
-    phone: '9876543210',
-    line1: '108, Gayatri Kunj, Haridwar Road',
-    line2: 'Tapovan',
-    city: 'Rishikesh',
-    state: 'Uttarakhand',
-    pincode: '249201',
-    landmark: 'Near Ganga Ghat',
-    isDefault: false,
-  },
-];
-
 export const useUserStore = create<UserState>()(
   persist(
     (set, get) => ({
-      user: {
-        uid: 'user-demo-108',
-        phone: '9876543210',
-        name: 'Anirudh Sharma',
-        email: 'anirudh.demo@poojabhandar.com',
-        role: 'customer',
-        isLoggedIn: true,
-      },
-      addresses: INITIAL_DEMO_ADDRESSES,
+      // Clean dynamic default: Not logged in, no hardcoded user
+      user: null,
+      addresses: [],
 
       setUser: (user) => set({ user }),
 
-      loginWithPhone: (phone, name = 'Devotee') => {
-        set({
-          user: {
-            uid: `user-${Date.now()}`,
-            phone,
-            name,
-            role: 'customer',
-            isLoggedIn: true,
-          },
+      loginWithPhone: (rawPhone: string, existingName?: string) => {
+        const cleanedPhone = rawPhone.replace(/\D/g, '').slice(-10);
+        const formattedPhone = `+91 ${cleanedPhone}`;
+        const current = get().user;
+
+        // Check if existing user with same phone already has a completed profile
+        const hasExistingName = (current && current.phone.includes(cleanedPhone) && current.name?.trim().length > 0) || (existingName && existingName.trim().length > 0);
+        const nameToUse = hasExistingName ? (existingName || current?.name || '') : '';
+        const isProfileComplete = Boolean(nameToUse && nameToUse.trim().length > 0);
+
+        const newUser: UserProfile = {
+          uid: current?.uid || `usr_${cleanedPhone}_${Date.now()}`,
+          phone: formattedPhone,
+          name: nameToUse,
+          email: current?.email || '',
+          gotra: current?.gotra || '',
+          role: 'customer',
+          isLoggedIn: true,
+          isProfileComplete,
+        };
+
+        set({ user: newUser });
+        return { isNewUser: !isProfileComplete };
+      },
+
+      updateProfile: (details: { name: string; email?: string; gotra?: string }) => {
+        set((state) => {
+          if (!state.user) return state;
+          return {
+            user: {
+              ...state.user,
+              name: details.name.trim(),
+              email: details.email?.trim() || state.user.email,
+              gotra: details.gotra?.trim() || state.user.gotra,
+              isProfileComplete: Boolean(details.name.trim().length > 0),
+            },
+          };
         });
       },
 
-      logout: () => set({ user: null }),
+      logout: () => {
+        set({ user: null });
+      },
 
       addAddress: (addrData) => {
         const newAddress: SavedAddress = {
@@ -117,7 +102,8 @@ export const useUserStore = create<UserState>()(
         };
         set((state) => {
           let updated = [...state.addresses];
-          if (newAddress.isDefault) {
+          if (newAddress.isDefault || updated.length === 0) {
+            newAddress.isDefault = true;
             updated = updated.map((a) => ({ ...a, isDefault: false }));
           }
           return { addresses: [newAddress, ...updated] };
@@ -163,7 +149,22 @@ export const useUserStore = create<UserState>()(
     }),
     {
       name: 'pb-user-storage',
+      version: 3,
       storage: createJSONStorage(() => localStorage),
+      // Automatically wipe legacy hardcoded "Anirudh Sharma" data from localStorage
+      migrate: (persistedState: any, version: number) => {
+        if (
+          version < 3 ||
+          persistedState?.user?.uid === 'user-demo-108' ||
+          persistedState?.user?.name === 'Anirudh Sharma'
+        ) {
+          return {
+            user: null,
+            addresses: [],
+          };
+        }
+        return persistedState;
+      },
     }
   )
 );

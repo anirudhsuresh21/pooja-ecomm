@@ -19,6 +19,7 @@ export interface IUser extends Document {
   firebaseUid?: string;
   name: string;
   email?: string;
+  gotra?: string;
   role: 'customer' | 'admin';
   addresses: IUserAddress[];
   wishlist: mongoose.Types.ObjectId[];
@@ -64,6 +65,10 @@ const UserSchema = new Schema<IUser>(
       lowercase: true,
       trim: true,
       sparse: true,
+    },
+    gotra: {
+      type: String,
+      trim: true,
     },
     role: {
       type: String,

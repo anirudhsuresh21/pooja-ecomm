@@ -43,9 +43,12 @@ export interface IOrder extends Document {
     taxes: number;
     finalTotal: number;
   };
-  status: 'Pending' | 'Confirmed' | 'Dispatched' | 'Completed' | 'Cancelled';
-  paymentStatus: 'Pending' | 'Paid' | 'CashOnDelivery';
+  status: 'Pending' | 'Confirmed' | 'Packed' | 'Dispatched' | 'Delivered' | 'Completed' | 'Cancelled';
+  paymentStatus: 'Pending' | 'Paid' | 'CashOnDelivery' | 'Refunded';
   paymentMethod: string;
+  courierPartner?: string;
+  trackingNumber?: string;
+  adminNotes?: string;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -100,15 +103,18 @@ const OrderSchema = new Schema<IOrder>(
     },
     status: {
       type: String,
-      enum: ['Pending', 'Confirmed', 'Dispatched', 'Completed', 'Cancelled'],
+      enum: ['Pending', 'Confirmed', 'Packed', 'Dispatched', 'Delivered', 'Completed', 'Cancelled'],
       default: 'Confirmed',
     },
     paymentStatus: {
       type: String,
-      enum: ['Pending', 'Paid', 'CashOnDelivery'],
+      enum: ['Pending', 'Paid', 'CashOnDelivery', 'Refunded'],
       default: 'Paid',
     },
     paymentMethod: { type: String, default: 'Simulated Demo UPI' },
+    courierPartner: { type: String },
+    trackingNumber: { type: String },
+    adminNotes: { type: String },
   },
   { timestamps: true }
 );

@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import {
   Trash2,
   Plus,
@@ -13,26 +14,163 @@ import {
   Tag,
   ChevronDown,
   ChevronUp,
+  Lock,
+  Sparkles,
+  Check,
 } from 'lucide-react';
 import { useCartStore } from '@/store/cartStore';
-import { formatPrice } from '@/lib/mockData';
+import { useUserStore } from '@/store/userStore';
+import { formatPrice, products as mockProducts } from '@/lib/mockData';
+import { getApiProducts } from '@/lib/api';
 import { useLangStore } from '@/store/langStore';
 import { t } from '@/lib/translations';
 import { PageHeader } from '@/components/common/PageHeader';
+import { MobileOtpModal } from '@/components/auth/MobileOtpModal';
 
 export default function CartPage() {
+  const router = useRouter();
   const { lang } = useLangStore();
-  const { items, removeItem, updateQuantity, clearCart, subtotal, shippingCharge, total } = useCartStore();
+  const { user } = useUserStore();
+  const { items, addItem, removeItem, updateQuantity, clearCart, subtotal, shippingCharge } = useCartStore();
 
+  const [showAuthModal, setShowAuthModal] = useState(false);
   const [couponCode, setCouponCode] = useState('');
   const [couponApplied, setCouponApplied] = useState(false);
   const [couponError, setCouponError] = useState<string | null>(null);
   const [expandedKit, setExpandedKit] = useState<string | null>(null);
+  const [catalogProducts, setCatalogProducts] = useState<any[]>(mockProducts);
+  const [justAddedId, setJustAddedId] = useState<string | null>(null);
+
+  useEffect(() => {
+    getApiProducts({ limit: 24 })
+      .then((res) => {
+        if (res?.data && res.data.length > 0) {
+          setCatalogProducts(res.data);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const recommendedProducts = useMemo(() => {
+    const inCartIds = new Set(items.map((i) => i.id));
+    const available = catalogProducts.filter((p) => {
+      const pid = p.slug || p._id || p.id;
+      return !inCartIds.has(pid) && !inCartIds.has(p.id) && !inCartIds.has(p._id) && p.availability !== 'out_of_stock';
+    });
+    // Prioritize featured / popular sacred essentials
+    const sorted = [...available].sort((a, b) => (b.isFeatured ? 1 : 0) - (a.isFeatured ? 1 : 0));
+    return sorted.slice(0, 4);
+  }, [catalogProducts, items]);
+
+  const handleAddRecommended = (p: any) => {
+    const pid = p.slug || p._id || p.id;
+    const imgUrl = p.images?.[0]?.url || p.imageUrl || p.image || '/assets/pooja-bhandar-emblem.png';
+    const price = p.discountedPrice || p.price;
+    addItem({
+      id: pid,
+      type: 'product',
+      name: p.name,
+      imageUrl: imgUrl,
+      price,
+      originalPrice: p.price > price ? p.price : undefined,
+      category: p.category?.name || p.categoryName || 'Pooja Essentials',
+      quantity: 1,
+    });
+    setJustAddedId(pid);
+    setTimeout(() => setJustAddedId((curr) => (curr === pid ? null : curr)), 1500);
+  };
+
+  const renderRecommendedSection = () => {
+    if (recommendedProducts.length === 0) return null;
+    return (
+      <section className="mt-8 bg-white rounded-2xl border p-5 sm:p-6 shadow-sm text-left" style={{ borderColor: 'var(--border)' }}>
+        <div className="flex items-center justify-between gap-2 mb-4">
+          <div>
+            <span className="text-[10px] font-bold uppercase tracking-widest text-[#B78332] flex items-center gap-1">
+              <Sparkles size={12} /> Complete Your Ritual
+            </span>
+            <h3 className="font-heading font-bold text-base sm:text-lg text-[#8F1D21]">
+              Recommended Sacred Essentials
+            </h3>
+          </div>
+          <Link href="/products" className="text-xs font-bold text-[#8F1D21] hover:underline shrink-0">
+            View All →
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+          {recommendedProducts.map((p) => {
+            const pid = p.slug || p._id || p.id;
+            const imgUrl = p.images?.[0]?.url || p.imageUrl || p.image || '/assets/pooja-bhandar-emblem.png';
+            const price = p.discountedPrice || p.price;
+            const isJustAdded = justAddedId === pid;
+            return (
+              <div
+                key={pid}
+                className="rounded-xl border border-[#E8DFD2] bg-[#FAF7F0]/60 p-2.5 flex flex-col justify-between hover:border-[#8F1D21]/40 transition-colors"
+              >
+                <div>
+                  <Link href={`/products/${p.slug || pid}`} className="block relative aspect-square rounded-lg overflow-hidden bg-white border border-[#E8DFD2] mb-2">
+                    <Image src={imgUrl} alt={p.name} fill unoptimized className="object-cover" />
+                  </Link>
+                  <span className="text-[10px] font-semibold text-[#8C7E74] block truncate">
+                    {p.category?.name || p.categoryName || 'Pooja Samagri'}
+                  </span>
+                  <Link
+                    href={`/products/${p.slug || pid}`}
+                    className="font-heading font-semibold text-xs text-stone-900 line-clamp-2 hover:text-[#8F1D21] mt-0.5 leading-snug"
+                  >
+                    {p.name}
+                  </Link>
+                </div>
+
+                <div className="mt-2.5 pt-2 border-t border-[#E8DFD2]/60 flex items-center justify-between gap-1.5">
+                  <div>
+                    <span className="font-bold text-xs text-[#8F1D21]">{formatPrice(price)}</span>
+                    {p.price > price && (
+                      <span className="text-[10px] text-stone-400 line-through ml-1">{formatPrice(p.price)}</span>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleAddRecommended(p)}
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold inline-flex items-center gap-1 transition-colors cursor-pointer ${
+                      isJustAdded
+                        ? 'bg-emerald-600 text-white'
+                        : 'bg-[#8F1D21] hover:bg-[#761519] text-white'
+                    }`}
+                  >
+                    {isJustAdded ? (
+                      <>
+                        <Check size={11} /> Added
+                      </>
+                    ) : (
+                      <>
+                        <Plus size={11} /> Add
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+    );
+  };
 
   const rawSubtotal = subtotal();
   const discountAmount = couponApplied ? Math.round(rawSubtotal * 0.1) : 0;
   const delivery = shippingCharge();
   const finalTotal = Math.max(0, rawSubtotal - discountAmount + delivery);
+
+  const handleProceedToCheckout = () => {
+    if (!user?.isLoggedIn) {
+      setShowAuthModal(true);
+    } else {
+      router.push('/checkout');
+    }
+  };
 
   const handleApplyCoupon = (e: React.FormEvent) => {
     e.preventDefault();
@@ -69,6 +207,10 @@ export default function CartPage() {
             <span>{t('cart.continueShopping', lang)}</span>
             <ArrowRight size={16} />
           </Link>
+
+          <div className="mt-10 text-left">
+            {renderRecommendedSection()}
+          </div>
         </div>
       </div>
     );
@@ -206,6 +348,8 @@ export default function CartPage() {
               ← {t('cart.continueShopping', lang)}
             </Link>
           </div>
+
+          {renderRecommendedSection()}
         </div>
 
         {/* Right Column (4 cols): Order Summary */}
@@ -279,14 +423,22 @@ export default function CartPage() {
               {couponApplied && <p className="text-[10px] text-emerald-700 mt-1">✓ POOJA10 applied successfully!</p>}
             </form>
 
+            {/* Checkout Gate Notice if not logged in */}
+            {!user?.isLoggedIn && (
+              <div className="p-3 rounded-xl bg-amber-50 border border-amber-200/80 text-[11px] text-amber-900 flex items-center gap-2 mt-2">
+                <Lock size={15} className="text-[#8F1D21] shrink-0" />
+                <span>Mobile sign in is required before proceeding to checkout.</span>
+              </div>
+            )}
+
             {/* Checkout Button */}
-            <Link
-              href="/checkout"
-              className="btn-primary w-full py-3.5 mt-2 text-sm font-bold flex items-center justify-center gap-2 shadow-md"
+            <button
+              onClick={handleProceedToCheckout}
+              className="btn-primary w-full py-3.5 mt-2 text-sm font-bold flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all"
             >
-              <span>{t('cart.checkout', lang)}</span>
+              <span>{user?.isLoggedIn ? t('cart.checkout', lang) : 'Sign In & Proceed to Checkout'}</span>
               <ArrowRight size={16} />
-            </Link>
+            </button>
 
             {/* Micro Trust Badges */}
             <div className="mt-4 pt-3 border-t border-stone-100 flex items-center justify-center gap-4 text-[11px] text-stone-500">
@@ -300,6 +452,18 @@ export default function CartPage() {
         </div>
       </div>
     </div>
+
+    {/* Mobile OTP Modal for Cart Checkout Gate */}
+    <MobileOtpModal
+      isOpen={showAuthModal}
+      onClose={() => setShowAuthModal(false)}
+      onSuccess={() => {
+        setShowAuthModal(false);
+        router.push('/checkout');
+      }}
+      title="Sign In to Proceed to Checkout"
+      subtitle="Enter your mobile number to attach your delivery address and finalize your sacred order."
+    />
   </div>
   );
 }

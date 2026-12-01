@@ -44,23 +44,34 @@ export function AddressSelector({
   onUpdateGuestAddress,
   isGuest = false,
 }: AddressSelectorProps) {
-  const { addresses, addAddress, setDefaultAddress } = useUserStore();
-  const [isAddingNew, setIsAddingNew] = useState<boolean>(false);
+  const { user, addresses, addAddress, setDefaultAddress } = useUserStore();
+  const [isAddingNew, setIsAddingNew] = useState<boolean>(addresses.length === 0);
   const [pinError, setPinError] = useState<string | null>(null);
 
-  // Form for new address
+  // Form for new address (clean dynamic defaults, no hardcoded user)
   const [newAddr, setNewAddr] = useState<Omit<SavedAddress, 'id'>>({
     label: 'Home',
-    fullName: 'Anirudh Sharma',
-    phone: '9876543210',
+    fullName: user?.name || '',
+    phone: user?.phone ? user.phone.replace('+91', '').trim() : '',
     line1: '',
     line2: '',
-    city: 'Noida',
+    city: '',
     state: 'Uttar Pradesh',
-    pincode: '201301',
+    pincode: '',
     landmark: '',
-    isDefault: false,
+    isDefault: addresses.length === 0,
   });
+
+  // Sync with user name & phone when user logs in
+  React.useEffect(() => {
+    if (user) {
+      setNewAddr((prev) => ({
+        ...prev,
+        fullName: prev.fullName || user.name || '',
+        phone: prev.phone || (user.phone ? user.phone.replace('+91', '').trim() : ''),
+      }));
+    }
+  }, [user]);
 
   const handlePincodeChange = (pincode: string) => {
     const cleaned = pincode.replace(/\D/g, '').slice(0, 6);
@@ -195,7 +206,7 @@ export function AddressSelector({
 
       {/* Add New Address Form */}
       {(isAddingNew || isGuest) && (
-        <form onSubmit={handleSaveNewAddress} className="space-y-3 pt-2 text-xs">
+        <div className="space-y-3 pt-2 text-xs">
           <div className="flex items-center justify-between font-bold text-stone-800">
             <span>Enter Address Details</span>
             {isAddingNew && !isGuest && (
@@ -324,13 +335,14 @@ export function AddressSelector({
 
           <div className="pt-2">
             <button
-              type="submit"
+              type="button"
+              onClick={handleSaveNewAddress}
               className="btn-primary text-xs py-2 px-5 rounded-xl font-bold"
             >
               Save Address & Use
             </button>
           </div>
-        </form>
+        </div>
       )}
     </div>
   );

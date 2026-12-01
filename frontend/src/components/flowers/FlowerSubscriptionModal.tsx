@@ -22,6 +22,7 @@ import {
   calculateSubscriptionPrice,
 } from '@/lib/flowersData';
 import { useSubscriptionStore } from '@/store/subscriptionStore';
+import { useUserStore } from '@/store/userStore';
 
 interface FlowerSubscriptionModalProps {
   product: FlowerProduct;
@@ -52,14 +53,32 @@ export function FlowerSubscriptionModal({
     return tmrw.toISOString().split('T')[0];
   });
 
-  // Delivery Address State
-  const [fullName, setFullName] = useState('Anirudh Sharma');
-  const [phone, setPhone] = useState('+91 98765 43210');
-  const [addressLine, setAddressLine] = useState('Flat 402, Shanti Niketan, Temple Road');
-  const [city, setCity] = useState('Delhi NCR');
-  const [state, setState] = useState('Delhi');
-  const [pincode, setPincode] = useState('110001');
+  // Connect to userStore
+  const { user, addresses } = useUserStore();
+  const defaultAddr = addresses.find((a) => a.isDefault) || addresses[0];
+
+  // Delivery Address State (Clean dynamic defaults)
+  const [fullName, setFullName] = useState(user?.name || '');
+  const [phone, setPhone] = useState(user?.phone || '');
+  const [addressLine, setAddressLine] = useState(defaultAddr?.line1 || '');
+  const [city, setCity] = useState(defaultAddr?.city || '');
+  const [state, setState] = useState(defaultAddr?.state || 'Delhi');
+  const [pincode, setPincode] = useState(defaultAddr?.pincode || '');
   const [pincodeValid, setPincodeValid] = useState(true);
+
+  // Sync when user changes
+  React.useEffect(() => {
+    if (user) {
+      if (user.name) setFullName(user.name);
+      if (user.phone) setPhone(user.phone);
+    }
+    if (defaultAddr) {
+      if (defaultAddr.line1) setAddressLine(defaultAddr.line1);
+      if (defaultAddr.city) setCity(defaultAddr.city);
+      if (defaultAddr.state) setState(defaultAddr.state);
+      if (defaultAddr.pincode) setPincode(defaultAddr.pincode);
+    }
+  }, [user, defaultAddr]);
 
   // Step state: 'configure' | 'success'
   const [isSuccess, setIsSuccess] = useState(false);

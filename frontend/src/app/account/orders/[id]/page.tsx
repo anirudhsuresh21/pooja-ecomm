@@ -20,6 +20,7 @@ import {
 import { trackOrderLive, cancelDevoteeOrder } from '@/lib/api';
 import { PageHeader } from '@/components/common/PageHeader';
 import { formatPrice } from '@/lib/mockData';
+import { useUserStore } from '@/store/userStore';
 
 interface OrderItem {
   name: string;
@@ -45,6 +46,7 @@ interface PageProps {
 export default function OrderTrackingAndInvoicePage({ params }: PageProps) {
   const resolvedParams = use(params);
   const router = useRouter();
+  const { user } = useUserStore();
 
   const [order, setOrder] = useState<any>(null);
   const [milestones, setMilestones] = useState<Milestone[]>([]);
@@ -56,12 +58,34 @@ export default function OrderTrackingAndInvoicePage({ params }: PageProps) {
 
   const orderId = resolvedParams.id;
 
+  const computeMilestonesForStatus = (status: string) => {
+    const isCancelled = status === 'Cancelled';
+    const isDelivered = ['Delivered', 'Completed'].includes(status);
+    const isDispatched = ['Dispatched', 'Delivered', 'Completed'].includes(status);
+    const isConfirmed = ['Confirmed', 'Dispatched', 'Delivered', 'Completed'].includes(status);
+
+    if (isCancelled) {
+      return [
+        { step: 1, title: 'Order Placed', description: 'Sacred order consecrated and recorded', completed: true, current: false },
+        { step: 2, title: 'Order Cancelled', description: 'Order was cancelled. Dakshina refund initiated.', completed: true, current: true },
+      ];
+    }
+
+    return [
+      { step: 1, title: 'Order Placed', description: 'Sacred order consecrated and recorded', completed: true, current: status === 'Pending' },
+      { step: 2, title: 'Confirmed & Muhurat Checked', description: 'Samagri inventory allocated and verified', completed: isConfirmed, current: status === 'Confirmed' },
+      { step: 3, title: 'Consecrated & Packed', description: 'Packaged in aroma-sealed auspicious boxes', completed: isDispatched, current: false },
+      { step: 4, title: 'Dispatched / In Transit', description: 'Courier partner en route with doorstep delivery', completed: isDispatched, current: status === 'Dispatched' },
+      { step: 5, title: 'Delivered / Ritual Completed', description: 'Doorstep altar delivery accomplished', completed: isDelivered, current: isDelivered },
+    ];
+  };
+
   const loadOrder = () => {
     trackOrderLive(orderId)
       .then((res) => {
         if (res?.success && res.order) {
           setOrder(res.order);
-          setMilestones(res.milestones || []);
+          setMilestones(res.milestones && res.milestones.length > 0 ? res.milestones : computeMilestonesForStatus(res.order.status || 'Confirmed'));
         }
       })
       .catch(() => {
@@ -71,20 +95,14 @@ export default function OrderTrackingAndInvoicePage({ params }: PageProps) {
           const found = localOrders.find((o: any) => o.id === orderId || o.orderNumber === orderId);
           if (found) {
             setOrder(found);
-            setMilestones([
-              { step: 1, title: 'Order Placed', description: 'Sacred order consecrated and recorded', completed: true, current: false },
-              { step: 2, title: 'Confirmed & Muhurat Checked', description: 'Samagri inventory allocated', completed: true, current: true },
-              { step: 3, title: 'Consecrated & Packed', description: 'Packaged in aroma-sealed boxes', completed: false, current: false },
-              { step: 4, title: 'Dispatched / In Transit', description: 'Courier partner en route', completed: false, current: false },
-              { step: 5, title: 'Delivered / Ritual Completed', description: 'Doorstep altar delivery', completed: false, current: false },
-            ]);
+            setMilestones(computeMilestonesForStatus(found.status || 'Confirmed'));
           } else {
-            // Default demo order
-            setOrder({
+            // Default fallback order record
+            const fallbackOrder = {
               orderNumber: orderId,
               createdAt: new Date().toISOString(),
-              customer: { name: 'Anirudh Sharma', phone: '+91 9876543210' },
-              shippingAddress: { line1: 'B-42, Sector 15', city: 'Noida', state: 'Uttar Pradesh', pincode: '201301' },
+              customer: { name: user?.name || 'Devotee', phone: user?.phone || '' },
+              shippingAddress: { line1: 'Delivery Mandir / Home', city: 'Delhi NCR', state: 'Delhi', pincode: '110001' },
               deliveryPreferences: { preferredDate: '2026-12-01', preferredTimeSlot: 'Morning Muhurat (07:00 AM – 09:30 AM)' },
               items: [
                 { name: 'Pure Brass Akhand Diya (Medium)', price: 499, qty: 1, type: 'product' },
@@ -93,14 +111,9 @@ export default function OrderTrackingAndInvoicePage({ params }: PageProps) {
               pricing: { subtotal: 1019, discount: 0, deliveryCharge: 0, taxes: 0, finalTotal: 1019 },
               status: 'Confirmed',
               paymentStatus: 'Paid (Simulated Demo)',
-            });
-            setMilestones([
-              { step: 1, title: 'Order Placed', description: 'Sacred order consecrated', completed: true, current: false },
-              { step: 2, title: 'Confirmed & Muhurat Checked', description: 'Samagri inventory allocated', completed: true, current: true },
-              { step: 3, title: 'Consecrated & Packed', description: 'Packaged in aroma-sealed boxes', completed: false, current: false },
-              { step: 4, title: 'Dispatched / In Transit', description: 'Courier partner en route', completed: false, current: false },
-              { step: 5, title: 'Delivered / Ritual Completed', description: 'Doorstep altar delivery', completed: false, current: false },
-            ]);
+            };
+            setOrder(fallbackOrder);
+            setMilestones(computeMilestonesForStatus('Confirmed'));
           }
         }
       })
@@ -109,6 +122,31 @@ export default function OrderTrackingAndInvoicePage({ params }: PageProps) {
 
   useEffect(() => {
     loadOrder();
+
+    // Real-time synchronization listeners for status updates from Admin or another tab
+    const handleStatusSync = (e: any) => {
+      if (!e.detail || e.detail.orderId === orderId) {
+        if (e.detail?.status) {
+          setOrder((prev: any) => prev ? { ...prev, status: e.detail.status } : prev);
+          setMilestones(computeMilestonesForStatus(e.detail.status));
+        }
+        loadOrder();
+      }
+    };
+
+    const handleStorageChange = (e: StorageEvent) => {
+      if (e.key === 'pb-orders') {
+        loadOrder();
+      }
+    };
+
+    window.addEventListener('pb-order-status-updated', handleStatusSync);
+    window.addEventListener('storage', handleStorageChange);
+
+    return () => {
+      window.removeEventListener('pb-order-status-updated', handleStatusSync);
+      window.removeEventListener('storage', handleStorageChange);
+    };
   }, [orderId]);
 
   const handleCancelOrder = async () => {

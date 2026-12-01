@@ -23,6 +23,21 @@ export async function fetchFromApi<T = any>(endpoint: string, options: RequestIn
   return data;
 }
 
+// ── Auth API ─────────────────────────────────────────────────────────────────
+export async function verifyOtpApi(phone: string, otp: string, name?: string) {
+  return fetchFromApi('/api/auth/verify-otp', {
+    method: 'POST',
+    body: JSON.stringify({ phone, otp, name }),
+  });
+}
+
+export async function updateProfileApi(phone: string, name: string, email?: string, gotra?: string) {
+  return fetchFromApi('/api/auth/profile', {
+    method: 'PATCH',
+    body: JSON.stringify({ phone, name, email, gotra }),
+  });
+}
+
 // ── Products API ─────────────────────────────────────────────────────────────
 export async function getApiProducts(params: { category?: string; search?: string; page?: number; limit?: number } = {}) {
   const query = new URLSearchParams();
@@ -81,10 +96,14 @@ export async function cancelDevoteeOrder(orderNumber: string, reason?: string) {
   });
 }
 
-export async function updateOrderStatusAdmin(orderNumber: string, status: string) {
+export async function updateOrderStatusAdmin(
+  orderNumber: string,
+  status: string,
+  extra?: { trackingNumber?: string; courierPartner?: string; adminNotes?: string }
+) {
   return fetchFromApi(`/api/checkout/orders/${encodeURIComponent(orderNumber)}/status`, {
     method: 'PATCH',
-    body: JSON.stringify({ status }),
+    body: JSON.stringify({ status, ...extra }),
   });
 }
 
@@ -156,5 +175,116 @@ export async function updateSubscriptionState(subscriptionId: string, status: 'a
   return fetchFromApi(`/api/subscriptions/${encodeURIComponent(subscriptionId)}/status`, {
     method: 'PATCH',
     body: JSON.stringify({ status }),
+  });
+}
+
+// ── Admin Control Centre API ─────────────────────────────────────────────────
+export async function getAdminOverview(days = 30) {
+  return fetchFromApi(`/api/admin/overview?days=${days}`);
+}
+
+export async function getAdminOrders(params: { status?: string; paymentStatus?: string; search?: string } = {}) {
+  const query = new URLSearchParams();
+  if (params.status && params.status !== 'all') query.set('status', params.status);
+  if (params.paymentStatus && params.paymentStatus !== 'all') query.set('paymentStatus', params.paymentStatus);
+  if (params.search) query.set('search', params.search);
+  const q = query.toString();
+  return fetchFromApi(`/api/admin/orders${q ? `?${q}` : ''}`);
+}
+
+export async function patchAdminOrder(
+  orderNumber: string,
+  payload: {
+    status?: string;
+    paymentStatus?: string;
+    courierPartner?: string;
+    trackingNumber?: string;
+    adminNotes?: string;
+    actor?: string;
+  }
+) {
+  return fetchFromApi(`/api/admin/orders/${encodeURIComponent(orderNumber)}`, {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function getAdminBookings() {
+  return fetchFromApi('/api/admin/bookings');
+}
+
+export async function getAdminSubscriptions() {
+  return fetchFromApi('/api/admin/subscriptions');
+}
+
+export async function patchAdminSubscriptionStatus(id: string, status: 'active' | 'paused' | 'cancelled', actor?: string) {
+  return fetchFromApi(`/api/admin/subscriptions/${encodeURIComponent(id)}/status`, {
+    method: 'PATCH',
+    body: JSON.stringify({ status, actor }),
+  });
+}
+
+export async function getAdminProducts() {
+  return fetchFromApi('/api/admin/products');
+}
+
+export async function createAdminProduct(payload: any) {
+  return fetchFromApi('/api/admin/products', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function patchAdminProduct(id: string, payload: any) {
+  return fetchFromApi(`/api/admin/products/${encodeURIComponent(id)}`, {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function getAdminCategories() {
+  return fetchFromApi('/api/admin/categories');
+}
+
+export async function createAdminCategory(payload: { name: string; description?: string; image?: string; actor?: string }) {
+  return fetchFromApi('/api/admin/categories', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function getAdminCustomers() {
+  return fetchFromApi('/api/admin/customers');
+}
+
+export async function getAdminCampaigns() {
+  return fetchFromApi('/api/admin/campaigns');
+}
+
+export async function createAdminCampaign(payload: any) {
+  return fetchFromApi('/api/campaigns', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function deleteAdminCampaign(id: string) {
+  return fetchFromApi(`/api/campaigns/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+  });
+}
+
+export async function getAdminAuditLogs() {
+  return fetchFromApi('/api/admin/audit-logs');
+}
+
+export async function getAdminSettings() {
+  return fetchFromApi('/api/admin/settings');
+}
+
+export async function saveAdminSettings(payload: any) {
+  return fetchFromApi('/api/admin/settings', {
+    method: 'PUT',
+    body: JSON.stringify(payload),
   });
 }

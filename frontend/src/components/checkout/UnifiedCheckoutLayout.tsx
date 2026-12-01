@@ -1,14 +1,15 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { ShieldCheck, Lock, ShoppingBag, ArrowLeft, Zap } from 'lucide-react';
+import { ShieldCheck, Lock, ShoppingBag, ArrowLeft, Zap, ArrowRight } from 'lucide-react';
 import { OrderSummary } from './OrderSummary';
 import { CustomerInformationForm } from './CustomerInformationForm';
 import { AddressSelector } from './AddressSelector';
 import { DeliveryPreferences } from './DeliveryPreferences';
 import { PriceBreakdown } from './PriceBreakdown';
 import { CheckoutConfirmation } from './CheckoutConfirmation';
+import { MobileOtpModal } from '@/components/auth/MobileOtpModal';
 import { useCartStore, CartItem } from '@/store/cartStore';
 import { useUserStore, SavedAddress } from '@/store/userStore';
 import { generateOrderId } from '@/lib/utils';
@@ -49,10 +50,20 @@ export function UnifiedCheckoutLayout({
   const { user, addresses, getDefaultAddress } = useUserStore();
   const defaultAddr = getDefaultAddress();
 
-  // Customer Form State
-  const [fullName, setFullName] = useState<string>(user?.name || 'Anirudh Sharma');
-  const [phone, setPhone] = useState<string>(user?.phone || '9876543210');
-  const [email, setEmail] = useState<string>(user?.email || 'anirudh.demo@example.com');
+  // Customer Form State (Clean dynamic defaults, no hardcoded names or phone numbers)
+  const [fullName, setFullName] = useState<string>(user?.name || '');
+  const [phone, setPhone] = useState<string>(user?.phone ? user.phone.replace('+91', '').trim() : '');
+  const [email, setEmail] = useState<string>(user?.email || '');
+  const [showAuthModal, setShowAuthModal] = useState<boolean>(false);
+
+  // Sync with user state upon authentication
+  useEffect(() => {
+    if (user) {
+      if (user.name) setFullName(user.name);
+      if (user.phone) setPhone(user.phone.replace('+91', '').trim());
+      if (user.email) setEmail(user.email);
+    }
+  }, [user]);
 
   // Address State
   const [selectedAddress, setSelectedAddress] = useState<SavedAddress | undefined>(defaultAddr);
@@ -114,6 +125,12 @@ export function UnifiedCheckoutLayout({
   const handleConfirmOrder = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+
+    // Gate checkout: Must be logged in
+    if (!user?.isLoggedIn) {
+      setShowAuthModal(true);
+      return;
+    }
 
     if (!fullName.trim()) {
       setError('Please provide your full name.');
@@ -327,74 +344,118 @@ export function UnifiedCheckoutLayout({
 
           {/* ──────────────── RIGHT COLUMN (~45%) ──────────────── */}
           <div className="lg:col-span-5 space-y-5">
-            {/* 1. Customer Information */}
-            <CustomerInformationForm
-              fullName={fullName}
-              phone={phone}
-              email={email}
-              onChangeName={setFullName}
-              onChangePhone={setPhone}
-              onChangeEmail={setEmail}
-            />
+            {!user?.isLoggedIn ? (
+              <div className="bg-white rounded-3xl border border-[#E8DFD2] p-6 sm:p-8 shadow-sm text-center space-y-5">
+                <div className="w-14 h-14 rounded-full bg-[#FCECE8] text-[#8F1D21] flex items-center justify-center mx-auto border border-[#8F1D21]/20 shadow-xs">
+                  <Lock size={26} />
+                </div>
+                <div>
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-[#B78332] block">
+                    SECURE ORDER VERIFICATION
+                  </span>
+                  <h3 className="font-serif font-bold text-xl text-stone-900 mt-1">
+                    Sign In with Mobile to Complete Order
+                  </h3>
+                  <p className="text-xs text-stone-600 mt-1.5 max-w-sm mx-auto leading-relaxed">
+                    Please verify your mobile number to attach your delivery address and receive real-time sacred dispatch updates.
+                  </p>
+                </div>
 
-            {/* 2. Address Management */}
-            <AddressSelector
-              selectedAddressId={selectedAddress?.id}
-              onSelectAddress={(addr) => setSelectedAddress(addr)}
-              isGuest={!user?.isLoggedIn}
-            />
+                <button
+                  type="button"
+                  onClick={() => setShowAuthModal(true)}
+                  className="w-full btn-primary py-4 px-6 rounded-2xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transition-all"
+                >
+                  <span>Sign In with Mobile Number</span>
+                  <ArrowRight size={16} />
+                </button>
 
-            {/* 3. Delivery / Muhurat Preferences */}
-            <DeliveryPreferences
-              preferredDate={preferredDate}
-              preferredTimeSlot={preferredTimeSlot}
-              deliveryInstructions={deliveryInstructions}
-              bookingNotes={bookingNotes}
-              onChangeDate={setPreferredDate}
-              onChangeTimeSlot={setPreferredTimeSlot}
-              onChangeDeliveryInstructions={setDeliveryInstructions}
-              onChangeBookingNotes={setBookingNotes}
-              isCeremony={hasCeremony}
-              isSubscription={hasSubscription}
-            />
+                <div className="pt-2 text-[11px] text-stone-500 flex items-center justify-center gap-1.5 border-t border-stone-100">
+                  <ShieldCheck size={14} className="text-[#16A34A]" />
+                  <span>100% Secure • No password needed • Cart preserved</span>
+                </div>
+              </div>
+            ) : (
+              <>
+                {/* 1. Customer Information */}
+                <CustomerInformationForm
+                  fullName={fullName}
+                  phone={phone}
+                  email={email}
+                  onChangeName={setFullName}
+                  onChangePhone={setPhone}
+                  onChangeEmail={setEmail}
+                />
 
-            {/* 4. Price Calculation Breakdown */}
-            <PriceBreakdown
-              subtotal={rawSubtotal}
-              discount={effectiveDiscount}
-              deliveryCharge={rawShipping}
-              total={effectiveTotal}
-              isSubscription={hasSubscription}
-              subscriptionDeliveries={subDetails?.deliveriesCount}
-              pricePerDelivery={subDetails?.pricePerDelivery}
-              appliedCoupon={appliedCoupon}
-              onApplyCoupon={handleApplyCoupon}
-              onRemoveCoupon={handleRemoveCoupon}
-              couponError={couponError}
-            />
+                {/* 2. Address Management */}
+                <AddressSelector
+                  selectedAddressId={selectedAddress?.id}
+                  onSelectAddress={(addr) => setSelectedAddress(addr)}
+                  isGuest={false}
+                />
 
-            {/* 5. Checkout Action Button */}
-            <div className="space-y-3 pt-2">
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full btn-primary py-4 px-6 rounded-2xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transition-all disabled:opacity-50"
-              >
-                <Zap size={18} />
-                <span>
-                  {isSubmitting
-                    ? 'Consecrating & Placing Order...'
-                    : `Confirm & Place Order • ${formatPrice(effectiveTotal)}`}
-                </span>
-              </button>
+                {/* 3. Delivery / Muhurat Preferences */}
+                <DeliveryPreferences
+                  preferredDate={preferredDate}
+                  preferredTimeSlot={preferredTimeSlot}
+                  deliveryInstructions={deliveryInstructions}
+                  bookingNotes={bookingNotes}
+                  onChangeDate={setPreferredDate}
+                  onChangeTimeSlot={setPreferredTimeSlot}
+                  onChangeDeliveryInstructions={setDeliveryInstructions}
+                  onChangeBookingNotes={setBookingNotes}
+                  isCeremony={hasCeremony}
+                  isSubscription={hasSubscription}
+                />
 
-              <p className="text-[11px] text-stone-500 text-center leading-relaxed">
-                By placing this order, you confirm acceptance of ritual scheduling and sacred doorstep delivery guidelines.
-              </p>
-            </div>
+                {/* 4. Price Calculation Breakdown */}
+                <PriceBreakdown
+                  subtotal={rawSubtotal}
+                  discount={effectiveDiscount}
+                  deliveryCharge={rawShipping}
+                  total={effectiveTotal}
+                  isSubscription={hasSubscription}
+                  subscriptionDeliveries={subDetails?.deliveriesCount}
+                  pricePerDelivery={subDetails?.pricePerDelivery}
+                  appliedCoupon={appliedCoupon}
+                  onApplyCoupon={handleApplyCoupon}
+                  onRemoveCoupon={handleRemoveCoupon}
+                  couponError={couponError}
+                />
+
+                {/* 5. Checkout Action Button */}
+                <div className="space-y-3 pt-2">
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="w-full btn-primary py-4 px-6 rounded-2xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transition-all disabled:opacity-50"
+                  >
+                    <Zap size={18} />
+                    <span>
+                      {isSubmitting
+                        ? 'Consecrating & Placing Order...'
+                        : `Confirm & Place Order • ${formatPrice(effectiveTotal)}`}
+                    </span>
+                  </button>
+
+                  <p className="text-[11px] text-stone-500 text-center leading-relaxed">
+                    By placing this order, you confirm acceptance of ritual scheduling and sacred doorstep delivery guidelines.
+                  </p>
+                </div>
+              </>
+            )}
           </div>
         </div>
       </form>
+
+      {/* Mobile OTP Modal for In-Checkout Authentication */}
+      <MobileOtpModal
+        isOpen={showAuthModal}
+        onClose={() => setShowAuthModal(false)}
+        onSuccess={() => setShowAuthModal(false)}
+        title="Sign In with Mobile"
+        subtitle="Enter your mobile number to attach your delivery address and finalize your order."
+      />
     </div>
   );
 }

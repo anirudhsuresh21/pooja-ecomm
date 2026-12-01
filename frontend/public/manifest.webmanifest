@@ -1,13 +1,21 @@
 {
-  "name": "Pooja Bhandar",
+  "id": "/",
+  "name": "Pooja Bhandar — Sacred Commerce & Services",
   "short_name": "Pooja Bhandar",
-  "description": "Premium Indian religious commerce and sacred pooja services platform",
+  "description": "Everything you need for every sacred moment. Fresh flower daily subscriptions, authentic samagri, curated pooja kits, and verified Vedic Pandit booking.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#FDF8F0",
-  "theme_color": "#6B2737",
+  "background_color": "#FAF7F0",
+  "theme_color": "#8F1D21",
   "orientation": "portrait-primary",
   "icons": [
+    {
+      "src": "/assets/pooja-bhandar-emblem.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
     {
       "src": "/icons/icon-192.svg",
       "sizes": "192x192",
@@ -21,10 +29,17 @@
       "purpose": "any maskable"
     }
   ],
-  "categories": ["shopping", "lifestyle", "spiritual"],
+  "categories": ["shopping", "lifestyle"],
   "lang": "en",
   "dir": "ltr",
   "shortcuts": [
+    {
+      "name": "Fresh Flowers",
+      "short_name": "Flowers",
+      "description": "Dawn flower subscriptions",
+      "url": "/flowers",
+      "icons": [{ "src": "/icons/icon-192.svg", "sizes": "192x192" }]
+    },
     {
       "name": "Custom Kit Builder",
       "short_name": "Kits",
@@ -37,6 +52,13 @@
       "short_name": "Pandits",
       "description": "Find verified Vedic Pandits",
       "url": "/pandits",
+      "icons": [{ "src": "/icons/icon-192.svg", "sizes": "192x192" }]
+    },
+    {
+      "name": "Shopping Cart",
+      "short_name": "Cart",
+      "description": "View your sacred basket",
+      "url": "/cart",
       "icons": [{ "src": "/icons/icon-192.svg", "sizes": "192x192" }]
     }
   ]
