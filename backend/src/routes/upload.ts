@@ -1,5 +1,5 @@
 import { Router, Request, Response } from 'express';
-import { imagekit, getImageKitAuthParams } from '../config/imagekit';
+import { getImageKit, getImageKitAuthParams } from '../config/imagekit';
 
 const router = Router();
 
@@ -28,7 +28,7 @@ router.post('/image', async (req: Request, res: Response) => {
   }
 
   try {
-    const uploadResponse = await imagekit.upload({
+    const uploadResponse = await getImageKit().upload({
       file: fileBase64,
       fileName,
       folder: folder || '/pooja-bhandar/products',

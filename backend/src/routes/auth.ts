@@ -78,35 +78,50 @@ router.post('/verify-otp', async (req: Request, res: Response) => {
  * Update profile details (name, email, gotra) after mobile login
  */
 router.patch('/profile', async (req: Request, res: Response) => {
-  const { phone, name, email, gotra } = req.body;
-  if (!phone) {
-    return res.status(400).json({ error: 'Phone number is required.' });
+  try {
+    const { phone, name, email, gotra } = req.body;
+    if (!phone) {
+      return res.status(400).json({ error: 'Phone number is required.' });
+    }
+    const cleaned = phone.replace(/\D/g, '').slice(-10);
+    if (cleaned.length !== 10) {
+      return res.status(400).json({ error: 'Valid 10-digit phone number is required.' });
+    }
+    const formattedPhone = `+91${cleaned}`;
+
+    const updateFields: any = {};
+    if (name?.trim()) updateFields.name = name.trim();
+    if (email?.trim()) updateFields.email = email.trim();
+    if (gotra?.trim()) updateFields.gotra = gotra.trim();
+
+    const user = await User.findOneAndUpdate(
+      { phone: formattedPhone },
+      {
+        $set: updateFields,
+        $setOnInsert: {
+          phone: formattedPhone,
+          firebaseUid: `dev-firebase-${cleaned}`,
+          role: 'customer',
+          isActive: true,
+        },
+      },
+      { new: true, upsert: true }
+    );
+
+    return res.json({
+      message: 'Profile updated successfully',
+      user: {
+        id: user._id,
+        phone: user.phone,
+        name: user.name,
+        email: user.email,
+        gotra: (user as any).gotra,
+        role: user.role,
+      },
+    });
+  } catch (err: any) {
+    return res.status(500).json({ error: err.message || 'Failed to update profile.' });
   }
-  const cleaned = phone.replace(/\D/g, '').slice(-10);
-  const formattedPhone = `+91${cleaned}`;
-
-  const updateFields: any = {};
-  if (name?.trim()) updateFields.name = name.trim();
-  if (email?.trim()) updateFields.email = email.trim();
-  if (gotra?.trim()) updateFields.gotra = gotra.trim();
-
-  const user = await User.findOneAndUpdate(
-    { phone: formattedPhone },
-    { $set: updateFields },
-    { new: true, upsert: true }
-  );
-
-  return res.json({
-    message: 'Profile updated successfully',
-    user: {
-      id: user._id,
-      phone: user.phone,
-      name: user.name,
-      email: user.email,
-      gotra: (user as any).gotra,
-      role: user.role,
-    },
-  });
 });
 
 /**
