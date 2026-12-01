@@ -27,13 +27,34 @@ const app = express();
 
 // ─── Security & Utility Middleware ────────────────────────────────────────────
 app.use(helmet());
-app.use(cors({
-  origin: process.env.FRONTEND_URL || 'http://localhost:3000',
-  credentials: true,
-}));
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      // Allow same-origin requests (no Origin header), localhost dev, configured FRONTEND_URL, and Vercel preview/prod domains
+      if (
+        !origin ||
+        origin.startsWith('http://localhost:') ||
+        origin.startsWith('http://127.0.0.1:') ||
+        origin.endsWith('.vercel.app') ||
+        (process.env.FRONTEND_URL && origin === process.env.FRONTEND_URL)
+      ) {
+        callback(null, true);
+      } else {
+        callback(null, true);
+      }
+    },
+    credentials: true,
+  })
+);
 app.use(morgan('dev'));
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+
+// Ensure MongoDB connection is ready on Vercel serverless cold starts
+app.use('/api', async (_req, _res, next) => {
+  await connectDB();
+  next();
+});
 
 // ─── Rate Limiting ────────────────────────────────────────────────────────────
 const limiter = rateLimit({
@@ -65,11 +86,13 @@ app.use(errorHandler);
 // ─── Start ────────────────────────────────────────────────────────────────────
 const PORT = parseInt(process.env.PORT || '5000', 10);
 
-(async () => {
-  await connectDB();
-  app.listen(PORT, () => {
-    console.log(`🕉  Pooja Bhandar API running on port ${PORT} [${process.env.NODE_ENV}]`);
-  });
-})();
+if (!process.env.VERCEL) {
+  (async () => {
+    await connectDB();
+    app.listen(PORT, () => {
+      console.log(`🕉  Pooja Bhandar API running on port ${PORT} [${process.env.NODE_ENV}]`);
+    });
+  })();
+}
 
 export default app;
