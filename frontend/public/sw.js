@@ -39,8 +39,12 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(event.request.url);
 
-  // Never cache backend API requests
-  if (url.pathname.startsWith('/api/') || url.origin !== self.location.origin) {
+  // Never cache backend API requests or Next.js internal image/data routes
+  if (
+    url.pathname.startsWith('/api/') ||
+    url.pathname.startsWith('/_next/image') ||
+    url.origin !== self.location.origin
+  ) {
     return;
   }
 
