@@ -17,39 +17,41 @@ import { BrandNote } from '@/components/home/BrandNote';
 export default function HomePage() {
   return (
     <div className="flex flex-col w-full bg-[#FAF7F0] overflow-hidden">
-      {/* 3. Main Hero Image Carousel */}
+      {/* 1. Main Hero Image Carousel */}
       <HeroCarousel />
 
-      {/* 4. Initial Featured Product Section (Essentials for Sacred Devotion) */}
-      <EssentialsGrid />
-
-      {/* 5. Brand Logo Carousel (Familiar Trusted Brands) */}
+      {/* 2. Continuous Auto-Scrolling Heritage Brands Strip (Moved one place up) */}
       <BrandLogoCarousel />
 
-      {/* 6. Brand Advertising Carousel (Large Promotional Campaigns - Immediately Below Brand Logo Carousel) */}
+      {/* 3. Fresh Flowers Band (Immediately below Brand Scroll) */}
+      <FlowerBand />
+
+      {/* 4. Featured Product Section (Essentials for Sacred Devotion) */}
+      <EssentialsGrid />
+
+      {/* 5. Brand Advertising Carousel */}
       <BrandAdCarousel />
 
-      {/* 7. Remaining Product and Category Sections */}
+      {/* 6. Remaining Product and Category Sections */}
       <CategorySection />
       <BrandShowcase />
 
-      {/* 8. Flower Subscription Promotion */}
-      <FlowerBand />
+      {/* 7. Flower Subscription Promotion */}
       <FlowerSubscriptionPromo />
 
-      {/* 9. Pooja Kit Promotion */}
+      {/* 8. Pooja Kit Promotion */}
       <CuratedKitsGrid />
 
-      {/* 10. Festival Collections */}
+      {/* 9. Festival Collections */}
       <FestivalCollections />
 
-      {/* 11. Pandit Booking Promotion */}
+      {/* 10. Pandit Booking Promotion */}
       <PanditPromo />
 
-      {/* 12. Customer Reviews */}
+      {/* 11. Customer Reviews */}
       <ReviewsSection />
 
-      {/* 13. Trust Sections */}
+      {/* 12. Trust Sections */}
       <TrustBar />
       <EditorialBanner />
       <BrandNote />

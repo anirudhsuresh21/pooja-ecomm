@@ -26,13 +26,17 @@ import {
   CheckCheck,
   Zap,
   Info,
-  ChevronDown
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  X,
 } from 'lucide-react';
 import { PageHeader } from '@/components/common/PageHeader';
 import { pandits, formatPrice, Pandit } from '@/lib/mockData';
 import { vedicCeremonies, getCeremonyById, VedicCeremony } from '@/lib/ceremoniesData';
 import { useCartStore } from '@/store/cartStore';
 import { useUserStore } from '@/store/userStore';
+import { getAuspiciousDates } from '@/lib/api';
 
 function PanditProductDetail() {
   const searchParams = useSearchParams();
@@ -74,6 +78,55 @@ function PanditProductDetail() {
   const [pincode, setPincode] = useState<string>(defaultAddr?.pincode || '');
   const [isAddedNotice, setIsAddedNotice] = useState<boolean>(false);
   const [selectedMediaIndex, setSelectedMediaIndex] = useState<number>(0);
+
+  // Auspicious Dates Calendar & Pandit Popup Modal State
+  const [auspiciousDates, setAuspiciousDates] = useState<string[]>([
+    '2026-12-06',
+    '2026-12-11',
+    '2026-12-14',
+    '2026-12-18',
+    '2026-12-21',
+    '2026-12-25',
+    '2026-12-28',
+  ]);
+  const [auspiciousOnlyMode, setAuspiciousOnlyMode] = useState<boolean>(false);
+  const [calendarMonth, setCalendarMonth] = useState<Date>(() => new Date(2026, 11, 1));
+  const [panditModalOpen, setPanditModalOpen] = useState<boolean>(false);
+
+  React.useEffect(() => {
+    getAuspiciousDates()
+      .then((res) => {
+        if (res?.auspiciousDates && Array.isArray(res.auspiciousDates) && res.auspiciousDates.length > 0) {
+          setAuspiciousDates(res.auspiciousDates);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  // Matching Pandits for Popup (performs selected pooja + speaks selected language)
+  const matchingPandits = useMemo(() => {
+    const cKeywords = ceremony.name.toLowerCase().split(/\s+/).filter((w) => w.length > 3);
+    const exact = pandits.filter((p) => {
+      const langMatch = p.languages.some((l) => l.toLowerCase().includes(language.toLowerCase()));
+      const list: Array<string | { name?: string }> = (p as any).ceremonies || p.specializations || [];
+      const poojaMatch =
+        list.length === 0 ||
+        list.some((pc) => {
+          const nameLow = (typeof pc === 'string' ? pc : pc.name || '').toLowerCase();
+          return cKeywords.some((kw) => nameLow.includes(kw));
+        }) ||
+        cKeywords.some((kw) => (p.bio || '').toLowerCase().includes(kw));
+      return langMatch && poojaMatch;
+    });
+    if (exact.length > 0) return { list: exact, exactMatch: true };
+
+    const langOnly = pandits.filter((p) =>
+      p.languages.some((l) => l.toLowerCase().includes(language.toLowerCase()))
+    );
+    if (langOnly.length > 0) return { list: langOnly, exactMatch: false };
+
+    return { list: pandits, exactMatch: false };
+  }, [ceremony, language]);
 
   // Sync with user details
   React.useEffect(() => {
@@ -468,86 +521,189 @@ function PanditProductDetail() {
               </div>
 
               {/* ──────────────────────────────────────────────────────────
-                  2. ASSIGNED VEDIC ACHARYA SELECTOR (IN BUY BOX)
+                  2. CEREMONY DATE (WITH AUSPICIOUS CALENDAR), TIME & LANGUAGE
+                 ────────────────────────────────────────────────────────── */}
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider">
+                    Select Date & Auspicious Muhurat *
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => setAuspiciousOnlyMode((v) => !v)}
+                    className={`px-3 py-1 rounded-full text-[11px] font-bold border transition-all cursor-pointer flex items-center gap-1 ${
+                      auspiciousOnlyMode
+                        ? 'bg-[#B78332] text-white border-[#B78332]'
+                        : 'bg-[#FAF0E0] text-[#8F1D21] border-[#E5B56A]'
+                    }`}
+                  >
+                    <Sparkles size={11} />
+                    <span>{auspiciousOnlyMode ? 'Showing Auspicious Dates Only' : 'Select Auspicious Date'}</span>
+                  </button>
+                </div>
+
+                {/* Interactive Calendar View */}
+                <div className="rounded-2xl border border-[#E8DFD2] bg-[#FAF7F0] p-4 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setCalendarMonth(
+                          new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() - 1, 1)
+                        )
+                      }
+                      className="p-1.5 rounded-lg bg-white border border-[#E8DFD2] hover:border-[#8F1D21] cursor-pointer"
+                    >
+                      <ChevronLeft size={14} />
+                    </button>
+                    <span className="font-serif font-bold text-sm text-[#201B19]">
+                      {calendarMonth.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setCalendarMonth(
+                          new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + 1, 1)
+                        )
+                      }
+                      className="p-1.5 rounded-lg bg-white border border-[#E8DFD2] hover:border-[#8F1D21] cursor-pointer"
+                    >
+                      <ChevronRight size={14} />
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-stone-400">
+                    {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map((d) => (
+                      <div key={d} className="py-1">{d}</div>
+                    ))}
+                  </div>
+
+                  <div className="grid grid-cols-7 gap-1 text-center text-xs">
+                    {(() => {
+                      const year = calendarMonth.getFullYear();
+                      const month = calendarMonth.getMonth();
+                      const firstDay = new Date(year, month, 1).getDay();
+                      const daysInMonth = new Date(year, month + 1, 0).getDate();
+                      const cells = [];
+                      for (let i = 0; i < firstDay; i++) {
+                        cells.push(<div key={`empty-${i}`} />);
+                      }
+                      for (let day = 1; day <= daysInMonth; day++) {
+                        const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                        const isAuspicious = auspiciousDates.includes(dateStr);
+                        const isSelected = bookingDate === dateStr;
+                        const disabled = auspiciousOnlyMode && !isAuspicious;
+                        cells.push(
+                          <button
+                            key={dateStr}
+                            type="button"
+                            disabled={disabled}
+                            onClick={() => setBookingDate(dateStr)}
+                            className={`relative py-1.5 rounded-lg font-semibold transition-all text-[11px] ${
+                              isSelected
+                                ? 'bg-[#8F1D21] text-white shadow-sm ring-2 ring-[#8F1D21]/30'
+                                : isAuspicious
+                                ? 'bg-[#FAF0E0] text-[#8F1D21] border border-[#B78332] font-bold hover:bg-[#F3E2C3] cursor-pointer'
+                                : disabled
+                                ? 'text-stone-300 cursor-not-allowed'
+                                : 'bg-white text-stone-700 hover:bg-stone-100 cursor-pointer'
+                            }`}
+                            title={isAuspicious ? 'Auspicious Muhurat Date (Admin Recommended)' : dateStr}
+                          >
+                            {day}
+                            {isAuspicious && (
+                              <span className={`block text-[8px] leading-none ${isSelected ? 'text-[#E5B56A]' : 'text-[#B78332]'}`}>
+                                ✦
+                              </span>
+                            )}
+                          </button>
+                        );
+                      }
+                      return cells;
+                    })()}
+                  </div>
+
+                  <div className="flex items-center justify-between text-[10px] text-stone-500 pt-1 border-t border-[#E8DFD2]">
+                    <span className="flex items-center gap-1.5">
+                      <span className="w-3 h-3 rounded bg-[#FAF0E0] border border-[#B78332] inline-block" />
+                      <span>Highlighted = Admin Auspicious Muhurat (✦)</span>
+                    </span>
+                    <span className="font-bold text-[#8F1D21]">Selected: {bookingDate || 'None'}</span>
+                  </div>
+                </div>
+
+                {/* Time Slot & Language/Origin */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                  <div>
+                    <label className="block font-bold text-stone-700 mb-1">
+                      Time Slot *
+                    </label>
+                    <select
+                      value={timeSlot}
+                      onChange={(e) => setTimeSlot(e.target.value)}
+                      className="w-full p-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] font-semibold text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#8F1D21]"
+                    >
+                      <option value="Dawn Aarti (06:00 AM – 08:30 AM)">Dawn Aarti (06:00 AM – 08:30 AM)</option>
+                      <option value="Morning Muhurat (07:00 AM – 09:30 AM)">Morning Muhurat (07:00 AM – 09:30 AM)</option>
+                      <option value="Mid-Day Muhurat (10:30 AM – 01:00 PM)">Mid-Day Muhurat (10:30 AM – 01:00 PM)</option>
+                      <option value="Afternoon Puja (02:30 PM – 05:00 PM)">Afternoon Puja (02:30 PM – 05:00 PM)</option>
+                      <option value="Evening Sandhya (06:00 PM – 08:30 PM)">Evening Sandhya (06:00 PM – 08:30 PM)</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block font-bold text-stone-700 mb-1">
+                      Pandit Language / Origin *
+                    </label>
+                    <select
+                      value={language}
+                      onChange={(e) => setLanguage(e.target.value)}
+                      className="w-full p-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] font-semibold text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#8F1D21]"
+                    >
+                      <option value="Hindi">Hindi / North Indian (हिंदी)</option>
+                      <option value="Sanskrit">Vedic Sanskrit (संस्कृत)</option>
+                      <option value="Tamil">Tamil / South Indian (தமிழ்)</option>
+                      <option value="Telugu">Telugu / Andhra-Telangana (తెలుగు)</option>
+                      <option value="Marathi">Marathi / Konkani (मराठी)</option>
+                      <option value="Gujarati">Gujarati (ગુજરાતી)</option>
+                      <option value="Awadhi">Awadhi / Ayodhya Tradition</option>
+                      <option value="English">English & Sanskrit</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              {/* ──────────────────────────────────────────────────────────
+                  3. MATCHING PANDIT SELECTOR POPUP TRIGGER
                  ────────────────────────────────────────────────────────── */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider">
-                    Vedic Acharya (Pandit) *
+                    Selected Vedic Acharya *
                   </label>
                   <span className="text-[11px] text-[#16A34A] font-semibold">
-                    ✓ Verified Gurukul Acharya
+                    ✓ {matchingPandits.list.length} Matching Pandits
                   </span>
                 </div>
 
-                <select
-                  value={selectedPanditId}
-                  onChange={(e) => setSelectedPanditId(e.target.value)}
-                  className="w-full p-3 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] text-xs font-semibold text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#8F1D21]"
-                >
-                  {pandits.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.name} ({p.location}) — {p.experience}+ Yrs Exp (★ {p.rating})
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              {/* ──────────────────────────────────────────────────────────
-                  3. CEREMONY DATE, TIME & LANGUAGE PICKERS
-                 ────────────────────────────────────────────────────────── */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div>
-                  <label className="block font-bold text-stone-700 mb-1">
-                    Ceremony Date *
-                  </label>
-                  <input
-                    type="date"
-                    required
-                    value={bookingDate}
-                    onChange={(e) => setBookingDate(e.target.value)}
-                    className="w-full p-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] font-semibold text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#8F1D21]"
-                  />
-                </div>
-
-                <div>
-                  <label className="block font-bold text-stone-700 mb-1">
-                    Time Slot *
-                  </label>
-                  <select
-                    value={timeSlot}
-                    onChange={(e) => setTimeSlot(e.target.value)}
-                    className="w-full p-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] font-semibold text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#8F1D21]"
+                <div className="p-3.5 rounded-2xl border border-[#E8DFD2] bg-[#FAF7F0] flex items-center justify-between gap-3">
+                  <div>
+                    <p className="font-serif font-bold text-sm text-[#201B19]">{currentPandit.name}</p>
+                    <p className="text-[11px] text-stone-500">
+                      {currentPandit.location} · {currentPandit.experience}+ yrs · Speaks {currentPandit.languages.join(', ')}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setPanditModalOpen(true)}
+                    className="px-4 py-2 rounded-xl bg-[#8F1D21] hover:bg-[#761519] text-white text-xs font-bold shrink-0 cursor-pointer shadow-xs"
                   >
-                    <option value="Dawn Aarti (06:00 AM – 08:30 AM)">Dawn Aarti (06:00 AM – 08:30 AM)</option>
-                    <option value="Morning Muhurat (07:00 AM – 09:30 AM)">Morning Muhurat (07:00 AM – 09:30 AM)</option>
-                    <option value="Mid-Day Muhurat (10:30 AM – 01:00 PM)">Mid-Day Muhurat (10:30 AM – 01:00 PM)</option>
-                    <option value="Afternoon Puja (02:30 PM – 05:00 PM)">Afternoon Puja (02:30 PM – 05:00 PM)</option>
-                    <option value="Evening Sandhya (06:00 PM – 08:30 PM)">Evening Sandhya (06:00 PM – 08:30 PM)</option>
-                  </select>
+                    Choose Pandit
+                  </button>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div>
-                  <label className="block font-bold text-stone-700 mb-1">
-                    Recitation Language *
-                  </label>
-                  <select
-                    value={language}
-                    onChange={(e) => setLanguage(e.target.value)}
-                    className="w-full p-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] font-semibold text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#8F1D21]"
-                  >
-                    <option value="Hindi">Hindi & Sanskrit (हिंदी व संस्कृत)</option>
-                    <option value="Sanskrit">Vedic Sanskrit Only (संस्कृत)</option>
-                    <option value="Marathi">Marathi (मराठी)</option>
-                    <option value="Gujarati">Gujarati (ગુજરાતી)</option>
-                    <option value="Tamil">Tamil (தமிழ்)</option>
-                    <option value="Telugu">Telugu (తెలుగు)</option>
-                    <option value="Bengali">Bengali (বাংলা)</option>
-                  </select>
-                </div>
-
+              <div className="grid grid-cols-1 gap-3 text-xs">
                 <div>
                   <label className="block font-bold text-stone-700 mb-1">
                     Venue Pincode *
@@ -795,6 +951,86 @@ function PanditProductDetail() {
         </div>
 
       </div>
+
+      {/* Matching Pandit Selection Popup Modal */}
+      {panditModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-2xl border border-[#E8DFD2] overflow-hidden max-h-[85vh] flex flex-col">
+            <div className="px-6 py-4 bg-[#FAF7F0] border-b border-[#E8DFD2] flex items-center justify-between">
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-[#B78332] block">
+                  {ceremony.name} · {language}
+                </span>
+                <h3 className="font-serif font-bold text-lg text-[#8F1D21]">
+                  Select a Verified Vedic Acharya
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPanditModalOpen(false)}
+                className="w-8 h-8 rounded-full bg-stone-200/80 hover:bg-stone-300 flex items-center justify-center cursor-pointer"
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <div className="p-5 overflow-y-auto space-y-3">
+              {!matchingPandits.exactMatch && (
+                <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                  Showing verified Acharyas matching your selected language/tradition who can conduct {ceremony.name}.
+                </div>
+              )}
+
+              {matchingPandits.list.map((p) => {
+                const isSelected = selectedPanditId === p.id;
+                return (
+                  <div
+                    key={p.id}
+                    className={`p-4 rounded-2xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+                      isSelected
+                        ? 'border-[#8F1D21] bg-[#FCECE8]/40'
+                        : 'border-[#E8DFD2] bg-white hover:border-[#8F1D21]/40'
+                    }`}
+                  >
+                    <div className="space-y-1">
+                      <div className="flex items-center gap-2">
+                        <h4 className="font-serif font-bold text-base text-[#201B19]">{p.name}</h4>
+                        <span className="text-xs font-bold text-amber-600 flex items-center gap-0.5">
+                          <Star size={12} className="fill-amber-500 text-amber-500" /> {p.rating}
+                        </span>
+                      </div>
+                      <p className="text-xs text-stone-500">
+                        {p.location} · {p.experience}+ yrs experience · Speaks: <span className="font-semibold text-stone-700">{p.languages.join(', ')}</span>
+                      </p>
+                      <p className="text-[11px] text-stone-600 line-clamp-2">{p.bio}</p>
+                    </div>
+
+                    <div className="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
+                      <span className="font-bold text-sm text-[#8F1D21]">
+                        {formatPrice(p.pricePerPooja || ceremony.priceWithoutSamagri)}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedPanditId(p.id);
+                          setPanditModalOpen(false);
+                        }}
+                        className={`px-4 py-2 rounded-xl text-xs font-bold cursor-pointer transition-colors ${
+                          isSelected
+                            ? 'bg-emerald-600 text-white'
+                            : 'bg-[#8F1D21] hover:bg-[#761519] text-white'
+                        }`}
+                      >
+                        {isSelected ? '✓ Selected' : 'Select Pandit'}
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

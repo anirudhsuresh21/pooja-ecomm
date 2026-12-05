@@ -76,12 +76,6 @@ export function FlowerCard({ flower }: FlowerCardProps) {
           <span className="text-[10px] font-bold text-white bg-[#8F1D21] px-2.5 py-0.5 rounded-full shadow-sm tracking-wide">
             {flower.categoryName}
           </span>
-          {flower.freshnessGuarantee && (
-            <span className="text-[9px] font-bold text-[#201B19] bg-[#FAF7F0]/95 px-2 py-0.5 rounded-md shadow-xs border border-[#E8DFD2] flex items-center gap-1">
-              <Sparkles size={10} className="text-[#B78332]" />
-              {flower.freshnessGuarantee}
-            </span>
-          )}
         </div>
 
         {/* Product Visual Container */}
@@ -98,20 +92,6 @@ export function FlowerCard({ flower }: FlowerCardProps) {
         {/* Content Section */}
         <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-3">
           <div>
-            {/* Deity offering chips */}
-            {flower.deityOffering && flower.deityOffering.length > 0 && (
-              <div className="flex flex-wrap gap-1 mb-1.5">
-                {flower.deityOffering.slice(0, 2).map((deity) => (
-                  <span
-                    key={deity}
-                    className="text-[10px] font-medium text-[#706862] bg-[#FAF7F0] px-1.5 py-0.5 rounded border border-[#E8DFD2]"
-                  >
-                    🌸 {deity}
-                  </span>
-                ))}
-              </div>
-            )}
-
             {/* Product Title */}
             <Link href={`/flowers/${flower.slug}`} className="block group-hover:text-[#8F1D21] transition-colors">
               <h3 className="font-serif text-base sm:text-lg font-bold text-[#201B19] leading-snug line-clamp-1">

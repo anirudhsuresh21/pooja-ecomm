@@ -9,6 +9,19 @@ import { Campaign } from '../models/Campaign';
 import { User } from '../models/User';
 import { AuditLog } from '../models/AuditLog';
 import { StoreSettings } from '../models/StoreSettings';
+import { Brand } from '../models/Brand';
+import { Kit } from '../models/Kit';
+
+const DEFAULT_BRANDS = [
+  { name: 'Phool', slug: 'phool', tagline: 'Temple-Flower Natural Incense', logoText: 'PHOOL', logoBg: '#2F4838', logoTextColor: '#FAF7F0', category: 'Incense & Dhoop' },
+  { name: 'Cycle Pure', slug: 'cycle', tagline: 'Agarbatti & Prayer Essentials', logoText: 'CYCLE', logoBg: '#8F1D21', logoTextColor: '#FAF7F0', category: 'Incense & Dhoop' },
+  { name: 'Patanjali', slug: 'patanjali', tagline: '100% Shudh Desi Cow Ghee', logoText: 'PATAN', logoBg: '#D97706', logoTextColor: '#FFFFFF', category: 'Pooja Samagri' },
+  { name: 'Isha Life', slug: 'isha', tagline: 'Consecrated Copper & Brass', logoText: 'ISHA', logoBg: '#201B19', logoTextColor: '#E5B56A', category: 'Diyas & Brassware' },
+  { name: 'Mangaldeep', slug: 'mangaldeep', tagline: 'ITC Devotional Aromas', logoText: 'MANGAL', logoBg: '#7A1619', logoTextColor: '#FFFFFF', category: 'Incense & Dhoop' },
+  { name: 'Zed Black', slug: 'zedblack', tagline: 'Manthan Dhoop & Chandan', logoText: 'ZED', logoBg: '#1E293B', logoTextColor: '#FBBF24', category: 'Incense & Dhoop' },
+  { name: 'Nirmalaya', slug: 'nirmalaya', tagline: 'Temple Waste Charcoal-Free Cups', logoText: 'NIRMAL', logoBg: '#064E3B', logoTextColor: '#FFFFFF', category: 'Incense & Dhoop' },
+  { name: 'Moksh Agarbatti', slug: 'moksh', tagline: 'Swarna Champa & Havan', logoText: 'MOKSH', logoBg: '#B78332', logoTextColor: '#FFFFFF', category: 'Incense & Dhoop' },
+];
 
 const router = Router();
 
@@ -228,14 +241,44 @@ router.patch('/orders/:orderNumber', async (req: Request, res: Response) => {
     if (adminNotes !== undefined) update.adminNotes = adminNotes;
 
     const isObjId = mongoose.isValidObjectId(req.params.orderNumber);
+    const existingOrder = await Order.findOne({
+      $or: [{ orderNumber: req.params.orderNumber }, ...(isObjId ? [{ _id: req.params.orderNumber }] : [])],
+    });
+    if (!existingOrder) {
+      return res.status(404).json({ error: 'Order not found.' });
+    }
+
+    const wasNotCancelled = existingOrder.status !== 'Cancelled';
     const order = await Order.findOneAndUpdate(
-      { $or: [{ orderNumber: req.params.orderNumber }, ...(isObjId ? [{ _id: req.params.orderNumber }] : [])] },
+      { _id: existingOrder._id },
       update,
       { new: true }
     );
 
     if (!order) {
       return res.status(404).json({ error: 'Order not found.' });
+    }
+
+    // Restore product stock if Admin transitions an active order to Cancelled
+    if (status === 'Cancelled' && wasNotCancelled) {
+      for (const item of existingOrder.items || []) {
+        if (item.productId && item.type !== 'pandit' && item.type !== 'subscription') {
+          await Product.findOneAndUpdate(
+            { $or: [{ slug: item.productId }, ...(mongoose.isValidObjectId(item.productId) ? [{ _id: item.productId }] : [])] },
+            { $inc: { stock: item.qty || 1 }, availability: 'in_stock' }
+          );
+        }
+        if (item.type === 'kit' && Array.isArray((item as any).details?.components)) {
+          for (const comp of (item as any).details.components) {
+            if (comp.productId) {
+              await Product.findOneAndUpdate(
+                { slug: comp.productId },
+                { $inc: { stock: (comp.qty || 1) * (item.qty || 1) }, availability: 'in_stock' }
+              );
+            }
+          }
+        }
+      }
     }
 
     const changes = Object.entries(update)
@@ -332,7 +375,7 @@ router.get('/products', async (_req: Request, res: Response) => {
  */
 router.post('/products', async (req: Request, res: Response) => {
   try {
-    const { name, price, discountedPrice, description, shortDescription, category, categorySlug, imageUrl, stock, tags, actor } = req.body;
+    const { name, price, discountedPrice, description, shortDescription, category, categorySlug, brand, imageUrl, stock, tags, actor } = req.body;
     if (!name || price === undefined) {
       return res.status(400).json({ error: 'Product name and price are required.' });
     }
@@ -363,6 +406,7 @@ router.post('/products', async (req: Request, res: Response) => {
       price: Number(price),
       discountedPrice: discountedPrice ? Number(discountedPrice) : Number(price),
       category: categoryId,
+      brand: brand ? String(brand).trim() : undefined,
       images: [
         {
           url: imageUrl || 'https://images.unsplash.com/photo-1609766857041-ed402ea8069a?w=600&q=80',
@@ -389,7 +433,7 @@ router.post('/products', async (req: Request, res: Response) => {
  */
 router.patch('/products/:id', async (req: Request, res: Response) => {
   try {
-    const { stock, price, discountedPrice, availability, isActive, name, actor } = req.body;
+    const { stock, price, discountedPrice, availability, isActive, name, brand, actor } = req.body;
     const isObjId = mongoose.isValidObjectId(req.params.id);
     const product = await Product.findOne({
       $or: [{ slug: req.params.id }, ...(isObjId ? [{ _id: req.params.id }] : [])],
@@ -405,6 +449,7 @@ router.patch('/products/:id', async (req: Request, res: Response) => {
     if (discountedPrice !== undefined) product.discountedPrice = Number(discountedPrice);
     if (isActive !== undefined) product.isActive = Boolean(isActive);
     if (name !== undefined) product.name = name;
+    if (brand !== undefined) product.brand = brand;
 
     await product.save();
     await recordAudit(actor || 'Admin', 'PRODUCT_UPDATED', 'product', product.slug, `Updated ${product.name}: stock=${product.stock}, price=₹${product.price}`);
@@ -458,6 +503,116 @@ router.post('/categories', async (req: Request, res: Response) => {
     return res.status(201).json({ success: true, category: cat });
   } catch (error: any) {
     return res.status(500).json({ error: error.message || 'Failed to create category.' });
+  }
+});
+
+/**
+ * GET /api/admin/brands
+ * List all brands with mapped product IDs & counts
+ */
+router.get('/brands', async (_req: Request, res: Response) => {
+  try {
+    let brands = await Brand.find().sort({ name: 1 }).lean();
+    if (brands.length === 0) {
+      await Brand.insertMany(DEFAULT_BRANDS, { ordered: false }).catch(() => {});
+      brands = await Brand.find().sort({ name: 1 }).lean();
+    }
+
+    const products = await Product.find({ isActive: true }).select('_id name slug brand price discountedPrice images').lean();
+
+    const data = brands.map((b) => {
+      const mapped = products.filter(
+        (p) =>
+          (p.brand && (p.brand.toLowerCase() === b.slug.toLowerCase() || p.brand.toLowerCase() === b.name.toLowerCase())) ||
+          p.name.toLowerCase().includes(b.name.toLowerCase())
+      );
+      return {
+        ...b,
+        productCount: mapped.length,
+        products: mapped,
+      };
+    });
+
+    return res.json({ success: true, brands: data });
+  } catch (error: any) {
+    return res.status(500).json({ error: error.message || 'Failed to fetch brands.' });
+  }
+});
+
+/**
+ * POST /api/admin/brands
+ * Create a new partner brand
+ */
+router.post('/brands', async (req: Request, res: Response) => {
+  try {
+    const { name, tagline, logoText, logoBg, category, actor } = req.body;
+    if (!name || !String(name).trim()) {
+      return res.status(400).json({ error: 'Brand name is required.' });
+    }
+    const cleanName = String(name).trim();
+    const slug = cleanName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
+    const brand = await Brand.create({
+      name: cleanName,
+      slug: `${slug}-${Date.now().toString().slice(-3)}`,
+      tagline: tagline?.trim() || 'Authentic Sacred Essentials',
+      logoText: (logoText?.trim() || cleanName.slice(0, 6)).toUpperCase(),
+      logoBg: logoBg || '#8F1D21',
+      logoTextColor: '#FFFFFF',
+      category: category || 'Pooja Essentials',
+      isActive: true,
+    });
+
+    await recordAudit(actor || 'Admin', 'BRAND_CREATED', 'category', brand.slug, `Created brand "${brand.name}"`);
+    return res.status(201).json({ success: true, brand });
+  } catch (error: any) {
+    return res.status(500).json({ error: error.message || 'Failed to create brand.' });
+  }
+});
+
+/**
+ * PUT /api/admin/brands/:id/products
+ * Map selected product IDs to a brand
+ */
+router.put('/brands/:id/products', async (req: Request, res: Response) => {
+  try {
+    const { productIds, actor } = req.body;
+    if (!Array.isArray(productIds)) {
+      return res.status(400).json({ error: 'productIds array is required.' });
+    }
+
+    const isObjId = mongoose.isValidObjectId(req.params.id);
+    const brand = await Brand.findOne({
+      $or: [{ slug: req.params.id }, ...(isObjId ? [{ _id: req.params.id }] : [])],
+    });
+    if (!brand) return res.status(404).json({ error: 'Brand not found.' });
+
+    // Unmap products previously mapped exclusively to this brand slug/name
+    await Product.updateMany(
+      { $or: [{ brand: brand.slug }, { brand: brand.name }] },
+      { $unset: { brand: '' } }
+    );
+
+    // Map selected products to this brand
+    if (productIds.length > 0) {
+      const objIds = productIds.filter((id) => mongoose.isValidObjectId(id));
+      const slugs = productIds.filter((id) => !mongoose.isValidObjectId(id));
+      await Product.updateMany(
+        { $or: [...(objIds.length ? [{ _id: { $in: objIds } }] : []), ...(slugs.length ? [{ slug: { $in: slugs } }] : [])] },
+        { $set: { brand: brand.slug } }
+      );
+    }
+
+    await recordAudit(
+      actor || 'Admin',
+      'BRAND_PRODUCTS_MAPPED',
+      'category',
+      brand.slug,
+      `Mapped ${productIds.length} products to brand "${brand.name}"`
+    );
+
+    return res.json({ success: true, brandSlug: brand.slug, mappedCount: productIds.length });
+  } catch (error: any) {
+    return res.status(500).json({ error: error.message || 'Failed to map products to brand.' });
   }
 });
 
@@ -570,6 +725,91 @@ router.put('/settings', async (req: Request, res: Response) => {
     return res.json({ success: true, settings });
   } catch (error: any) {
     return res.status(500).json({ error: error.message || 'Failed to save settings.' });
+  }
+});
+
+/**
+ * GET /api/admin/kits
+ * List all Pooja Kits (active & inactive)
+ */
+router.get('/kits', async (_req: Request, res: Response) => {
+  try {
+    const kits = await Kit.find().populate('components.product').sort({ createdAt: -1 }).lean();
+    return res.json({ success: true, kits });
+  } catch (error: any) {
+    return res.status(500).json({ error: error.message || 'Failed to fetch kits.' });
+  }
+});
+
+/**
+ * POST /api/admin/kits
+ * Create a new customizable Pooja Kit
+ */
+router.post('/kits', async (req: Request, res: Response) => {
+  try {
+    const { name, nameHi, occasion, description, image, discountPercent, allowAllProductsAsOptional, components, isFeatured, actor } = req.body;
+    if (!name || !occasion) {
+      return res.status(400).json({ error: 'Kit name and occasion are required.' });
+    }
+    const slugBase = String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
+    const kit = await Kit.create({
+      name: String(name).trim(),
+      nameHi: nameHi?.trim(),
+      slug: `${slugBase}-${Date.now().toString().slice(-4)}`,
+      occasion: String(occasion).trim(),
+      description: description?.trim() || '',
+      image: image || '/assets/products/satyanarayan-pooja-kit.jpg',
+      discountPercent: Number(discountPercent ?? 10),
+      allowAllProductsAsOptional: allowAllProductsAsOptional !== false,
+      components: Array.isArray(components) ? components : [],
+      isFeatured: Boolean(isFeatured),
+      isActive: true,
+    });
+
+    await recordAudit(actor || 'Admin', 'KIT_CREATED', 'product', kit.slug, `Created Pooja Kit "${kit.name}" with ${kit.components.length} items`);
+    return res.status(201).json({ success: true, kit });
+  } catch (error: any) {
+    return res.status(500).json({ error: error.message || 'Failed to create kit.' });
+  }
+});
+
+/**
+ * PUT /api/admin/kits/:id
+ * Update a Pooja Kit and its mandatory/optional products
+ */
+router.put('/kits/:id', async (req: Request, res: Response) => {
+  try {
+    const isObjId = mongoose.isValidObjectId(req.params.id);
+    const { actor, ...payload } = req.body;
+    const kit = await Kit.findOneAndUpdate(
+      { $or: [{ slug: req.params.id }, ...(isObjId ? [{ _id: req.params.id }] : [])] },
+      { $set: payload },
+      { new: true }
+    );
+    if (!kit) return res.status(404).json({ error: 'Kit not found.' });
+
+    await recordAudit(actor || 'Admin', 'KIT_UPDATED', 'product', kit.slug, `Updated Pooja Kit "${kit.name}"`);
+    return res.json({ success: true, kit });
+  } catch (error: any) {
+    return res.status(500).json({ error: error.message || 'Failed to update kit.' });
+  }
+});
+
+/**
+ * DELETE /api/admin/kits/:id
+ */
+router.delete('/kits/:id', async (req: Request, res: Response) => {
+  try {
+    const isObjId = mongoose.isValidObjectId(req.params.id);
+    const kit = await Kit.findOneAndDelete({
+      $or: [{ slug: req.params.id }, ...(isObjId ? [{ _id: req.params.id }] : [])],
+    });
+    if (!kit) return res.status(404).json({ error: 'Kit not found.' });
+
+    await recordAudit('Admin', 'KIT_DELETED', 'product', kit.slug, `Deleted Pooja Kit "${kit.name}"`);
+    return res.json({ success: true });
+  } catch (error: any) {
+    return res.status(500).json({ error: error.message || 'Failed to delete kit.' });
   }
 });
 

@@ -8,7 +8,8 @@ import { ProductCard } from '@/components/products/ProductCard';
 import { PageHeader } from '@/components/common/PageHeader';
 import { useLangStore } from '@/store/langStore';
 import { t } from '@/lib/translations';
-import { getApiProducts } from '@/lib/api';
+import { getApiProducts, getPublicBrands } from '@/lib/api';
+import { familiarBrands } from '@/lib/brandsData';
 
 function ProductCatalogContent() {
   const searchParams = useSearchParams();
@@ -36,6 +37,7 @@ function ProductCatalogContent() {
             images: p.images?.map((img: any) => ({ url: typeof img === 'string' ? img : img.url, alt: p.name, isPrimary: true })) || [{ url: 'https://images.unsplash.com/photo-1609766857041-ed402ea8069a?w=600&q=80', alt: p.name, isPrimary: true }],
             categoryId: p.category?.slug || 'pooja-samagri',
             categoryName: p.category?.name || 'Pooja Samagri',
+            brand: p.brand || '',
             rating: p.rating || 4.9,
             reviewCount: p.reviewCount || 25,
             availability: (p.stock ?? 50) > 0 ? 'in_stock' : 'out_of_stock',
@@ -67,7 +69,10 @@ function ProductCatalogContent() {
   const initialSearch = searchParams.get('search') || '';
   const initialFestival = searchParams.get('festival') || '';
   const initialFilter = searchParams.get('filter') || '';
+  const initialBrand = searchParams.get('brand') || '';
 
+  const [brandsList, setBrandsList] = useState<any[]>(familiarBrands);
+  const [selectedBrand, setSelectedBrand] = useState<string>(initialBrand);
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
   const [searchQuery, setSearchQuery] = useState<string>(initialSearch);
   const [priceRange, setPriceRange] = useState<string>('all');
@@ -76,10 +81,21 @@ function ProductCatalogContent() {
   const [sortBy, setSortBy] = useState<string>('popular');
   const [mobileFilterOpen, setMobileFilterOpen] = useState<boolean>(false);
 
+  useEffect(() => {
+    getPublicBrands()
+      .then((res) => {
+        if (res?.data && res.data.length > 0) {
+          setBrandsList(res.data);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
   // Sync with searchParams if navigated
   useEffect(() => {
-    if (searchParams.get('category')) setSelectedCategory(searchParams.get('category') || '');
-    if (searchParams.get('search')) setSearchQuery(searchParams.get('search') || '');
+    if (searchParams.get('category') !== null) setSelectedCategory(searchParams.get('category') || '');
+    if (searchParams.get('search') !== null) setSearchQuery(searchParams.get('search') || '');
+    if (searchParams.get('brand') !== null) setSelectedBrand(searchParams.get('brand') || '');
   }, [searchParams]);
 
   // Materials available across products
@@ -92,6 +108,20 @@ function ProductCatalogContent() {
       if (selectedCategory && p.categoryId !== selectedCategory) {
         const cat = categories.find((c) => c.slug === selectedCategory);
         if (!cat || p.categoryId !== cat.id) return false;
+      }
+
+      // Brand filter
+      if (selectedBrand) {
+        const bLower = selectedBrand.toLowerCase();
+        const brandObj = brandsList.find(
+          (b) => (b.slug || b.id || '').toLowerCase() === bLower || b.name.toLowerCase() === bLower
+        );
+        const brandNameLower = (brandObj?.name || selectedBrand).toLowerCase();
+        const pBrand = ((p as any).brand || '').toLowerCase();
+        const matchesBrandField = pBrand === bLower || pBrand === brandNameLower || pBrand.includes(bLower);
+        const matchesName = p.name.toLowerCase().includes(brandNameLower) || p.name.toLowerCase().includes(bLower);
+        const matchesTag = p.tags.some((t) => t.toLowerCase().includes(bLower) || t.toLowerCase().includes(brandNameLower));
+        if (!matchesBrandField && !matchesName && !matchesTag) return false;
       }
 
       // Search Query
@@ -142,10 +172,11 @@ function ProductCatalogContent() {
       if (sortBy === 'newest') return b.id.localeCompare(a.id);
       return (b.isBestseller ? 1 : 0) - (a.isBestseller ? 1 : 0) || b.reviewCount - a.reviewCount;
     });
-  }, [selectedCategory, searchQuery, priceRange, selectedMaterial, inStockOnly, sortBy, initialFestival, initialFilter]);
+  }, [liveProducts, selectedCategory, selectedBrand, brandsList, searchQuery, priceRange, selectedMaterial, inStockOnly, sortBy, initialFestival, initialFilter]);
 
   const activeFilterCount =
     (selectedCategory ? 1 : 0) +
+    (selectedBrand ? 1 : 0) +
     (priceRange !== 'all' ? 1 : 0) +
     (selectedMaterial !== 'all' ? 1 : 0) +
     (inStockOnly ? 1 : 0) +
@@ -153,6 +184,7 @@ function ProductCatalogContent() {
 
   const clearAllFilters = () => {
     setSelectedCategory('');
+    setSelectedBrand('');
     setSearchQuery('');
     setPriceRange('all');
     setSelectedMaterial('all');
@@ -169,12 +201,64 @@ function ProductCatalogContent() {
         title={selectedCatObj ? `${selectedCatObj.name} (${selectedCatObj.nameHi})` : (lang === 'hi' ? 'समस्त पूजा उत्पाद' : 'Sacred Pooja Samagri & Kits')}
         subtitle="Handcrafted brassware, pure cow ghee, authentic dhoop, and certified Vedic ritual essentials."
         breadcrumbs={[
-          { label: 'All Products', href: '/products' },
+          { label: 'All Brands', href: '/products' },
           ...(selectedCatObj ? [{ label: selectedCatObj.name }] : []),
+          ...(selectedBrand ? [{ label: selectedBrand }] : []),
         ]}
       />
 
       <div className="pb-container py-8 sm:py-12">
+        {/* Brand-Wise Filter Strip */}
+        <div className="mb-6 bg-white rounded-2xl p-4 border border-[#E8DFD2] shadow-2xs">
+          <div className="flex items-center justify-between mb-2.5">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#8F1D21]">
+              Filter by Sacred Brand
+            </span>
+            {selectedBrand && (
+              <button
+                type="button"
+                onClick={() => setSelectedBrand('')}
+                className="text-[11px] font-semibold text-[#8F1D21] hover:underline cursor-pointer"
+              >
+                Clear Brand
+              </button>
+            )}
+          </div>
+          <div className="flex items-center gap-2 overflow-x-auto pb-1">
+            <button
+              type="button"
+              onClick={() => setSelectedBrand('')}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 border transition-all cursor-pointer ${
+                selectedBrand === ''
+                  ? 'bg-[#8F1D21] text-white border-[#8F1D21]'
+                  : 'bg-[#FAF7F0] text-stone-700 border-[#E8DFD2] hover:border-[#8F1D21]'
+              }`}
+            >
+              All Brands
+            </button>
+            {brandsList.map((b) => {
+              const bKey = b.slug || b.id || b.name;
+              const isActive =
+                selectedBrand.toLowerCase() === bKey.toLowerCase() ||
+                selectedBrand.toLowerCase() === b.name.toLowerCase();
+              return (
+                <button
+                  key={bKey}
+                  type="button"
+                  onClick={() => setSelectedBrand(isActive ? '' : bKey)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 border transition-all cursor-pointer ${
+                    isActive
+                      ? 'bg-[#8F1D21] text-white border-[#8F1D21]'
+                      : 'bg-white text-stone-700 border-[#E8DFD2] hover:border-[#8F1D21]'
+                  }`}
+                >
+                  {b.name}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* Left Sidebar Filters (Desktop) */}

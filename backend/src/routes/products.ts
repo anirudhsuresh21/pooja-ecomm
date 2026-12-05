@@ -2,6 +2,7 @@ import { Router, Request, Response, NextFunction } from 'express';
 import mongoose from 'mongoose';
 import { Product } from '../models/Product';
 import { Category } from '../models/Category';
+import { Brand } from '../models/Brand';
 import { createError } from '../middleware/errorHandler';
 
 const router = Router();
@@ -27,6 +28,18 @@ router.get('/', async (req: Request, res: Response) => {
 
   if (req.query['featured'] === 'true') {
     filter['isFeatured'] = true;
+  }
+
+  if (req.query['brand']) {
+    const b = String(req.query['brand']).trim();
+    filter['$and'] = filter['$and'] || [];
+    filter['$and'].push({
+      $or: [
+        { brand: { $regex: b, $options: 'i' } },
+        { name: { $regex: b, $options: 'i' } },
+        { tags: { $regex: b, $options: 'i' } },
+      ],
+    });
   }
 
   // Flexible Regex or Text Search
@@ -59,6 +72,12 @@ router.get('/', async (req: Request, res: Response) => {
       pages: Math.ceil(total / limit),
     },
   });
+});
+
+// GET /api/products/brands
+router.get('/brands', async (_req: Request, res: Response) => {
+  const brands = await Brand.find({ isActive: true }).sort({ name: 1 }).lean();
+  res.json({ success: true, data: brands });
 });
 
 // GET /api/products/:slug

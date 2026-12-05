@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -15,9 +15,11 @@ import {
   Info,
   Clock,
   Check,
+  Search,
 } from 'lucide-react';
-import { poojaKits, products, formatPrice } from '@/lib/mockData';
+import { poojaKits, products as mockProducts, formatPrice } from '@/lib/mockData';
 import type { PoojaKit, KitComponent } from '@/lib/mockData';
+import { getPublicKits, getApiProducts } from '@/lib/api';
 import { useCartStore } from '@/store/cartStore';
 import { useLangStore } from '@/store/langStore';
 import { t } from '@/lib/translations';
@@ -32,13 +34,67 @@ export default function KitBuilderPage() {
   const { lang } = useLangStore();
   const addItem = useCartStore((s) => s.addItem);
 
-  // Selected base kit (defaults to Daily Pooja Kit)
-  const [selectedKitId, setSelectedKitId] = useState<string>('kit-1');
+  const [kitsList, setKitsList] = useState<Array<PoojaKit & { allowAllProductsAsOptional?: boolean }>>(poojaKits);
+  const [catalogProducts, setCatalogProducts] = useState<any[]>(mockProducts);
+  const [extraSearch, setExtraSearch] = useState('');
+
+  // Selected base kit
+  const [selectedKitId, setSelectedKitId] = useState<string>(poojaKits[0].id);
+
+  // Load live kits & products from MongoDB
+  useEffect(() => {
+    getPublicKits()
+      .then((res) => {
+        if (res?.kits && res.kits.length > 0) {
+          const mapped = res.kits.map((k: any) => ({
+            id: k.slug || k._id,
+            name: k.name,
+            nameHi: k.nameHi || k.name,
+            slug: k.slug,
+            occasion: k.occasion,
+            description: k.description || '',
+            image: k.image || '/assets/products/satyanarayan-pooja-kit.jpg',
+            discountPercent: k.discountPercent ?? 10,
+            allowAllProductsAsOptional: k.allowAllProductsAsOptional !== false,
+            components: (k.components || []).map((c: any) => ({
+              productId: c.productId,
+              productName: c.productName,
+              price: c.price,
+              quantity: c.defaultQty || 1,
+              minQty: c.minQty || 1,
+              maxQty: c.maxQty || 5,
+              isMandatory: Boolean(c.isMandatory),
+              imageUrl: c.product?.images?.[0]?.url || '/assets/products/kumkum.jpg',
+            })),
+          }));
+          const seen = new Set(mapped.map((m: any) => m.id));
+          const merged = [...mapped, ...poojaKits.filter((pk) => !seen.has(pk.id))];
+          setKitsList(merged);
+        }
+      })
+      .catch(() => {});
+
+    getApiProducts({ limit: 50 })
+      .then((res) => {
+        if (res?.data && res.data.length > 0) {
+          const mapped = res.data.map((p: any) => ({
+            id: p.slug || p._id,
+            name: p.name,
+            price: p.price,
+            discountedPrice: p.discountedPrice || p.price,
+            images: p.images || [],
+          }));
+          const seen = new Set(mapped.map((m: any) => m.id));
+          setCatalogProducts([...mapped, ...mockProducts.filter((mp) => !seen.has(mp.id))]);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   // Find active kit
   const activeKit = useMemo(() => {
-    return poojaKits.find((k) => k.id === selectedKitId) || poojaKits[0];
-  }, [selectedKitId]);
+    return kitsList.find((k) => k.id === selectedKitId) || kitsList[0];
+  }, [kitsList, selectedKitId]);
 
   // Working state for components in the customizer
   const [componentsState, setComponentsState] = useState<Record<string, EditableComponent>>(() => {
@@ -72,11 +128,11 @@ export default function KitBuilderPage() {
   const [cartAdded, setCartAdded] = useState(false);
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
 
-  // Component adjustments
+  // Component adjustments (mandatory items can also be unchecked if user already has them at home)
   const toggleComponent = (productId: string) => {
     setComponentsState((prev) => {
       const comp = prev[productId];
-      if (!comp || comp.isMandatory) return prev;
+      if (!comp) return prev;
       return {
         ...prev,
         [productId]: {
@@ -103,7 +159,7 @@ export default function KitBuilderPage() {
   };
 
   // Add extra product to kit
-  const handleAddExtraProduct = (product: typeof products[0]) => {
+  const handleAddExtraProduct = (product: any) => {
     if (componentsState[product.id]) {
       // If already present, just enable and bump quantity
       setComponentsState((prev) => ({
@@ -223,7 +279,7 @@ export default function KitBuilderPage() {
           Step 1: Choose Occasion & Base Kit
         </span>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          {poojaKits.map((kit) => {
+          {kitsList.map((kit) => {
             const isSelected = selectedKitId === kit.id;
             return (
               <button
@@ -278,25 +334,36 @@ export default function KitBuilderPage() {
                   {t('kit.mandatory', lang)} ({mandatoryComponents.length})
                 </h3>
               </div>
-              <span className="text-[11px] text-stone-400">Essential for Vedic rituals</span>
+              <span className="text-[11px] text-stone-500">Uncheck any item you already have at home</span>
             </div>
 
             <div className="space-y-3">
               {mandatoryComponents.map((comp) => (
                 <div
                   key={comp.productId}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded-xl border border-stone-100 bg-stone-50/70 gap-3"
+                  className={`flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded-xl border gap-3 transition-all ${
+                    comp.enabled
+                      ? 'border-emerald-200 bg-emerald-50/30'
+                      : 'border-stone-200 bg-stone-50/70 opacity-65'
+                  }`}
                 >
                   <div className="flex items-center gap-3">
+                    <input
+                      type="checkbox"
+                      checked={comp.enabled}
+                      onChange={() => toggleComponent(comp.productId)}
+                      className="w-4 h-4 accent-[#8F1D21] rounded cursor-pointer shrink-0"
+                      aria-label={`Include ${comp.productName}`}
+                    />
                     <div className="w-10 h-10 rounded-lg bg-amber-100/70 flex items-center justify-center text-lg shrink-0">
                       🌺
                     </div>
                     <div>
-                      <span className="font-semibold text-xs sm:text-sm text-stone-800 block">
+                      <span className={`font-semibold text-xs sm:text-sm block ${comp.enabled ? 'text-stone-800' : 'text-stone-400 line-through'}`}>
                         {comp.productName}
                       </span>
                       <span className="text-[11px] text-stone-400">
-                        {formatPrice(comp.price)} each • Mandatory staple
+                        {formatPrice(comp.price)} each • Essential staple {!comp.enabled && '(Excluded — already at home)'}
                       </span>
                     </div>
                   </div>
@@ -306,8 +373,8 @@ export default function KitBuilderPage() {
                     <div className="flex items-center border border-stone-300 rounded-lg bg-white">
                       <button
                         onClick={() => updateQuantity(comp.productId, -1)}
-                        disabled={comp.userQty <= comp.minQty}
-                        className="p-1.5 text-stone-600 hover:bg-stone-100 rounded-l disabled:opacity-30"
+                        disabled={!comp.enabled || comp.userQty <= comp.minQty}
+                        className="p-1.5 text-stone-600 hover:bg-stone-100 rounded-l disabled:opacity-30 cursor-pointer"
                         aria-label="Decrease"
                       >
                         <Minus size={12} />
@@ -315,8 +382,8 @@ export default function KitBuilderPage() {
                       <span className="w-8 text-center text-xs font-bold">{comp.userQty}</span>
                       <button
                         onClick={() => updateQuantity(comp.productId, 1)}
-                        disabled={comp.userQty >= comp.maxQty}
-                        className="p-1.5 text-stone-600 hover:bg-stone-100 rounded-r disabled:opacity-30"
+                        disabled={!comp.enabled || comp.userQty >= comp.maxQty}
+                        className="p-1.5 text-stone-600 hover:bg-stone-100 rounded-r disabled:opacity-30 cursor-pointer"
                         aria-label="Increase"
                       >
                         <Plus size={12} />
@@ -324,7 +391,7 @@ export default function KitBuilderPage() {
                     </div>
 
                     <span className="text-xs font-bold text-stone-800 w-16 text-right">
-                      {formatPrice(comp.price * comp.userQty)}
+                      {comp.enabled ? formatPrice(comp.price * comp.userQty) : '₹0'}
                     </span>
                   </div>
                 </div>
@@ -410,27 +477,50 @@ export default function KitBuilderPage() {
             </div>
           </div>
 
-          {/* Add extra products from store */}
-          <div className="p-5 rounded-xl border border-dashed border-stone-300 bg-white">
-            <h4 className="font-heading font-bold text-sm text-stone-800 mb-2">
-              Want to add more items to this bundle?
-            </h4>
-            <p className="text-xs text-stone-500 mb-3">
-              Click any product below to include it into your customized kit at special bundle pricing.
-            </p>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              {products.slice(0, 4).map((p) => (
-                <button
-                  key={p.id}
-                  onClick={() => handleAddExtraProduct(p)}
-                  className="p-2 rounded-lg border border-stone-200 text-left hover:border-[var(--saffron)] transition-colors text-xs flex flex-col justify-between"
-                >
-                  <span className="font-medium text-stone-800 line-clamp-1">{p.name}</span>
-                  <span className="font-bold text-[var(--saffron)] mt-1">{formatPrice(p.discountedPrice)}</span>
-                </button>
-              ))}
+          {/* Add extra products from store (All products option) */}
+          {(activeKit.allowAllProductsAsOptional !== false) && (
+            <div className="p-5 rounded-2xl border border-dashed border-stone-300 bg-white space-y-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h4 className="font-heading font-bold text-sm text-stone-800">
+                    Add Any Product as Optional ({catalogProducts.length} Available)
+                  </h4>
+                  <p className="text-xs text-stone-500">
+                    Search & click any product below to include it into your customized kit at bundle pricing.
+                  </p>
+                </div>
+                <div className="relative w-full sm:w-56">
+                  <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
+                  <input
+                    type="text"
+                    value={extraSearch}
+                    onChange={(e) => setExtraSearch(e.target.value)}
+                    placeholder="Search all products..."
+                    className="w-full pl-8 pr-3 py-1.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] text-xs focus:bg-white focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 max-h-64 overflow-y-auto pr-1">
+                {catalogProducts
+                  .filter((p) => !extraSearch.trim() || p.name.toLowerCase().includes(extraSearch.toLowerCase()))
+                  .map((p) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => handleAddExtraProduct(p)}
+                      className="p-2.5 rounded-xl border border-stone-200 text-left hover:border-[#8F1D21] hover:bg-[#FAF7F0]/60 transition-colors text-xs flex flex-col justify-between cursor-pointer"
+                    >
+                      <span className="font-medium text-stone-800 line-clamp-2">{p.name}</span>
+                      <span className="font-bold text-[#8F1D21] mt-1.5 flex items-center justify-between">
+                        <span>{formatPrice(p.discountedPrice || p.price)}</span>
+                        <Plus size={12} />
+                      </span>
+                    </button>
+                  ))}
+              </div>
             </div>
-          </div>
+          )}
         </div>
 
         {/* Right Column (4 cols): Sticky Kit Summary & Live Pricing */}

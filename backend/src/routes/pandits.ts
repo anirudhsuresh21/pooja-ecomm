@@ -2,6 +2,7 @@ import { Router, Request, Response } from 'express';
 import mongoose from 'mongoose';
 import { Pandit } from '../models/Pandit';
 import { Order } from '../models/Order';
+import { StoreSettings } from '../models/StoreSettings';
 
 const router = Router();
 
@@ -22,6 +23,20 @@ router.get('/', async (req: Request, res: Response) => {
     return res.json({ success: true, pandits });
   } catch (error: any) {
     return res.status(500).json({ error: error.message || 'Failed to fetch pandits' });
+  }
+});
+
+// GET /api/pandits/auspicious-dates
+router.get('/auspicious-dates', async (_req: Request, res: Response) => {
+  try {
+    let settings: any = await StoreSettings.findOne({ key: 'default' }).lean();
+    if (!settings) {
+      const created = await StoreSettings.create({ key: 'default' });
+      settings = created.toObject();
+    }
+    return res.json({ success: true, auspiciousDates: settings?.auspiciousDates || [] });
+  } catch (error: any) {
+    return res.status(500).json({ error: error.message || 'Failed to fetch auspicious dates' });
   }
 });
 

@@ -11,6 +11,8 @@ export interface IProduct extends Document {
   images: Array<{ url: string; alt: string; isPrimary: boolean }>;
   category: mongoose.Types.ObjectId;
   subcategory?: mongoose.Types.ObjectId;
+  brandId?: mongoose.Types.ObjectId;
+  brand?: string;
   tags: string[];
   specifications: Array<{ key: string; value: string }>;
   availability: 'in_stock' | 'out_of_stock' | 'limited';
@@ -42,6 +44,8 @@ const ProductSchema = new Schema<IProduct>(
     ],
     category: { type: Schema.Types.ObjectId, ref: 'Category', required: true },
     subcategory: { type: Schema.Types.ObjectId, ref: 'Category' },
+    brandId: { type: Schema.Types.ObjectId, ref: 'Brand', index: true },
+    brand: { type: String, trim: true, index: true },
     tags: [{ type: String, lowercase: true }],
     specifications: [
       {
@@ -66,7 +70,6 @@ const ProductSchema = new Schema<IProduct>(
 
 // Text search index
 ProductSchema.index({ name: 'text', description: 'text', tags: 'text' });
-ProductSchema.index({ slug: 1 });
 ProductSchema.index({ category: 1, isActive: 1 });
 ProductSchema.index({ isFeatured: 1, isActive: 1 });
 

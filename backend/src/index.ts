@@ -22,6 +22,7 @@ import couponsRouter from './routes/coupons';
 import panditsRouter from './routes/pandits';
 import subscriptionsRouter from './routes/subscriptions';
 import adminRouter from './routes/admin';
+import kitsRouter from './routes/kits';
 
 const app = express();
 app.set('trust proxy', 1);
@@ -85,6 +86,7 @@ app.use('/api/reviews', reviewsRouter);
 app.use('/api/coupons', couponsRouter);
 app.use('/api/pandits', panditsRouter);
 app.use('/api/subscriptions', subscriptionsRouter);
+app.use('/api/kits', kitsRouter);
 app.use('/api/admin', adminRouter);
 
 // ─── Error Handling ───────────────────────────────────────────────────────────

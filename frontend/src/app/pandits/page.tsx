@@ -1,244 +1,186 @@
 'use client';
 
 import { useState, useMemo, Suspense } from 'react';
-import { useSearchParams } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
-  Star,
-  MapPin,
-  Calendar,
+  Search,
   Clock,
-  Award,
-  BookOpen,
   ShieldCheck,
-  Check,
   ArrowRight,
   Sparkles,
-  Layers,
+  Check,
 } from 'lucide-react';
-import { pandits, formatPrice } from '@/lib/mockData';
-import type { Pandit } from '@/lib/mockData';
+import { vedicCeremonies } from '@/lib/ceremoniesData';
+import { formatPrice } from '@/lib/mockData';
 import { useLangStore } from '@/store/langStore';
 import { t } from '@/lib/translations';
 import { PageHeader } from '@/components/common/PageHeader';
 
-function PanditBookingContent() {
+const CEREMONY_CATEGORIES = [
+  { id: 'all', label: 'All Ceremonies' },
+  { id: 'festival', label: 'Festival & Vrat' },
+  { id: 'griha-pravesh', label: 'Griha Pravesh & Vastu' },
+  { id: 'havan', label: 'Havan & Homam' },
+  { id: 'sanskar', label: 'Sanskar' },
+  { id: 'dosh-nivaran', label: 'Dosh Nivaran' },
+  { id: 'daily', label: 'Daily & Special' },
+];
+
+function PoojaFirstDirectoryContent() {
   const { lang } = useLangStore();
+  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [searchQuery, setSearchQuery] = useState('');
 
-  // Filter State for directory
-  const [languageFilter, setLanguageFilter] = useState('all');
-  const [locationFilter, setLocationFilter] = useState('all');
-
-  const filteredPandits = useMemo(() => {
-    return pandits.filter((p) => {
-      if (languageFilter !== 'all' && !p.languages.includes(languageFilter)) return false;
-      if (locationFilter !== 'all' && !p.location.toLowerCase().includes(locationFilter.toLowerCase())) return false;
+  const filteredCeremonies = useMemo(() => {
+    return vedicCeremonies.filter((c) => {
+      if (selectedCategory !== 'all' && c.category !== selectedCategory) return false;
+      if (searchQuery.trim()) {
+        const q = searchQuery.toLowerCase();
+        const match =
+          c.name.toLowerCase().includes(q) ||
+          c.nameHi.toLowerCase().includes(q) ||
+          c.description.toLowerCase().includes(q) ||
+          c.deities.some((d) => d.toLowerCase().includes(q));
+        if (!match) return false;
+      }
       return true;
     });
-  }, [languageFilter, locationFilter]);
+  }, [selectedCategory, searchQuery]);
 
   return (
     <div className="min-h-screen bg-[#FAF7F0] text-[#201B19]">
       <PageHeader
-        breadcrumbs={[
-          { label: 'Book a Pandit', href: '/pandits' },
-        ]}
-        eyebrow="VERIFIED VEDIC ACHARYAS • शास्त्रीय विधि विधान"
+        breadcrumbs={[{ label: 'Book a Pandit', href: '/pandits' }]}
+        eyebrow="STEP 1: CHOOSE YOUR SACRED POOJA • शास्त्रीय विधि विधान"
         title={t('section.bookPandit', lang)}
-        subtitle="Connect with experienced, background-verified Vedic Pandits for Griha Pravesh, Satyanarayan Vrat, Vivah ceremonies, Rudrabhishek, and festival rituals."
+        subtitle="Select the pooja or ceremony you wish to perform, then choose an auspicious Muhurat date, time, and a verified Vedic Pandit of your preferred language."
         rightAction={
           <div className="flex items-center gap-2 bg-white/90 backdrop-blur-sm border border-[#E8DFD2] px-3.5 py-1.5 rounded-full text-xs text-[#8F1D21] font-medium shadow-sm">
             <ShieldCheck className="w-3.5 h-3.5 text-[#B78332]" />
-            <span>100% Background Verified</span>
+            <span>100% Background Verified Acharyas</span>
           </div>
         }
       />
 
-      <div className="pb-container py-8 sm:py-12">
-        {/* Vedic Ceremony Booking Banner */}
-        <div className="mb-10 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-[#F4ECE1] via-white to-[#FCECE8] border border-[#E8DFD2] shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="space-y-2 text-center md:text-left">
-            <div className="inline-flex items-center gap-1.5 text-[10px] font-bold text-[#B78332] uppercase tracking-[0.16em] bg-white px-2.5 py-1 rounded-full border border-[#E8DFD2]">
-              <Sparkles size={12} />
-              <span>VEDIC CEREMONY & PANDIT BOOKING</span>
+      <div className="pb-container py-8 sm:py-12 space-y-6">
+        {/* Step Progress Indicator */}
+        <div className="bg-white rounded-2xl p-4 border border-[#E8DFD2] shadow-2xs flex flex-wrap items-center justify-center sm:justify-between gap-3 text-xs">
+          <div className="flex items-center gap-2 font-bold text-[#8F1D21]">
+            <span className="w-6 h-6 rounded-full bg-[#8F1D21] text-white flex items-center justify-center text-[11px]">1</span>
+            <span>Select Pooja Ceremony</span>
+          </div>
+          <span className="text-stone-300 hidden sm:inline">→</span>
+          <div className="flex items-center gap-2 text-stone-500 font-medium">
+            <span className="w-6 h-6 rounded-full bg-stone-100 text-stone-600 flex items-center justify-center text-[11px] font-bold">2</span>
+            <span>Pick Auspicious Date, Time & Language</span>
+          </div>
+          <span className="text-stone-300 hidden sm:inline">→</span>
+          <div className="flex items-center gap-2 text-stone-500 font-medium">
+            <span className="w-6 h-6 rounded-full bg-stone-100 text-stone-600 flex items-center justify-center text-[11px] font-bold">3</span>
+            <span>Choose Matching Pandit & Book</span>
+          </div>
+        </div>
+
+        {/* Search & Category Filter */}
+        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#E8DFD2] shadow-xs space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="relative flex-1 max-w-md">
+              <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search Satyanarayan, Griha Pravesh, Rudrabhishek..."
+                className="w-full pl-10 pr-4 py-2 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#8F1D21]"
+              />
             </div>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#8F1D21]">
-              Plan Your Vedic Ceremony with Complete Samagri
-            </h2>
-            <p className="text-xs sm:text-sm text-stone-600 max-w-2xl leading-relaxed">
-              Explore 52 sacred Vedic ceremonies (Satyanarayan, Griha Pravesh, Rudrabhishek, Chandi Havan). Schedule auspicious date & time, choose certified Gurukul Acharyas, and book with or without our certified 100% pure samagri kit.
-            </p>
+            <span className="text-xs text-stone-500 font-medium">
+              Showing {filteredCeremonies.length} Vedic Ceremonies
+            </span>
           </div>
 
-          <Link
-            href="/pandits/book"
-            className="btn-primary py-3.5 px-8 text-xs sm:text-sm font-bold rounded-full shadow-lg hover:shadow-xl transition-all shrink-0 flex items-center gap-2"
-          >
-            <span>Browse Ceremonies & Book</span>
-            <ArrowRight size={16} />
-          </Link>
-        </div>
-
-        {/* Directory Filter Bar */}
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border mb-8 flex flex-wrap items-center justify-between gap-4 text-xs shadow-xs" style={{ borderColor: 'var(--border)' }}>
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="font-bold text-stone-700">Filter By:</span>
-
-            {/* Language filter */}
-            <select
-              value={languageFilter}
-              onChange={(e) => setLanguageFilter(e.target.value)}
-              className="p-2 rounded-xl border border-[#E8DFD2] bg-stone-50 font-medium cursor-pointer"
-            >
-              <option value="all">All Languages</option>
-              <option value="Hindi">Hindi</option>
-              <option value="Sanskrit">Sanskrit</option>
-              <option value="Tamil">Tamil</option>
-              <option value="Telugu">Telugu</option>
-              <option value="Gujarati">Gujarati</option>
-              <option value="Marathi">Marathi</option>
-            </select>
-
-            {/* Location filter */}
-            <select
-              value={locationFilter}
-              onChange={(e) => setLocationFilter(e.target.value)}
-              className="p-2 rounded-xl border border-[#E8DFD2] bg-stone-50 font-medium cursor-pointer"
-            >
-              <option value="all">All Locations</option>
-              <option value="Varanasi">Varanasi</option>
-              <option value="Ayodhya">Ayodhya</option>
-              <option value="Bangalore">Bangalore</option>
-              <option value="Ahmedabad">Ahmedabad</option>
-              <option value="Pune">Pune</option>
-              <option value="Ujjain">Ujjain</option>
-            </select>
+          <div className="flex items-center gap-2 overflow-x-auto pb-1">
+            {CEREMONY_CATEGORIES.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setSelectedCategory(cat.id)}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 border transition-all cursor-pointer ${
+                  selectedCategory === cat.id
+                    ? 'bg-[#8F1D21] text-white border-[#8F1D21]'
+                    : 'bg-[#FAF7F0] text-stone-700 border-[#E8DFD2] hover:border-[#8F1D21]'
+                }`}
+              >
+                {cat.label}
+              </button>
+            ))}
           </div>
-
-          <span className="text-stone-500 font-medium">
-            Showing {filteredPandits.length} of {pandits.length} Verified Acharyas
-          </span>
         </div>
 
-        {/* Pandit Cards Grid */}
+        {/* Pooja Ceremonies Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredPandits.map((pandit) => (
-            <div
-              key={pandit.id}
-              className="bg-white rounded-3xl border overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
-              style={{ borderColor: 'var(--border)' }}
+          {filteredCeremonies.map((c) => (
+            <Link
+              key={c.id}
+              href={`/pandits/book?ceremony=${encodeURIComponent(c.id)}`}
+              className="group bg-white rounded-2xl border border-[#E8DFD2] overflow-hidden shadow-sm hover:shadow-xl hover:border-[#8F1D21]/40 transition-all duration-300 flex flex-col justify-between"
             >
-              <div className="p-5 sm:p-6 space-y-4">
-                {/* Pandit Header */}
-                <div className="flex items-start gap-4">
-                  <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-stone-100 shrink-0 border border-stone-200">
-                    <Image
-                      src={pandit.photo}
-                      alt={pandit.name}
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
-
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between gap-1">
-                      <h3 className="font-serif font-bold text-base sm:text-lg text-stone-900 truncate">
-                        {pandit.name}
-                      </h3>
-                      <div className="flex items-center text-amber-500 shrink-0 text-xs">
-                        <Star size={13} className="fill-amber-400 text-amber-400" />
-                        <span className="font-bold ml-1 text-stone-800">{pandit.rating}</span>
-                      </div>
-                    </div>
-
-                    <p className="text-xs text-stone-500 flex items-center gap-1 mt-0.5">
-                      <MapPin size={12} className="text-[#B78332]" />
-                      <span className="truncate">{pandit.location}</span>
-                    </p>
-
-                    <div className="flex items-center gap-2 mt-2">
-                      <span className="text-[11px] font-semibold text-[#8F1D21] bg-[#FCECE8] px-2 py-0.5 rounded-md">
-                        {pandit.experience}+ yrs exp
-                      </span>
-                      <span className="text-[10px] text-stone-400">
-                        {pandit.reviewCount} Reviews
-                      </span>
-                    </div>
-                  </div>
+              <div>
+                <div className="relative aspect-[16/10] bg-[#FAF7F0] overflow-hidden">
+                  <Image
+                    src={c.image || '/assets/hero-sacred-home.jpg'}
+                    alt={c.name}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#8F1D21] text-white text-[10px] font-bold shadow-sm">
+                    {c.categoryLabel}
+                  </span>
+                  <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-white/95 text-[#201B19] text-[10px] font-bold flex items-center gap-1 shadow-xs">
+                    <Clock size={11} className="text-[#B78332]" />
+                    {c.duration}
+                  </span>
                 </div>
 
-                {/* Bio */}
-                <p className="text-xs text-stone-600 line-clamp-2 leading-relaxed">
-                  {pandit.bio}
-                </p>
+                <div className="p-5 space-y-2.5">
+                  <div>
+                    <h3 className="font-serif font-bold text-lg text-[#201B19] group-hover:text-[#8F1D21] transition-colors">
+                      {c.name}
+                    </h3>
+                    <p className="text-xs text-[#B78332] font-medium">{c.nameHi}</p>
+                  </div>
 
-                {/* Languages */}
-                <div>
-                  <span className="text-[10px] font-bold text-stone-400 uppercase tracking-wider block mb-1">
-                    Languages
-                  </span>
-                  <div className="flex flex-wrap gap-1">
-                    {pandit.languages.map((langItem) => (
+                  <p className="text-xs text-stone-600 line-clamp-2 leading-relaxed">
+                    {c.description}
+                  </p>
+
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {c.deities.slice(0, 3).map((d) => (
                       <span
-                        key={langItem}
-                        className="text-[10px] px-2 py-0.5 rounded-full bg-stone-100 text-stone-700 font-medium"
+                        key={d}
+                        className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-[#FAF7F0] border border-[#E8DFD2] text-stone-600"
                       >
-                        {langItem}
+                        {d}
                       </span>
                     ))}
                   </div>
                 </div>
-
-                {/* Available Services */}
-                <div>
-                  <span className="text-[10px] font-bold text-stone-400 uppercase tracking-wider block mb-1.5">
-                    Available Ceremonies
-                  </span>
-                  <div className="space-y-1">
-                    {pandit.availableServices.slice(0, 3).map((srv) => (
-                      <div
-                        key={srv.name}
-                        className="flex items-center justify-between text-xs py-1 border-b border-stone-50 text-stone-700"
-                      >
-                        <span className="truncate pr-2">{srv.name}</span>
-                        <span className="font-semibold text-stone-900 shrink-0">
-                          {formatPrice(srv.price)}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
               </div>
 
-              {/* Card Footer: Price & Direct Page Booking CTA (No popup window!) */}
-              <div className="p-4 sm:p-5 bg-stone-50/70 border-t border-stone-100 flex items-center justify-between">
+              <div className="px-5 py-3.5 bg-[#FAF7F0]/70 border-t border-[#E8DFD2] flex items-center justify-between">
                 <div>
-                  <span className="text-[10px] text-stone-500 block leading-tight">Dakshina from</span>
-                  <span className="text-base font-bold text-[#8F1D21]">
-                    {formatPrice(pandit.pricePerPooja)}
+                  <span className="text-[10px] text-stone-500 block">Dakshina starts at</span>
+                  <span className="font-bold text-base text-[#8F1D21]">
+                    {formatPrice(c.priceWithoutSamagri)}
                   </span>
                 </div>
-
-                <div className="flex items-center gap-2">
-                  <Link
-                    href={`/pandits/${pandit.id}`}
-                    className="py-2 px-3 text-xs font-semibold text-stone-700 hover:text-stone-900 border border-stone-200 rounded-xl hover:bg-white transition-all flex items-center gap-1 shadow-2xs"
-                  >
-                    <span>View more</span>
-                    <ArrowRight size={13} />
-                  </Link>
-
-                  <Link
-                    href={`/pandits/${pandit.id}`}
-                    className="btn-primary text-xs py-2 px-3.5 font-bold shadow-sm flex items-center gap-1.5 rounded-xl"
-                  >
-                    <Calendar size={13} />
-                    <span>{t('pandit.book', lang)}</span>
-                  </Link>
-                </div>
+                <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#8F1D21] text-white text-xs font-bold group-hover:bg-[#761519] transition-colors">
+                  <span>Select Date & Book</span>
+                  <ArrowRight size={13} />
+                </span>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>
@@ -246,10 +188,10 @@ function PanditBookingContent() {
   );
 }
 
-export default function PanditsPage() {
+export default function PanditsDirectoryPage() {
   return (
-    <Suspense fallback={<div className="pb-container py-16 text-center text-sm">Loading Pandits directory...</div>}>
-      <PanditBookingContent />
+    <Suspense fallback={<div className="min-h-screen bg-[#FAF7F0] p-12 text-center text-xs">Loading Sacred Ceremonies...</div>}>
+      <PoojaFirstDirectoryContent />
     </Suspense>
   );
 }

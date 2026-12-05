@@ -18,19 +18,73 @@ import { flowerCategories, flowerProducts, FlowerProduct } from '@/lib/flowersDa
 import { FlowerCard } from '@/components/flowers/FlowerCard';
 import { PageHeader } from '@/components/common/PageHeader';
 
+const DAY_FILTERS: Array<{ label: string; value: string; keywords: string[] }> = [
+  { label: 'All Days', value: 'all', keywords: [] },
+  { label: 'Monday (Somvar)', value: 'monday', keywords: ['shiva', 'bilva', 'bel', 'white', 'datura', 'aak', 'madar'] },
+  { label: 'Tuesday (Mangalvar)', value: 'tuesday', keywords: ['hanuman', 'red', 'jasmine', 'marigold', 'chameli', 'sindoor', 'hibiscus'] },
+  { label: 'Wednesday (Budhvar)', value: 'wednesday', keywords: ['ganesha', 'durva', 'hibiscus', 'marigold', 'modak'] },
+  { label: 'Thursday (Guruvar)', value: 'thursday', keywords: ['vishnu', 'yellow', 'marigold', 'peela', 'tulsi'] },
+  { label: 'Friday (Shukravar)', value: 'friday', keywords: ['lakshmi', 'devi', 'durga', 'lotus', 'kamal', 'rose', 'gulab', 'mogra'] },
+  { label: 'Saturday (Shanivar)', value: 'saturday', keywords: ['shani', 'hanuman', 'aparajita', 'blue', 'tulsi', 'shami'] },
+  { label: 'Sunday (Ravivar)', value: 'sunday', keywords: ['surya', 'hibiscus', 'gudhal', 'red', 'marigold'] },
+];
+
+const DEITY_FILTERS = ['all', 'Shiva', 'Ganesha', 'Vishnu', 'Lakshmi', 'Hanuman', 'Durga', 'Krishna', 'Surya'];
+const POOJA_FILTERS = ['all', 'Daily Aarti', 'Rudrabhishek', 'Satyanarayan', 'Navratri', 'Diwali', 'Ganesh Chaturthi', 'Havan'];
+
 export default function FlowersPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [selectedDay, setSelectedDay] = useState<string>('all');
+  const [selectedDeity, setSelectedDeity] = useState<string>('all');
+  const [selectedPooja, setSelectedPooja] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc' | 'rating'>('featured');
   const [priceRange, setPriceRange] = useState<'all' | 'under100' | '100to300' | 'above300'>('all');
 
   // Filter & Sort Logic
   const filteredFlowers = useMemo(() => {
+    const dayConfig = DAY_FILTERS.find((d) => d.value === selectedDay);
+
     return flowerProducts
       .filter((flower) => {
         // Category Filter
         if (selectedCategory !== 'all' && flower.categoryId !== selectedCategory) {
           return false;
+        }
+
+        // Day Specific Filter
+        if (selectedDay !== 'all' && dayConfig && dayConfig.keywords.length > 0) {
+          const hay = `${flower.name} ${flower.description} ${(flower.deityOffering || []).join(' ')} ${(flower.tags || []).join(' ')}`.toLowerCase();
+          if (!dayConfig.keywords.some((kw) => hay.includes(kw))) {
+            return false;
+          }
+        }
+
+        // Deity Specific Filter
+        if (selectedDeity !== 'all') {
+          const dLower = selectedDeity.toLowerCase();
+          const matchDeity =
+            flower.deityOffering?.some((d) => d.toLowerCase().includes(dLower)) ||
+            flower.description.toLowerCase().includes(dLower) ||
+            flower.tags?.some((t) => t.toLowerCase().includes(dLower));
+          if (!matchDeity) return false;
+        }
+
+        // Pooja Specific Filter
+        if (selectedPooja !== 'all') {
+          const pLower = selectedPooja.toLowerCase();
+          const hay = `${flower.name} ${flower.description} ${flower.categoryName} ${(flower.tags || []).join(' ')} ${(flower.deityOffering || []).join(' ')}`.toLowerCase();
+          const poojaKeywords: Record<string, string[]> = {
+            'daily aarti': ['daily', 'marigold', 'rose', 'mogra', 'garland', 'loose'],
+            'rudrabhishek': ['shiva', 'bilva', 'bel', 'datura', 'white'],
+            'satyanarayan': ['vishnu', 'tulsi', 'yellow', 'marigold', 'lotus'],
+            'navratri': ['durga', 'devi', 'hibiscus', 'red', 'rose', 'garland'],
+            'diwali': ['lakshmi', 'lotus', 'kamal', 'marigold', 'garland'],
+            'ganesh chaturthi': ['ganesha', 'durva', 'hibiscus', 'modak', 'red'],
+            'havan': ['havan', 'tulsi', 'mango', 'leaf', 'patra'],
+          };
+          const kws = poojaKeywords[pLower] || [pLower];
+          if (!kws.some((kw) => hay.includes(kw))) return false;
         }
 
         // Search Query
@@ -58,7 +112,7 @@ export default function FlowersPage() {
         if (sortBy === 'rating') return b.rating - a.rating;
         return 0; // featured default
       });
-  }, [selectedCategory, searchQuery, sortBy, priceRange]);
+  }, [selectedCategory, selectedDay, selectedDeity, selectedPooja, searchQuery, sortBy, priceRange]);
 
   const activeCategoryObj = flowerCategories.find((c) => c.id === selectedCategory);
 
@@ -66,38 +120,91 @@ export default function FlowersPage() {
     <div className="bg-[#FAF7F0] min-h-screen text-[#201B19]">
       {/* Unified Page Header */}
       <PageHeader
-        eyebrow="DAWN HARVEST FRESHNESS • 4:00 AM HARVEST"
+        eyebrow="FRESH SACRED BLOOMS FOR EVERY WORSHIP"
         title={activeCategoryObj ? `${activeCategoryObj.name} (${activeCategoryObj.nameHi})` : "Sacred Fresh Flowers for Daily Pooja"}
-        subtitle="Consecrated marigold strings, fragrant mogra, pure lotus, and Bilva patra picked at dawn and delivered fresh across sacred floral categories."
+        subtitle="Consecrated marigold strings, fragrant mogra, pure lotus, and Bilva patra across sacred floral categories."
         breadcrumbs={[
           { label: 'Sacred Flowers & Floral Offerings', href: '/flowers' },
           ...(activeCategoryObj
             ? [{ label: activeCategoryObj.name, href: `/flowers?category=${activeCategoryObj.id}` }]
             : []),
         ]}
-        rightAction={
-          <div className="bg-white rounded-2xl p-3 sm:p-3.5 border border-[#E8DFD2] shadow-sm flex items-center gap-3 sm:gap-4 text-xs">
-            <div className="flex items-center gap-2">
-              <Clock size={16} className="text-[#B78332]" />
-              <div>
-                <p className="font-bold text-[#201B19]">6:00 – 7:30 AM</p>
-                <p className="text-[#706862] text-[10px]">Morning Aarti Slot</p>
-              </div>
-            </div>
-            <div className="h-6 w-px bg-[#E8DFD2]" />
-            <div className="flex items-center gap-2">
-              <ShieldCheck size={16} className="text-[#16A34A]" />
-              <div>
-                <p className="font-bold text-[#201B19]">100% Deity Worthy</p>
-                <p className="text-[#706862] text-[10px]">Unblemished Blooms</p>
-              </div>
-            </div>
-          </div>
-        }
       />
 
-      {/* Main Content Area: 2 Columns */}
-      <div className="pb-container py-8 sm:py-12">
+      {/* Main Content Area: Top Filter Bar + 2 Columns */}
+      <div className="pb-container py-8 sm:py-12 space-y-6">
+        {/* Top Filter Bar: Day Specific, Deity Specific, Pooja Specific */}
+        <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#E8DFD2] shadow-sm">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 flex-1">
+              <div>
+                <label className="block text-[10px] font-bold uppercase tracking-wider text-[#8C7E74] mb-1">
+                  Day Specific
+                </label>
+                <select
+                  value={selectedDay}
+                  onChange={(e) => setSelectedDay(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] text-xs font-semibold text-[#201B19] focus:outline-none focus:ring-1 focus:ring-[#8F1D21] cursor-pointer"
+                >
+                  {DAY_FILTERS.map((d) => (
+                    <option key={d.value} value={d.value}>
+                      {d.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-[10px] font-bold uppercase tracking-wider text-[#8C7E74] mb-1">
+                  Deity Specific
+                </label>
+                <select
+                  value={selectedDeity}
+                  onChange={(e) => setSelectedDeity(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] text-xs font-semibold text-[#201B19] focus:outline-none focus:ring-1 focus:ring-[#8F1D21] cursor-pointer"
+                >
+                  {DEITY_FILTERS.map((deity) => (
+                    <option key={deity} value={deity}>
+                      {deity === 'all' ? 'All Deities' : `Lord / Devi ${deity}`}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-[10px] font-bold uppercase tracking-wider text-[#8C7E74] mb-1">
+                  Pooja Specific
+                </label>
+                <select
+                  value={selectedPooja}
+                  onChange={(e) => setSelectedPooja(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] text-xs font-semibold text-[#201B19] focus:outline-none focus:ring-1 focus:ring-[#8F1D21] cursor-pointer"
+                >
+                  {POOJA_FILTERS.map((pooja) => (
+                    <option key={pooja} value={pooja}>
+                      {pooja === 'all' ? 'All Poojas' : pooja}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            {(selectedDay !== 'all' || selectedDeity !== 'all' || selectedPooja !== 'all') && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedDay('all');
+                  setSelectedDeity('all');
+                  setSelectedPooja('all');
+                }}
+                className="text-xs font-bold text-[#8F1D21] hover:underline self-start md:self-end pb-1.5 cursor-pointer shrink-0"
+              >
+                Clear Top Filters
+              </button>
+            )}
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* ══════════════════════════════════════════════════════════════════

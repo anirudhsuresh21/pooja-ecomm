@@ -316,3 +316,68 @@ export async function saveAdminSettings(payload: any) {
     body: JSON.stringify(payload),
   });
 }
+
+export async function getPublicBrands() {
+  return fetchFromApi('/api/products/brands');
+}
+
+export async function getPublicCampaigns() {
+  return fetchFromApi('/api/campaigns');
+}
+
+export async function getAuspiciousDates() {
+  return fetchFromApi('/api/pandits/auspicious-dates');
+}
+
+export async function getAdminBrands() {
+  return fetchFromApi('/api/admin/brands');
+}
+
+export async function createAdminBrand(payload: {
+  name: string;
+  tagline?: string;
+  logoText?: string;
+  logoBg?: string;
+  category?: string;
+  actor?: string;
+}) {
+  return fetchFromApi('/api/admin/brands', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function mapBrandProducts(brandId: string, productIds: string[], actor?: string) {
+  return fetchFromApi(`/api/admin/brands/${encodeURIComponent(brandId)}/products`, {
+    method: 'PUT',
+    body: JSON.stringify({ productIds, actor }),
+  });
+}
+
+export async function getPublicKits() {
+  return fetchFromApi('/api/kits');
+}
+
+export async function getAdminKits() {
+  return fetchFromApi('/api/admin/kits');
+}
+
+export async function createAdminKit(payload: any) {
+  return fetchFromApi('/api/admin/kits', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function updateAdminKit(id: string, payload: any) {
+  return fetchFromApi(`/api/admin/kits/${encodeURIComponent(id)}`, {
+    method: 'PUT',
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function deleteAdminKit(id: string) {
+  return fetchFromApi(`/api/admin/kits/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+  });
+}

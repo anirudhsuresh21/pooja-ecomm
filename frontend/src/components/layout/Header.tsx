@@ -45,7 +45,7 @@ const CITIES = [
 const NAV_ITEMS = [
   { label: 'Home', labelHi: 'होम', href: '/' },
   { label: 'Flowers', labelHi: 'पुष्प सेवा', href: '/flowers', badge: 'Fresh Daily' },
-  { label: 'All Products', labelHi: 'सभी सामग्री', href: '/products' },
+  { label: 'All Brands', labelHi: 'सभी ब्रांड', href: '/products' },
   { label: 'Samagri', labelHi: 'पूजा सामग्री', href: '/products?category=pooja-samagri' },
   { label: 'Pooja Kits', labelHi: 'पूजा किट', href: '/kits' },
   { label: 'Pandit Clothes', labelHi: 'पंडित वस्त्र', href: '/products?category=pandit-cloth' },

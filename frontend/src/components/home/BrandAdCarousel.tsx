@@ -14,6 +14,7 @@ import {
   Pause,
 } from 'lucide-react';
 import { BrandCampaign, getActiveCampaigns } from '@/lib/brandsData';
+import { getPublicCampaigns } from '@/lib/api';
 
 export function BrandAdCarousel() {
   const [campaigns, setCampaigns] = useState<BrandCampaign[]>([]);
@@ -23,7 +24,36 @@ export function BrandAdCarousel() {
   const touchEndX = useRef<number>(0);
 
   useEffect(() => {
-    setCampaigns(getActiveCampaigns());
+    const fallback = getActiveCampaigns();
+    setCampaigns(fallback);
+
+    getPublicCampaigns()
+      .then((res) => {
+        if (res?.campaigns && Array.isArray(res.campaigns) && res.campaigns.length > 0) {
+          const apiMapped: BrandCampaign[] = res.campaigns.map((c: any) => ({
+            id: c._id || c.id,
+            brandId: c.brandId || 'pooja-bhandar',
+            brandName: c.brandName || 'Pooja Bhandar',
+            brandLogoText: c.brandLogoText || 'PB',
+            headline: c.headline,
+            headlineHi: c.headlineHi,
+            description: c.description || c.headline,
+            offerTag: c.offerTag || 'SACRED OFFER',
+            bannerDesktop: c.bannerDesktop || '/assets/fresh-flowers-market.jpg',
+            bannerMobile: c.bannerMobile || c.bannerDesktop || '/assets/fresh-flowers-market.jpg',
+            ctaText: c.ctaText || 'Explore Collection',
+            ctaUrl: c.ctaUrl || '/products',
+            startDate: c.startDate || '2026-01-01',
+            endDate: c.endDate || '2027-12-31',
+            isActive: c.isActive !== false,
+            order: c.order || 1,
+            badge: c.badge || 'FEATURED CAMPAIGN',
+            accentColor: c.accentColor || '#8F1D21',
+          }));
+          setCampaigns(apiMapped);
+        }
+      })
+      .catch(() => {});
   }, []);
 
   const total = campaigns.length;

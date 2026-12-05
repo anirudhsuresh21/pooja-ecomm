@@ -67,6 +67,13 @@ import {
   getAdminAuditLogs,
   getAdminSettings,
   saveAdminSettings,
+  getAdminBrands,
+  createAdminBrand,
+  mapBrandProducts,
+  getAdminKits,
+  createAdminKit,
+  updateAdminKit,
+  deleteAdminKit,
 } from '@/lib/api';
 import { SalesPerformanceChart, CategoryDonutChart } from '@/components/admin/AdminCharts';
 import { AdminOrderInspectorModal } from '@/components/admin/AdminOrderInspectorModal';
@@ -86,6 +93,7 @@ import {
   AuditLogsView,
   SettingsView,
   HelpSupportView,
+  PoojaKitsManagerView,
   PaymentBadge,
   FulfillmentBadge,
   getInitials,
@@ -179,6 +187,8 @@ export default function AdminControlCentrePage() {
   const [subscriptions, setSubscriptions] = useState<any[]>([]);
   const [products, setProducts] = useState<any[]>(mockProducts);
   const [categories, setCategories] = useState<any[]>([]);
+  const [brands, setBrands] = useState<any[]>([]);
+  const [kits, setKits] = useState<any[]>([]);
   const [customers, setCustomers] = useState<any[]>([]);
   const [campaigns, setCampaigns] = useState<any[]>(initialBrandCampaigns);
   const [auditLogs, setAuditLogs] = useState<any[]>([]);
@@ -209,17 +219,21 @@ export default function AdminControlCentrePage() {
   const loadDashboardData = useCallback(async () => {
     setLoadingData(true);
     try {
-      const [ovRes, ordRes, prodRes, catRes] = await Promise.all([
+      const [ovRes, ordRes, prodRes, catRes, brandRes, kitRes] = await Promise.all([
         getAdminOverview(daysFilter),
         getAdminOrders(),
         getAdminProducts(),
         getAdminCategories(),
+        getAdminBrands().catch(() => ({ brands: [] })),
+        getAdminKits().catch(() => ({ kits: [] })),
       ]);
       setBackendConnected(true);
       if (ovRes?.success) setOverview(ovRes);
       if (ordRes?.orders) setOrders(ordRes.orders);
       if (prodRes?.products) setProducts(prodRes.products);
       if (catRes?.categories) setCategories(catRes.categories);
+      if (brandRes?.brands) setBrands(brandRes.brands);
+      if (kitRes?.kits) setKits(kitRes.kits);
     } catch {
       setBackendConnected(false);
       // Graceful fallback if offline
@@ -355,6 +369,42 @@ export default function AdminControlCentrePage() {
   const handleCreateCategory = async (name: string, description: string) => {
     await createAdminCategory({ name, description, actor: adminUser?.email || 'Admin' });
     notify(`Category "${name}" created`);
+    await loadDashboardData();
+  };
+
+  const handleCreateBrand = async (payload: {
+    name: string;
+    tagline: string;
+    logoText: string;
+    logoBg: string;
+    category: string;
+  }) => {
+    await createAdminBrand({ ...payload, actor: adminUser?.email || 'Admin' });
+    notify(`Brand "${payload.name}" added`);
+    await loadDashboardData();
+  };
+
+  const handleMapBrandProducts = async (brandId: string, productIds: string[]) => {
+    await mapBrandProducts(brandId, productIds, adminUser?.email || 'Admin');
+    notify(`Mapped ${productIds.length} products to brand`);
+    await loadDashboardData();
+  };
+
+  const handleCreateKit = async (payload: any) => {
+    await createAdminKit({ ...payload, actor: adminUser?.email || 'Admin' });
+    notify(`Pooja Kit "${payload.name}" created`);
+    await loadDashboardData();
+  };
+
+  const handleUpdateKit = async (id: string, payload: any) => {
+    await updateAdminKit(id, { ...payload, actor: adminUser?.email || 'Admin' });
+    notify(`Pooja Kit updated`);
+    await loadDashboardData();
+  };
+
+  const handleDeleteKit = async (id: string) => {
+    await deleteAdminKit(id);
+    notify(`Pooja Kit deleted`);
     await loadDashboardData();
   };
 
@@ -1276,16 +1326,12 @@ export default function AdminControlCentrePage() {
           )}
 
           {activeNav === 'kits' && (
-            <ProductsView
-              products={products.filter(
-                (p) =>
-                  (p.category?.slug || p.categoryId || '').includes('kit') ||
-                  (p.category?.name || p.categoryName || '').toLowerCase().includes('kit') ||
-                  p.name.toLowerCase().includes('kit')
-              )}
-              title="Pooja Kits"
-              subtitle="Curated ritual kits & festival bundles"
-              onAdjustStock={handleAdjustStock}
+            <PoojaKitsManagerView
+              kits={kits}
+              products={products}
+              onCreateKit={handleCreateKit}
+              onUpdateKit={handleUpdateKit}
+              onDeleteKit={handleDeleteKit}
             />
           )}
 
@@ -1299,7 +1345,14 @@ export default function AdminControlCentrePage() {
           )}
 
           {activeNav === 'categories' && (
-            <CategoriesBrandsView categories={categories} onCreateCategory={handleCreateCategory} />
+            <CategoriesBrandsView
+              categories={categories}
+              brands={brands}
+              products={products}
+              onCreateCategory={handleCreateCategory}
+              onCreateBrand={handleCreateBrand}
+              onMapBrandProducts={handleMapBrandProducts}
+            />
           )}
 
           {activeNav === 'customers' && (

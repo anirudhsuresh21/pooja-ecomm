@@ -23,7 +23,6 @@ const CategorySchema = new Schema<ICategory>(
   { timestamps: true }
 );
 
-CategorySchema.index({ slug: 1 });
 CategorySchema.index({ parent: 1, isActive: 1 });
 
 export const Category = mongoose.model<ICategory>('Category', CategorySchema);

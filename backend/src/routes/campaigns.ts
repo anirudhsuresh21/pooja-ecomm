@@ -11,10 +11,13 @@ router.get('/', async (_req: Request, res: Response) => {
   try {
     const today = new Date().toISOString().split('T')[0];
     const campaigns = await Campaign.find({
-      isActive: true,
-      startDate: { $lte: today },
-      endDate: { $gte: today },
-    }).sort({ order: 1 });
+      isActive: { $ne: false },
+      $or: [
+        { startDate: { $lte: today }, endDate: { $gte: today } },
+        { startDate: { $exists: false } },
+        { endDate: { $exists: false } },
+      ],
+    }).sort({ order: 1, createdAt: -1 });
 
     return res.json({ campaigns });
   } catch (error: any) {
@@ -28,7 +31,12 @@ router.get('/', async (_req: Request, res: Response) => {
  */
 router.post('/', async (req: Request, res: Response) => {
   try {
-    const campaign = await Campaign.create(req.body);
+    const payload = {
+      ...req.body,
+      bannerMobile: req.body.bannerMobile || req.body.bannerDesktop || '/assets/fresh-flowers-market.jpg',
+      offerTag: req.body.offerTag || 'SPECIAL OFFER',
+    };
+    const campaign = await Campaign.create(payload);
     return res.status(201).json({ message: 'Campaign created', campaign });
   } catch (error: any) {
     return res.status(400).json({ error: error.message });

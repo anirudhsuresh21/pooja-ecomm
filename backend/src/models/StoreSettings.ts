@@ -12,6 +12,7 @@ export interface IStoreSettings extends Document {
   dawnCutoffHour: string;
   enableCod: boolean;
   enableDawnDelivery: boolean;
+  auspiciousDates: string[];
   updatedAt: Date;
 }
 
@@ -28,6 +29,18 @@ const StoreSettingsSchema = new Schema<IStoreSettings>(
     dawnCutoffHour: { type: String, default: '07:00 AM' },
     enableCod: { type: Boolean, default: true },
     enableDawnDelivery: { type: Boolean, default: true },
+    auspiciousDates: {
+      type: [String],
+      default: [
+        '2026-12-06',
+        '2026-12-11',
+        '2026-12-14',
+        '2026-12-18',
+        '2026-12-21',
+        '2026-12-25',
+        '2026-12-28',
+      ],
+    },
   },
   { timestamps: true }
 );

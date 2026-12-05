@@ -584,14 +584,35 @@ export function ProductsView({
 /* ── 7. CATEGORIES & BRANDS VIEW ── */
 export function CategoriesBrandsView({
   categories,
+  brands,
+  products,
   onCreateCategory,
+  onCreateBrand,
+  onMapBrandProducts,
 }: {
   categories: any[];
+  brands: any[];
+  products: any[];
   onCreateCategory: (name: string, description: string) => Promise<void>;
+  onCreateBrand: (payload: { name: string; tagline: string; logoText: string; logoBg: string; category: string }) => Promise<void>;
+  onMapBrandProducts: (brandId: string, productIds: string[]) => Promise<void>;
 }) {
   const [name, setName] = useState('');
   const [desc, setDesc] = useState('');
   const [saving, setSaving] = useState(false);
+
+  // Add Brand State
+  const [brandName, setBrandName] = useState('');
+  const [brandTagline, setBrandTagline] = useState('');
+  const [brandLogoText, setBrandLogoText] = useState('');
+  const [brandColor, setBrandColor] = useState('#8F1D21');
+  const [brandCategory, setBrandCategory] = useState('Pooja Samagri');
+  const [savingBrand, setSavingBrand] = useState(false);
+
+  // Product Mapping Modal State
+  const [mappingBrand, setMappingBrand] = useState<any | null>(null);
+  const [selectedProductIds, setSelectedProductIds] = useState<string[]>([]);
+  const [savingMapping, setSavingMapping] = useState(false);
 
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -606,66 +627,282 @@ export function CategoriesBrandsView({
     }
   };
 
+  const handleCreateBrandSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!brandName.trim()) return;
+    setSavingBrand(true);
+    try {
+      await onCreateBrand({
+        name: brandName.trim(),
+        tagline: brandTagline.trim() || 'Authentic Sacred Essentials',
+        logoText: (brandLogoText.trim() || brandName.trim().slice(0, 5)).toUpperCase(),
+        logoBg: brandColor,
+        category: brandCategory,
+      });
+      setBrandName('');
+      setBrandTagline('');
+      setBrandLogoText('');
+    } finally {
+      setSavingBrand(false);
+    }
+  };
+
+  const openMappingModal = (brand: any) => {
+    setMappingBrand(brand);
+    const existingIds = (brand.products || []).map((p: any) => String(p._id || p.slug || p.id));
+    setSelectedProductIds(existingIds);
+  };
+
+  const toggleProductInMapping = (pid: string) => {
+    setSelectedProductIds((prev) =>
+      prev.includes(pid) ? prev.filter((id) => id !== pid) : [...prev, pid]
+    );
+  };
+
+  const handleSaveMapping = async () => {
+    if (!mappingBrand) return;
+    setSavingMapping(true);
+    try {
+      await onMapBrandProducts(mappingBrand._id || mappingBrand.slug, selectedProductIds);
+      setMappingBrand(null);
+    } finally {
+      setSavingMapping(false);
+    }
+  };
+
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <div className="lg:col-span-7 bg-white rounded-2xl border border-[#EDE4D8] shadow-2xs p-6 space-y-4">
-        <h2 className="font-serif font-bold text-lg text-[#201B19]">Categories ({categories.length})</h2>
-        <div className="divide-y divide-[#F3EDE3]">
-          {categories.map((c) => (
-            <div key={c._id || c.id} className="py-3 flex items-center justify-between text-xs">
-              <div>
-                <p className="font-bold text-[#201B19]">{c.name}</p>
-                <p className="text-[#8C7E74]">{c.description || c.slug}</p>
+    <div className="space-y-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="lg:col-span-7 bg-white rounded-2xl border border-[#EDE4D8] shadow-2xs p-6 space-y-4">
+          <h2 className="font-serif font-bold text-lg text-[#201B19]">Categories ({categories.length})</h2>
+          <div className="divide-y divide-[#F3EDE3]">
+            {categories.map((c) => (
+              <div key={c._id || c.id} className="py-3 flex items-center justify-between text-xs">
+                <div>
+                  <p className="font-bold text-[#201B19]">{c.name}</p>
+                  <p className="text-[#8C7E74]">{c.description || c.slug}</p>
+                </div>
+                <span className="px-2.5 py-0.5 rounded-full bg-[#FAF6F0] border border-[#EDE4D8] font-semibold text-[#68171B]">
+                  {c.productCount ?? 0} products
+                </span>
               </div>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#FAF6F0] border border-[#EDE4D8] font-semibold text-[#68171B]">
-                {c.productCount ?? 0} products
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="lg:col-span-5 space-y-6">
-        <form onSubmit={handleCreate} className="bg-white rounded-2xl border border-[#EDE4D8] shadow-2xs p-6 space-y-4 text-xs">
-          <h3 className="font-serif font-bold text-base text-[#201B19]">Add New Category</h3>
-          <input
-            type="text"
-            required
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Category name (e.g. Temple Brassware)"
-            className="w-full px-3 py-2 rounded-xl border border-[#EDE4D8] bg-[#FAF6F0]"
-          />
-          <input
-            type="text"
-            value={desc}
-            onChange={(e) => setDesc(e.target.value)}
-            placeholder="Short description"
-            className="w-full px-3 py-2 rounded-xl border border-[#EDE4D8] bg-[#FAF6F0]"
-          />
-          <button
-            type="submit"
-            disabled={saving}
-            className="w-full bg-[#EA580C] text-white py-2.5 rounded-xl font-bold cursor-pointer"
-          >
-            {saving ? 'Adding...' : '+ Create Category'}
-          </button>
-        </form>
-
-        <div className="bg-white rounded-2xl border border-[#EDE4D8] shadow-2xs p-6 space-y-3">
-          <h3 className="font-serif font-bold text-base text-[#201B19]">Partner Brands</h3>
-          <div className="flex flex-wrap gap-2">
-            {familiarBrands.map((b) => (
-              <span
-                key={b.id}
-                className="px-3 py-1.5 rounded-xl border border-[#EDE4D8] bg-[#FAF6F0] text-xs font-bold text-[#201B19]"
-              >
-                {b.name}
-              </span>
             ))}
           </div>
         </div>
+
+        <div className="lg:col-span-5 space-y-6">
+          <form onSubmit={handleCreate} className="bg-white rounded-2xl border border-[#EDE4D8] shadow-2xs p-6 space-y-4 text-xs">
+            <h3 className="font-serif font-bold text-base text-[#201B19]">Add New Category</h3>
+            <input
+              type="text"
+              required
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Category name (e.g. Temple Brassware)"
+              className="w-full px-3 py-2 rounded-xl border border-[#EDE4D8] bg-[#FAF6F0]"
+            />
+            <input
+              type="text"
+              value={desc}
+              onChange={(e) => setDesc(e.target.value)}
+              placeholder="Short description"
+              className="w-full px-3 py-2 rounded-xl border border-[#EDE4D8] bg-[#FAF6F0]"
+            />
+            <button
+              type="submit"
+              disabled={saving}
+              className="w-full bg-[#EA580C] text-white py-2.5 rounded-xl font-bold cursor-pointer"
+            >
+              {saving ? 'Adding...' : '+ Create Category'}
+            </button>
+          </form>
+
+          <form onSubmit={handleCreateBrandSubmit} className="bg-white rounded-2xl border border-[#EDE4D8] shadow-2xs p-6 space-y-3 text-xs">
+            <h3 className="font-serif font-bold text-base text-[#201B19]">Add New Partner Brand</h3>
+            <input
+              type="text"
+              required
+              value={brandName}
+              onChange={(e) => setBrandName(e.target.value)}
+              placeholder="Brand name (e.g. Kashi Heritage)"
+              className="w-full px-3 py-2 rounded-xl border border-[#EDE4D8] bg-[#FAF6F0]"
+            />
+            <input
+              type="text"
+              value={brandTagline}
+              onChange={(e) => setBrandTagline(e.target.value)}
+              placeholder="Brand tagline"
+              className="w-full px-3 py-2 rounded-xl border border-[#EDE4D8] bg-[#FAF6F0]"
+            />
+            <div className="grid grid-cols-2 gap-2">
+              <input
+                type="text"
+                value={brandLogoText}
+                onChange={(e) => setBrandLogoText(e.target.value)}
+                placeholder="Logo text (e.g. KASHI)"
+                maxLength={6}
+                className="w-full px-3 py-2 rounded-xl border border-[#EDE4D8] bg-[#FAF6F0] uppercase"
+              />
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-[#EDE4D8] bg-[#FAF6F0]">
+                <span className="text-[#7C6F66]">Color:</span>
+                <input
+                  type="color"
+                  value={brandColor}
+                  onChange={(e) => setBrandColor(e.target.value)}
+                  className="w-6 h-6 rounded cursor-pointer border-0 bg-transparent"
+                />
+              </div>
+            </div>
+            <input
+              type="text"
+              value={brandCategory}
+              onChange={(e) => setBrandCategory(e.target.value)}
+              placeholder="Primary category"
+              className="w-full px-3 py-2 rounded-xl border border-[#EDE4D8] bg-[#FAF6F0]"
+            />
+            <button
+              type="submit"
+              disabled={savingBrand}
+              className="w-full bg-[#68171B] hover:bg-[#4A151B] text-white py-2.5 rounded-xl font-bold cursor-pointer"
+            >
+              {savingBrand ? 'Creating Brand...' : '+ Add Partner Brand'}
+            </button>
+          </form>
+        </div>
       </div>
+
+      {/* Brands & Product Mapping Section */}
+      <div className="bg-white rounded-2xl border border-[#EDE4D8] shadow-2xs p-6 space-y-4">
+        <div>
+          <h2 className="font-serif font-bold text-lg text-[#201B19]">
+            Partner Brands & Product Mapping ({brands.length})
+          </h2>
+          <p className="text-xs text-[#8C7E74]">
+            Manage brands and map products from your catalogue to each brand
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {brands.map((b) => {
+            const bid = b._id || b.slug || b.id;
+            const mappedProducts = b.products || [];
+            return (
+              <div key={bid} className="p-4 rounded-2xl border border-[#EDE4D8] bg-[#FAF6F0]/60 space-y-3">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <div
+                      className="w-10 h-10 rounded-xl flex items-center justify-center font-serif font-bold text-[10px] shrink-0"
+                      style={{ backgroundColor: b.logoBg || '#8F1D21', color: b.logoTextColor || '#FFFFFF' }}
+                    >
+                      {(b.logoText || b.name).slice(0, 5)}
+                    </div>
+                    <div>
+                      <p className="font-bold text-sm text-[#201B19]">{b.name}</p>
+                      <p className="text-[11px] text-[#8C7E74]">{b.tagline}</p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => openMappingModal(b)}
+                    className="px-3 py-1.5 rounded-xl bg-white border border-[#EDE4D8] hover:border-[#68171B] text-[11px] font-bold text-[#68171B] cursor-pointer shrink-0"
+                  >
+                    Map Products ({mappedProducts.length})
+                  </button>
+                </div>
+
+                {mappedProducts.length > 0 ? (
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {mappedProducts.slice(0, 6).map((mp: any) => (
+                      <span
+                        key={mp._id || mp.slug}
+                        className="px-2 py-0.5 rounded-md bg-white border border-[#EDE4D8] text-[10px] font-medium text-[#3C312B]"
+                      >
+                        {mp.name}
+                      </span>
+                    ))}
+                    {mappedProducts.length > 6 && (
+                      <span className="text-[10px] text-[#8C7E74] self-center">
+                        +{mappedProducts.length - 6} more
+                      </span>
+                    )}
+                  </div>
+                ) : (
+                  <p className="text-[11px] text-[#8C7E74] italic">
+                    No products mapped yet. Click &quot;Map Products&quot; to assign items.
+                  </p>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Product Mapping Modal */}
+      {mappingBrand && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-2xl border border-[#EDE4D8] overflow-hidden max-h-[85vh] flex flex-col">
+            <div className="px-6 py-4 bg-[#FAF6F0] border-b border-[#EDE4D8] flex items-center justify-between">
+              <div>
+                <h3 className="font-serif font-bold text-lg text-[#201B19]">
+                  Map Products to {mappingBrand.name}
+                </h3>
+                <p className="text-xs text-[#8C7E74]">
+                  Select products that belong to this brand ({selectedProductIds.length} selected)
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setMappingBrand(null)}
+                className="px-3 py-1 rounded-lg border border-[#EDE4D8] bg-white text-xs font-bold cursor-pointer"
+              >
+                Close
+              </button>
+            </div>
+
+            <div className="p-5 overflow-y-auto divide-y divide-[#F3EDE3] text-xs">
+              {products.map((p) => {
+                const pid = String(p._id || p.slug || p.id);
+                const checked = selectedProductIds.includes(pid);
+                return (
+                  <label
+                    key={pid}
+                    className="py-2.5 flex items-center justify-between gap-3 cursor-pointer hover:bg-[#FAF6F0]/60 px-2 rounded-lg"
+                  >
+                    <div className="flex items-center gap-3">
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={() => toggleProductInMapping(pid)}
+                        className="w-4 h-4 accent-[#68171B] rounded"
+                      />
+                      <span className="font-semibold text-[#201B19]">{p.name}</span>
+                    </div>
+                    <span className="font-bold text-[#68171B]">{formatPrice(p.discountedPrice || p.price)}</span>
+                  </label>
+                );
+              })}
+            </div>
+
+            <div className="px-6 py-4 bg-[#FAF6F0] border-t border-[#EDE4D8] flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setMappingBrand(null)}
+                className="px-4 py-2 rounded-xl border border-[#EDE4D8] bg-white text-xs font-semibold cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={savingMapping}
+                onClick={handleSaveMapping}
+                className="px-5 py-2 rounded-xl bg-[#EA580C] text-white text-xs font-bold cursor-pointer disabled:opacity-60"
+              >
+                {savingMapping ? 'Saving...' : 'Save Product Mapping'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -1037,8 +1274,10 @@ export function SettingsView({
       dawnCutoffHour: '07:00 AM',
       enableCod: true,
       enableDawnDelivery: true,
+      auspiciousDates: ['2026-12-06', '2026-12-11', '2026-12-14', '2026-12-18', '2026-12-21', '2026-12-25', '2026-12-28'],
     }
   );
+  const [newAuspiciousDate, setNewAuspiciousDate] = useState('');
   const [saving, setSaving] = useState(false);
   const [savedMsg, setSavedMsg] = useState(false);
 
@@ -1125,6 +1364,62 @@ export function SettingsView({
         </label>
       </div>
 
+      {/* Auspicious Dates Manager for Pandit Booking Calendar */}
+      <div className="pt-4 border-t border-[#F3EDE3] space-y-3">
+        <div>
+          <h3 className="font-serif font-bold text-sm text-[#201B19]">
+            Auspicious Muhurat Dates (Pandit Booking Calendar)
+          </h3>
+          <p className="text-[11px] text-[#8C7E74]">
+            Selected dates will be highlighted in gold (✦) on the Pandit Booking calendar for devotees.
+          </p>
+        </div>
+        <div className="flex items-center gap-2">
+          <input
+            type="date"
+            value={newAuspiciousDate}
+            onChange={(e) => setNewAuspiciousDate(e.target.value)}
+            className="px-3 py-2 rounded-xl border border-[#EDE4D8] bg-[#FAF6F0]"
+          />
+          <button
+            type="button"
+            onClick={() => {
+              if (!newAuspiciousDate) return;
+              const current = Array.isArray(form.auspiciousDates) ? form.auspiciousDates : [];
+              if (!current.includes(newAuspiciousDate)) {
+                setForm({ ...form, auspiciousDates: [...current, newAuspiciousDate].sort() });
+              }
+              setNewAuspiciousDate('');
+            }}
+            className="px-4 py-2 rounded-xl bg-[#68171B] text-white font-bold cursor-pointer"
+          >
+            + Add Date
+          </button>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {(form.auspiciousDates || []).map((d: string) => (
+            <span
+              key={d}
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF0E0] border border-[#E5B56A] text-[#68171B] font-semibold"
+            >
+              <span>✦ {d}</span>
+              <button
+                type="button"
+                onClick={() =>
+                  setForm({
+                    ...form,
+                    auspiciousDates: (form.auspiciousDates || []).filter((x: string) => x !== d),
+                  })
+                }
+                className="text-[#8F1D21] hover:text-black font-bold cursor-pointer"
+              >
+                ×
+              </button>
+            </span>
+          ))}
+        </div>
+      </div>
+
       <button
         type="submit"
         disabled={saving}
@@ -1158,6 +1453,385 @@ export function HelpSupportView() {
           <p className="text-[#5C4E46]">seva@poojabhandar.com</p>
         </div>
       </div>
+    </div>
+  );
+}
+
+/* ── 15. POOJA KITS MANAGER VIEW ── */
+export function PoojaKitsManagerView({
+  kits,
+  products,
+  onCreateKit,
+  onUpdateKit,
+  onDeleteKit,
+}: {
+  kits: any[];
+  products: any[];
+  onCreateKit: (payload: any) => Promise<void>;
+  onUpdateKit: (id: string, payload: any) => Promise<void>;
+  onDeleteKit: (id: string) => Promise<void>;
+}) {
+  const [editingKit, setEditingKit] = useState<any | null>(null);
+  const [showBuilder, setShowBuilder] = useState(false);
+  const [name, setName] = useState('');
+  const [nameHi, setNameHi] = useState('');
+  const [occasion, setOccasion] = useState('Daily Worship');
+  const [description, setDescription] = useState('');
+  const [discountPercent, setDiscountPercent] = useState(10);
+  const [allowAllProductsAsOptional, setAllowAllProductsAsOptional] = useState(true);
+  const [components, setComponents] = useState<any[]>([]);
+  const [productSearch, setProductSearch] = useState('');
+  const [saving, setSaving] = useState(false);
+
+  const openNewBuilder = () => {
+    setEditingKit(null);
+    setName('');
+    setNameHi('');
+    setOccasion('Daily Worship');
+    setDescription('');
+    setDiscountPercent(10);
+    setAllowAllProductsAsOptional(true);
+    setComponents([]);
+    setShowBuilder(true);
+  };
+
+  const openEditBuilder = (kit: any) => {
+    setEditingKit(kit);
+    setName(kit.name || '');
+    setNameHi(kit.nameHi || '');
+    setOccasion(kit.occasion || 'Daily Worship');
+    setDescription(kit.description || '');
+    setDiscountPercent(kit.discountPercent ?? 10);
+    setAllowAllProductsAsOptional(kit.allowAllProductsAsOptional !== false);
+    setComponents(kit.components || []);
+    setShowBuilder(true);
+  };
+
+  const toggleProductInKit = (p: any) => {
+    const pid = String(p.slug || p._id || p.id);
+    const exists = components.find((c) => c.productId === pid);
+    if (exists) {
+      setComponents((prev) => prev.filter((c) => c.productId !== pid));
+    } else {
+      setComponents((prev) => [
+        ...prev,
+        {
+          product: p._id && String(p._id).length === 24 ? p._id : undefined,
+          productId: pid,
+          productName: p.name,
+          price: p.discountedPrice || p.price || 199,
+          defaultQty: 1,
+          minQty: 1,
+          maxQty: 5,
+          isMandatory: false,
+          isOptional: true,
+        },
+      ]);
+    }
+  };
+
+  const setComponentRole = (pid: string, isMandatory: boolean) => {
+    setComponents((prev) =>
+      prev.map((c) =>
+        c.productId === pid ? { ...c, isMandatory, isOptional: !isMandatory } : c
+      )
+    );
+  };
+
+  const addAllRemainingAsOptional = () => {
+    const existingIds = new Set(components.map((c) => c.productId));
+    const additions = products
+      .filter((p) => !existingIds.has(String(p.slug || p._id || p.id)))
+      .map((p) => ({
+        product: p._id && String(p._id).length === 24 ? p._id : undefined,
+        productId: String(p.slug || p._id || p.id),
+        productName: p.name,
+        price: p.discountedPrice || p.price || 199,
+        defaultQty: 1,
+        minQty: 1,
+        maxQty: 5,
+        isMandatory: false,
+        isOptional: true,
+      }));
+    setComponents((prev) => [...prev, ...additions]);
+  };
+
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim()) return;
+    setSaving(true);
+    try {
+      const payload = {
+        name: name.trim(),
+        nameHi: nameHi.trim(),
+        occasion: occasion.trim(),
+        description: description.trim(),
+        discountPercent: Number(discountPercent) || 0,
+        allowAllProductsAsOptional,
+        components,
+      };
+      if (editingKit) {
+        await onUpdateKit(editingKit._id || editingKit.slug, payload);
+      } else {
+        await onCreateKit(payload);
+      }
+      setShowBuilder(false);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const filteredCatalog = products.filter((p) =>
+    !productSearch.trim() ? true : p.name.toLowerCase().includes(productSearch.toLowerCase())
+  );
+
+  return (
+    <div className="space-y-6">
+      <div className="bg-white rounded-2xl border border-[#EDE4D8] shadow-2xs p-6 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 className="font-serif font-bold text-lg text-[#201B19]">
+              Customizable Pooja Kits ({kits.length})
+            </h2>
+            <p className="text-xs text-[#8C7E74]">
+              Create ritual kits, choose mandatory vs optional items, or enable all catalogue products as optional add-ons.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={openNewBuilder}
+            className="px-4 py-2 rounded-xl bg-[#EA580C] hover:bg-[#D94E07] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shrink-0"
+          >
+            <Plus size={14} />
+            <span>Add Pooja Kit</span>
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {kits.map((kit) => {
+            const mandatoryCount = (kit.components || []).filter((c: any) => c.isMandatory).length;
+            const optionalCount = (kit.components || []).filter((c: any) => !c.isMandatory).length;
+            return (
+              <div key={kit._id || kit.slug} className="p-4 rounded-2xl border border-[#EDE4D8] bg-[#FAF6F0]/60 space-y-3 text-xs">
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#B78332]">
+                      {kit.occasion} · {kit.discountPercent || 0}% Kit Discount
+                    </span>
+                    <h3 className="font-serif font-bold text-base text-[#201B19]">{kit.name}</h3>
+                    <p className="text-[#7C6F66] mt-0.5 line-clamp-2">{kit.description}</p>
+                  </div>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => openEditBuilder(kit)}
+                      className="px-3 py-1 rounded-lg bg-white border border-[#EDE4D8] font-bold text-[#68171B] hover:border-[#68171B] cursor-pointer"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onDeleteKit(kit._id || kit.slug)}
+                      className="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 cursor-pointer"
+                    >
+                      <Trash2 size={14} />
+                    </button>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold text-[10px]">
+                    {mandatoryCount} Essential
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 font-semibold text-[10px]">
+                    {optionalCount} Optional
+                  </span>
+                  {kit.allowAllProductsAsOptional !== false && (
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#FCECE8] text-[#8F1D21] font-semibold text-[10px]">
+                      ✓ All Catalogue Products Allowed
+                    </span>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Kit Builder Modal */}
+      {showBuilder && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs overflow-y-auto">
+          <form
+            onSubmit={handleSave}
+            className="bg-white rounded-3xl shadow-2xl w-full max-w-3xl border border-[#EDE4D8] overflow-hidden my-auto max-h-[90vh] flex flex-col"
+          >
+            <div className="px-6 py-4 bg-[#FAF6F0] border-b border-[#EDE4D8] flex items-center justify-between">
+              <h3 className="font-serif font-bold text-lg text-[#201B19]">
+                {editingKit ? `Edit Kit: ${editingKit.name}` : 'Create New Pooja Kit'}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setShowBuilder(false)}
+                className="px-3 py-1 rounded-lg border border-[#EDE4D8] bg-white text-xs font-bold cursor-pointer"
+              >
+                Close
+              </button>
+            </div>
+
+            <div className="p-6 overflow-y-auto space-y-5 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-bold text-[#5C4E46] mb-1">Kit Name *</label>
+                  <input
+                    type="text"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="e.g. Griha Pravesh Samagri Kit"
+                    className="w-full px-3 py-2 rounded-xl border border-[#EDE4D8] bg-[#FAF6F0]"
+                  />
+                </div>
+                <div>
+                  <label className="block font-bold text-[#5C4E46] mb-1">Occasion *</label>
+                  <input
+                    type="text"
+                    required
+                    value={occasion}
+                    onChange={(e) => setOccasion(e.target.value)}
+                    placeholder="e.g. Griha Pravesh, Diwali, Daily Worship"
+                    className="w-full px-3 py-2 rounded-xl border border-[#EDE4D8] bg-[#FAF6F0]"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="sm:col-span-2">
+                  <label className="block font-bold text-[#5C4E46] mb-1">Description</label>
+                  <input
+                    type="text"
+                    value={description}
+                    onChange={(e) => setDescription(e.target.value)}
+                    placeholder="Complete authentic ritual kit..."
+                    className="w-full px-3 py-2 rounded-xl border border-[#EDE4D8] bg-[#FAF6F0]"
+                  />
+                </div>
+                <div>
+                  <label className="block font-bold text-[#5C4E46] mb-1">Bundle Discount (%)</label>
+                  <input
+                    type="number"
+                    min={0}
+                    max={80}
+                    value={discountPercent}
+                    onChange={(e) => setDiscountPercent(Number(e.target.value))}
+                    className="w-full px-3 py-2 rounded-xl border border-[#EDE4D8] bg-[#FAF6F0]"
+                  />
+                </div>
+              </div>
+
+              {/* Allow All Products Option */}
+              <div className="p-3.5 rounded-2xl bg-[#FAF0E0]/60 border border-[#E5B56A] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <label className="flex items-center gap-2.5 font-bold text-[#68171B] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={allowAllProductsAsOptional}
+                    onChange={(e) => setAllowAllProductsAsOptional(e.target.checked)}
+                    className="w-4 h-4 accent-[#68171B]"
+                  />
+                  <span>Keep ALL catalogue products available to user as optional add-ons</span>
+                </label>
+                <button
+                  type="button"
+                  onClick={addAllRemainingAsOptional}
+                  className="px-3 py-1.5 rounded-xl bg-white border border-[#E5B56A] text-[#68171B] font-bold hover:bg-[#FAF6F0] cursor-pointer shrink-0"
+                >
+                  + Add All Products as Optional
+                </button>
+              </div>
+
+              {/* Product Selector & Mandatory/Optional Role Assignment */}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="font-bold text-[#201B19]">
+                    Kit Products ({components.length} selected)
+                  </span>
+                  <input
+                    type="text"
+                    value={productSearch}
+                    onChange={(e) => setProductSearch(e.target.value)}
+                    placeholder="Filter products..."
+                    className="px-3 py-1 rounded-lg border border-[#EDE4D8] bg-[#FAF6F0] w-48"
+                  />
+                </div>
+
+                <div className="max-h-60 overflow-y-auto border border-[#EDE4D8] rounded-2xl divide-y divide-[#F3EDE3]">
+                  {filteredCatalog.map((p) => {
+                    const pid = String(p.slug || p._id || p.id);
+                    const selected = components.find((c) => c.productId === pid);
+                    return (
+                      <div key={pid} className="px-3 py-2 flex items-center justify-between gap-2 hover:bg-[#FAF6F0]/50">
+                        <label className="flex items-center gap-2.5 cursor-pointer flex-1 min-w-0">
+                          <input
+                            type="checkbox"
+                            checked={Boolean(selected)}
+                            onChange={() => toggleProductInKit(p)}
+                            className="w-4 h-4 accent-[#68171B] shrink-0"
+                          />
+                          <span className="font-semibold text-[#201B19] truncate">{p.name}</span>
+                          <span className="text-[#8C7E74] shrink-0">{formatPrice(p.discountedPrice || p.price)}</span>
+                        </label>
+
+                        {selected && (
+                          <div className="flex items-center gap-1 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => setComponentRole(pid, true)}
+                              className={`px-2 py-0.5 rounded-md text-[10px] font-bold cursor-pointer ${
+                                selected.isMandatory
+                                  ? 'bg-emerald-600 text-white'
+                                  : 'bg-stone-100 text-stone-600'
+                              }`}
+                            >
+                              Mandatory
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setComponentRole(pid, false)}
+                              className={`px-2 py-0.5 rounded-md text-[10px] font-bold cursor-pointer ${
+                                !selected.isMandatory
+                                  ? 'bg-[#8F1D21] text-white'
+                                  : 'bg-stone-100 text-stone-600'
+                              }`}
+                            >
+                              Optional
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            <div className="px-6 py-4 bg-[#FAF6F0] border-t border-[#EDE4D8] flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setShowBuilder(false)}
+                className="px-4 py-2 rounded-xl border border-[#EDE4D8] bg-white text-xs font-semibold cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={saving}
+                className="px-5 py-2 rounded-xl bg-[#EA580C] text-white text-xs font-bold cursor-pointer disabled:opacity-60"
+              >
+                {saving ? 'Saving Kit...' : editingKit ? 'Save Kit Changes' : 'Create Pooja Kit'}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
     </div>
   );
 }

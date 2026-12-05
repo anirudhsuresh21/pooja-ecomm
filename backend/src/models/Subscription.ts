@@ -9,6 +9,8 @@ export interface ISubscriptionDelivery {
 
 export interface ISubscription extends Document {
   subscriptionNumber: string;
+  user?: mongoose.Types.ObjectId;
+  product?: mongoose.Types.ObjectId;
   customer: {
     name: string;
     phone: string;
@@ -40,6 +42,8 @@ export interface ISubscription extends Document {
 const SubscriptionSchema = new Schema<ISubscription>(
   {
     subscriptionNumber: { type: String, required: true, unique: true, index: true },
+    user: { type: Schema.Types.ObjectId, ref: 'User', index: true },
+    product: { type: Schema.Types.ObjectId, ref: 'Product' },
     customer: {
       name: { type: String, required: true },
       phone: { type: String, required: true, index: true },

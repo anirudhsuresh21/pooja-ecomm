@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 import { Order } from '../models/Order';
 import { Product } from '../models/Product';
 import { Coupon } from '../models/Coupon';
+import { User } from '../models/User';
 
 const router = Router();
 
@@ -120,19 +121,31 @@ router.post('/orders', async (req: Request, res: Response) => {
       }
     }
 
-    // Coupon discount
+    // Coupon discount with expiration & maxDiscount cap
     let discount = 0;
     if (discountCode) {
       const coupon = await Coupon.findOne({
         code: discountCode.trim().toUpperCase(),
         isActive: true,
+        validTill: { $gte: new Date() },
       });
       if (coupon && subtotal >= coupon.minOrderValue) {
         discount = coupon.discountType === 'flat' ? coupon.discountValue : Math.round((subtotal * coupon.discountValue) / 100);
+        if (coupon.maxDiscount && discount > coupon.maxDiscount) {
+          discount = coupon.maxDiscount;
+        }
         coupon.usageCount = (coupon.usageCount || 0) + 1;
         await coupon.save();
       }
     }
+
+    // Link User ObjectId if registered
+    const rawPhone = String(customer.phone).trim();
+    const cleanedPhone = rawPhone.replace(/\D/g, '').slice(-10);
+    const formattedPhone = cleanedPhone.length === 10 ? `+91${cleanedPhone}` : rawPhone;
+    const userDoc = await User.findOne({
+      $or: [{ phone: formattedPhone }, { phone: rawPhone }],
+    }).select('_id').lean();
 
     const deliveryCharge = subtotal >= 499 ? 0 : 49;
     const finalTotal = Math.max(0, subtotal - discount + deliveryCharge);
@@ -140,6 +153,7 @@ router.post('/orders', async (req: Request, res: Response) => {
 
     const order = await Order.create({
       orderNumber,
+      user: userDoc?._id,
       customer,
       shippingAddress,
       deliveryPreferences,
