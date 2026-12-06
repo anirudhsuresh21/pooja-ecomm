@@ -1,5 +1,5 @@
 // Service Worker for Pooja Bhandar PWA
-const CACHE_NAME = 'pooja-bhandar-cache-v4';
+const CACHE_NAME = 'pooja-bhandar-cache-v5';
 
 const STATIC_ASSETS = [
   '/',
@@ -48,22 +48,10 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-First for HTML page navigations
+  // Always fetch HTML page navigations fresh from network (offline fallback only on failure)
   if (event.request.mode === 'navigate') {
     event.respondWith(
-      fetch(event.request)
-        .then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200) {
-            const clone = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-          }
-          return networkResponse;
-        })
-        .catch(() => {
-          return caches.match(event.request).then((cached) => {
-            return cached || caches.match('/offline');
-          });
-        })
+      fetch(event.request).catch(() => caches.match('/offline'))
     );
     return;
   }

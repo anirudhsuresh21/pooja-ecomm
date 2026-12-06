@@ -38,6 +38,7 @@ export function PwaRegister() {
       navigator.serviceWorker
         .register('/sw.js')
         .then((reg) => {
+          reg.update();
           console.log('Pooja Bhandar ServiceWorker registered:', reg.scope);
         })
         .catch((err) => {
