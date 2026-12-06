@@ -674,32 +674,58 @@ function PanditProductDetail() {
               </div>
 
               {/* ──────────────────────────────────────────────────────────
-                  3. MATCHING PANDIT SELECTOR POPUP TRIGGER
+                  3. AVAILABLE PANDITS FOR SELECTED POOJA & LANGUAGE
                  ────────────────────────────────────────────────────────── */}
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
                   <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider">
-                    Selected Vedic Acharya *
+                    Available Pandits ({matchingPandits.list.length}) *
                   </label>
-                  <span className="text-[11px] text-[#16A34A] font-semibold">
-                    ✓ {matchingPandits.list.length} Matching Pandits
-                  </span>
-                </div>
-
-                <div className="p-3.5 rounded-2xl border border-[#E8DFD2] bg-[#FAF7F0] flex items-center justify-between gap-3">
-                  <div>
-                    <p className="font-serif font-bold text-sm text-[#201B19]">{currentPandit.name}</p>
-                    <p className="text-[11px] text-stone-500">
-                      {currentPandit.location} · {currentPandit.experience}+ yrs · Speaks {currentPandit.languages.join(', ')}
-                    </p>
-                  </div>
                   <button
                     type="button"
                     onClick={() => setPanditModalOpen(true)}
-                    className="px-4 py-2 rounded-xl bg-[#8F1D21] hover:bg-[#761519] text-white text-xs font-bold shrink-0 cursor-pointer shadow-xs"
+                    className="text-[11px] font-bold text-[#8F1D21] hover:underline cursor-pointer"
                   >
-                    Choose Pandit
+                    View Full Profiles →
                   </button>
+                </div>
+
+                <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
+                  {matchingPandits.list.map((p) => {
+                    const isSelected = selectedPanditId === p.id;
+                    return (
+                      <button
+                        key={p.id}
+                        type="button"
+                        onClick={() => setSelectedPanditId(p.id)}
+                        className={`w-full p-3 rounded-2xl border text-left transition-all flex items-center justify-between gap-3 cursor-pointer ${
+                          isSelected
+                            ? 'border-[#8F1D21] bg-[#FCECE8]/60 ring-1 ring-[#8F1D21]'
+                            : 'border-[#E8DFD2] bg-[#FAF7F0] hover:border-[#8F1D21]/40'
+                        }`}
+                      >
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2">
+                            <span className="font-serif font-bold text-sm text-[#201B19] truncate">{p.name}</span>
+                            <span className="text-[11px] font-bold text-amber-600 flex items-center gap-0.5 shrink-0">
+                              <Star size={11} className="fill-amber-500 text-amber-500" /> {p.rating}
+                            </span>
+                          </div>
+                          <p className="text-[11px] text-stone-500 truncate">
+                            {p.location} · {p.experience}+ yrs · {p.languages.join(', ')}
+                          </p>
+                        </div>
+                        <div className="text-right shrink-0">
+                          <span className="font-bold text-xs text-[#8F1D21] block">
+                            {formatPrice(p.pricePerPooja || ceremony.priceWithoutSamagri)}
+                          </span>
+                          <span className={`text-[10px] font-bold ${isSelected ? 'text-[#8F1D21]' : 'text-stone-400'}`}>
+                            {isSelected ? '✓ Selected' : 'Select'}
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 

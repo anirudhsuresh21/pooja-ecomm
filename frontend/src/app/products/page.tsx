@@ -261,7 +261,7 @@ function ProductCatalogContent() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
-          {/* Left Sidebar Filters (Desktop) */}
+          {/* Left Sidebar Filters (Desktop) — Brands */}
           <aside className="hidden lg:block lg:col-span-3 space-y-6">
             <div className="bg-white rounded-2xl p-5 border border-[#E8DFD2] shadow-sm space-y-6">
               
@@ -269,63 +269,86 @@ function ProductCatalogContent() {
               <div className="flex items-center justify-between pb-3 border-b border-[#E8DFD2]">
                 <h3 className="font-serif text-base font-bold text-[#201B19] flex items-center gap-2">
                   <Filter size={16} className="text-[#8F1D21]" />
-                  <span>Categories</span>
+                  <span>Brands</span>
                 </h3>
                 {activeFilterCount > 0 && (
                   <button
                     onClick={clearAllFilters}
-                    className="text-[11px] text-[#8F1D21] hover:underline font-semibold"
+                    className="text-[11px] text-[#8F1D21] hover:underline font-semibold cursor-pointer"
                   >
                     Reset All
                   </button>
                 )}
               </div>
 
-              {/* All Categories Button */}
+              {/* All Brands Button + Brand List */}
               <div className="space-y-1">
                 <button
-                  onClick={() => setSelectedCategory('')}
-                  className={`w-full flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-all ${
-                    selectedCategory === ''
+                  onClick={() => setSelectedBrand('')}
+                  className={`w-full flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                    selectedBrand === ''
                       ? 'bg-[#8F1D21] text-white shadow-xs'
                       : 'text-stone-700 hover:bg-[#FAF7F0]'
                   }`}
                 >
                   <span className="flex items-center gap-2">
                     <span>🪔</span>
-                    <span>All Sacred Items</span>
+                    <span>All Sacred Brands</span>
                   </span>
                   <span
                     className={`text-[10px] px-2 py-0.5 rounded-full ${
-                      selectedCategory === '' ? 'bg-white/20 text-white' : 'bg-stone-100 text-stone-500'
+                      selectedBrand === '' ? 'bg-white/20 text-white' : 'bg-stone-100 text-stone-500'
                     }`}
                   >
-                    {products.length}
+                    {liveProducts.length}
                   </span>
                 </button>
 
-                {categories.map((cat) => {
-                  const isSelected = selectedCategory === cat.id || selectedCategory === cat.slug;
+                {brandsList.map((brand) => {
+                  const bKey = brand.slug || brand.id || brand.name;
+                  const bLower = bKey.toLowerCase();
+                  const bNameLower = brand.name.toLowerCase();
+                  const isSelected =
+                    selectedBrand.toLowerCase() === bLower ||
+                    selectedBrand.toLowerCase() === bNameLower;
+                  const brandCount = liveProducts.filter((p) => {
+                    const pBrand = ((p as any).brand || '').toLowerCase();
+                    return (
+                      pBrand === bLower ||
+                      pBrand === bNameLower ||
+                      p.name.toLowerCase().includes(bNameLower) ||
+                      p.tags.some((t) => t.toLowerCase().includes(bLower) || t.toLowerCase().includes(bNameLower))
+                    );
+                  }).length;
+
                   return (
                     <button
-                      key={cat.id}
-                      onClick={() => setSelectedCategory(isSelected ? '' : cat.id)}
-                      className={`w-full flex items-center justify-between p-2 rounded-xl text-xs transition-all text-left group ${
+                      key={bKey}
+                      onClick={() => setSelectedBrand(isSelected ? '' : bKey)}
+                      className={`w-full flex items-center justify-between p-2 rounded-xl text-xs transition-all text-left group cursor-pointer ${
                         isSelected
                           ? 'bg-[#FCECE8] text-[#8F1D21] font-bold border border-[#8F1D21]/30 shadow-xs'
                           : 'text-stone-700 hover:bg-[#FAF7F0]'
                       }`}
                     >
                       <span className="flex items-center gap-2 truncate">
-                        <span>{cat.icon}</span>
-                        <span className="truncate">{cat.name}</span>
+                        <span
+                          className="w-5 h-5 rounded-md text-[9px] font-bold flex items-center justify-center shrink-0"
+                          style={{
+                            backgroundColor: brand.logoBg || '#8F1D21',
+                            color: brand.logoTextColor || '#FFFFFF',
+                          }}
+                        >
+                          {(brand.logoText || brand.name).slice(0, 2)}
+                        </span>
+                        <span className="truncate">{brand.name}</span>
                       </span>
                       <span
                         className={`text-[10px] px-1.5 py-0.5 rounded-full shrink-0 ml-1.5 ${
                           isSelected ? 'bg-[#8F1D21] text-white' : 'bg-stone-100 text-stone-500'
                         }`}
                       >
-                        {cat.productCount}
+                        {brand.productCount || brandCount}
                       </span>
                     </button>
                   );
