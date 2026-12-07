@@ -25,6 +25,7 @@ export interface Product {
   images: ProductImage[];
   categoryId: string;
   categoryName: string;
+  brand?: string;
   subcategoryId?: string;
   tags: string[];
   specifications: ProductSpecification[];

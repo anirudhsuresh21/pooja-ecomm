@@ -230,3 +230,37 @@ export function getActiveCampaigns(): BrandCampaign[] {
     .filter((c) => c.isActive && (!c.startDate || c.startDate <= today) && (!c.endDate || c.endDate >= today))
     .sort((a, b) => a.order - b.order);
 }
+
+/**
+ * Resolves the brand slug for a product (uses explicit DB brand first, then deterministic mapping).
+ */
+export function inferProductBrand(p: {
+  brand?: string;
+  name?: string;
+  categoryId?: string;
+  slug?: string;
+  id?: string;
+  tags?: string[];
+}): string {
+  if (p.brand && p.brand.trim()) return p.brand.trim().toLowerCase();
+
+  const nameLow = (p.name || '').toLowerCase();
+  const tagsLow = (p.tags || []).join(' ').toLowerCase();
+  const combined = `${nameLow} ${tagsLow}`;
+
+  for (const b of familiarBrands) {
+    if (combined.includes(b.id) || combined.includes(b.name.toLowerCase())) {
+      return b.id;
+    }
+  }
+
+  const cat = (p.categoryId || '').toLowerCase();
+  if (cat.includes('brass') || cat.includes('diya') || cat.includes('idol')) return 'isha';
+  if (combined.includes('ghee') || combined.includes('honey') || combined.includes('havan')) return 'patanjali';
+  if (combined.includes('dhoop') || combined.includes('loban')) return 'zedblack';
+  if (combined.includes('sambrani') || combined.includes('cup')) return 'nirmalaya';
+  if (combined.includes('agarbatti') || combined.includes('incense')) return 'cycle';
+  if (combined.includes('rose') || combined.includes('flower') || combined.includes('natural')) return 'phool';
+  if (cat.includes('kit') || cat.includes('cloth')) return 'mangaldeep';
+  return 'moksh';
+}

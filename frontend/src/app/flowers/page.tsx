@@ -20,17 +20,17 @@ import { PageHeader } from '@/components/common/PageHeader';
 
 const DAY_FILTERS: Array<{ label: string; value: string; keywords: string[] }> = [
   { label: 'All Days', value: 'all', keywords: [] },
-  { label: 'Monday (Somvar)', value: 'monday', keywords: ['shiva', 'bilva', 'bel', 'white', 'datura', 'aak', 'madar'] },
-  { label: 'Tuesday (Mangalvar)', value: 'tuesday', keywords: ['hanuman', 'red', 'jasmine', 'marigold', 'chameli', 'sindoor', 'hibiscus'] },
-  { label: 'Wednesday (Budhvar)', value: 'wednesday', keywords: ['ganesha', 'durva', 'hibiscus', 'marigold', 'modak'] },
-  { label: 'Thursday (Guruvar)', value: 'thursday', keywords: ['vishnu', 'yellow', 'marigold', 'peela', 'tulsi'] },
-  { label: 'Friday (Shukravar)', value: 'friday', keywords: ['lakshmi', 'devi', 'durga', 'lotus', 'kamal', 'rose', 'gulab', 'mogra'] },
-  { label: 'Saturday (Shanivar)', value: 'saturday', keywords: ['shani', 'hanuman', 'aparajita', 'blue', 'tulsi', 'shami'] },
-  { label: 'Sunday (Ravivar)', value: 'sunday', keywords: ['surya', 'hibiscus', 'gudhal', 'red', 'marigold'] },
+  { label: 'Monday (Somvar)', value: 'monday', keywords: ['shiva', 'bilva', 'bel', 'datura', 'white', 'jasmine'] },
+  { label: 'Tuesday (Mangalvar)', value: 'tuesday', keywords: ['hanuman', 'sindoor', 'red', 'hibiscus', 'jasmine'] },
+  { label: 'Wednesday (Budhvar)', value: 'wednesday', keywords: ['ganesha', 'durva', 'modak', 'red'] },
+  { label: 'Thursday (Guruvar)', value: 'thursday', keywords: ['vishnu', 'yellow', 'tulsi', 'peela'] },
+  { label: 'Friday (Shukravar)', value: 'friday', keywords: ['lakshmi', 'durga', 'devi', 'lotus', 'kamal', 'rose', 'mogra'] },
+  { label: 'Saturday (Shanivar)', value: 'saturday', keywords: ['shani', 'aparajita', 'blue', 'shami', 'tulsi'] },
+  { label: 'Sunday (Ravivar)', value: 'sunday', keywords: ['surya', 'hibiscus', 'gudhal', 'orange'] },
 ];
 
 const DEITY_FILTERS = ['all', 'Shiva', 'Ganesha', 'Vishnu', 'Lakshmi', 'Hanuman', 'Durga', 'Krishna', 'Surya'];
-const POOJA_FILTERS = ['all', 'Daily Aarti', 'Rudrabhishek', 'Satyanarayan', 'Navratri', 'Diwali', 'Ganesh Chaturthi', 'Havan'];
+const POOJA_FILTERS = ['all', 'Temple', 'Regular', 'Hawan'];
 
 export default function FlowersPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -70,18 +70,14 @@ export default function FlowersPage() {
           if (!matchDeity) return false;
         }
 
-        // Pooja Specific Filter
+        // Pooja Specific Filter (Temple, Regular, Hawan)
         if (selectedPooja !== 'all') {
           const pLower = selectedPooja.toLowerCase();
-          const hay = `${flower.name} ${flower.description} ${flower.categoryName} ${(flower.tags || []).join(' ')} ${(flower.deityOffering || []).join(' ')}`.toLowerCase();
+          const hay = `${flower.name} ${flower.description} ${flower.categoryName} ${(flower.tags || []).join(' ')}`.toLowerCase();
           const poojaKeywords: Record<string, string[]> = {
-            'daily aarti': ['daily', 'marigold', 'rose', 'mogra', 'garland', 'loose'],
-            'rudrabhishek': ['shiva', 'bilva', 'bel', 'datura', 'white'],
-            'satyanarayan': ['vishnu', 'tulsi', 'yellow', 'marigold', 'lotus'],
-            'navratri': ['durga', 'devi', 'hibiscus', 'red', 'rose', 'garland'],
-            'diwali': ['lakshmi', 'lotus', 'kamal', 'marigold', 'garland'],
-            'ganesh chaturthi': ['ganesha', 'durva', 'hibiscus', 'modak', 'red'],
-            'havan': ['havan', 'tulsi', 'mango', 'leaf', 'patra'],
+            temple: ['garland', 'mala', 'lotus', 'kamal', 'temple', 'abhishek', 'jasmine', 'mogra'],
+            regular: ['loose', 'daily', 'marigold', 'rose', 'petals', 'morning'],
+            hawan: ['bilva', 'tulsi', 'mango', 'durva', 'patra', 'leaf', 'leaves', 'havan', 'shami', 'datura'],
           };
           const kws = poojaKeywords[pLower] || [pLower];
           if (!kws.some((kw) => hay.includes(kw))) return false;
@@ -165,7 +161,7 @@ export default function FlowersPage() {
                 >
                   {DEITY_FILTERS.map((deity) => (
                     <option key={deity} value={deity}>
-                      {deity === 'all' ? 'All Deities' : `Lord / Devi ${deity}`}
+                      {deity === 'all' ? 'All Deities' : deity}
                     </option>
                   ))}
                 </select>

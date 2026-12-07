@@ -9,7 +9,7 @@ import { PageHeader } from '@/components/common/PageHeader';
 import { useLangStore } from '@/store/langStore';
 import { t } from '@/lib/translations';
 import { getApiProducts, getPublicBrands } from '@/lib/api';
-import { familiarBrands } from '@/lib/brandsData';
+import { familiarBrands, inferProductBrand } from '@/lib/brandsData';
 
 function ProductCatalogContent() {
   const searchParams = useSearchParams();
@@ -117,7 +117,8 @@ function ProductCatalogContent() {
           (b) => (b.slug || b.id || '').toLowerCase() === bLower || b.name.toLowerCase() === bLower
         );
         const brandNameLower = (brandObj?.name || selectedBrand).toLowerCase();
-        const pBrand = ((p as any).brand || '').toLowerCase();
+        const inferred = inferProductBrand(p);
+        const pBrand = ((p as any).brand || inferred || '').toLowerCase();
         const matchesBrandField = pBrand === bLower || pBrand === brandNameLower || pBrand.includes(bLower);
         const matchesName = p.name.toLowerCase().includes(brandNameLower) || p.name.toLowerCase().includes(bLower);
         const matchesTag = p.tags.some((t) => t.toLowerCase().includes(bLower) || t.toLowerCase().includes(brandNameLower));
@@ -312,7 +313,8 @@ function ProductCatalogContent() {
                     selectedBrand.toLowerCase() === bLower ||
                     selectedBrand.toLowerCase() === bNameLower;
                   const brandCount = liveProducts.filter((p) => {
-                    const pBrand = ((p as any).brand || '').toLowerCase();
+                    const inferred = inferProductBrand(p);
+                    const pBrand = ((p as any).brand || inferred || '').toLowerCase();
                     return (
                       pBrand === bLower ||
                       pBrand === bNameLower ||
@@ -348,11 +350,30 @@ function ProductCatalogContent() {
                           isSelected ? 'bg-[#8F1D21] text-white' : 'bg-stone-100 text-stone-500'
                         }`}
                       >
-                        {brand.productCount || brandCount}
+                        {brandCount}
                       </span>
                     </button>
                   );
                 })}
+              </div>
+
+              {/* Category Connector (All Brands <-> Samagri) */}
+              <div className="pt-4 border-t border-[#E8DFD2]">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-[#201B19] mb-2">
+                  Category
+                </h4>
+                <select
+                  value={selectedCategory}
+                  onChange={(e) => setSelectedCategory(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] text-xs font-semibold text-[#201B19] focus:outline-none cursor-pointer"
+                >
+                  <option value="">All Categories</option>
+                  {categories.map((cat) => (
+                    <option key={cat.id} value={cat.id}>
+                      {cat.name}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               {/* Price Filter */}

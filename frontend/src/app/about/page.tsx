@@ -141,6 +141,61 @@ export default function AboutPage() {
           </div>
         </div>
 
+        {/* Shivoham Sacred Consciousness & Temple-to-Home Lineage */}
+        <div className="bg-gradient-to-br from-[#2B0E0F] via-[#5E1115] to-[#8F1D21] text-white rounded-3xl p-8 sm:p-12 shadow-xl border border-[#B78332]/40 space-y-10 overflow-hidden relative">
+          <div className="max-w-3xl mx-auto text-center space-y-4">
+            <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#E5B56A] bg-white/10 px-4 py-1.5 rounded-full border border-[#E5B56A]/30">
+              <Sparkles size={13} /> SHIVOHAM · SACRED CONSCIOUSNESS
+            </span>
+            <p className="font-serif text-xl sm:text-3xl font-bold text-[#FAF0E0] tracking-wide">
+              ॥ चिदानन्दरूपः शिवोऽहम् शिवोऽहम् ॥
+            </p>
+            <p className="text-xs sm:text-sm text-[#FAF0E0]/85 leading-relaxed">
+              Inspired by timeless Shaiva-Vedic wisdom — every dawn bloom, consecrated brass vessel, and Vedic mantra is offered not merely as a product, but as a living bridge between the inner sanctum and your home mandir.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {[
+              {
+                step: '01 · PRATAH HARVEST',
+                title: '4:00 AM Temple Farms',
+                desc: 'Fresh jasmine, marigold, bilva, and lotus hand-plucked at Brahma Muhurta for unblemished morning offerings.',
+              },
+              {
+                step: '02 · SHUDDHA SANKALP',
+                title: 'Zero-Adulteration Purity',
+                desc: 'Bhimseni camphor, Gir cow ghee, and Mysore sandalwood tested for authentic Vedic sanctity.',
+              },
+              {
+                step: '03 · SHILPA PARAMPARA',
+                title: 'Consecrated Brassware',
+                desc: 'Hand-cast panchadhatu and pure brass kalash, diyas, and bells crafted by hereditary artisans.',
+              },
+              {
+                step: '04 · GURU VIDHI',
+                title: 'Living Mantra Lineage',
+                desc: 'Gurukul-trained Acharyas guiding your Griha Pravesh, Rudrabhishek, and Satyanarayan with authentic swaras.',
+              },
+            ].map((stage) => (
+              <div
+                key={stage.step}
+                className="bg-white/10 backdrop-blur-xs rounded-2xl p-5 border border-white/15 space-y-2 hover:bg-white/15 transition-colors"
+              >
+                <span className="text-[10px] font-bold uppercase tracking-widest text-[#E5B56A] block">
+                  {stage.step}
+                </span>
+                <h4 className="font-serif text-base font-bold text-white">
+                  {stage.title}
+                </h4>
+                <p className="text-xs text-[#FAF0E0]/80 leading-relaxed">
+                  {stage.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* CTA Strip */}
         <div className="bg-[#FAF0E0] rounded-3xl p-8 sm:p-12 border border-[#E5B56A]/60 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-1 text-center md:text-left">

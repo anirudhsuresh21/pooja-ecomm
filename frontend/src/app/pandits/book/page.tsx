@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo, Suspense } from 'react';
+import React, { useState, useMemo, useEffect, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -92,6 +92,13 @@ function PanditProductDetail() {
   const [auspiciousOnlyMode, setAuspiciousOnlyMode] = useState<boolean>(false);
   const [calendarMonth, setCalendarMonth] = useState<Date>(() => new Date(2026, 11, 1));
   const [panditModalOpen, setPanditModalOpen] = useState<boolean>(false);
+  const [customTime, setCustomTime] = useState<string>('');
+  const [videoPreviewPandit, setVideoPreviewPandit] = useState<Pandit | null>(null);
+  const [selectedSamagriItems, setSelectedSamagriItems] = useState<string[]>(ceremony.samagriList);
+
+  React.useEffect(() => {
+    setSelectedSamagriItems(ceremony.samagriList);
+  }, [ceremony.id]);
 
   React.useEffect(() => {
     getAuspiciousDates()
@@ -103,30 +110,38 @@ function PanditProductDetail() {
       .catch(() => {});
   }, []);
 
-  // Matching Pandits for Popup (performs selected pooja + speaks selected language)
+  // Matching Pandits strictly filtered by selected language (and ceremony specialization)
   const matchingPandits = useMemo(() => {
+    const langLow = language.toLowerCase();
+    const langMatches = pandits.filter((p) =>
+      p.languages.some((l) => l.toLowerCase().includes(langLow))
+    );
     const cKeywords = ceremony.name.toLowerCase().split(/\s+/).filter((w) => w.length > 3);
-    const exact = pandits.filter((p) => {
-      const langMatch = p.languages.some((l) => l.toLowerCase().includes(language.toLowerCase()));
+    const exact = langMatches.filter((p) => {
       const list: Array<string | { name?: string }> = (p as any).ceremonies || p.specializations || [];
-      const poojaMatch =
+      return (
         list.length === 0 ||
         list.some((pc) => {
           const nameLow = (typeof pc === 'string' ? pc : pc.name || '').toLowerCase();
           return cKeywords.some((kw) => nameLow.includes(kw));
         }) ||
-        cKeywords.some((kw) => (p.bio || '').toLowerCase().includes(kw));
-      return langMatch && poojaMatch;
+        cKeywords.some((kw) => (p.bio || '').toLowerCase().includes(kw))
+      );
     });
     if (exact.length > 0) return { list: exact, exactMatch: true };
-
-    const langOnly = pandits.filter((p) =>
-      p.languages.some((l) => l.toLowerCase().includes(language.toLowerCase()))
-    );
-    if (langOnly.length > 0) return { list: langOnly, exactMatch: false };
-
-    return { list: pandits, exactMatch: false };
+    if (langMatches.length > 0) return { list: langMatches, exactMatch: false };
+    return { list: [], exactMatch: false };
   }, [ceremony, language]);
+
+  // Auto-select first matching Pandit whenever language or ceremony changes
+  React.useEffect(() => {
+    if (matchingPandits.list.length > 0) {
+      const stillValid = matchingPandits.list.some((p) => p.id === selectedPanditId);
+      if (!stillValid) {
+        setSelectedPanditId(matchingPandits.list[0].id);
+      }
+    }
+  }, [matchingPandits.list, selectedPanditId]);
 
   // Sync with user details
   React.useEffect(() => {
@@ -148,19 +163,19 @@ function PanditProductDetail() {
     setBookingDate(d.toISOString().split('T')[0]);
   }, []);
 
-  // Pricing
+  // Pricing (scales samagri cost based on customer-chosen checklist items)
   const isWithSamagri = samagriOption === 'with-samagri';
   const dakshinaPrice = currentPandit.pricePerPooja || ceremony.priceWithoutSamagri;
-  const samagriCost = isWithSamagri ? (ceremony.priceWithSamagri - ceremony.priceWithoutSamagri) : 0;
+  const fullSamagriCost = ceremony.priceWithSamagri - ceremony.priceWithoutSamagri;
+  const samagriRatio = ceremony.samagriList.length > 0 ? selectedSamagriItems.length / ceremony.samagriList.length : 1;
+  const samagriCost = isWithSamagri ? Math.round(fullSamagriCost * samagriRatio) : 0;
   const finalPrice = dakshinaPrice + samagriCost;
   const originalPrice = finalPrice + 500;
 
-  // Media gallery items
+  // Media gallery items (Ceremony altar photos — Pandit chanting videos live inside Pandit section)
   const mediaGallery = [
     { type: 'image', url: ceremony.image, label: 'Altar Setup' },
-    { type: 'video', url: ceremony.image, label: 'Havan Chanting (1:45 min)' },
     { type: 'image', url: currentPandit.photo, label: `${currentPandit.name}` },
-    { type: 'video', url: ceremony.image, label: 'Aarti & Pushpanjali (2:10 min)' },
   ];
 
   const handleAddToCart = () => {
@@ -187,7 +202,7 @@ function PanditProductDetail() {
         pincode,
         language,
         isWithSamagri,
-        samagriList: ceremony.samagriList,
+        samagriList: selectedSamagriItems,
         dakshinaPrice,
         samagriCost,
         description: ceremony.description,
@@ -221,7 +236,7 @@ function PanditProductDetail() {
         pincode,
         language,
         isWithSamagri,
-        samagriList: ceremony.samagriList,
+        samagriList: selectedSamagriItems,
         dakshinaPrice,
         samagriCost,
         description: ceremony.description,
@@ -355,36 +370,63 @@ function PanditProductDetail() {
               </div>
             </div>
 
-            {/* Itemized Samagri Checklist Display */}
+            {/* Itemized Samagri Checklist (Customer Customizable) */}
             <div className="bg-white rounded-3xl p-5 sm:p-6 border border-[#E8DFD2] shadow-sm space-y-4">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between flex-wrap gap-2">
                 <h4 className="font-serif text-base font-bold text-[#201B19] flex items-center gap-2">
                   <Package size={18} className="text-[#8F1D21]" />
-                  <span>Itemized Samagri Checklist ({ceremony.samagriList.length} Items)</span>
+                  <span>Itemized Samagri Checklist ({selectedSamagriItems.length}/{ceremony.samagriList.length} Selected)</span>
                 </h4>
-                <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full ${
-                  isWithSamagri ? 'bg-[#E8F5E9] text-[#16A34A]' : 'bg-stone-100 text-stone-600'
-                }`}>
-                  {isWithSamagri ? 'Included in Kit' : 'Self Arrangement'}
-                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSelectedSamagriItems(
+                        selectedSamagriItems.length === ceremony.samagriList.length ? [] : ceremony.samagriList
+                      )
+                    }
+                    className="text-[11px] font-bold text-[#8F1D21] hover:underline cursor-pointer"
+                  >
+                    {selectedSamagriItems.length === ceremony.samagriList.length ? 'Uncheck All' : 'Select All'}
+                  </button>
+                  <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full ${
+                    isWithSamagri ? 'bg-[#E8F5E9] text-[#16A34A]' : 'bg-stone-100 text-stone-600'
+                  }`}>
+                    {isWithSamagri ? 'Included in Kit' : 'Self Arrangement'}
+                  </span>
+                </div>
               </div>
 
               <p className="text-xs text-stone-500">
-                {isWithSamagri
-                  ? 'All items below are pre-sorted, measured, and delivered to your doorstep in eco-friendly packaging.'
-                  : 'You will arrange the following items at home prior to the Pandit ji’s arrival.'}
+                Choose the samagri items you need. Uncheck items you already have at home — pricing updates automatically when With Samagri Kit is chosen.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                {ceremony.samagriList.map((item, idx) => (
-                  <div
-                    key={idx}
-                    className="p-2.5 rounded-xl bg-[#FAF7F0] border border-stone-200 flex items-start gap-2 text-stone-700"
-                  >
-                    <CheckCheck size={14} className="text-[#16A34A] shrink-0 mt-0.5" />
-                    <span className="leading-snug">{item}</span>
-                  </div>
-                ))}
+                {ceremony.samagriList.map((item, idx) => {
+                  const isChecked = selectedSamagriItems.includes(item);
+                  return (
+                    <label
+                      key={idx}
+                      className={`p-2.5 rounded-xl border flex items-start gap-2.5 cursor-pointer transition-all ${
+                        isChecked
+                          ? 'bg-[#FAF7F0] border-[#8F1D21]/30 text-stone-800'
+                          : 'bg-stone-50 border-stone-200 text-stone-400 line-through opacity-70'
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={isChecked}
+                        onChange={() =>
+                          setSelectedSamagriItems((prev) =>
+                            prev.includes(item) ? prev.filter((i) => i !== item) : [...prev, item]
+                          )
+                        }
+                        className="w-4 h-4 accent-[#8F1D21] rounded mt-0.5 shrink-0"
+                      />
+                      <span className="leading-snug">{item}</span>
+                    </label>
+                  );
+                })}
               </div>
             </div>
 
@@ -632,6 +674,35 @@ function PanditProductDetail() {
                   </div>
                 </div>
 
+                {/* Custom Date & Time Inputs (Customer Self-Entry) */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs p-3.5 rounded-2xl border border-[#E8DFD2] bg-white">
+                  <div>
+                    <label className="block font-bold text-stone-700 mb-1">
+                      Or Enter Custom Date
+                    </label>
+                    <input
+                      type="date"
+                      value={bookingDate}
+                      onChange={(e) => setBookingDate(e.target.value)}
+                      className="w-full p-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] font-semibold text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#8F1D21]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-bold text-stone-700 mb-1">
+                      Or Enter Custom Time
+                    </label>
+                    <input
+                      type="time"
+                      value={customTime}
+                      onChange={(e) => {
+                        setCustomTime(e.target.value);
+                        if (e.target.value) setTimeSlot(`Custom Time (${e.target.value})`);
+                      }}
+                      className="w-full p-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] font-semibold text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#8F1D21]"
+                    />
+                  </div>
+                </div>
+
                 {/* Time Slot & Language/Origin */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   <div>
@@ -640,7 +711,10 @@ function PanditProductDetail() {
                     </label>
                     <select
                       value={timeSlot}
-                      onChange={(e) => setTimeSlot(e.target.value)}
+                      onChange={(e) => {
+                        setCustomTime('');
+                        setTimeSlot(e.target.value);
+                      }}
                       className="w-full p-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] font-semibold text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#8F1D21]"
                     >
                       <option value="Dawn Aarti (06:00 AM – 08:30 AM)">Dawn Aarti (06:00 AM – 08:30 AM)</option>
@@ -648,6 +722,9 @@ function PanditProductDetail() {
                       <option value="Mid-Day Muhurat (10:30 AM – 01:00 PM)">Mid-Day Muhurat (10:30 AM – 01:00 PM)</option>
                       <option value="Afternoon Puja (02:30 PM – 05:00 PM)">Afternoon Puja (02:30 PM – 05:00 PM)</option>
                       <option value="Evening Sandhya (06:00 PM – 08:30 PM)">Evening Sandhya (06:00 PM – 08:30 PM)</option>
+                      {customTime && (
+                        <option value={`Custom Time (${customTime})`}>Custom Time ({customTime})</option>
+                      )}
                     </select>
                   </div>
 
@@ -674,12 +751,12 @@ function PanditProductDetail() {
               </div>
 
               {/* ──────────────────────────────────────────────────────────
-                  3. AVAILABLE PANDITS FOR SELECTED POOJA & LANGUAGE
+                  3. AVAILABLE PANDITS FOR SELECTED POOJA & LANGUAGE (WITH VIDEO)
                  ────────────────────────────────────────────────────────── */}
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
                   <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider">
-                    Available Pandits ({matchingPandits.list.length}) *
+                    Available Pandits in {language} ({matchingPandits.list.length}) *
                   </label>
                   <button
                     type="button"
@@ -690,43 +767,68 @@ function PanditProductDetail() {
                   </button>
                 </div>
 
-                <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
-                  {matchingPandits.list.map((p) => {
-                    const isSelected = selectedPanditId === p.id;
-                    return (
-                      <button
-                        key={p.id}
-                        type="button"
-                        onClick={() => setSelectedPanditId(p.id)}
-                        className={`w-full p-3 rounded-2xl border text-left transition-all flex items-center justify-between gap-3 cursor-pointer ${
-                          isSelected
-                            ? 'border-[#8F1D21] bg-[#FCECE8]/60 ring-1 ring-[#8F1D21]'
-                            : 'border-[#E8DFD2] bg-[#FAF7F0] hover:border-[#8F1D21]/40'
-                        }`}
-                      >
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-2">
-                            <span className="font-serif font-bold text-sm text-[#201B19] truncate">{p.name}</span>
-                            <span className="text-[11px] font-bold text-amber-600 flex items-center gap-0.5 shrink-0">
-                              <Star size={11} className="fill-amber-500 text-amber-500" /> {p.rating}
-                            </span>
+                {matchingPandits.list.length === 0 ? (
+                  <div className="p-4 rounded-2xl border border-amber-200 bg-amber-50 text-xs text-amber-900">
+                    No Acharyas currently listed for <strong>{language}</strong>. Please select another language above (e.g. Hindi, Sanskrit, Tamil, Marathi, Gujarati).
+                  </div>
+                ) : (
+                  <div className="space-y-2.5 max-h-72 overflow-y-auto pr-1">
+                    {matchingPandits.list.map((p) => {
+                      const isSelected = selectedPanditId === p.id;
+                      return (
+                        <div
+                          key={p.id}
+                          onClick={() => setSelectedPanditId(p.id)}
+                          className={`w-full p-3.5 rounded-2xl border text-left transition-all flex flex-col gap-2.5 cursor-pointer ${
+                            isSelected
+                              ? 'border-[#8F1D21] bg-[#FCECE8]/60 ring-1 ring-[#8F1D21]'
+                              : 'border-[#E8DFD2] bg-[#FAF7F0] hover:border-[#8F1D21]/40'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-3">
+                            <div className="min-w-0">
+                              <div className="flex items-center gap-2">
+                                <span className="font-serif font-bold text-sm text-[#201B19] truncate">{p.name}</span>
+                                <span className="text-[11px] font-bold text-amber-600 flex items-center gap-0.5 shrink-0">
+                                  <Star size={11} className="fill-amber-500 text-amber-500" /> {p.rating}
+                                </span>
+                              </div>
+                              <p className="text-[11px] text-stone-500 truncate">
+                                {p.location} · {p.experience}+ yrs · {p.languages.join(', ')}
+                              </p>
+                            </div>
+                            <div className="text-right shrink-0">
+                              <span className="font-bold text-xs text-[#8F1D21] block">
+                                {formatPrice(p.pricePerPooja || ceremony.priceWithoutSamagri)}
+                              </span>
+                              <span className={`text-[10px] font-bold ${isSelected ? 'text-[#8F1D21]' : 'text-stone-400'}`}>
+                                {isSelected ? '✓ Selected' : 'Select'}
+                              </span>
+                            </div>
                           </div>
-                          <p className="text-[11px] text-stone-500 truncate">
-                            {p.location} · {p.experience}+ yrs · {p.languages.join(', ')}
-                          </p>
+
+                          {/* Pandit Video Highlight Bar inside Pandit Section */}
+                          <div className="flex items-center justify-between pt-2 border-t border-[#E8DFD2]/70">
+                            <span className="text-[10px] text-stone-500 font-medium">
+                              Sample Vedic Chanting & Aarti Video
+                            </span>
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setVideoPreviewPandit(p);
+                              }}
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-[#E8DFD2] hover:border-[#8F1D21] text-[11px] font-bold text-[#8F1D21] cursor-pointer"
+                            >
+                              <Play size={11} className="fill-[#8F1D21]" />
+                              <span>Watch Chanting Video</span>
+                            </button>
+                          </div>
                         </div>
-                        <div className="text-right shrink-0">
-                          <span className="font-bold text-xs text-[#8F1D21] block">
-                            {formatPrice(p.pricePerPooja || ceremony.priceWithoutSamagri)}
-                          </span>
-                          <span className={`text-[10px] font-bold ${isSelected ? 'text-[#8F1D21]' : 'text-stone-400'}`}>
-                            {isSelected ? '✓ Selected' : 'Select'}
-                          </span>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
 
               <div className="grid grid-cols-1 gap-3 text-xs">
@@ -1053,6 +1155,72 @@ function PanditProductDetail() {
                   </div>
                 );
               })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Pandit Chanting Video Preview Modal */}
+      {videoPreviewPandit && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs">
+          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-xl border border-[#E8DFD2] overflow-hidden">
+            <div className="px-6 py-4 bg-[#FAF7F0] border-b border-[#E8DFD2] flex items-center justify-between">
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-[#B78332] block">
+                  Vedic Chanting & Vidhi Preview
+                </span>
+                <h3 className="font-serif font-bold text-lg text-[#8F1D21]">
+                  {videoPreviewPandit.name}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setVideoPreviewPandit(null)}
+                className="w-8 h-8 rounded-full bg-stone-200/80 hover:bg-stone-300 flex items-center justify-center cursor-pointer"
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <div className="p-6 space-y-4">
+              <div className="relative aspect-video rounded-2xl overflow-hidden bg-stone-900 border border-[#E8DFD2]">
+                <Image
+                  src={videoPreviewPandit.photo}
+                  alt={videoPreviewPandit.name}
+                  fill
+                  className="object-cover opacity-50"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/30 flex flex-col items-center justify-center text-center p-6 text-white space-y-3">
+                  <div className="w-14 h-14 rounded-full bg-[#8F1D21] border-2 border-[#E5B56A] flex items-center justify-center shadow-lg">
+                    <Play size={22} className="fill-white text-white ml-0.5" />
+                  </div>
+                  <div>
+                    <p className="font-serif text-base font-bold text-[#FAF0E0]">
+                      ॥ ॐ भूर्भुवः स्वः तत्सवितुर्वरेण्यम् ॥
+                    </p>
+                    <p className="text-xs text-stone-200 mt-1">
+                      Authentic {videoPreviewPandit.languages.join(' / ')} Vedic Mantra Uccharan & Sankalp Preview ({videoPreviewPandit.experience}+ yrs Gurukul lineage)
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 bg-[#FAF7F0] p-3.5 rounded-xl border border-[#E8DFD2] text-xs">
+                <div className="text-stone-600">
+                  <span className="font-bold text-[#201B19]">Origin:</span> {videoPreviewPandit.location} ·{' '}
+                  <span className="font-bold text-[#201B19]">Languages:</span> {videoPreviewPandit.languages.join(', ')}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedPanditId(videoPreviewPandit.id);
+                    setVideoPreviewPandit(null);
+                  }}
+                  className="px-4 py-2 rounded-xl bg-[#8F1D21] hover:bg-[#761519] text-white font-bold cursor-pointer transition-colors"
+                >
+                  Select {videoPreviewPandit.name.split(' ').slice(0, 2).join(' ')}
+                </button>
+              </div>
             </div>
           </div>
         </div>
