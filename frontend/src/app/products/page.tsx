@@ -72,6 +72,9 @@ function ProductCatalogContent() {
   const initialBrand = searchParams.get('brand') || '';
 
   const [brandsList, setBrandsList] = useState<any[]>(familiarBrands);
+  const [sidebarMode, setSidebarMode] = useState<'brands' | 'categories'>(
+    initialCategory ? 'categories' : 'brands'
+  );
   const [selectedBrand, setSelectedBrand] = useState<string>(initialBrand);
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
   const [searchQuery, setSearchQuery] = useState<string>(initialSearch);
@@ -93,9 +96,19 @@ function ProductCatalogContent() {
 
   // Sync with searchParams if navigated
   useEffect(() => {
-    if (searchParams.get('category') !== null) setSelectedCategory(searchParams.get('category') || '');
+    const catParam = searchParams.get('category');
+    const brandParam = searchParams.get('brand');
+    if (catParam !== null) {
+      setSelectedCategory(catParam || '');
+      setSidebarMode(catParam ? 'categories' : 'brands');
+    } else if (brandParam !== null) {
+      setSelectedBrand(brandParam || '');
+      setSidebarMode('brands');
+    } else {
+      setSelectedCategory('');
+      setSidebarMode('brands');
+    }
     if (searchParams.get('search') !== null) setSearchQuery(searchParams.get('search') || '');
-    if (searchParams.get('brand') !== null) setSelectedBrand(searchParams.get('brand') || '');
   }, [searchParams]);
 
   // Materials available across products
@@ -198,71 +211,91 @@ function ProductCatalogContent() {
     <div className="bg-[#FAF7F0] min-h-screen text-[#201B19]">
       {/* Unified Page Header */}
       <PageHeader
-        eyebrow="A PLACE FOR EVERY TRADITION"
-        title={selectedCatObj ? `${selectedCatObj.name} (${selectedCatObj.nameHi})` : (lang === 'hi' ? 'समस्त पूजा उत्पाद' : 'Sacred Pooja Samagri & Kits')}
+        eyebrow={sidebarMode === 'categories' ? 'SACRED POOJA ESSENTIALS' : 'A PLACE FOR EVERY TRADITION'}
+        title={
+          sidebarMode === 'categories'
+            ? selectedCatObj
+              ? `${selectedCatObj.name} (${selectedCatObj.nameHi})`
+              : lang === 'hi'
+                ? 'समस्त पूजा सामग्री'
+                : 'Sacred Pooja Samagri & Kits'
+            : selectedBrand
+              ? `${brandsList.find((b) => (b.slug || b.id || '').toLowerCase() === selectedBrand.toLowerCase())?.name || selectedBrand} Collection`
+              : lang === 'hi'
+                ? 'सभी प्रतिष्ठित ब्रांड'
+                : 'All Sacred Brands & Products'
+        }
         subtitle="Handcrafted brassware, pure cow ghee, authentic dhoop, and certified Vedic ritual essentials."
-        breadcrumbs={[
-          { label: 'All Brands', href: '/products' },
-          ...(selectedCatObj ? [{ label: selectedCatObj.name }] : []),
-          ...(selectedBrand ? [{ label: selectedBrand }] : []),
-        ]}
+        breadcrumbs={
+          sidebarMode === 'categories'
+            ? [
+                { label: 'Samagri', href: '/products?category=pooja-samagri' },
+                ...(selectedCatObj ? [{ label: selectedCatObj.name }] : []),
+              ]
+            : [
+                { label: 'All Brands', href: '/products' },
+                ...(selectedBrand ? [{ label: selectedBrand }] : []),
+              ]
+        }
       />
 
       <div className="pb-container py-8 sm:py-12">
-        {/* Brand-Wise Filter Strip */}
-        <div className="mb-6 bg-white rounded-2xl p-4 border border-[#E8DFD2] shadow-2xs">
-          <div className="flex items-center justify-between mb-2.5">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#8F1D21]">
-              Filter by Sacred Brand
-            </span>
-            {selectedBrand && (
+        {/* Brand-Wise Filter Strip (only shown in All Brands mode) */}
+        {sidebarMode === 'brands' && (
+          <div className="mb-6 bg-white rounded-2xl p-4 border border-[#E8DFD2] shadow-2xs">
+            <div className="flex items-center justify-between mb-2.5">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#8F1D21]">
+                Filter by Sacred Brand
+              </span>
+              {selectedBrand && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedBrand('')}
+                  className="text-[11px] font-semibold text-[#8F1D21] hover:underline cursor-pointer"
+                >
+                  Clear Brand
+                </button>
+              )}
+            </div>
+            <div className="flex items-center gap-2 overflow-x-auto pb-1">
               <button
                 type="button"
                 onClick={() => setSelectedBrand('')}
-                className="text-[11px] font-semibold text-[#8F1D21] hover:underline cursor-pointer"
+                className={`px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 border transition-all cursor-pointer ${
+                  selectedBrand === ''
+                    ? 'bg-[#8F1D21] text-white border-[#8F1D21]'
+                    : 'bg-[#FAF7F0] text-stone-700 border-[#E8DFD2] hover:border-[#8F1D21]'
+                }`}
               >
-                Clear Brand
+                All Brands
               </button>
-            )}
+              {brandsList.map((b) => {
+                const bKey = b.slug || b.id || b.name;
+                const isActive =
+                  selectedBrand.toLowerCase() === bKey.toLowerCase() ||
+                  selectedBrand.toLowerCase() === b.name.toLowerCase();
+                return (
+                  <button
+                    key={bKey}
+                    type="button"
+                    onClick={() => setSelectedBrand(isActive ? '' : bKey)}
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 border transition-all cursor-pointer ${
+                      isActive
+                        ? 'bg-[#8F1D21] text-white border-[#8F1D21]'
+                        : 'bg-white text-stone-700 border-[#E8DFD2] hover:border-[#8F1D21]'
+                    }`}
+                  >
+                    {b.name}
+                  </button>
+                );
+              })}
+            </div>
           </div>
-          <div className="flex items-center gap-2 overflow-x-auto pb-1">
-            <button
-              type="button"
-              onClick={() => setSelectedBrand('')}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 border transition-all cursor-pointer ${
-                selectedBrand === ''
-                  ? 'bg-[#8F1D21] text-white border-[#8F1D21]'
-                  : 'bg-[#FAF7F0] text-stone-700 border-[#E8DFD2] hover:border-[#8F1D21]'
-              }`}
-            >
-              All Brands
-            </button>
-            {brandsList.map((b) => {
-              const bKey = b.slug || b.id || b.name;
-              const isActive =
-                selectedBrand.toLowerCase() === bKey.toLowerCase() ||
-                selectedBrand.toLowerCase() === b.name.toLowerCase();
-              return (
-                <button
-                  key={bKey}
-                  type="button"
-                  onClick={() => setSelectedBrand(isActive ? '' : bKey)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 border transition-all cursor-pointer ${
-                    isActive
-                      ? 'bg-[#8F1D21] text-white border-[#8F1D21]'
-                      : 'bg-white text-stone-700 border-[#E8DFD2] hover:border-[#8F1D21]'
-                  }`}
-                >
-                  {b.name}
-                </button>
-              );
-            })}
-          </div>
-        </div>
+        )}
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
-          {/* Left Sidebar Filters (Desktop) — Brands */}
+          {/* Left Sidebar Filters (Desktop) — Categories for Samagri, Brands for All Brands */}
           <aside className="hidden lg:block lg:col-span-3 space-y-6">
             <div className="bg-white rounded-2xl p-5 border border-[#E8DFD2] shadow-sm space-y-6">
               
@@ -270,7 +303,7 @@ function ProductCatalogContent() {
               <div className="flex items-center justify-between pb-3 border-b border-[#E8DFD2]">
                 <h3 className="font-serif text-base font-bold text-[#201B19] flex items-center gap-2">
                   <Filter size={16} className="text-[#8F1D21]" />
-                  <span>Brands</span>
+                  <span>{sidebarMode === 'categories' ? 'Categories' : 'Brands'}</span>
                 </h3>
                 {activeFilterCount > 0 && (
                   <button
@@ -282,99 +315,136 @@ function ProductCatalogContent() {
                 )}
               </div>
 
-              {/* All Brands Button + Brand List */}
-              <div className="space-y-1">
-                <button
-                  onClick={() => setSelectedBrand('')}
-                  className={`w-full flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                    selectedBrand === ''
-                      ? 'bg-[#8F1D21] text-white shadow-xs'
-                      : 'text-stone-700 hover:bg-[#FAF7F0]'
-                  }`}
-                >
-                  <span className="flex items-center gap-2">
-                    <span>🪔</span>
-                    <span>All Sacred Brands</span>
-                  </span>
-                  <span
-                    className={`text-[10px] px-2 py-0.5 rounded-full ${
-                      selectedBrand === '' ? 'bg-white/20 text-white' : 'bg-stone-100 text-stone-500'
+              {sidebarMode === 'categories' ? (
+                /* Old Categories Sidebar for Samagri */
+                <div className="space-y-1">
+                  <button
+                    onClick={() => setSelectedCategory('')}
+                    className={`w-full flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                      selectedCategory === ''
+                        ? 'bg-[#8F1D21] text-white shadow-xs'
+                        : 'text-stone-700 hover:bg-[#FAF7F0]'
                     }`}
                   >
-                    {liveProducts.length}
-                  </span>
-                </button>
-
-                {brandsList.map((brand) => {
-                  const bKey = brand.slug || brand.id || brand.name;
-                  const bLower = bKey.toLowerCase();
-                  const bNameLower = brand.name.toLowerCase();
-                  const isSelected =
-                    selectedBrand.toLowerCase() === bLower ||
-                    selectedBrand.toLowerCase() === bNameLower;
-                  const brandCount = liveProducts.filter((p) => {
-                    const inferred = inferProductBrand(p);
-                    const pBrand = ((p as any).brand || inferred || '').toLowerCase();
-                    return (
-                      pBrand === bLower ||
-                      pBrand === bNameLower ||
-                      p.name.toLowerCase().includes(bNameLower) ||
-                      p.tags.some((t) => t.toLowerCase().includes(bLower) || t.toLowerCase().includes(bNameLower))
-                    );
-                  }).length;
-
-                  return (
-                    <button
-                      key={bKey}
-                      onClick={() => setSelectedBrand(isSelected ? '' : bKey)}
-                      className={`w-full flex items-center justify-between p-2 rounded-xl text-xs transition-all text-left group cursor-pointer ${
-                        isSelected
-                          ? 'bg-[#FCECE8] text-[#8F1D21] font-bold border border-[#8F1D21]/30 shadow-xs'
-                          : 'text-stone-700 hover:bg-[#FAF7F0]'
+                    <span className="flex items-center gap-2">
+                      <span>🪔</span>
+                      <span>All Sacred Items</span>
+                    </span>
+                    <span
+                      className={`text-[10px] px-2 py-0.5 rounded-full ${
+                        selectedCategory === '' ? 'bg-white/20 text-white' : 'bg-stone-100 text-stone-500'
                       }`}
                     >
-                      <span className="flex items-center gap-2 truncate">
-                        <span
-                          className="w-5 h-5 rounded-md text-[9px] font-bold flex items-center justify-center shrink-0"
-                          style={{
-                            backgroundColor: brand.logoBg || '#8F1D21',
-                            color: brand.logoTextColor || '#FFFFFF',
-                          }}
-                        >
-                          {(brand.logoText || brand.name).slice(0, 2)}
-                        </span>
-                        <span className="truncate">{brand.name}</span>
-                      </span>
-                      <span
-                        className={`text-[10px] px-1.5 py-0.5 rounded-full shrink-0 ml-1.5 ${
-                          isSelected ? 'bg-[#8F1D21] text-white' : 'bg-stone-100 text-stone-500'
+                      {liveProducts.length}
+                    </span>
+                  </button>
+
+                  {categories.map((cat) => {
+                    const isSelected =
+                      selectedCategory === cat.id || selectedCategory === cat.slug;
+                    const catCount = liveProducts.filter((p) => p.categoryId === cat.id).length;
+
+                    return (
+                      <button
+                        key={cat.id}
+                        onClick={() => setSelectedCategory(isSelected ? '' : cat.id)}
+                        className={`w-full flex items-center justify-between p-2 rounded-xl text-xs transition-all text-left group cursor-pointer ${
+                          isSelected
+                            ? 'bg-[#FCECE8] text-[#8F1D21] font-bold border border-[#8F1D21]/30 shadow-xs'
+                            : 'text-stone-700 hover:bg-[#FAF7F0]'
                         }`}
                       >
-                        {brandCount}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+                        <span className="flex items-center gap-2 truncate">
+                          <span>{cat.icon}</span>
+                          <span className="truncate">{cat.name}</span>
+                        </span>
+                        <span
+                          className={`text-[10px] px-1.5 py-0.5 rounded-full shrink-0 ml-1.5 ${
+                            isSelected ? 'bg-[#8F1D21] text-white' : 'bg-stone-100 text-stone-500'
+                          }`}
+                        >
+                          {catCount}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : (
+                /* Brands List Sidebar for All Brands */
+                <div className="space-y-1">
+                  <button
+                    onClick={() => setSelectedBrand('')}
+                    className={`w-full flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                      selectedBrand === ''
+                        ? 'bg-[#8F1D21] text-white shadow-xs'
+                        : 'text-stone-700 hover:bg-[#FAF7F0]'
+                    }`}
+                  >
+                    <span className="flex items-center gap-2">
+                      <span>🪔</span>
+                      <span>All Sacred Brands</span>
+                    </span>
+                    <span
+                      className={`text-[10px] px-2 py-0.5 rounded-full ${
+                        selectedBrand === '' ? 'bg-white/20 text-white' : 'bg-stone-100 text-stone-500'
+                      }`}
+                    >
+                      {liveProducts.length}
+                    </span>
+                  </button>
 
-              {/* Category Connector (All Brands <-> Samagri) */}
-              <div className="pt-4 border-t border-[#E8DFD2]">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-[#201B19] mb-2">
-                  Category
-                </h4>
-                <select
-                  value={selectedCategory}
-                  onChange={(e) => setSelectedCategory(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] text-xs font-semibold text-[#201B19] focus:outline-none cursor-pointer"
-                >
-                  <option value="">All Categories</option>
-                  {categories.map((cat) => (
-                    <option key={cat.id} value={cat.id}>
-                      {cat.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
+                  {brandsList.map((brand) => {
+                    const bKey = brand.slug || brand.id || brand.name;
+                    const bLower = bKey.toLowerCase();
+                    const bNameLower = brand.name.toLowerCase();
+                    const isSelected =
+                      selectedBrand.toLowerCase() === bLower ||
+                      selectedBrand.toLowerCase() === bNameLower;
+                    const brandCount = liveProducts.filter((p) => {
+                      const inferred = inferProductBrand(p);
+                      const pBrand = ((p as any).brand || inferred || '').toLowerCase();
+                      return (
+                        pBrand === bLower ||
+                        pBrand === bNameLower ||
+                        p.name.toLowerCase().includes(bNameLower) ||
+                        p.tags.some((t) => t.toLowerCase().includes(bLower) || t.toLowerCase().includes(bNameLower))
+                      );
+                    }).length;
+
+                    return (
+                      <button
+                        key={bKey}
+                        onClick={() => setSelectedBrand(isSelected ? '' : bKey)}
+                        className={`w-full flex items-center justify-between p-2 rounded-xl text-xs transition-all text-left group cursor-pointer ${
+                          isSelected
+                            ? 'bg-[#FCECE8] text-[#8F1D21] font-bold border border-[#8F1D21]/30 shadow-xs'
+                            : 'text-stone-700 hover:bg-[#FAF7F0]'
+                        }`}
+                      >
+                        <span className="flex items-center gap-2 truncate">
+                          <span
+                            className="w-5 h-5 rounded-md text-[9px] font-bold flex items-center justify-center shrink-0"
+                            style={{
+                              backgroundColor: brand.logoBg || '#8F1D21',
+                              color: brand.logoTextColor || '#FFFFFF',
+                            }}
+                          >
+                            {(brand.logoText || brand.name).slice(0, 2)}
+                          </span>
+                          <span className="truncate">{brand.name}</span>
+                        </span>
+                        <span
+                          className={`text-[10px] px-1.5 py-0.5 rounded-full shrink-0 ml-1.5 ${
+                            isSelected ? 'bg-[#8F1D21] text-white' : 'bg-stone-100 text-stone-500'
+                          }`}
+                        >
+                          {brandCount}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
 
               {/* Price Filter */}
               <div className="pt-4 border-t border-[#E8DFD2]">
