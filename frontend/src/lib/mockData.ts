@@ -2140,8 +2140,9 @@ export function getRelatedKits(productId: string): PoojaKit[] {
   return poojaKits.filter(k => k.components.some(c => c.productId === productId));
 }
 
-export function formatPrice(price: number): string {
-  return `₹${price.toLocaleString('en-IN')}`;
+export function formatPrice(price: number | undefined | null): string {
+  const safe = Number.isFinite(Number(price)) ? Number(price) : 0;
+  return `₹${safe.toLocaleString('en-IN')}`;
 }
 
 export function getFeaturedProducts(): Product[] {

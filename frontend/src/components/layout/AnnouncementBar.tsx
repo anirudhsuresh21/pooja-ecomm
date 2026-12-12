@@ -65,7 +65,7 @@ export function AnnouncementBar() {
         </button>
 
         {/* Scrolling Message */}
-        <div className="flex-1 text-center font-medium tracking-wide select-none truncate px-2">
+        <div className="flex-1 min-w-0 text-center font-medium tracking-wide select-none truncate px-2">
           <span className="inline-block text-[11px] sm:text-xs text-white/95 transition-opacity duration-300">
             {lang === 'hi' ? ANNOUNCEMENTS[current].hi : ANNOUNCEMENTS[current].en}
           </span>

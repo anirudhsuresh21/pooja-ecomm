@@ -46,27 +46,34 @@ export default function KitBuilderPage() {
     getPublicKits()
       .then((res) => {
         if (res?.kits && res.kits.length > 0) {
-          const mapped = res.kits.map((k: any) => ({
-            id: k.slug || k._id,
-            name: k.name,
-            nameHi: k.nameHi || k.name,
-            slug: k.slug,
-            occasion: k.occasion,
-            description: k.description || '',
-            image: k.image || '/assets/products/satyanarayan-pooja-kit.jpg',
-            discountPercent: k.discountPercent ?? 10,
-            allowAllProductsAsOptional: k.allowAllProductsAsOptional !== false,
-            components: (k.components || []).map((c: any) => ({
-              productId: c.productId,
-              productName: c.productName,
-              price: c.price,
-              quantity: c.defaultQty || 1,
-              minQty: c.minQty || 1,
-              maxQty: c.maxQty || 5,
+          const mapped = res.kits.map((k: any) => {
+            const comps = (k.components || []).map((c: any) => ({
+              productId: String(c.productId || c._id || Math.random()),
+              productName: c.productName || c.product?.name || 'Sacred Item',
+              productNameHi: c.productNameHi || c.productName || 'पूजा सामग्री',
+              price: Number(c.price ?? c.product?.discountedPrice ?? c.product?.price ?? 0),
+              quantity: Number(c.defaultQty ?? c.quantity ?? 1),
+              minQty: Number(c.minQty ?? 1),
+              maxQty: Number(c.maxQty ?? 5),
               isMandatory: Boolean(c.isMandatory),
-              imageUrl: c.product?.images?.[0]?.url || '/assets/products/kumkum.jpg',
-            })),
-          }));
+              imageUrl: c.product?.images?.[0]?.url || c.imageUrl || '/assets/products/kumkum.jpg',
+            }));
+            const computedBase = comps.reduce((sum: number, c: any) => sum + c.price * c.quantity, 0);
+            return {
+              id: k.slug || k._id,
+              name: k.name || 'Sacred Pooja Kit',
+              nameHi: k.nameHi || k.name || 'पूजा किट',
+              slug: k.slug || k._id,
+              occasion: k.occasion || 'Daily & Festival',
+              description: k.description || '',
+              imageUrl: k.imageUrl || k.image || '/assets/products/satyanarayan-pooja-kit.jpg',
+              basePrice: Number(k.basePrice ?? k.price ?? computedBase),
+              estimatedDuration: k.estimatedDuration || '60-90 mins',
+              discountPercent: k.discountPercent ?? 10,
+              allowAllProductsAsOptional: k.allowAllProductsAsOptional !== false,
+              components: comps,
+            };
+          });
           const seen = new Set(mapped.map((m: any) => m.id));
           const merged = [...mapped, ...poojaKits.filter((pk) => !seen.has(pk.id))];
           setKitsList(merged);

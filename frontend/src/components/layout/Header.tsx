@@ -120,13 +120,13 @@ export function Header() {
     <header className="w-full sticky top-0 z-50 shadow-sm bg-white">
       {/* ── 1. Top Utility Header ── */}
       <div className="bg-white border-b border-[#E8DFD2]">
-        <div className="pb-container flex items-center justify-between h-[76px] md:h-[84px] gap-3 md:gap-6">
+        <div className="pb-container flex items-center justify-between h-[68px] md:h-[84px] gap-2 md:gap-6">
           
           {/* Left: Brand Logo & Location */}
-          <div className="flex items-center gap-3 lg:gap-6 shrink-0">
+          <div className="flex items-center gap-2 lg:gap-6 min-w-0">
             {/* Logo */}
-            <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group">
-              <div className="relative w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 shrink-0">
+            <Link href="/" className="flex items-center gap-2 sm:gap-3 group min-w-0">
+              <div className="relative w-8 h-8 sm:w-11 sm:h-11 md:w-12 md:h-12 shrink-0">
                 <Image
                   src="/assets/pooja-bhandar-emblem.png"
                   alt="Pooja Bhandar Emblem"
@@ -135,11 +135,11 @@ export function Header() {
                   priority
                 />
               </div>
-              <div className="flex flex-col">
-                <span className="font-serif text-xl sm:text-2xl md:text-[26px] font-semibold text-[#8F1D21] tracking-tight leading-none group-hover:text-[#70161A] transition-colors">
+              <div className="flex flex-col min-w-0">
+                <span className="font-serif text-lg sm:text-2xl md:text-[26px] font-semibold text-[#8F1D21] tracking-tight leading-none group-hover:text-[#70161A] transition-colors truncate">
                   pooja bhandar
                 </span>
-                <span className="text-[8.5px] sm:text-[9.5px] font-bold text-[#B78332] tracking-[0.16em] uppercase mt-1">
+                <span className="hidden sm:block text-[8.5px] sm:text-[9.5px] font-bold text-[#B78332] tracking-[0.16em] uppercase mt-1 truncate">
                   HAR POOJA KA AADHAR, POOJA BHANDAR
                 </span>
               </div>
@@ -238,22 +238,22 @@ export function Header() {
           </div>
 
           {/* Right Actions: Language Toggle, Wishlist, Sign in/up, Cart */}
-          <div className="flex items-center gap-2 sm:gap-4 shrink-0 text-[#201B19]">
+          <div className="flex items-center gap-1.5 sm:gap-4 shrink-0 text-[#201B19]">
             
             {/* Language Selector */}
             <button
               onClick={toggleLang}
-              className="flex items-center gap-1 text-[11px] font-semibold text-[#8F1D21] bg-[#FAF7F0] hover:bg-[#F3EBDD] border border-[#E8DFD2] px-2.5 py-1.5 rounded-full transition-colors"
+              className="flex items-center gap-1 text-[10px] sm:text-[11px] font-semibold text-[#8F1D21] bg-[#FAF7F0] hover:bg-[#F3EBDD] border border-[#E8DFD2] px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-full transition-colors"
               title="Toggle Hindi / English language"
             >
-              <Globe size={13} className="text-[#B78332]" />
+              <Globe size={12} className="text-[#B78332] shrink-0" />
               <span>{lang === 'hi' ? 'EN' : 'हिन्दी'}</span>
             </button>
 
             {/* Wishlist */}
             <Link
               href="/account/wishlist"
-              className="relative p-1.5 rounded-full hover:bg-[#FAF7F0] transition-colors text-[#201B19] hover:text-[#8F1D21]"
+              className="hidden sm:inline-flex relative p-1.5 rounded-full hover:bg-[#FAF7F0] transition-colors text-[#201B19] hover:text-[#8F1D21]"
               aria-label="Wishlist"
             >
               <Heart size={21} className="stroke-[1.6]" />
@@ -270,17 +270,17 @@ export function Header() {
                 <button
                   type="button"
                   onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}
-                  className="flex items-center gap-1.5 text-xs md:text-[13px] font-medium hover:text-[#8F1D21] transition-colors p-1 rounded-lg hover:bg-[#FAF7F0]"
+                  className="flex items-center gap-1 text-xs md:text-[13px] font-medium hover:text-[#8F1D21] transition-colors p-1 rounded-lg hover:bg-[#FAF7F0]"
                   aria-expanded={profileDropdownOpen}
                   aria-label="User account menu"
                 >
-                  <div className="w-6 h-6 rounded-full bg-[#8F1D21] text-white flex items-center justify-center text-[10px] font-bold">
+                  <div className="w-6 h-6 rounded-full bg-[#8F1D21] text-white flex items-center justify-center text-[10px] font-bold shrink-0">
                     {user.name ? user.name[0].toUpperCase() : 'U'}
                   </div>
-                  <span className="font-semibold text-stone-900">{user.name.split(' ')[0]}</span>
+                  <span className="hidden sm:inline font-semibold text-stone-900">{user.name.split(' ')[0]}</span>
                   <ChevronDown
                     size={14}
-                    className={`text-stone-400 transition-transform duration-200 ${
+                    className={`hidden sm:block text-stone-400 transition-transform duration-200 ${
                       profileDropdownOpen ? 'rotate-180 text-[#8F1D21]' : ''
                     }`}
                   />
@@ -289,15 +289,15 @@ export function Header() {
                 <button
                   type="button"
                   onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}
-                  className="flex items-center gap-1.5 text-xs md:text-[13px] font-medium hover:text-[#8F1D21] transition-colors p-1 rounded-lg hover:bg-[#FAF7F0]"
+                  className="flex items-center gap-1 text-xs md:text-[13px] font-medium hover:text-[#8F1D21] transition-colors p-1 rounded-lg hover:bg-[#FAF7F0]"
                   aria-expanded={profileDropdownOpen}
                   aria-label="Account login menu"
                 >
                   <User size={18} className="text-[#706862]" />
-                  <span>Sign in</span>
+                  <span className="hidden sm:inline">Sign in</span>
                   <ChevronDown
                     size={14}
-                    className={`text-stone-400 transition-transform duration-200 ${
+                    className={`hidden sm:block text-stone-400 transition-transform duration-200 ${
                       profileDropdownOpen ? 'rotate-180 text-[#8F1D21]' : ''
                     }`}
                   />
