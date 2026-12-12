@@ -35,7 +35,7 @@ const KitComponentSchema = new Schema<IKitComponent>(
     productName: { type: String, required: true },
     price: { type: Number, required: true, min: 0 },
     defaultQty: { type: Number, default: 1, min: 1 },
-    minQty: { type: Number, default: 1, min: 1 },
+    minQty: { type: Number, default: 1, min: 0 },
     maxQty: { type: Number, default: 5, min: 1 },
     isMandatory: { type: Boolean, default: true },
     isOptional: { type: Boolean, default: false },

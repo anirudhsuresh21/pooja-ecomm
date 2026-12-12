@@ -2,6 +2,7 @@ import mongoose, { Schema, Document } from 'mongoose';
 
 export interface IProduct extends Document {
   name: string;
+  nameHi?: string;
   slug: string;
   description: string;
   shortDescription: string;
@@ -20,6 +21,11 @@ export interface IProduct extends Document {
   rating: number;
   reviewCount: number;
   isFeatured: boolean;
+  isBestseller?: boolean;
+  isTrending?: boolean;
+  occasion?: string[];
+  complementaryProductIds?: string[];
+  relatedKitIds?: string[];
   isActive: boolean;
   complementaryProducts: mongoose.Types.ObjectId[];
   createdAt: Date;
@@ -29,6 +35,7 @@ export interface IProduct extends Document {
 const ProductSchema = new Schema<IProduct>(
   {
     name: { type: String, required: true, trim: true },
+    nameHi: { type: String, trim: true },
     slug: { type: String, required: true, unique: true, lowercase: true },
     description: { type: String, required: true },
     shortDescription: { type: String, required: true },
@@ -62,6 +69,11 @@ const ProductSchema = new Schema<IProduct>(
     rating: { type: Number, default: 0, min: 0, max: 5 },
     reviewCount: { type: Number, default: 0 },
     isFeatured: { type: Boolean, default: false },
+    isBestseller: { type: Boolean, default: false },
+    isTrending: { type: Boolean, default: false },
+    occasion: [{ type: String }],
+    complementaryProductIds: [{ type: String }],
+    relatedKitIds: [{ type: String }],
     isActive: { type: Boolean, default: true },
     complementaryProducts: [{ type: Schema.Types.ObjectId, ref: 'Product' }],
   },

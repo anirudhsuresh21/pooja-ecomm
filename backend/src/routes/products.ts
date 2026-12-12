@@ -10,7 +10,7 @@ const router = Router();
 // GET /api/products?page=1&limit=24&category=&search=&featured=
 router.get('/', async (req: Request, res: Response) => {
   const page = Math.max(1, parseInt(req.query['page'] as string) || 1);
-  const limit = Math.min(50, Math.max(1, parseInt(req.query['limit'] as string) || 24));
+  const limit = Math.min(100, Math.max(1, parseInt(req.query['limit'] as string) || 24));
   const skip = (page - 1) * limit;
 
   const filter: Record<string, any> = { isActive: true };

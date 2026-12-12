@@ -13,7 +13,7 @@ import {
   Play,
   Pause,
 } from 'lucide-react';
-import { BrandCampaign, getActiveCampaigns } from '@/lib/brandsData';
+import { BrandCampaign } from '@/lib/brandsData';
 import { getPublicCampaigns } from '@/lib/api';
 
 export function BrandAdCarousel() {
@@ -24,9 +24,6 @@ export function BrandAdCarousel() {
   const touchEndX = useRef<number>(0);
 
   useEffect(() => {
-    const fallback = getActiveCampaigns();
-    setCampaigns(fallback);
-
     getPublicCampaigns()
       .then((res) => {
         if (res?.campaigns && Array.isArray(res.campaigns) && res.campaigns.length > 0) {

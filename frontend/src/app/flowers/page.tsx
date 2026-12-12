@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -14,9 +14,18 @@ import {
   ShieldCheck,
   CalendarHeart,
 } from 'lucide-react';
-import { flowerCategories, flowerProducts, FlowerProduct } from '@/lib/flowersData';
+import type { FlowerProduct } from '@/lib/flowersData';
+import { getPublicFlowers } from '@/lib/api';
 import { FlowerCard } from '@/components/flowers/FlowerCard';
 import { PageHeader } from '@/components/common/PageHeader';
+
+const FLOWER_CATEGORIES = [
+  { id: 'cat-flower-loose', name: 'Loose Pooja Flowers', nameHi: 'ताजे खुले फूल', icon: '🌼' },
+  { id: 'cat-flower-garlands', name: 'Garlands & Malas', nameHi: 'हार एवं माला', icon: '🪷' },
+  { id: 'cat-flower-leaves', name: 'Sacred Leaves (Patra)', nameHi: 'पवित्र पत्र एवं पत्ते', icon: '🌿' },
+  { id: 'cat-flower-petals', name: 'Fresh Flower Petals', nameHi: 'ताजी पंखुड़ियाँ', icon: '🌹' },
+  { id: 'cat-flower-combos', name: 'Daily Temple Combos', nameHi: 'दैनिक मंदिर कॉम्बो', icon: '💐' },
+];
 
 const DAY_FILTERS: Array<{ label: string; value: string; keywords: string[] }> = [
   { label: 'All Days', value: 'all', keywords: [] },
@@ -33,6 +42,8 @@ const DEITY_FILTERS = ['all', 'Shiva', 'Ganesha', 'Vishnu', 'Lakshmi', 'Hanuman'
 const POOJA_FILTERS = ['all', 'Temple', 'Regular', 'Hawan'];
 
 export default function FlowersPage() {
+  const [flowerProducts, setFlowerProducts] = useState<FlowerProduct[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedDay, setSelectedDay] = useState<string>('all');
   const [selectedDeity, setSelectedDeity] = useState<string>('all');
@@ -40,6 +51,39 @@ export default function FlowersPage() {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc' | 'rating'>('featured');
   const [priceRange, setPriceRange] = useState<'all' | 'under100' | '100to300' | 'above300'>('all');
+
+  useEffect(() => {
+    let active = true;
+    getPublicFlowers()
+      .then((res) => {
+        if (active && res?.data && Array.isArray(res.data)) {
+          setFlowerProducts(res.data);
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const flowerCategories = useMemo(() => {
+    const counts = new Map<string, number>();
+    const firstImg = new Map<string, string>();
+    flowerProducts.forEach((f) => {
+      counts.set(f.categoryId, (counts.get(f.categoryId) || 0) + 1);
+      if (!firstImg.has(f.categoryId) && f.images?.[0]?.url) {
+        firstImg.set(f.categoryId, f.images[0].url);
+      }
+    });
+    return FLOWER_CATEGORIES.map((c) => ({
+      ...c,
+      image: firstImg.get(c.id) || '/assets/fresh-flowers-market.jpg',
+      productCount: counts.get(c.id) || 0,
+    }));
+  }, [flowerProducts]);
 
   // Filter & Sort Logic
   const filteredFlowers = useMemo(() => {
@@ -108,7 +152,7 @@ export default function FlowersPage() {
         if (sortBy === 'rating') return b.rating - a.rating;
         return 0; // featured default
       });
-  }, [selectedCategory, selectedDay, selectedDeity, selectedPooja, searchQuery, sortBy, priceRange]);
+  }, [flowerProducts, selectedCategory, selectedDay, selectedDeity, selectedPooja, searchQuery, sortBy, priceRange]);
 
   const activeCategoryObj = flowerCategories.find((c) => c.id === selectedCategory);
 

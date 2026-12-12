@@ -1,6 +1,7 @@
 import { Router, Request, Response } from 'express';
 import mongoose from 'mongoose';
 import { Pandit } from '../models/Pandit';
+import { Ceremony } from '../models/Ceremony';
 import { Order } from '../models/Order';
 import { StoreSettings } from '../models/StoreSettings';
 
@@ -37,6 +38,27 @@ router.get('/auspicious-dates', async (_req: Request, res: Response) => {
     return res.json({ success: true, auspiciousDates: settings?.auspiciousDates || [] });
   } catch (error: any) {
     return res.status(500).json({ error: error.message || 'Failed to fetch auspicious dates' });
+  }
+});
+
+// GET /api/pandits/ceremonies
+router.get('/ceremonies', async (_req: Request, res: Response) => {
+  try {
+    const ceremonies = await Ceremony.find({ isActive: true }).sort({ name: 1 }).lean();
+    return res.json({ success: true, ceremonies });
+  } catch (error: any) {
+    return res.status(500).json({ error: error.message || 'Failed to fetch ceremonies' });
+  }
+});
+
+// GET /api/pandits/ceremonies/:id
+router.get('/ceremonies/:id', async (req: Request, res: Response) => {
+  try {
+    const ceremony = await Ceremony.findOne({ id: req.params.id, isActive: true }).lean();
+    if (!ceremony) return res.status(404).json({ error: 'Ceremony not found.' });
+    return res.json({ success: true, ceremony });
+  } catch (error: any) {
+    return res.status(500).json({ error: error.message || 'Failed to fetch ceremony' });
   }
 });
 

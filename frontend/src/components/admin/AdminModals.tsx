@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { X, Plus, Megaphone } from 'lucide-react';
 import { ImageKitUploadWidget } from '@/components/admin/ImageKitUploadWidget';
-import { familiarBrands } from '@/lib/brandsData';
+import { getPublicBrands } from '@/lib/api';
 
 export function AddProductModal({
   open,
@@ -172,13 +172,26 @@ export function AddCampaignModal({
   onClose: () => void;
   onCreate: (payload: any) => Promise<void>;
 }) {
-  const [brandId, setBrandId] = useState('phool');
+  const [brandsList, setBrandsList] = useState<any[]>([]);
+  const [brandId, setBrandId] = useState('');
   const [headline, setHeadline] = useState('');
   const [description, setDescription] = useState('');
   const [offerTag, setOfferTag] = useState('FESTIVAL10');
   const [badge, setBadge] = useState('FESTIVAL SPECIAL');
   const [bannerDesktop, setBannerDesktop] = useState('/assets/fresh-flowers-market.jpg');
   const [submitting, setSubmitting] = useState(false);
+
+  React.useEffect(() => {
+    if (!open) return;
+    getPublicBrands()
+      .then((res) => {
+        if (res?.data && res.data.length > 0) {
+          setBrandsList(res.data);
+          setBrandId((prev) => prev || res.data[0].slug || res.data[0]._id);
+        }
+      })
+      .catch(() => {});
+  }, [open]);
 
   if (!open) return null;
 
@@ -187,12 +200,12 @@ export function AddCampaignModal({
     if (!headline.trim()) return;
     setSubmitting(true);
     try {
-      const brand = familiarBrands.find((b) => b.id === brandId) || familiarBrands[0];
+      const brand = brandsList.find((b) => (b.slug || b._id) === brandId) || brandsList[0];
       await onCreate({
-        brandId,
-        brandName: brand.name,
-        brandLogoText: brand.logoText,
-        accentColor: brand.logoBg || '#8F1D21',
+        brandId: brand?.slug || brandId || 'pooja-bhandar',
+        brandName: brand?.name || 'Pooja Bhandar',
+        brandLogoText: brand?.logoText || 'PB',
+        accentColor: brand?.logoBg || '#8F1D21',
         headline: headline.trim(),
         description: description.trim() || headline.trim(),
         offerTag,
@@ -234,8 +247,8 @@ export function AddCampaignModal({
                 onChange={(e) => setBrandId(e.target.value)}
                 className="w-full px-3 py-2.5 rounded-xl border border-[#EDE4D8] bg-[#FAF6F0]"
               >
-                {familiarBrands.map((b) => (
-                  <option key={b.id} value={b.id}>
+                {brandsList.map((b) => (
+                  <option key={b.slug || b._id} value={b.slug || b._id}>
                     {b.name}
                   </option>
                 ))}

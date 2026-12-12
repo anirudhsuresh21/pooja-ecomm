@@ -25,8 +25,7 @@ import { useWishlistStore } from '@/store/wishlistStore';
 import { useLangStore } from '@/store/langStore';
 import { useUserStore } from '@/store/userStore';
 import { MobileOtpModal } from '@/components/auth/MobileOtpModal';
-import { products } from '@/lib/mockData';
-import { flowerProducts } from '@/lib/flowersData';
+import { getApiProducts, getPublicFlowers } from '@/lib/api';
 
 const CITIES = [
   'Select location',
@@ -102,19 +101,39 @@ export function Header() {
 
   const totalCartCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
 
-  // Search suggestions pool (products + flowers)
-  const searchResults = searchQuery.trim()
-    ? [
-        ...flowerProducts.filter((f) =>
-          f.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          f.nameHi.includes(searchQuery)
-        ).map((f) => ({ name: f.name, href: `/flowers/${f.slug}`, tag: 'Flowers' })),
-        ...products.filter((p) =>
-          p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          p.nameHi.includes(searchQuery)
-        ).map((p) => ({ name: p.name, href: `/products/${p.slug}`, tag: 'Pooja Items' })),
-      ].slice(0, 6)
-    : [];
+  // Live search suggestions from backend API
+  const [searchResults, setSearchResults] = useState<{ name: string; href: string; tag: string }[]>([]);
+  useEffect(() => {
+    const q = searchQuery.trim();
+    if (!q) {
+      setSearchResults([]);
+      return;
+    }
+    let active = true;
+    const timer = setTimeout(() => {
+      Promise.all([
+        getPublicFlowers({ search: q }).catch(() => ({ data: [] })),
+        getApiProducts({ search: q, limit: 4 }).catch(() => ({ data: [] })),
+      ]).then(([flRes, prRes]) => {
+        if (!active) return;
+        const fList = (flRes?.data || []).slice(0, 3).map((f: any) => ({
+          name: f.name,
+          href: `/flowers/${f.slug}`,
+          tag: 'Flowers',
+        }));
+        const pList = (prRes?.data || []).slice(0, 4).map((p: any) => ({
+          name: p.name,
+          href: `/products/${p.slug}`,
+          tag: 'Pooja Items',
+        }));
+        setSearchResults([...fList, ...pList].slice(0, 6));
+      });
+    }, 220);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+  }, [searchQuery]);
 
   return (
     <header className="w-full sticky top-0 z-50 shadow-sm bg-white">

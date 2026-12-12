@@ -21,15 +21,7 @@ import {
   Sparkles,
   ChevronRight,
 } from 'lucide-react';
-import {
-  getProductBySlug,
-  getProductById,
-  getRecommendedProducts,
-  getRelatedKits,
-  formatPrice,
-  reviews as allReviews,
-  products,
-} from '@/lib/mockData';
+import { formatPrice } from '@/lib/mockData';
 import type { Product } from '@/lib/mockData';
 import { ProductCard } from '@/components/products/ProductCard';
 import { ProductReviewsSection } from '@/components/products/ProductReviewsSection';
@@ -39,7 +31,7 @@ import { useWishlistStore } from '@/store/wishlistStore';
 import { useRecentlyViewedStore } from '@/store/recentlyViewedStore';
 import { useLangStore } from '@/store/langStore';
 import { t } from '@/lib/translations';
-import { getApiProductBySlug } from '@/lib/api';
+import { getApiProductBySlug, getApiProducts, getPublicReviews, mapApiProduct } from '@/lib/api';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -50,48 +42,46 @@ export default function ProductDetailPage({ params }: PageProps) {
   const { slug } = resolvedParams;
   const { lang } = useLangStore();
 
-  const mockProduct = getProductBySlug(slug);
-  const [product, setProduct] = useState<Product | null>(mockProduct || null);
-  const [loading, setLoading] = useState<boolean>(!mockProduct);
+  const [product, setProduct] = useState<Product | null>(null);
+  const [catalogProducts, setCatalogProducts] = useState<Product[]>([]);
+  const [allReviews, setAllReviews] = useState<any[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
 
   useEffect(() => {
-    if (!mockProduct) {
-      getApiProductBySlug(slug)
-        .then((res) => {
-          if (res?.data) {
-            const p = res.data;
-            const formatted: Product = {
-              id: p.slug || p._id,
-              name: p.name,
-              nameHi: p.name,
-              slug: p.slug,
-              description: p.description,
-              shortDescription: p.shortDescription || p.description,
-              price: p.price,
-              discountedPrice: p.discountedPrice || p.price,
-              discountPercent: p.discountPercent || 0,
-              images: p.images?.map((img: any) => ({ url: typeof img === 'string' ? img : img.url, alt: p.name, isPrimary: true })) || [{ url: 'https://images.unsplash.com/photo-1609766857041-ed402ea8069a?w=600&q=80', alt: p.name, isPrimary: true }],
-              categoryId: p.category?.slug || 'pooja-samagri',
-              categoryName: p.category?.name || 'Pooja Samagri',
-              rating: p.rating || 4.9,
-              reviewCount: p.reviewCount || 25,
-              availability: (p.stock ?? 50) > 0 ? 'in_stock' : 'out_of_stock',
-              stock: p.stock ?? 50,
-              isBestseller: p.isFeatured || false,
-              isFeatured: p.isFeatured || false,
-              isTrending: false,
-              tags: p.tags || ['pooja'],
-              specifications: p.specifications || [{ key: 'Purity', value: '100% Vedic Standard' }],
-              complementaryProductIds: [],
-              relatedKitIds: [],
-            };
-            setProduct(formatted);
-          }
-        })
-        .catch(() => {})
-        .finally(() => setLoading(false));
-    }
-  }, [slug, mockProduct]);
+    let active = true;
+    setLoading(true);
+    Promise.all([
+      getApiProductBySlug(slug).catch(() => null),
+      getApiProducts({ limit: 16 }).catch(() => ({ data: [] })),
+      getPublicReviews().catch(() => ({ reviews: [] })),
+    ])
+      .then(([res, listRes, revRes]) => {
+        if (!active) return;
+        if (res?.data) {
+          setProduct(mapApiProduct(res.data));
+        }
+        if (listRes?.data && Array.isArray(listRes.data)) {
+          setCatalogProducts(listRes.data.map(mapApiProduct));
+        }
+        if (revRes?.reviews && Array.isArray(revRes.reviews)) {
+          setAllReviews(
+            revRes.reviews.map((r: any) => ({
+              productId: r.productId,
+              userName: r.userName || 'Verified Devotee',
+              rating: r.rating || 5,
+              body: r.comment || r.body || '',
+              date: r.createdAt ? new Date(r.createdAt).toLocaleDateString('en-IN') : 'Recent',
+            }))
+          );
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [slug]);
 
   // State
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
@@ -129,11 +119,13 @@ export default function ProductDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  // Dynamic recommendations
-  const recommendedProducts = getRecommendedProducts(product, 4);
-  const complementaryProducts = (product.complementaryProductIds || [])
-    .map((id) => getProductById(id))
-    .filter((p): p is Product => Boolean(p));
+  // Dynamic recommendations from backend catalog
+  const recommendedProducts = catalogProducts
+    .filter((p) => p.id !== product.id)
+    .slice(0, 4);
+  const complementaryProducts = catalogProducts
+    .filter((p) => p.id !== product.id && (product.complementaryProductIds || []).includes(p.id))
+    .slice(0, 2);
 
   // Bundle calculations (Current product + first complementary product)
   const bundleCompanion = complementaryProducts[0];

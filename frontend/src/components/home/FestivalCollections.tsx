@@ -2,12 +2,20 @@
 
 import Link from 'next/link';
 import { Sparkles, ArrowRight } from 'lucide-react';
-import { festivalCollections } from '@/lib/mockData';
 import { useLangStore } from '@/store/langStore';
 import { t } from '@/lib/translations';
 
+const FESTIVAL_LINKS = [
+  { id: 'fest-1', name: 'Diwali', nameHi: 'दीपावली', slug: 'diwali', description: 'Lakshmi-Ganesh idols, diyas, rangoli & puja thalis', color: '#B78332' },
+  { id: 'fest-2', name: 'Navratri', nameHi: 'नवरात्रि', slug: 'navratri', description: 'Durga puja essentials, jau, chunri & akhand jyoti', color: '#8F1D21' },
+  { id: 'fest-3', name: 'Ganesh Chaturthi', nameHi: 'गणेश चतुर्थी', slug: 'ganesh', description: 'Eco-friendly Ganesh idols, durva, modak thalis', color: '#C2591B' },
+  { id: 'fest-4', name: 'Maha Shivratri', nameHi: 'महाशिवरात्रि', slug: 'shivratri', description: 'Bilva patra, rudrabhishek samagri & bhasma', color: '#3F4F44' },
+  { id: 'fest-5', name: 'Griha Pravesh', nameHi: 'गृह प्रवेश', slug: 'griha-pravesh', description: 'Vastu shanti kalash, havan samagri & torans', color: '#7D3C12' },
+];
+
 export function FestivalCollections() {
   const { lang } = useLangStore();
+  const festivalCollections = FESTIVAL_LINKS;
 
   return (
     <section className="py-10 md:py-14" style={{ backgroundColor: 'rgba(201, 168, 76, 0.06)' }}>

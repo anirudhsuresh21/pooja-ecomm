@@ -1,9 +1,10 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Heart, ArrowLeft, ShoppingBag } from 'lucide-react';
 import { useWishlistStore } from '@/store/wishlistStore';
-import { getProductById } from '@/lib/mockData';
+import { getApiProducts, mapApiProduct } from '@/lib/api';
 import type { Product } from '@/lib/mockData';
 import { ProductCard } from '@/components/products/ProductCard';
 import { useLangStore } from '@/store/langStore';
@@ -12,10 +13,19 @@ import { t } from '@/lib/translations';
 export default function WishlistPage() {
   const { lang } = useLangStore();
   const { ids } = useWishlistStore();
+  const [catalogProducts, setCatalogProducts] = useState<Product[]>([]);
 
-  const wishlistedProducts = ids
-    .map((id) => getProductById(id))
-    .filter((p): p is Product => Boolean(p));
+  useEffect(() => {
+    getApiProducts({ limit: 100 })
+      .then((res) => {
+        if (res?.data && Array.isArray(res.data)) {
+          setCatalogProducts(res.data.map(mapApiProduct));
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const wishlistedProducts = catalogProducts.filter((p) => ids.includes(p.id) || ids.includes(p.slug));
 
   return (
     <div className="pb-container py-8 sm:py-12">

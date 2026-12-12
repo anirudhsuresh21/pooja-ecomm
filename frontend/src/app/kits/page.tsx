@@ -17,9 +17,9 @@ import {
   Check,
   Search,
 } from 'lucide-react';
-import { poojaKits, products as mockProducts, formatPrice } from '@/lib/mockData';
+import { formatPrice } from '@/lib/mockData';
 import type { PoojaKit, KitComponent } from '@/lib/mockData';
-import { getPublicKits, getApiProducts } from '@/lib/api';
+import { getPublicKits, getApiProducts, mapApiProduct } from '@/lib/api';
 import { useCartStore } from '@/store/cartStore';
 import { useLangStore } from '@/store/langStore';
 import { t } from '@/lib/translations';
@@ -34,19 +34,25 @@ export default function KitBuilderPage() {
   const { lang } = useLangStore();
   const addItem = useCartStore((s) => s.addItem);
 
-  const [kitsList, setKitsList] = useState<Array<PoojaKit & { allowAllProductsAsOptional?: boolean }>>(poojaKits);
-  const [catalogProducts, setCatalogProducts] = useState<any[]>(mockProducts);
+  const [kitsList, setKitsList] = useState<Array<PoojaKit & { allowAllProductsAsOptional?: boolean }>>([]);
+  const [catalogProducts, setCatalogProducts] = useState<any[]>([]);
+  const [loadingKits, setLoadingKits] = useState<boolean>(true);
   const [extraSearch, setExtraSearch] = useState('');
 
   // Selected base kit
-  const [selectedKitId, setSelectedKitId] = useState<string>(poojaKits[0].id);
+  const [selectedKitId, setSelectedKitId] = useState<string>('');
 
   // Load live kits & products from MongoDB
   useEffect(() => {
-    getPublicKits()
-      .then((res) => {
-        if (res?.kits && res.kits.length > 0) {
-          const mapped = res.kits.map((k: any) => {
+    let active = true;
+    Promise.all([
+      getPublicKits().catch(() => ({ kits: [] })),
+      getApiProducts({ limit: 100 }).catch(() => ({ data: [] })),
+    ])
+      .then(([kitsRes, prodRes]) => {
+        if (!active) return;
+        if (kitsRes?.kits && kitsRes.kits.length > 0) {
+          const mapped = kitsRes.kits.map((k: any) => {
             const comps = (k.components || []).map((c: any) => ({
               productId: String(c.productId || c._id || Math.random()),
               productName: c.productName || c.product?.name || 'Sacred Item',
@@ -74,47 +80,34 @@ export default function KitBuilderPage() {
               components: comps,
             };
           });
-          const seen = new Set(mapped.map((m: any) => m.id));
-          const merged = [...mapped, ...poojaKits.filter((pk) => !seen.has(pk.id))];
-          setKitsList(merged);
+          setKitsList(mapped);
+          setSelectedKitId(mapped[0].id);
+          const initial: Record<string, EditableComponent> = {};
+          mapped[0].components.forEach((c: KitComponent) => {
+            initial[c.productId] = { ...c, enabled: true, userQty: c.quantity };
+          });
+          setComponentsState(initial);
         }
-      })
-      .catch(() => {});
 
-    getApiProducts({ limit: 50 })
-      .then((res) => {
-        if (res?.data && res.data.length > 0) {
-          const mapped = res.data.map((p: any) => ({
-            id: p.slug || p._id,
-            name: p.name,
-            price: p.price,
-            discountedPrice: p.discountedPrice || p.price,
-            images: p.images || [],
-          }));
-          const seen = new Set(mapped.map((m: any) => m.id));
-          setCatalogProducts([...mapped, ...mockProducts.filter((mp) => !seen.has(mp.id))]);
+        if (prodRes?.data && prodRes.data.length > 0) {
+          setCatalogProducts(prodRes.data.map(mapApiProduct));
         }
       })
-      .catch(() => {});
+      .finally(() => {
+        if (active) setLoadingKits(false);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   // Find active kit
   const activeKit = useMemo(() => {
-    return kitsList.find((k) => k.id === selectedKitId) || kitsList[0];
+    return kitsList.find((k) => k.id === selectedKitId) || kitsList[0] || null;
   }, [kitsList, selectedKitId]);
 
   // Working state for components in the customizer
-  const [componentsState, setComponentsState] = useState<Record<string, EditableComponent>>(() => {
-    const initial: Record<string, EditableComponent> = {};
-    activeKit.components.forEach((c) => {
-      initial[c.productId] = {
-        ...c,
-        enabled: true,
-        userQty: c.quantity,
-      };
-    });
-    return initial;
-  });
+  const [componentsState, setComponentsState] = useState<Record<string, EditableComponent>>({});
 
   // When kit changes, reset components state
   const handleSelectKit = (kit: PoojaKit) => {
@@ -267,6 +260,22 @@ export default function KitBuilderPage() {
 
   const mandatoryComponents = Object.values(componentsState).filter((c) => c.isMandatory);
   const optionalComponents = Object.values(componentsState).filter((c) => !c.isMandatory);
+
+  if (loadingKits || !activeKit) {
+    return (
+      <div className="bg-[#FAF7F0] min-h-screen text-[#201B19]">
+        <PageHeader
+          eyebrow="HANDCRAFTED SACRED BUNDLES"
+          title={t('kit.builder', lang)}
+          subtitle="Select an auspicious occasion, customize each mandatory and optional component, watch live prices update, and order in 1 click."
+          breadcrumbs={[{ label: 'Pooja Kits', href: '/kits' }]}
+        />
+        <div className="pb-container py-16 text-center text-sm text-stone-500">
+          {loadingKits ? 'Loading Sacred Pooja Kits from server...' : 'No Pooja Kits available right now.'}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="bg-[#FAF7F0] min-h-screen text-[#201B19]">

@@ -32,11 +32,11 @@ import {
   X,
 } from 'lucide-react';
 import { PageHeader } from '@/components/common/PageHeader';
-import { pandits, formatPrice, Pandit } from '@/lib/mockData';
-import { vedicCeremonies, getCeremonyById, VedicCeremony } from '@/lib/ceremoniesData';
+import { formatPrice, Pandit } from '@/lib/mockData';
+import type { VedicCeremony } from '@/lib/ceremoniesData';
 import { useCartStore } from '@/store/cartStore';
 import { useUserStore } from '@/store/userStore';
-import { getAuspiciousDates } from '@/lib/api';
+import { getAuspiciousDates, getPublicCeremonies, getPublicPandits, mapApiPandit } from '@/lib/api';
 
 function PanditProductDetail() {
   const searchParams = useSearchParams();
@@ -46,6 +46,33 @@ function PanditProductDetail() {
   const paramPanditId = searchParams.get('pandit');
   const paramCeremonyId = searchParams.get('ceremony');
 
+  const [pandits, setPandits] = useState<Pandit[]>([]);
+  const [vedicCeremonies, setVedicCeremonies] = useState<VedicCeremony[]>([]);
+  const [loadingBookingData, setLoadingBookingData] = useState<boolean>(true);
+
+  useEffect(() => {
+    let active = true;
+    Promise.all([
+      getPublicCeremonies().catch(() => ({ ceremonies: [] })),
+      getPublicPandits().catch(() => ({ pandits: [] })),
+    ])
+      .then(([cerRes, panRes]) => {
+        if (!active) return;
+        if (cerRes?.ceremonies && Array.isArray(cerRes.ceremonies)) {
+          setVedicCeremonies(cerRes.ceremonies);
+        }
+        if (panRes?.pandits && Array.isArray(panRes.pandits)) {
+          setPandits(panRes.pandits.map(mapApiPandit));
+        }
+      })
+      .finally(() => {
+        if (active) setLoadingBookingData(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   // Selected Ceremony & Pandit
   const [selectedCeremonyId, setSelectedCeremonyId] = useState<string>(
     paramCeremonyId || 'satyanarayan-puja'
@@ -54,13 +81,46 @@ function PanditProductDetail() {
     paramPanditId || 'pandit-1'
   );
 
-  const ceremony = useMemo(() => {
-    return getCeremonyById(selectedCeremonyId) || vedicCeremonies[0];
-  }, [selectedCeremonyId]);
+  const ceremony = useMemo<VedicCeremony>(() => {
+    return (
+      vedicCeremonies.find((c) => c.id === selectedCeremonyId) ||
+      vedicCeremonies[0] || {
+        id: 'satyanarayan-puja',
+        name: 'Vedic Pooja Ceremony',
+        nameHi: 'वैदिक पूजा विधि',
+        category: 'festival',
+        categoryLabel: 'Festival & Vrat',
+        duration: '2 – 3 Hours',
+        priceWithoutSamagri: 2100,
+        priceWithSamagri: 3299,
+        description: '',
+        image: '/assets/products/satyanarayan-pooja-kit.jpg',
+        samagriList: [],
+        deities: [],
+      }
+    );
+  }, [vedicCeremonies, selectedCeremonyId]);
 
-  const currentPandit = useMemo(() => {
-    return pandits.find((p) => p.id === selectedPanditId) || pandits[0];
-  }, [selectedPanditId]);
+  const currentPandit = useMemo<Pandit>(() => {
+    return (
+      pandits.find((p) => p.id === selectedPanditId) ||
+      pandits[0] || {
+        id: 'pandit-1',
+        name: 'Verified Vedic Acharya',
+        photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80',
+        bio: '',
+        languages: ['Hindi', 'Sanskrit'],
+        experience: 15,
+        specializations: [],
+        location: 'Varanasi, UP',
+        rating: 4.9,
+        reviewCount: 100,
+        pricePerPooja: 2100,
+        availableServices: [],
+        isAvailable: true,
+      }
+    );
+  }, [pandits, selectedPanditId]);
 
   // Connect to central userStore
   const { user, addresses } = useUserStore();

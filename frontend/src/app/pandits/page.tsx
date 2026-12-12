@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo, Suspense } from 'react';
+import { useState, useMemo, useEffect, Suspense } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -11,8 +11,9 @@ import {
   Sparkles,
   Check,
 } from 'lucide-react';
-import { vedicCeremonies } from '@/lib/ceremoniesData';
+import type { VedicCeremony } from '@/lib/ceremoniesData';
 import { formatPrice } from '@/lib/mockData';
+import { getPublicCeremonies } from '@/lib/api';
 import { useLangStore } from '@/store/langStore';
 import { t } from '@/lib/translations';
 import { PageHeader } from '@/components/common/PageHeader';
@@ -29,8 +30,19 @@ const CEREMONY_CATEGORIES = [
 
 function PoojaFirstDirectoryContent() {
   const { lang } = useLangStore();
+  const [vedicCeremonies, setVedicCeremonies] = useState<VedicCeremony[]>([]);
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
+
+  useEffect(() => {
+    getPublicCeremonies()
+      .then((res) => {
+        if (res?.ceremonies && Array.isArray(res.ceremonies)) {
+          setVedicCeremonies(res.ceremonies);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   const filteredCeremonies = useMemo(() => {
     return vedicCeremonies.filter((c) => {
@@ -46,7 +58,7 @@ function PoojaFirstDirectoryContent() {
       }
       return true;
     });
-  }, [selectedCategory, searchQuery]);
+  }, [vedicCeremonies, selectedCategory, searchQuery]);
 
   return (
     <div className="min-h-screen bg-[#FAF7F0] text-[#201B19]">

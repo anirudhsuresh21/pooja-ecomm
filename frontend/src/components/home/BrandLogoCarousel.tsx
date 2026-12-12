@@ -3,12 +3,11 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Sparkles, ArrowRight } from 'lucide-react';
-import { familiarBrands } from '@/lib/brandsData';
 import { getPublicBrands } from '@/lib/api';
 
 export function BrandLogoCarousel() {
   const [isPaused, setIsPaused] = useState<boolean>(false);
-  const [brands, setBrands] = useState<any[]>(familiarBrands);
+  const [brands, setBrands] = useState<any[]>([]);
 
   useEffect(() => {
     getPublicBrands()

@@ -1,167 +1,33 @@
 import 'dotenv/config';
+import fs from 'fs';
+import path from 'path';
 import mongoose from 'mongoose';
 import { Category } from '../models/Category';
+import { Brand } from '../models/Brand';
 import { Product } from '../models/Product';
-import { Campaign } from '../models/Campaign';
+import { Flower } from '../models/Flower';
+import { Kit } from '../models/Kit';
 import { Pandit } from '../models/Pandit';
+import { Ceremony } from '../models/Ceremony';
+import { Campaign } from '../models/Campaign';
 import { Coupon } from '../models/Coupon';
-import { Order } from '../models/Order';
-import { Subscription } from '../models/Subscription';
+import { Review } from '../models/Review';
+import { StoreSettings } from '../models/StoreSettings';
 
-const categoriesData = [
-  {
-    name: 'Pooja Samagri',
-    slug: 'pooja-samagri',
-    description: '100% pure and unadulterated essentials for daily and festive rituals',
-    sortOrder: 1,
-    image: 'https://images.unsplash.com/photo-1609766857041-ed402ea8069a?w=600&q=80',
-  },
-  {
-    name: 'Pooja Kits',
-    slug: 'pooja-kits',
-    description: 'Curated all-inclusive kits designed by Vedic scholars for every ceremony',
-    sortOrder: 2,
-    image: 'https://images.unsplash.com/photo-1545232979-fbf678888b64?w=600&q=80',
-  },
-  {
-    name: 'Idols & Murtis',
-    slug: 'idols-murtis',
-    description: 'Ashtadhatu, brass, and marble murtis carved by traditional sthapatis',
-    sortOrder: 3,
-    image: 'https://images.unsplash.com/photo-1567591414240-e547fa9d29f0?w=600&q=80',
-  },
-  {
-    name: 'Diyas & Brassware',
-    slug: 'diyas-brassware',
-    description: 'Pure bell metal and brass lamps that retain sacred luster across generations',
-    sortOrder: 4,
-    image: 'https://images.unsplash.com/photo-1514517521153-1be72277b32f?w=600&q=80',
-  },
-  {
-    name: 'Incense & Dhoop',
-    slug: 'incense-dhoop',
-    description: 'Natural resin dhoop, temple flowers agarbatti, and pure cow dung sambrani',
-    sortOrder: 5,
-    image: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=600&q=80',
-  },
-  {
-    name: 'Sacred Flowers',
-    slug: 'sacred-flowers',
-    description: 'Fresh farm-harvested loose flowers, garlands, and daily altar offerings',
-    sortOrder: 6,
-    image: 'https://images.unsplash.com/photo-1563245372-f21724e3856d?w=600&q=80',
-  },
-  {
-    name: 'Pandit Clothes',
-    slug: 'pandit-clothes',
-    description: 'Vedic silk dhotis, pure cotton angavastrams, and sacred ritual attire',
-    sortOrder: 7,
-    image: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&q=80',
-  },
-];
-
-const initialPandits = [
-  {
-    id: 'pandit-1',
-    name: 'Pt. Ramesh Sharma',
-    title: 'Senior Vedic Acharya',
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80',
-    experience: '25+ Years Experience',
-    yearsOfExperience: 25,
-    location: 'Varanasi, UP (Serving NCR)',
-    rating: 4.98,
-    reviewCount: 142,
-    languages: ['Hindi', 'Sanskrit', 'English'],
-    specialties: ['Satyanarayan Vrat', 'Griha Pravesh', 'Rudrabhishek', 'Navchandi Yagya'],
-    priceWithoutSamagri: 2100,
-    priceWithSamagri: 3500,
-    verified: true,
-    bio: 'Acharya Ramesh Sharma is a gold medalist from Sampurnanand Sanskrit Vishwavidyalaya, Varanasi. He has presided over 1,200+ Vedic ceremonies with impeccable mantra uccharana.',
-    videos: [
-      {
-        title: 'Maha Rudrabhishek Vidhi at Kashi Temple',
-        url: 'https://ik.imagekit.io/poojabandhar/sample-video.mp4',
-        duration: '12:45 min',
-        thumbnail: 'https://images.unsplash.com/photo-1545232979-fbf678888b64?w=400&q=80',
-      },
-      {
-        title: 'Griha Pravesh Vastu Pooja Mantras',
-        url: 'https://ik.imagekit.io/poojabandhar/sample-video.mp4',
-        duration: '08:20 min',
-        thumbnail: 'https://images.unsplash.com/photo-1609766857041-ed402ea8069a?w=400&q=80',
-      },
-      {
-        title: 'Shri Satyanarayan Katha Recitation Sample',
-        url: 'https://ik.imagekit.io/poojabandhar/sample-video.mp4',
-        duration: '15:10 min',
-        thumbnail: 'https://images.unsplash.com/photo-1514517521153-1be72277b32f?w=400&q=80',
-      },
-    ],
-    photos: [
-      'https://images.unsplash.com/photo-1545232979-fbf678888b64?w=600&q=80',
-      'https://images.unsplash.com/photo-1609766857041-ed402ea8069a?w=600&q=80',
-      'https://images.unsplash.com/photo-1563245372-f21724e3856d?w=600&q=80',
-    ],
-    reviews: [
-      {
-        author: 'Anil Agarwal, Delhi',
-        rating: 5,
-        date: '2026-11-20',
-        text: 'Pandit ji conducted our Griha Pravesh with profound sanctity. He explained the significance of each mantra to my children.',
-        ritual: 'Griha Pravesh Pooja',
-      },
-      {
-        author: 'Sunita Mehra, Noida',
-        rating: 5,
-        date: '2026-11-12',
-        text: 'The Satyanarayan pooja was conducted strictly on time. The samagri provided by Pooja Bhandar was 100% pure.',
-        ritual: 'Satyanarayan Vrat',
-      },
-    ],
-    isActive: true,
-  },
-  {
-    id: 'pandit-2',
-    name: 'Pt. Devkinandan Shastri',
-    title: 'Vedic Scholar & Vastu Consultant',
-    image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80',
-    experience: '18+ Years Experience',
-    yearsOfExperience: 18,
-    location: 'Mathura & Vrindavan',
-    rating: 4.95,
-    reviewCount: 98,
-    languages: ['Hindi', 'Sanskrit', 'Gujarati'],
-    specialties: ['Vivah Sanskar', 'Vedic Havan', 'Sundarkand Path', 'Bhagwat Saptah'],
-    priceWithoutSamagri: 2500,
-    priceWithSamagri: 4100,
-    verified: true,
-    bio: 'Pt. Shastri specializes in Vedic marriage rituals and home purification Havans with deep knowledge of Shastras.',
-    videos: [
-      {
-        title: 'Vedic Vivah Havan & Saptapadi Mantras',
-        url: 'https://ik.imagekit.io/poojabandhar/sample-video.mp4',
-        duration: '14:30 min',
-        thumbnail: 'https://images.unsplash.com/photo-1567591414240-e547fa9d29f0?w=400&q=80',
-      },
-    ],
-    photos: [
-      'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&q=80',
-      'https://images.unsplash.com/photo-1514517521153-1be72277b32f?w=600&q=80',
-    ],
-    reviews: [
-      {
-        author: 'Mahesh Joshi, Gurgaon',
-        rating: 5,
-        date: '2026-10-25',
-        text: 'Conducted our son’s thread ceremony (Janeu) with supreme devotion and grace.',
-        ritual: 'Upanayana Sanskar',
-      },
-    ],
-    isActive: true,
-  },
-];
+const seedPath = path.join(__dirname, 'seed-data.json');
+const seedData = JSON.parse(fs.readFileSync(seedPath, 'utf8'));
 
 const initialCoupons = [
+  {
+    code: 'POOJA10',
+    description: '10% instant discount on sacred samagri and festive Pooja Kits',
+    discountType: 'percentage',
+    discountValue: 10,
+    minOrderValue: 299,
+    maxDiscount: 300,
+    validTill: new Date('2027-12-31'),
+    isActive: true,
+  },
   {
     code: 'VEDIC10',
     description: '10% instant discount on sacred samagri and festive collections',
@@ -192,258 +58,261 @@ const initialCoupons = [
   },
 ];
 
-const initialCampaignsData = [
-  {
-    brandId: 'phool',
-    brandName: 'Phool',
-    brandLogoText: 'PHOOL',
-    headline: 'Charcoal-Free Temple Flower Incense',
-    headlineHi: 'मंदिर के पावन पुष्पों से निर्मित अगरबत्ती',
-    description: 'Handcrafted by rural women artisans from sacred temple offerings. Infused with 100% natural organic essential oils.',
-    offerTag: 'Festive Pack: Buy 2 Get 1 Free',
-    badge: 'Eco-Spiritual Certified',
-    bannerDesktop: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=1400&q=85',
-    bannerMobile: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=800&q=85',
-    ctaUrl: '/products?search=Phool',
-    ctaText: 'Shop Phool Sacred Fragrances',
-    accentColor: '#B78332',
-    startDate: '2026-01-01',
-    endDate: '2027-12-31',
-    isActive: true,
-    order: 1,
-  },
-  {
-    brandId: 'cycle-pure',
-    brandName: 'Cycle Pure',
-    brandLogoText: 'CYCLE',
-    headline: '75+ Years of Pure Devotional Agarbatti',
-    headlineHi: 'शुद्ध सुगंध जो हर प्रार्थना को पावन बनाए',
-    description: 'From the makers of Three Roses and Parampara. Certified carbon-neutral manufacturing for mindful, heartfelt devotion.',
-    offerTag: 'Flat 20% Off Heritage Gift Boxes',
-    badge: 'Heritage Agarbatti',
-    bannerDesktop: 'https://images.unsplash.com/photo-1514517521153-1be72277b32f?w=1400&q=85',
-    bannerMobile: 'https://images.unsplash.com/photo-1514517521153-1be72277b32f?w=800&q=85',
-    ctaUrl: '/products?search=Cycle',
-    ctaText: 'Explore Cycle Pure Range',
-    accentColor: '#8F1D21',
-    startDate: '2026-01-01',
-    endDate: '2027-12-31',
-    isActive: true,
-    order: 2,
-  },
-];
-
 async function seedDatabase() {
   const uri = process.env.MONGO_URI;
   if (!uri) {
-    console.error('MONGO_URI is missing!');
+    console.error('MONGO_URI is missing in environment!');
     process.exit(1);
   }
 
   console.log('Connecting to MongoDB Atlas...');
   await mongoose.connect(uri);
-  console.log('Connected! Starting data seeding...');
+  console.log('Connected! Seeding full Pooja Bhandar catalog...');
 
-  // 1. Seed Categories
+  // 1. Categories
   await Category.deleteMany({});
-  const insertedCategories = await Category.insertMany(categoriesData);
+  const categoryDocs = (seedData.categories || []).map((c: any, idx: number) => ({
+    name: c.name,
+    nameHi: c.nameHi || c.name,
+    slug: c.slug,
+    description: c.description || '',
+    icon: c.icon || '🪔',
+    color: c.color || '#FAF0E0',
+    sortOrder: idx + 1,
+    isActive: true,
+  }));
+  // Ensure pandit-cloth category also exists for nav link
+  if (!categoryDocs.some((c: any) => c.slug === 'pandit-cloth')) {
+    categoryDocs.push({
+      name: 'Pandit Clothes',
+      nameHi: 'पंडित वस्त्र',
+      slug: 'pandit-cloth',
+      description: 'Vedic silk dhotis, pure cotton angavastrams, and sacred ritual attire',
+      icon: '👘',
+      color: '#FAF0E0',
+      sortOrder: categoryDocs.length + 1,
+      isActive: true,
+    });
+  }
+  const insertedCategories = await Category.insertMany(categoryDocs);
+  const catBySlug = new Map<string, mongoose.Types.ObjectId>();
+  const catByOldId = new Map<string, mongoose.Types.ObjectId>();
+  insertedCategories.forEach((doc, idx) => {
+    catBySlug.set(doc.slug, doc._id as mongoose.Types.ObjectId);
+    const src = seedData.categories[idx];
+    if (src?.id) catByOldId.set(src.id, doc._id as mongoose.Types.ObjectId);
+  });
   console.log(`Seeded ${insertedCategories.length} categories.`);
 
-  const catMap = new Map();
-  insertedCategories.forEach((c) => catMap.set(c.slug, c._id));
+  // 2. Brands
+  await Brand.deleteMany({});
+  const brandDocs = (seedData.brands || []).map((b: any) => ({
+    name: b.name,
+    slug: b.id || b.slug || b.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+    tagline: b.tagline || 'Authentic Sacred Essentials',
+    logoText: b.logoText || b.name.slice(0, 5).toUpperCase(),
+    logoBg: b.logoBg || '#8F1D21',
+    logoTextColor: b.logoTextColor || '#FFFFFF',
+    category: b.category || 'Pooja Samagri',
+    isActive: true,
+  }));
+  const insertedBrands = await Brand.insertMany(brandDocs);
+  const brandBySlug = new Map<string, mongoose.Types.ObjectId>();
+  const brandByName = new Map<string, mongoose.Types.ObjectId>();
+  insertedBrands.forEach((b) => {
+    brandBySlug.set(b.slug.toLowerCase(), b._id as mongoose.Types.ObjectId);
+    brandByName.set(b.name.toLowerCase(), b._id as mongoose.Types.ObjectId);
+  });
+  console.log(`Seeded ${insertedBrands.length} brands.`);
 
-  // 2. Seed Products
-  const productsToSeed = [
-    {
-      name: 'Pure Brass Akhand Diya (Medium)',
-      slug: 'pure-brass-akhand-diya-medium',
-      description: 'Handcrafted Akhand Diya made of pure virgin brass with borosilicate glass chimney ensuring continuous flame for 24+ hours.',
-      shortDescription: '24-hour continuous flame virgin brass diya with glass guard.',
-      price: 649,
-      discountedPrice: 499,
-      discountPercent: 23,
-      images: [
-        { url: 'https://images.unsplash.com/photo-1514517521153-1be72277b32f?w=600&q=80', isPrimary: true },
-      ],
-      category: catMap.get('diyas-brassware') || insertedCategories[0]._id,
-      tags: ['diya', 'brass', 'akhand diya', 'navratri', 'diwali'],
-      specifications: [
-        { key: 'Material', value: '100% Pure Virgin Brass' },
-        { key: 'Burn Time', value: '24+ Hours' },
-      ],
-      availability: 'in_stock',
-      stock: 45,
-      rating: 4.9,
-      reviewCount: 38,
-      isFeatured: true,
-      isActive: true,
-    },
-    {
-      name: 'Vedic Lakshmi Ganesha Brass Murtis (Pair)',
-      slug: 'vedic-lakshmi-ganesha-brass-murtis',
-      description: 'Solid brass hand-finished murti pair of Lord Ganesha and Goddess Lakshmi for Diwali Puja and home temple altar.',
-      shortDescription: 'Solid cast virgin brass murti pair with antique lacquer.',
-      price: 1899,
-      discountedPrice: 1449,
-      discountPercent: 24,
-      images: [
-        { url: 'https://images.unsplash.com/photo-1567591414240-e547fa9d29f0?w=600&q=80', isPrimary: true },
-      ],
-      category: catMap.get('idols-murtis') || insertedCategories[0]._id,
-      tags: ['murti', 'ganesha', 'lakshmi', 'brass', 'diwali'],
-      specifications: [
-        { key: 'Weight', value: '1.2 kg' },
-        { key: 'Finish', value: 'Antique Golden Lacquer' },
-      ],
-      availability: 'in_stock',
-      stock: 22,
-      rating: 4.95,
-      reviewCount: 52,
-      isFeatured: true,
-      isActive: true,
-    },
-    {
-      name: 'Complete Griha Pravesh Pooja Kit',
-      slug: 'complete-griha-pravesh-pooja-kit',
-      description: 'Comprehensive 42-item ceremonial kit verified by Kashi scholars including Navgraha samidha, Gangajal, kalash, and coconut.',
-      shortDescription: 'All-inclusive 42-item ceremonial samagri kit for new home entry.',
-      price: 2499,
-      discountedPrice: 1999,
-      discountPercent: 20,
-      images: [
-        { url: 'https://images.unsplash.com/photo-1545232979-fbf678888b64?w=600&q=80', isPrimary: true },
-      ],
-      category: catMap.get('pooja-kits') || insertedCategories[0]._id,
-      tags: ['kit', 'griha pravesh', 'vastu', 'havan'],
-      specifications: [
-        { key: 'Items Count', value: '42 Vedic items' },
-        { key: 'Packaging', value: 'Aroma-sealed individual pouches' },
-      ],
-      availability: 'in_stock',
-      stock: 18,
-      rating: 4.92,
-      reviewCount: 64,
-      isFeatured: true,
-      isActive: true,
-    },
-    {
-      name: 'Shuddha Desi Cow Ghee (500ml)',
-      slug: 'shuddha-desi-cow-ghee-500ml',
-      description: 'Bilona method prepared A2 Desi Cow Ghee for sacred havan, akhand jyot, and daily altar offerings.',
-      shortDescription: 'Pure traditional Bilona method cow ghee for sacred rituals.',
-      price: 599,
-      discountedPrice: 520,
-      discountPercent: 13,
-      images: [
-        { url: 'https://images.unsplash.com/photo-1609766857041-ed402ea8069a?w=600&q=80', isPrimary: true },
-      ],
-      category: catMap.get('pooja-samagri') || insertedCategories[0]._id,
-      tags: ['ghee', 'cow ghee', 'havan', 'aarti'],
-      specifications: [
-        { key: 'Volume', value: '500 ml' },
-        { key: 'Method', value: 'Vedic Bilona Churned' },
-      ],
-      availability: 'in_stock',
-      stock: 60,
-      rating: 4.88,
-      reviewCount: 41,
-      isFeatured: true,
-      isActive: true,
-    },
-    {
-      name: 'Phool Natural Temple Flower Incense Sticks',
-      slug: 'phool-natural-temple-flower-incense-sticks',
-      description: 'Charcoal-free organic incense hand-rolled from upcycled sacred temple flowers, dipped in therapeutic natural oils.',
-      shortDescription: 'Charcoal-free temple flower incense box of 40 sticks.',
-      price: 195,
-      discountedPrice: 175,
-      discountPercent: 10,
-      images: [
-        { url: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=600&q=80', isPrimary: true },
-      ],
-      category: catMap.get('incense-dhoop') || insertedCategories[0]._id,
-      tags: ['agarbatti', 'phool', 'organic', 'incense'],
-      specifications: [
-        { key: 'Sticks', value: '40 Sticks + Ceramic Holder' },
-        { key: 'Fragrance', value: 'Nargis & Sandalwood' },
-      ],
-      availability: 'in_stock',
-      stock: 80,
-      rating: 4.96,
-      reviewCount: 94,
-      isFeatured: true,
-      isActive: true,
-    },
-    {
-      name: 'Fresh Orange Marigold Loose Flowers (250g)',
-      slug: 'fresh-orange-marigold-loose-flowers-250g',
-      description: 'Plucked at dawn from natural organic flower farms. Delivered fresh with morning dew for altar worship.',
-      shortDescription: 'Farm fresh morning marigolds for daily pooja.',
-      price: 99,
-      discountedPrice: 79,
-      discountPercent: 20,
-      images: [
-        { url: 'https://images.unsplash.com/photo-1563245372-f21724e3856d?w=600&q=80', isPrimary: true },
-      ],
-      category: catMap.get('sacred-flowers') || insertedCategories[0]._id,
-      tags: ['flower', 'marigold', 'gendaphool', 'daily pooja'],
-      specifications: [
-        { key: 'Weight', value: '250 grams' },
-        { key: 'Harvest', value: '4:00 AM Dawn Harvest' },
-      ],
-      availability: 'in_stock',
-      stock: 100,
-      rating: 4.9,
-      reviewCount: 30,
-      isFeatured: false,
-      isActive: true,
-    },
-    {
-      name: 'Pure Mulmul Cotton Vedic Pandit Dhoti & Angavastram Set',
-      slug: 'pure-mulmul-cotton-vedic-pandit-dhoti-set',
-      description: 'Traditional unstitched pure soft mulmul cotton dhoti (4.5m) with gold zari border and matching angavastram.',
-      shortDescription: 'Pure white cotton ritual dhoti set with golden zari border.',
-      price: 899,
-      discountedPrice: 749,
-      discountPercent: 17,
-      images: [
-        { url: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&q=80', isPrimary: true },
-      ],
-      category: catMap.get('pandit-clothes') || insertedCategories[0]._id,
-      tags: ['dhoti', 'pandit cloth', 'angavastram', 'cotton'],
-      specifications: [
-        { key: 'Material', value: '100% Mulmul Cotton' },
-        { key: 'Length', value: '4.5 meters + 2.25m Angavastram' },
-      ],
-      availability: 'in_stock',
-      stock: 35,
-      rating: 4.85,
-      reviewCount: 19,
-      isFeatured: false,
-      isActive: true,
-    },
-  ];
-
+  // 3. Products (48 items including all ImageKit Samagri images)
   await Product.deleteMany({});
-  const insertedProducts = await Product.insertMany(productsToSeed);
+  const productDocs = (seedData.products || []).map((p: any) => {
+    const catId =
+      catByOldId.get(p.categoryId) ||
+      catBySlug.get(p.categoryId) ||
+      insertedCategories[0]._id;
+    const bKey = String(p.brand || '').toLowerCase();
+    const bId = brandBySlug.get(bKey) || brandByName.get(bKey);
+    return {
+      name: p.name,
+      nameHi: p.nameHi || p.name,
+      slug: p.slug,
+      description: p.description || p.shortDescription || p.name,
+      shortDescription: p.shortDescription || p.description || p.name,
+      price: Number(p.price || 0),
+      discountedPrice: Number(p.discountedPrice || p.price || 0),
+      discountPercent: Number(p.discountPercent || 0),
+      images: (p.images || []).map((img: any, i: number) => ({
+        url: typeof img === 'string' ? img : img.url,
+        alt: img.alt || p.name,
+        isPrimary: img.isPrimary ?? i === 0,
+      })),
+      category: catId,
+      brandId: bId,
+      brand: p.brand || 'Pooja Bhandar',
+      tags: p.tags || [],
+      specifications: p.specifications || [],
+      availability: p.availability || 'in_stock',
+      stock: Number(p.stock ?? 50),
+      rating: Number(p.rating ?? 4.8),
+      reviewCount: Number(p.reviewCount ?? 25),
+      isFeatured: Boolean(p.isFeatured),
+      isBestseller: Boolean(p.isBestseller),
+      isTrending: Boolean(p.isTrending),
+      occasion: p.occasion || [],
+      complementaryProductIds: p.complementaryProductIds || [],
+      relatedKitIds: p.relatedKitIds || [],
+      isActive: true,
+    };
+  });
+  const insertedProducts = await Product.insertMany(productDocs);
+  const productBySlug = new Map<string, any>();
+  insertedProducts.forEach((doc) => productBySlug.set(doc.slug, doc));
   console.log(`Seeded ${insertedProducts.length} products.`);
 
-  // 3. Seed Pandits
+  // 4. Flowers (42 items)
+  await Flower.deleteMany({});
+  const insertedFlowers = await Flower.insertMany(
+    (seedData.flowers || []).map((f: any) => ({ ...f, isActive: true }))
+  );
+  console.log(`Seeded ${insertedFlowers.length} flowers.`);
+
+  // 5. Pooja Kits
+  await Kit.deleteMany({});
+  const kitDocs = (seedData.poojaKits || []).map((k: any) => ({
+    name: k.name,
+    nameHi: k.nameHi || k.name,
+    slug: k.slug || k.id,
+    occasion: k.occasion || 'Sacred Pooja',
+    description: k.description || '',
+    image: k.imageUrl || '/assets/products/satyanarayan-pooja-kit.jpg',
+    discountPercent: 10,
+    allowAllProductsAsOptional: true,
+    components: (k.components || []).map((c: any) => ({
+      productId: c.productId,
+      productName: c.productName,
+      price: Number(c.price || 0),
+      defaultQty: Number(c.quantity || 1),
+      minQty: Number(c.minQty ?? 1),
+      maxQty: Number(c.maxQty ?? 5),
+      isMandatory: Boolean(c.isMandatory),
+      isOptional: !Boolean(c.isMandatory),
+    })),
+    isActive: true,
+    isFeatured: true,
+  }));
+  const insertedKits = await Kit.insertMany(kitDocs);
+  console.log(`Seeded ${insertedKits.length} pooja kits.`);
+
+  // 6. Pandits
   await Pandit.deleteMany({});
-  const insertedPandits = await Pandit.insertMany(initialPandits);
+  const panditDocs = (seedData.pandits || []).map((p: any) => ({
+    id: p.id,
+    name: p.name,
+    title: p.specializations?.[0] ? `${p.specializations[0]} Acharya` : 'Verified Vedic Acharya',
+    image: p.photo || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80',
+    experience: `${p.experience}+ Years Experience`,
+    yearsOfExperience: Number(p.experience || 15),
+    location: p.location || 'Varanasi, UP',
+    rating: Number(p.rating || 4.9),
+    reviewCount: Number(p.reviewCount || 100),
+    languages: p.languages || ['Hindi', 'Sanskrit'],
+    specialties: p.specializations || [],
+    priceWithoutSamagri: Number(p.pricePerPooja || 2100),
+    priceWithSamagri: Number(p.pricePerPooja || 2100) + 1200,
+    verified: true,
+    bio: p.bio || '',
+    videos: [
+      {
+        title: `${p.specializations?.[0] || 'Vedic'} Chanting & Vidhi Sample`,
+        url: 'https://ik.imagekit.io/poojabandhar/sample-video.mp4',
+        duration: '10:30 min',
+        thumbnail: p.photo || 'https://images.unsplash.com/photo-1545232979-fbf678888b64?w=400&q=80',
+      },
+    ],
+    photos: [
+      p.photo || 'https://images.unsplash.com/photo-1545232979-fbf678888b64?w=600&q=80',
+    ],
+    reviews: [],
+    isActive: true,
+  }));
+  const insertedPandits = await Pandit.insertMany(panditDocs);
   console.log(`Seeded ${insertedPandits.length} pandits.`);
 
-  // 4. Seed Coupons
+  // 7. Ceremonies
+  await Ceremony.deleteMany({});
+  const insertedCeremonies = await Ceremony.insertMany(
+    (seedData.ceremonies || []).map((c: any) => ({ ...c, isActive: true }))
+  );
+  console.log(`Seeded ${insertedCeremonies.length} ceremonies.`);
+
+  // 8. Campaigns
+  await Campaign.deleteMany({});
+  const insertedCampaigns = await Campaign.insertMany(
+    (seedData.campaigns || []).map((c: any, i: number) => ({
+      brandId: c.brandId,
+      brandName: c.brandName,
+      brandLogoText: c.brandLogoText || c.brandName.slice(0, 5).toUpperCase(),
+      headline: c.headline,
+      headlineHi: c.headlineHi || c.headline,
+      description: c.description || '',
+      offerTag: c.offerTag || '',
+      badge: c.badge || 'Sacred Partner',
+      bannerDesktop: c.bannerDesktop,
+      bannerMobile: c.bannerMobile || c.bannerDesktop,
+      ctaUrl: c.ctaUrl || '/products',
+      ctaText: c.ctaText || 'Explore Now',
+      accentColor: c.accentColor || '#8F1D21',
+      startDate: c.startDate || '2026-01-01',
+      endDate: c.endDate || '2027-12-31',
+      isActive: c.isActive !== false,
+      order: c.order ?? i + 1,
+    }))
+  );
+  console.log(`Seeded ${insertedCampaigns.length} campaigns.`);
+
+  // 9. Coupons
   await Coupon.deleteMany({});
   const insertedCoupons = await Coupon.insertMany(initialCoupons);
   console.log(`Seeded ${insertedCoupons.length} coupons.`);
 
-  // 5. Seed Campaigns
-  await Campaign.deleteMany({});
-  const insertedCampaigns = await Campaign.insertMany(initialCampaignsData);
-  console.log(`Seeded ${insertedCampaigns.length} brand campaigns.`);
+  // 10. Reviews
+  await Review.deleteMany({});
+  const reviewDocs = (seedData.reviews || []).map((r: any) => ({
+    productId: r.productId || 'storefront',
+    userPhone: 'Verified Devotee',
+    userName: `${r.userName}${r.location ? `, ${r.location}` : ''}`,
+    rating: Number(r.rating || 5),
+    title: r.title || 'Sacred Offering Review',
+    comment: r.body || r.comment || '',
+    verifiedPurchase: r.verified !== false,
+    photos: [],
+  }));
+  const insertedReviews = await Review.insertMany(reviewDocs);
+  console.log(`Seeded ${insertedReviews.length} reviews.`);
 
-  console.log('✅  MongoDB Atlas seeding complete!');
+  // 11. Default StoreSettings (Auspicious Muhurat dates)
+  await StoreSettings.findOneAndUpdate(
+    { key: 'default' },
+    {
+      $setOnInsert: {
+        key: 'default',
+        auspiciousDates: [
+          '2026-12-06',
+          '2026-12-10',
+          '2026-12-11',
+          '2026-12-14',
+          '2026-12-18',
+          '2026-12-21',
+          '2026-12-25',
+        ],
+      },
+    },
+    { upsert: true }
+  );
+
+  console.log('Full Pooja Bhandar database seeded successfully!');
   process.exit(0);
 }
 

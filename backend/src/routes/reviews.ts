@@ -4,6 +4,16 @@ import { Product } from '../models/Product';
 
 const router = Router();
 
+// GET /api/reviews (All latest verified reviews for storefront)
+router.get('/', async (_req: Request, res: Response) => {
+  try {
+    const reviews = await Review.find({}).sort({ createdAt: -1 }).limit(20).lean();
+    return res.json({ success: true, reviews });
+  } catch (error: any) {
+    return res.status(500).json({ error: error.message || 'Failed to fetch reviews' });
+  }
+});
+
 // GET /api/reviews/:productId
 router.get('/:productId', async (req: Request, res: Response) => {
   try {

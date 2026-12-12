@@ -1,11 +1,34 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { categories } from '@/lib/mockData';
+import type { Category } from '@/lib/mockData';
+import { getPublicCategories } from '@/lib/api';
 import { ArrowRight } from 'lucide-react';
 
 export default function CategoryGrid() {
+  const [categories, setCategories] = useState<Category[]>([]);
+
+  useEffect(() => {
+    getPublicCategories()
+      .then((res) => {
+        if (res?.data && Array.isArray(res.data)) {
+          setCategories(
+            res.data.slice(0, 8).map((c: any) => ({
+              id: c._id || c.slug,
+              name: c.name,
+              nameHi: c.nameHi || c.name,
+              slug: c.slug,
+              description: c.description || '',
+              icon: c.icon || '🪔',
+              productCount: c.productCount || 12,
+              color: c.color || '#FFFDF9',
+            }))
+          );
+        }
+      })
+      .catch(() => {});
+  }, []);
   return (
     <section className="py-10 md:py-16">
       {/* Section header */}

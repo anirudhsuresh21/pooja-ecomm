@@ -381,3 +381,104 @@ export async function deleteAdminKit(id: string) {
     method: 'DELETE',
   });
 }
+
+// ── Storefront Catalog API Helpers ───────────────────────────────────────────
+export function mapApiProduct(p: any) {
+  return {
+    id: p.slug || p._id,
+    name: p.name,
+    nameHi: p.nameHi || p.name,
+    slug: p.slug,
+    description: p.description || '',
+    shortDescription: p.shortDescription || p.description || '',
+    price: Number(p.price || 0),
+    discountedPrice: Number(p.discountedPrice || p.price || 0),
+    discountPercent: Number(p.discountPercent || 0),
+    images:
+      Array.isArray(p.images) && p.images.length > 0
+        ? p.images.map((img: any, idx: number) => ({
+            url: typeof img === 'string' ? img : img.url,
+            alt: img?.alt || p.name,
+            isPrimary: img?.isPrimary ?? idx === 0,
+          }))
+        : [{ url: 'https://images.unsplash.com/photo-1609766857041-ed402ea8069a?w=600&q=80', alt: p.name, isPrimary: true }],
+    categoryId: p.category?.slug || p.categoryId || 'pooja-samagri',
+    categoryName: p.category?.name || p.categoryName || 'Pooja Samagri',
+    brand: p.brand || '',
+    rating: Number(p.rating || 4.8),
+    reviewCount: Number(p.reviewCount || 25),
+    availability: ((p.stock ?? 50) > 0 ? 'in_stock' : 'out_of_stock') as 'in_stock' | 'out_of_stock' | 'limited',
+    stock: Number(p.stock ?? 50),
+    isBestseller: Boolean(p.isBestseller || p.isFeatured),
+    isFeatured: Boolean(p.isFeatured),
+    isTrending: Boolean(p.isTrending),
+    tags: Array.isArray(p.tags) ? p.tags : ['pooja'],
+    specifications: Array.isArray(p.specifications) ? p.specifications : [{ key: 'Purity', value: '100% Vedic Standard' }],
+    complementaryProductIds: Array.isArray(p.complementaryProductIds) ? p.complementaryProductIds : [],
+    relatedKitIds: Array.isArray(p.relatedKitIds) ? p.relatedKitIds : [],
+    occasion: Array.isArray(p.occasion) ? p.occasion : [],
+  };
+}
+
+export function mapApiPandit(p: any) {
+  return {
+    id: p.id || p._id,
+    name: p.name,
+    photo: p.image || p.photo || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80',
+    bio: p.bio || '',
+    languages: Array.isArray(p.languages) ? p.languages : ['Hindi', 'Sanskrit'],
+    experience: Number(p.yearsOfExperience || parseInt(String(p.experience || '15'), 10) || 15),
+    specializations: Array.isArray(p.specialties) ? p.specialties : Array.isArray(p.specializations) ? p.specializations : [],
+    location: p.location || 'Varanasi, UP',
+    rating: Number(p.rating || 4.9),
+    reviewCount: Number(p.reviewCount || 100),
+    pricePerPooja: Number(p.priceWithoutSamagri || p.pricePerPooja || 2100),
+    availableServices: Array.isArray(p.availableServices)
+      ? p.availableServices
+      : (Array.isArray(p.specialties) ? p.specialties : []).map((s: string) => ({
+          name: s,
+          price: Number(p.priceWithoutSamagri || 2100),
+          duration: '2 hours',
+        })),
+    isAvailable: p.isActive !== false,
+    videos: p.videos || [],
+    photos: p.photos || [],
+    reviews: p.reviews || [],
+  };
+}
+
+export async function getPublicCategories() {
+  return fetchFromApi('/api/categories');
+}
+
+export async function getPublicFlowers(params: { category?: string; search?: string } = {}) {
+  const query = new URLSearchParams();
+  if (params.category) query.set('category', params.category);
+  if (params.search) query.set('search', params.search);
+  const qStr = query.toString();
+  return fetchFromApi(`/api/flowers${qStr ? `?${qStr}` : ''}`);
+}
+
+export async function getFlowerBySlugApi(slug: string) {
+  return fetchFromApi(`/api/flowers/${encodeURIComponent(slug)}`);
+}
+
+export async function getPublicCeremonies() {
+  return fetchFromApi('/api/pandits/ceremonies');
+}
+
+export async function getCeremonyByIdApi(id: string) {
+  return fetchFromApi(`/api/pandits/ceremonies/${encodeURIComponent(id)}`);
+}
+
+export async function getPublicPandits() {
+  return fetchFromApi('/api/pandits');
+}
+
+export async function getPublicPanditById(id: string) {
+  return fetchFromApi(`/api/pandits/${encodeURIComponent(id)}`);
+}
+
+export async function getPublicReviews() {
+  return fetchFromApi('/api/reviews');
+}

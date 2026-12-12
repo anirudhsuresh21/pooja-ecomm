@@ -27,7 +27,6 @@ import {
   RefreshCw,
 } from 'lucide-react';
 import { formatPrice } from '@/lib/mockData';
-import { familiarBrands } from '@/lib/brandsData';
 import { SalesPerformanceChart, SalesPoint } from './AdminCharts';
 
 export function getInitials(name?: string) {

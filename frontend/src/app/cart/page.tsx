@@ -20,7 +20,7 @@ import {
 } from 'lucide-react';
 import { useCartStore } from '@/store/cartStore';
 import { useUserStore } from '@/store/userStore';
-import { formatPrice, products as mockProducts } from '@/lib/mockData';
+import { formatPrice } from '@/lib/mockData';
 import { getApiProducts } from '@/lib/api';
 import { useLangStore } from '@/store/langStore';
 import { t } from '@/lib/translations';
@@ -38,7 +38,7 @@ export default function CartPage() {
   const [couponApplied, setCouponApplied] = useState(false);
   const [couponError, setCouponError] = useState<string | null>(null);
   const [expandedKit, setExpandedKit] = useState<string | null>(null);
-  const [catalogProducts, setCatalogProducts] = useState<any[]>(mockProducts);
+  const [catalogProducts, setCatalogProducts] = useState<any[]>([]);
   const [justAddedId, setJustAddedId] = useState<string | null>(null);
 
   useEffect(() => {

@@ -1,15 +1,27 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Star, MapPin, Award, ArrowRight } from 'lucide-react';
-import { pandits, formatPrice } from '@/lib/mockData';
+import { formatPrice, Pandit } from '@/lib/mockData';
+import { getPublicPandits, mapApiPandit } from '@/lib/api';
 import { useLangStore } from '@/store/langStore';
 import { t } from '@/lib/translations';
 
 export function PanditPromo() {
   const { lang } = useLangStore();
-  const featuredPandits = pandits.slice(0, 3);
+  const [featuredPandits, setFeaturedPandits] = useState<Pandit[]>([]);
+
+  useEffect(() => {
+    getPublicPandits()
+      .then((res) => {
+        if (res?.pandits && Array.isArray(res.pandits)) {
+          setFeaturedPandits(res.pandits.slice(0, 3).map(mapApiPandit));
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   return (
     <section className="py-10 md:py-14" style={{ backgroundColor: '#FFFFFF' }}>

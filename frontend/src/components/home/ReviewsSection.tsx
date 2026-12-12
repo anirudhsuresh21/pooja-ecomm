@@ -1,13 +1,35 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import { Star, CheckCircle, Quote } from 'lucide-react';
-import { reviews } from '@/lib/mockData';
+import { getPublicReviews } from '@/lib/api';
 import { useLangStore } from '@/store/langStore';
 import { t } from '@/lib/translations';
 
 export function ReviewsSection() {
   const { lang } = useLangStore();
-  const sampleReviews = reviews.slice(0, 4);
+  const [sampleReviews, setSampleReviews] = useState<any[]>([]);
+
+  useEffect(() => {
+    getPublicReviews()
+      .then((res) => {
+        if (res?.reviews && Array.isArray(res.reviews)) {
+          setSampleReviews(
+            res.reviews.slice(0, 4).map((r: any) => ({
+              id: r._id || r.id,
+              rating: r.rating || 5,
+              title: r.title || 'Sacred Offering Review',
+              body: r.comment || r.body || '',
+              userName: r.userName || 'Verified Devotee',
+              location: r.location || '',
+              avatar: (r.userName || 'D')[0].toUpperCase(),
+              date: r.createdAt ? new Date(r.createdAt).toLocaleDateString('en-IN') : 'Recent',
+            }))
+          );
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   return (
     <section className="py-12 md:py-16" style={{ backgroundColor: 'var(--cream)' }}>

@@ -39,8 +39,7 @@ import {
   X,
   RefreshCw,
 } from 'lucide-react';
-import { formatPrice, products as mockProducts, pandits as mockPandits, demoOrders } from '@/lib/mockData';
-import { initialBrandCampaigns } from '@/lib/brandsData';
+import { formatPrice } from '@/lib/mockData';
 import {
   auth,
   signInWithEmailAndPassword,
@@ -183,14 +182,14 @@ export default function AdminControlCentrePage() {
   const [overview, setOverview] = useState<any>(null);
   const [orders, setOrders] = useState<any[]>([]);
   const [bookings, setBookings] = useState<any[]>([]);
-  const [pandits, setPandits] = useState<any[]>(mockPandits);
+  const [pandits, setPandits] = useState<any[]>([]);
   const [subscriptions, setSubscriptions] = useState<any[]>([]);
-  const [products, setProducts] = useState<any[]>(mockProducts);
+  const [products, setProducts] = useState<any[]>([]);
   const [categories, setCategories] = useState<any[]>([]);
   const [brands, setBrands] = useState<any[]>([]);
   const [kits, setKits] = useState<any[]>([]);
   const [customers, setCustomers] = useState<any[]>([]);
-  const [campaigns, setCampaigns] = useState<any[]>(initialBrandCampaigns);
+  const [campaigns, setCampaigns] = useState<any[]>([]);
   const [auditLogs, setAuditLogs] = useState<any[]>([]);
   const [storeSettings, setStoreSettings] = useState<any>(null);
 
@@ -239,7 +238,7 @@ export default function AdminControlCentrePage() {
       // Graceful fallback if offline
       if (orders.length === 0) {
         const localOrders = typeof window !== 'undefined' ? JSON.parse(localStorage.getItem('pb-orders') || '[]') : [];
-        setOrders(localOrders.length > 0 ? localOrders : demoOrders);
+        setOrders(localOrders);
       }
     } finally {
       setLoadingData(false);

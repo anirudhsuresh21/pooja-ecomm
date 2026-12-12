@@ -22,7 +22,7 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { getApiPanditProfile, checkPanditMuhuratSlot } from '@/lib/api';
-import { pandits, formatPrice } from '@/lib/mockData';
+import { formatPrice } from '@/lib/mockData';
 import { useCartStore } from '@/store/cartStore';
 import { PageHeader } from '@/components/common/PageHeader';
 
@@ -48,7 +48,7 @@ export default function PanditDetailPage({ params }: PageProps) {
   });
   const [selectedTimeSlot, setSelectedTimeSlot] = useState('Morning Muhurat (07:00 AM – 09:30 AM)');
 
-  // Load Pandit from backend or fallback to mockData
+  // Load Pandit from backend
   useEffect(() => {
     let mounted = true;
     getApiPanditProfile(resolvedParams.id)
@@ -57,54 +57,7 @@ export default function PanditDetailPage({ params }: PageProps) {
           setPandit(res.pandit);
         }
       })
-      .catch(() => {
-        // Fallback to local mock data
-        if (mounted) {
-          const fallback = pandits.find((p) => p.id === resolvedParams.id) || pandits[0];
-          setPandit({
-            ...fallback,
-            priceWithoutSamagri: fallback.pricePerPooja || 2100,
-            priceWithSamagri: (fallback.pricePerPooja || 2100) + 1400,
-            yearsOfExperience: fallback.experience,
-            videos: [
-              {
-                title: 'Maha Rudrabhishek Vidhi at Kashi Temple',
-                url: 'https://ik.imagekit.io/poojabandhar/sample-video.mp4',
-                duration: '12:45 min',
-                thumbnail: 'https://images.unsplash.com/photo-1545232979-fbf678888b64?w=600&q=80',
-              },
-              {
-                title: 'Griha Pravesh Vastu Pooja Mantras',
-                url: 'https://ik.imagekit.io/poojabandhar/sample-video.mp4',
-                duration: '08:20 min',
-                thumbnail: 'https://images.unsplash.com/photo-1609766857041-ed402ea8069a?w=600&q=80',
-              },
-              {
-                title: 'Shri Satyanarayan Katha Recitation Sample',
-                url: 'https://ik.imagekit.io/poojabandhar/sample-video.mp4',
-                duration: '15:10 min',
-                thumbnail: 'https://images.unsplash.com/photo-1514517521153-1be72277b32f?w=600&q=80',
-              },
-            ],
-            reviewsList: [
-              {
-                author: 'Anil Agarwal, Delhi NCR',
-                rating: 5,
-                date: '2026-11-20',
-                text: 'Pandit ji conducted our Griha Pravesh with profound sanctity. He explained the significance of each mantra to my children.',
-                ritual: 'Griha Pravesh Pooja',
-              },
-              {
-                author: 'Sunita Mehra, Noida',
-                rating: 5,
-                date: '2026-11-12',
-                text: 'The Satyanarayan pooja was conducted strictly on time. The samagri provided by Pooja Bhandar was 100% pure.',
-                ritual: 'Satyanarayan Vrat',
-              },
-            ],
-          });
-        }
-      })
+      .catch(() => {})
       .finally(() => {
         if (mounted) setLoading(false);
       });
