@@ -32,6 +32,7 @@ import {
   X,
 } from 'lucide-react';
 import { PageHeader } from '@/components/common/PageHeader';
+import { SacredLoader } from '@/components/common/SacredLoader';
 import { formatPrice, Pandit } from '@/lib/mockData';
 import type { VedicCeremony } from '@/lib/ceremoniesData';
 import { useCartStore } from '@/store/cartStore';
@@ -504,10 +505,6 @@ function PanditProductDetail() {
                 <div className="flex items-center gap-2 mb-1.5">
                   <span className="text-[11px] font-bold text-[#B78332] uppercase tracking-[0.16em]">
                     VEDIC POOJA SERVICE
-                  </span>
-                  <span className="text-stone-300">•</span>
-                  <span className="text-[11px] font-bold text-[#16A34A] bg-[#E8F5E9] px-2 py-0.5 rounded-full">
-                    Amazon / Flipkart Standard
                   </span>
                 </div>
 
@@ -1291,7 +1288,7 @@ function PanditProductDetail() {
 
 export default function PanditBookingPage() {
   return (
-    <Suspense fallback={<div className="pb-container py-16 text-center text-sm">Loading Ceremony details...</div>}>
+    <Suspense fallback={<div className="min-h-screen bg-[#FAF7F0]"><SacredLoader /></div>}>
       <PanditProductDetail />
     </Suspense>
   );

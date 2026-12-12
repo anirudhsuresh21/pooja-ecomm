@@ -126,3 +126,26 @@ h1, h2, h3, h4, .font-serif, .font-heading {
 .animate-progress-fast {
   animation: progressFast 3.5s linear forwards;
 }
+
+/* ── Smooth UI Entrance & Card Animations ────────────────────────────── */
+@keyframes pbFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pb-fade-up {
+  animation: pbFadeUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.pb-card-hover {
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease;
+}
+.pb-card-hover:hover {
+  transform: translateY(-3px);
+}

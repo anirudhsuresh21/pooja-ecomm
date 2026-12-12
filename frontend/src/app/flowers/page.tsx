@@ -18,6 +18,7 @@ import type { FlowerProduct } from '@/lib/flowersData';
 import { getPublicFlowers } from '@/lib/api';
 import { FlowerCard } from '@/components/flowers/FlowerCard';
 import { PageHeader } from '@/components/common/PageHeader';
+import { SacredLoader } from '@/components/common/SacredLoader';
 
 const FLOWER_CATEGORIES = [
   { id: 'cat-flower-loose', name: 'Loose Pooja Flowers', nameHi: 'ताजे खुले फूल', icon: '🌼' },
@@ -452,8 +453,10 @@ export default function FlowersPage() {
             </div>
 
             {/* Flower Products Grid */}
-            {filteredFlowers.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {loading ? (
+              <SacredLoader />
+            ) : filteredFlowers.length > 0 ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 pb-fade-up">
                 {filteredFlowers.map((flower) => (
                   <FlowerCard key={flower.id} flower={flower} />
                 ))}

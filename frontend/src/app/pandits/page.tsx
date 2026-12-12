@@ -17,6 +17,7 @@ import { getPublicCeremonies } from '@/lib/api';
 import { useLangStore } from '@/store/langStore';
 import { t } from '@/lib/translations';
 import { PageHeader } from '@/components/common/PageHeader';
+import { SacredLoader } from '@/components/common/SacredLoader';
 
 const CEREMONY_CATEGORIES = [
   { id: 'all', label: 'All Ceremonies' },
@@ -202,7 +203,7 @@ function PoojaFirstDirectoryContent() {
 
 export default function PanditsDirectoryPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#FAF7F0] p-12 text-center text-xs">Loading Sacred Ceremonies...</div>}>
+    <Suspense fallback={<div className="min-h-screen bg-[#FAF7F0]"><SacredLoader /></div>}>
       <PoojaFirstDirectoryContent />
     </Suspense>
   );

@@ -101,7 +101,7 @@ export const translations: TranslationDict = {
   'checkout.customerDetails': { en: 'Customer Details', hi: 'ग्राहक विवरण' },
   'checkout.deliveryAddress': { en: 'Delivery Address', hi: 'डिलीवरी पता' },
   'checkout.orderSummary': { en: 'Order Summary', hi: 'ऑर्डर सारांश' },
-  'checkout.placeOrder': { en: 'Place Demo Order', hi: 'डेमो ऑर्डर दें' },
+  'checkout.placeOrder': { en: 'Place Order', hi: 'ऑर्डर दें' },
   'checkout.name': { en: 'Full Name', hi: 'पूरा नाम' },
   'checkout.phone': { en: 'Mobile Number', hi: 'मोबाइल नंबर' },
   'checkout.email': { en: 'Email (optional)', hi: 'ईमेल (वैकल्पिक)' },
@@ -112,7 +112,7 @@ export const translations: TranslationDict = {
   'checkout.demoNote': { en: '⚠️ This is a demo order. No real payment or purchase is made.', hi: '⚠️ यह एक डेमो ऑर्डर है। कोई वास्तविक भुगतान नहीं किया जाएगा।' },
 
   // ── Order Confirmation ──
-  'order.confirmed': { en: 'Demo Order Placed!', hi: 'डेमो ऑर्डर दे दिया गया!' },
+  'order.confirmed': { en: 'Order Confirmed!', hi: 'ऑर्डर की पुष्टि हो गई!' },
   'order.id': { en: 'Order ID', hi: 'ऑर्डर आईडी' },
   'order.demoNote': { en: 'This is a demonstration order. In the live platform, your order will be tracked and processed.', hi: 'यह एक प्रदर्शन ऑर्डर है। लाइव प्लेटफॉर्म पर आपका ऑर्डर ट्रैक और प्रोसेस किया जाएगा।' },
   'order.viewOrder': { en: 'View Order Details', hi: 'ऑर्डर विवरण देखें' },
@@ -138,7 +138,7 @@ export const translations: TranslationDict = {
   'pandit.selectService': { en: 'Select Pooja Service', hi: 'पूजा सेवा चुनें' },
   'pandit.selectDate': { en: 'Select Date', hi: 'तारीख चुनें' },
   'pandit.selectTime': { en: 'Select Time Slot', hi: 'समय चुनें' },
-  'pandit.bookingConfirmed': { en: 'Demo Booking Confirmed!', hi: 'डेमो बुकिंग हो गई!' },
+  'pandit.bookingConfirmed': { en: 'Booking Confirmed!', hi: 'बुकिंग की पुष्टि हो गई!' },
   'pandit.demoNote': { en: 'This is a demo booking. No actual Pandit has been contacted.', hi: 'यह एक डेमो बुकिंग है। वास्तविक पंडित से संपर्क नहीं किया गया।' },
 
   // ── Account ──

@@ -26,6 +26,7 @@ import type { Product } from '@/lib/mockData';
 import { ProductCard } from '@/components/products/ProductCard';
 import { ProductReviewsSection } from '@/components/products/ProductReviewsSection';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
+import { SacredLoader } from '@/components/common/SacredLoader';
 import { useCartStore } from '@/store/cartStore';
 import { useWishlistStore } from '@/store/wishlistStore';
 import { useRecentlyViewedStore } from '@/store/recentlyViewedStore';
@@ -109,8 +110,8 @@ export default function ProductDetailPage({ params }: PageProps) {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#FAF7F0] flex items-center justify-center text-xs text-stone-500">
-        Loading sacred product details...
+      <div className="min-h-screen bg-[#FAF7F0]">
+        <SacredLoader />
       </div>
     );
   }

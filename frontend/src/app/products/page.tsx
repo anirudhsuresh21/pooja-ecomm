@@ -6,6 +6,7 @@ import { Filter, X, Search, RotateCcw, ArrowUpDown, Check } from 'lucide-react';
 import type { Product, Category } from '@/lib/mockData';
 import { ProductCard } from '@/components/products/ProductCard';
 import { PageHeader } from '@/components/common/PageHeader';
+import { SacredLoader } from '@/components/common/SacredLoader';
 import { useLangStore } from '@/store/langStore';
 import { t } from '@/lib/translations';
 import { getApiProducts, getPublicBrands, getPublicCategories, mapApiProduct } from '@/lib/api';
@@ -588,8 +589,10 @@ function ProductCatalogContent() {
             </div>
 
             {/* Product Cards Grid */}
-            {filteredProducts.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {loadingCatalog ? (
+              <SacredLoader />
+            ) : filteredProducts.length > 0 ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 pb-fade-up">
                 {filteredProducts.map((p) => (
                   <ProductCard key={p.id} product={p} />
                 ))}
@@ -622,7 +625,7 @@ function ProductCatalogContent() {
 
 export default function ProductsPage() {
   return (
-    <Suspense fallback={<div className="p-12 text-center text-stone-500">Loading Sacred Catalog...</div>}>
+    <Suspense fallback={<div className="min-h-screen bg-[#FAF7F0]"><SacredLoader /></div>}>
       <ProductCatalogContent />
     </Suspense>
   );

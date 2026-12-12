@@ -24,6 +24,7 @@ import { useCartStore } from '@/store/cartStore';
 import { useLangStore } from '@/store/langStore';
 import { t } from '@/lib/translations';
 import { PageHeader } from '@/components/common/PageHeader';
+import { SacredLoader } from '@/components/common/SacredLoader';
 
 interface EditableComponent extends KitComponent {
   enabled: boolean;
@@ -270,8 +271,12 @@ export default function KitBuilderPage() {
           subtitle="Select an auspicious occasion, customize each mandatory and optional component, watch live prices update, and order in 1 click."
           breadcrumbs={[{ label: 'Pooja Kits', href: '/kits' }]}
         />
-        <div className="pb-container py-16 text-center text-sm text-stone-500">
-          {loadingKits ? 'Loading Sacred Pooja Kits from server...' : 'No Pooja Kits available right now.'}
+        <div className="pb-container py-12">
+          {loadingKits ? (
+            <SacredLoader />
+          ) : (
+            <p className="text-center text-sm text-stone-500 py-8">No Pooja Kits available right now.</p>
+          )}
         </div>
       </div>
     );

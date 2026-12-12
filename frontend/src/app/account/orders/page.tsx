@@ -87,7 +87,7 @@ export default function MyOrdersPage() {
       case 'shipped':
         return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800">● In Transit / Shipped</span>;
       case 'confirmed':
-        return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">● Confirmed (Demo)</span>;
+        return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">● Confirmed</span>;
       default:
         return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-stone-100 text-stone-700">● {status}</span>;
     }
