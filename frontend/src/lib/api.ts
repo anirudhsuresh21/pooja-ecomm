@@ -486,3 +486,10 @@ export async function getPublicReviews() {
 export async function getUpiConfig() {
   return fetchFromApi('/api/checkout/upi-config');
 }
+
+export async function scanUpiScreenshot(screenshotUrl: string) {
+  return fetchFromApi('/api/checkout/scan-upi-screenshot', {
+    method: 'POST',
+    body: JSON.stringify({ screenshotUrl }),
+  });
+}

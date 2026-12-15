@@ -5,6 +5,7 @@ import { Product } from '../models/Product';
 import { Coupon } from '../models/Coupon';
 import { User } from '../models/User';
 import { StoreSettings } from '../models/StoreSettings';
+import { extractUpiDetailsFromScreenshot } from '../utils/upiOcr';
 
 const router = Router();
 
@@ -28,6 +29,19 @@ router.get('/upi-config', async (_req: Request, res: Response) => {
   } catch (error: any) {
     return res.status(500).json({ error: error.message || 'Failed to load UPI configuration.' });
   }
+});
+
+/**
+ * POST /api/checkout/scan-upi-screenshot
+ * Runs Tesseract OCR on an uploaded UPI payment screenshot to pre-fill amount, UTR, and receiver.
+ */
+router.post('/scan-upi-screenshot', async (req: Request, res: Response) => {
+  const { screenshotUrl } = req.body || {};
+  if (!screenshotUrl) {
+    return res.status(400).json({ error: 'screenshotUrl is required.' });
+  }
+  const extracted = await extractUpiDetailsFromScreenshot(String(screenshotUrl).trim());
+  return res.json({ success: extracted.success, extracted });
 });
 
 /**
@@ -197,42 +211,70 @@ router.post('/orders', async (req: Request, res: Response) => {
     };
 
     if (utrRaw || paidAmt !== undefined || recName || recId || screenshotUrl) {
-      const amountMatched = paidAmt !== undefined && Math.abs(paidAmt - finalTotal) < 0.01;
+      let ocrExtracted: any = undefined;
+      if (screenshotUrl) {
+        const ocr = await extractUpiDetailsFromScreenshot(screenshotUrl);
+        if (ocr.success) {
+          ocrExtracted = {
+            amount: ocr.amount,
+            receiverName: ocr.receiverName,
+            receiverUpiId: ocr.receiverUpiId,
+            utrNumber: ocr.utrNumber,
+            paymentSuccess: ocr.paymentSuccess,
+          };
+        }
+      }
 
-      const normRecName = recName.toLowerCase().replace(/\s+/g, ' ');
-      const normRecId = recId.toLowerCase().replace(/\s+/g, '');
+      const effectivePaidAmt = paidAmt ?? ocrExtracted?.amount;
+      const effectiveRecName = recName || ocrExtracted?.receiverName || '';
+      const effectiveRecId = recId || ocrExtracted?.receiverUpiId || '';
+      const effectiveUtr = utrRaw || ocrExtracted?.utrNumber || '';
+
+      const amountMatched =
+        effectivePaidAmt !== undefined &&
+        Math.abs(effectivePaidAmt - finalTotal) < 0.01 &&
+        (ocrExtracted?.amount === undefined || Math.abs(ocrExtracted.amount - finalTotal) < 0.01);
+
+      const normRecName = effectiveRecName.toLowerCase().replace(/\s+/g, ' ');
+      const normRecId = effectiveRecId.toLowerCase().replace(/\s+/g, '');
       const receiverMatched =
         (normRecName.length >= 3 && (normRecName.includes(expectedUpiName) || expectedUpiName.includes(normRecName))) ||
         (normRecId.length >= 3 && normRecId === expectedUpiId);
 
       let utrUnique = true;
-      const utrValidFormat = /^[A-Z0-9]{8,24}$/.test(utrRaw);
-      if (utrRaw) {
-        const dup = await Order.findOne({ 'paymentVerification.utrNumber': utrRaw }).select('orderNumber').lean();
+      const utrValidFormat = /^[A-Z0-9]{8,24}$/.test(effectiveUtr);
+      if (effectiveUtr) {
+        const dup = await Order.findOne({ 'paymentVerification.utrNumber': effectiveUtr }).select('orderNumber').lean();
         if (dup) utrUnique = false;
       }
 
       const notes: string[] = [];
-      notes.push(amountMatched ? `Amount ₹${finalTotal} matched` : `Amount mismatch (paid ${paidAmt ?? 'N/A'} vs ₹${finalTotal})`);
-      notes.push(receiverMatched ? 'Receiver UPI matched' : `Receiver mismatch (got "${recName || recId || 'N/A'}", expected "${settings?.merchantUpiName || 'Pooja Bhandar'}")`);
-      if (!utrRaw) notes.push('Missing UTR');
+      notes.push(amountMatched ? `Amount ₹${finalTotal} matched` : `Amount mismatch (paid ${effectivePaidAmt ?? 'N/A'} vs ₹${finalTotal})`);
+      notes.push(receiverMatched ? 'Receiver UPI matched' : `Receiver mismatch (got "${effectiveRecName || effectiveRecId || 'N/A'}", expected "${settings?.merchantUpiName || 'Pooja Bhandar'}")`);
+      if (!effectiveUtr) notes.push('Missing UTR');
       else if (!utrValidFormat) notes.push('Invalid UTR format');
-      else if (!utrUnique) notes.push(`Duplicate UTR (${utrRaw} already used)`);
-      else notes.push(`Unique UTR ${utrRaw}`);
+      else if (!utrUnique) notes.push(`Duplicate UTR (${effectiveUtr} already used)`);
+      else notes.push(`Unique UTR ${effectiveUtr}`);
+      if (ocrExtracted) {
+        notes.push(
+          `OCR: ${ocrExtracted.amount ? `₹${ocrExtracted.amount}` : 'amt N/A'}${ocrExtracted.paymentSuccess ? ' (Success)' : ''}`
+        );
+      }
 
       const allPassed = amountMatched && receiverMatched && utrUnique && utrValidFormat;
 
       paymentVerification = {
-        utrNumber: utrRaw || undefined,
-        paidAmount: paidAmt,
-        receiverUpiName: recName || undefined,
-        receiverUpiId: recId || undefined,
+        utrNumber: effectiveUtr || undefined,
+        paidAmount: effectivePaidAmt,
+        receiverUpiName: effectiveRecName || undefined,
+        receiverUpiId: effectiveRecId || undefined,
         screenshotUrl: screenshotUrl || undefined,
         preCheckStatus: allPassed ? 'auto_matched' : 'mismatch',
         preCheckNotes: notes.join(' • '),
         amountMatched,
         receiverMatched,
         utrUnique: utrUnique && utrValidFormat,
+        ocrExtracted,
         checkedAt: new Date(),
       };
     }

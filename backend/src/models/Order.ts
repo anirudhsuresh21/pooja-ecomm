@@ -57,6 +57,13 @@ export interface IOrder extends Document {
     amountMatched: boolean;
     receiverMatched: boolean;
     utrUnique: boolean;
+    ocrExtracted?: {
+      amount?: number;
+      receiverName?: string;
+      receiverUpiId?: string;
+      utrNumber?: string;
+      paymentSuccess?: boolean;
+    };
     checkedAt?: Date;
   };
   courierPartner?: string;
@@ -140,6 +147,13 @@ const OrderSchema = new Schema<IOrder>(
       amountMatched: { type: Boolean, default: false },
       receiverMatched: { type: Boolean, default: false },
       utrUnique: { type: Boolean, default: true },
+      ocrExtracted: {
+        amount: { type: Number },
+        receiverName: { type: String },
+        receiverUpiId: { type: String },
+        utrNumber: { type: String },
+        paymentSuccess: { type: Boolean },
+      },
       checkedAt: { type: Date },
     },
     courierPartner: { type: String },

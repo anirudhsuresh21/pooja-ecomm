@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { QrCode, Copy, Check, ShieldCheck, ExternalLink, AlertCircle } from 'lucide-react';
-import { getUpiConfig } from '@/lib/api';
+import { QrCode, Copy, Check, ShieldCheck, ExternalLink, AlertCircle, Sparkles } from 'lucide-react';
+import { getUpiConfig, scanUpiScreenshot } from '@/lib/api';
 import { formatPrice } from '@/lib/mockData';
 import { ImageKitUploadWidget } from '@/components/admin/ImageKitUploadWidget';
 
@@ -25,6 +25,37 @@ export function UpiPaymentProofBox({ totalAmount, proof, onChange }: UpiPaymentP
     merchantUpiName: 'Pooja Bhandar',
   });
   const [copied, setCopied] = useState(false);
+  const [ocrScanning, setOcrScanning] = useState(false);
+  const [ocrStatus, setOcrStatus] = useState<string | null>(null);
+
+  const handleScreenshotUploaded = async (url: string) => {
+    const nextProof = { ...proof, screenshotUrl: url };
+    onChange(nextProof);
+    if (!url) return;
+    setOcrScanning(true);
+    setOcrStatus(null);
+    try {
+      const res = await scanUpiScreenshot(url);
+      const ext = res?.extracted;
+      if (ext?.success) {
+        onChange({
+          ...nextProof,
+          utrNumber: ext.utrNumber || nextProof.utrNumber,
+          paidAmount: ext.amount ? String(ext.amount) : nextProof.paidAmount,
+          receiverUpiName: ext.receiverName || ext.receiverUpiId || nextProof.receiverUpiName,
+        });
+        setOcrStatus(
+          ext.amount || ext.utrNumber
+            ? `OCR detected${ext.amount ? ` ₹${ext.amount}` : ''}${ext.utrNumber ? ` • UTR ${ext.utrNumber}` : ''}`
+            : 'Screenshot attached; please verify UTR & amount below.'
+        );
+      }
+    } catch {
+      setOcrStatus('Screenshot attached; please confirm UTR & amount below.');
+    } finally {
+      setOcrScanning(false);
+    }
+  };
 
   useEffect(() => {
     getUpiConfig()
@@ -172,13 +203,23 @@ export function UpiPaymentProofBox({ totalAmount, proof, onChange }: UpiPaymentP
 
         <div>
           <label className="block font-bold text-[#5C4E46] mb-1">
-            Payment Screenshot (Optional)
+            Payment Screenshot (Auto-scans with Tesseract OCR)
           </label>
           <ImageKitUploadWidget
             label="Upload UPI Payment Screenshot"
             initialUrl={proof.screenshotUrl}
-            onUploadSuccess={(url) => onChange({ ...proof, screenshotUrl: url })}
+            onUploadSuccess={handleScreenshotUploaded}
           />
+          {ocrScanning && (
+            <p className="mt-1.5 text-[11px] font-semibold text-[#B75A22] flex items-center gap-1.5 animate-pulse">
+              <Sparkles size={12} /> Scanning screenshot with Tesseract OCR...
+            </p>
+          )}
+          {!ocrScanning && ocrStatus && (
+            <p className="mt-1.5 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">
+              ✓ {ocrStatus}
+            </p>
+          )}
         </div>
 
         <div className="flex items-start gap-2 text-[11px] text-[#706862] bg-[#FFF9EF] p-2.5 rounded-xl border border-[#EED6B3]">
