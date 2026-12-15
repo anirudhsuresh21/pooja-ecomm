@@ -38,7 +38,7 @@ export function SectionHeading({
       {actionText && actionHref && (
         <Link
           href={actionHref}
-          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#B78332] hover:text-[#8F1D21] transition-colors group self-start sm:self-auto shrink-0 mt-2 sm:mt-0"
+          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#B75A22] hover:text-[#B75A22] transition-colors group self-start sm:self-auto shrink-0 mt-2 sm:mt-0"
         >
           <span>{actionText}</span>
           <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />

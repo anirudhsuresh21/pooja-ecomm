@@ -16,7 +16,7 @@ import { BrandNote } from '@/components/home/BrandNote';
 
 export default function HomePage() {
   return (
-    <div className="flex flex-col w-full bg-[#FAF7F0] overflow-hidden">
+    <div className="flex flex-col w-full bg-[#F8E5C2] overflow-hidden">
       {/* 1. Main Hero Image Carousel */}
       <HeroCarousel />
 

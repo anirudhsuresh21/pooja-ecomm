@@ -475,9 +475,9 @@ export default function AdminControlCentrePage() {
   // ── Auth Gate ──
   if (!mounted || isAuthChecking) {
     return (
-      <div className="min-h-screen bg-[#FAF6F0] flex flex-col items-center justify-center p-4">
-        <div className="w-12 h-12 rounded-full border-4 border-[#68171B] border-t-transparent animate-spin mb-3" />
-        <p className="font-serif text-[#68171B] font-bold">॥ श्री गणेशाय नमः ॥</p>
+      <div className="min-h-screen bg-[#F8E5C2] flex flex-col items-center justify-center p-4">
+        <div className="w-12 h-12 rounded-full border-4 border-[#934317] border-t-transparent animate-spin mb-3" />
+        <p className="font-serif text-[#934317] font-bold">॥ श्री गणेशाय नमः ॥</p>
         <p className="text-xs text-[#8C7E74] mt-1">Verifying Business Control Centre session...</p>
       </div>
     );
@@ -485,16 +485,16 @@ export default function AdminControlCentrePage() {
 
   if (!adminUser) {
     return (
-      <div className="min-h-screen bg-[#FAF6F0] flex flex-col justify-center items-center p-4 text-[#201B19]">
-        <div className="max-w-md w-full bg-white rounded-3xl border border-[#EDE4D8] shadow-xl p-7 sm:p-8 space-y-6">
+      <div className="min-h-screen bg-[#F8E5C2] flex flex-col justify-center items-center p-4 text-[#201B19]">
+        <div className="max-w-md w-full bg-white rounded-3xl border border-[#E6CAA0] shadow-xl p-7 sm:p-8 space-y-6">
           <div className="text-center space-y-2">
-            <div className="w-14 h-14 rounded-2xl bg-[#4A151B] text-[#E5B56A] flex items-center justify-center font-serif font-bold text-2xl mx-auto shadow-md">
+            <div className="w-14 h-14 rounded-2xl bg-[#7A3510] text-[#F6C542] flex items-center justify-center font-serif font-bold text-2xl mx-auto shadow-md">
               ॐ
             </div>
-            <span className="text-[10px] font-bold uppercase tracking-widest text-[#B78332] block">
+            <span className="text-[10px] font-bold uppercase tracking-widest text-[#B75A22] block">
               Pooja Bhandar · Business Control Centre
             </span>
-            <h1 className="font-serif font-bold text-2xl text-[#68171B]">Admin Sign In</h1>
+            <h1 className="font-serif font-bold text-2xl text-[#934317]">Admin Sign In</h1>
             <p className="text-xs text-[#7C6F66]">
               Role-Based Access Control (RBAC). Pre-provisioned administrator credentials required.
             </p>
@@ -518,7 +518,7 @@ export default function AdminControlCentrePage() {
                   value={adminEmail}
                   onChange={(e) => setAdminEmail(e.target.value)}
                   placeholder="admin@poojabhandar.com"
-                  className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-[#EDE4D8] bg-[#FAF6F0] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#68171B]"
+                  className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-[#E6CAA0] bg-[#F8E5C2] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#934317]"
                 />
               </div>
             </div>
@@ -532,22 +532,22 @@ export default function AdminControlCentrePage() {
                   value={adminPassword}
                   onChange={(e) => setAdminPassword(e.target.value)}
                   placeholder="••••••••••••"
-                  className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-[#EDE4D8] bg-[#FAF6F0] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#68171B]"
+                  className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-[#E6CAA0] bg-[#F8E5C2] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#934317]"
                 />
               </div>
             </div>
             <button
               type="submit"
               disabled={adminAuthSubmitting}
-              className="w-full bg-[#68171B] hover:bg-[#4A151B] text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+              className="w-full bg-[#934317] hover:bg-[#7A3510] text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
             >
               <ShieldCheck size={16} />
               <span>{adminAuthSubmitting ? 'Signing in...' : 'Sign In as Administrator'}</span>
             </button>
           </form>
 
-          <div className="pt-3 border-t border-[#F3EDE3] text-center">
-            <Link href="/" className="inline-flex items-center gap-1.5 text-xs font-bold text-[#68171B] hover:underline">
+          <div className="pt-3 border-t border-[#FFF9EF] text-center">
+            <Link href="/" className="inline-flex items-center gap-1.5 text-xs font-bold text-[#934317] hover:underline">
               <ArrowLeft size={13} />
               <span>Return to Storefront</span>
             </Link>
@@ -639,7 +639,7 @@ export default function AdminControlCentrePage() {
   const pageMeta = PAGE_TITLES[activeNav];
 
   return (
-    <div className="min-h-screen flex bg-[#FAF6F0] text-[#201B19]">
+    <div className="min-h-screen flex bg-[#F8E5C2] text-[#201B19]">
       {/* Mobile Sidebar Backdrop */}
       {sidebarOpen && (
         <div
@@ -650,14 +650,14 @@ export default function AdminControlCentrePage() {
 
       {/* ── LEFT FIXED DEEP BURGUNDY SIDEBAR ── */}
       <aside
-        className={`fixed lg:sticky top-0 left-0 z-50 h-screen w-64 shrink-0 bg-[#431217] text-[#F5EDE2] flex flex-col transition-transform duration-200 ${
+        className={`fixed lg:sticky top-0 left-0 z-50 h-screen w-64 shrink-0 bg-[#7A3510] text-[#F5EDE2] flex flex-col transition-transform duration-200 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
         {/* Brand Header */}
         <div className="px-5 pt-5 pb-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <span className="font-serif text-2xl text-[#D4A359] leading-none">ॐ</span>
+            <span className="font-serif text-2xl text-[#F4B65F] leading-none">ॐ</span>
             <div>
               <div className="font-serif font-semibold text-[18px] leading-tight text-white">
                 Pooja Bhandar
@@ -680,7 +680,7 @@ export default function AdminControlCentrePage() {
         <div className="px-4 pb-4">
           <div className="px-3 py-2.5 rounded-xl bg-[#52181E] border border-[#68232A] flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-7 h-7 rounded-lg bg-[#68232A] text-[#D4A359] flex items-center justify-center">
+              <div className="w-7 h-7 rounded-lg bg-[#68232A] text-[#F4B65F] flex items-center justify-center">
                 <ShoppingBag size={14} />
               </div>
               <div className="text-left">
@@ -720,14 +720,14 @@ export default function AdminControlCentrePage() {
                     }`}
                   >
                     {active && (
-                      <span className="absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r-full bg-[#D4A359]" />
+                      <span className="absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r-full bg-[#F4B65F]" />
                     )}
                     <span className="flex items-center gap-2.5">
-                      <Icon size={15} className={active ? 'text-[#D4A359]' : 'text-[#C29C94]'} />
+                      <Icon size={15} className={active ? 'text-[#F4B65F]' : 'text-[#C29C94]'} />
                       <span>{item.label}</span>
                     </span>
                     {item.badge !== undefined && item.badge > 0 ? (
-                      <span className="px-1.5 py-0.5 rounded bg-[#D4A359] text-[#2A0B0E] text-[10px] font-bold leading-none">
+                      <span className="px-1.5 py-0.5 rounded bg-[#F4B65F] text-[#2A0B0E] text-[10px] font-bold leading-none">
                         {item.badge}
                       </span>
                     ) : item.chevron ? (
@@ -762,12 +762,12 @@ export default function AdminControlCentrePage() {
       {/* ── RIGHT WORKSPACE COLUMN ── */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Top White Utility Bar */}
-        <header className="sticky top-0 z-30 h-14 bg-[#FFFDF9] border-b border-[#EDE4D8] px-4 sm:px-7 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-30 h-14 bg-[#FFF9EF] border-b border-[#E6CAA0] px-4 sm:px-7 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 text-xs">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-1.5 rounded-lg border border-[#EDE4D8] text-[#5C4E46]"
+              className="lg:hidden p-1.5 rounded-lg border border-[#E6CAA0] text-[#5C4E46]"
             >
               <Menu size={17} />
             </button>
@@ -788,7 +788,7 @@ export default function AdminControlCentrePage() {
                 onChange={(e) => setGlobalSearch(e.target.value)}
                 onKeyDown={handleGlobalSearchKeyDown}
                 placeholder="Search products, orders, customers..."
-                className="w-full pl-9 pr-3 py-1.5 rounded-xl border border-[#EDE4D8] bg-[#FAF6F0]/60 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#68171B]"
+                className="w-full pl-9 pr-3 py-1.5 rounded-xl border border-[#E6CAA0] bg-[#F8E5C2]/60 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#934317]"
               />
             </div>
 
@@ -796,7 +796,7 @@ export default function AdminControlCentrePage() {
             <button
               type="button"
               onClick={loadDashboardData}
-              className="p-1.5 rounded-lg border border-[#EDE4D8] text-[#7C6F66] hover:text-[#201B19] bg-white cursor-pointer"
+              className="p-1.5 rounded-lg border border-[#E6CAA0] text-[#7C6F66] hover:text-[#201B19] bg-white cursor-pointer"
               title="Refresh live data"
             >
               <RefreshCw size={13} className={loadingData ? 'animate-spin' : ''} />
@@ -812,23 +812,23 @@ export default function AdminControlCentrePage() {
             <button
               type="button"
               onClick={() => setActiveNav('notifications')}
-              className="relative p-1.5 rounded-lg hover:bg-[#FAF6F0] text-[#5C4E46] cursor-pointer"
+              className="relative p-1.5 rounded-lg hover:bg-[#F8E5C2] text-[#5C4E46] cursor-pointer"
               title="Operational notifications"
             >
               <Bell size={16} />
               {notificationsList.length > 0 && (
-                <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-[#EA580C]" />
+                <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-[#B75A22]" />
               )}
             </button>
 
             {/* Admin Profile Dropdown */}
-            <div className="relative pl-2 border-l border-[#EDE4D8]">
+            <div className="relative pl-2 border-l border-[#E6CAA0]">
               <button
                 type="button"
                 onClick={() => setProfileMenuOpen((v) => !v)}
                 className="flex items-center gap-2 cursor-pointer"
               >
-                <div className="w-8 h-8 rounded-full bg-[#F3EBDD] border border-[#E2D4BD] text-[#68171B] font-bold text-xs flex items-center justify-center">
+                <div className="w-8 h-8 rounded-full bg-[#FFF9EF] border border-[#E2D4BD] text-[#934317] font-bold text-xs flex items-center justify-center">
                   {(adminUser.email?.[0] || 'A').toUpperCase()}
                 </div>
                 <div className="hidden sm:block text-left">
@@ -841,15 +841,15 @@ export default function AdminControlCentrePage() {
               </button>
 
               {profileMenuOpen && (
-                <div className="absolute right-0 mt-2 w-48 bg-white rounded-2xl border border-[#EDE4D8] shadow-xl py-2 z-50 text-xs">
-                  <div className="px-4 py-2 border-b border-[#F3EDE3]">
+                <div className="absolute right-0 mt-2 w-48 bg-white rounded-2xl border border-[#E6CAA0] shadow-xl py-2 z-50 text-xs">
+                  <div className="px-4 py-2 border-b border-[#FFF9EF]">
                     <p className="font-bold text-[#201B19] truncate">{adminUser.email}</p>
                     <p className="text-[10px] text-[#8C7E74]">Administrator</p>
                   </div>
                   <Link
                     href="/"
                     target="_blank"
-                    className="block px-4 py-2 text-[#3C312B] hover:bg-[#FAF6F0]"
+                    className="block px-4 py-2 text-[#3C312B] hover:bg-[#F8E5C2]"
                   >
                     Open Live Storefront ↗
                   </Link>
@@ -884,7 +884,7 @@ export default function AdminControlCentrePage() {
               <select
                 value={daysFilter}
                 onChange={(e) => setDaysFilter(Number(e.target.value))}
-                className="px-3.5 py-2 rounded-xl border border-[#EDE4D8] bg-white text-xs font-semibold text-[#201B19] cursor-pointer focus:outline-none"
+                className="px-3.5 py-2 rounded-xl border border-[#E6CAA0] bg-white text-xs font-semibold text-[#201B19] cursor-pointer focus:outline-none"
               >
                 <option value={7}>Last 7 days</option>
                 <option value={30}>Last 30 days</option>
@@ -894,7 +894,7 @@ export default function AdminControlCentrePage() {
               <button
                 type="button"
                 onClick={handleExportCsv}
-                className="px-3.5 py-2 rounded-xl border border-[#EDE4D8] bg-white text-xs font-semibold text-[#201B19] hover:border-[#68171B] flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-2 rounded-xl border border-[#E6CAA0] bg-white text-xs font-semibold text-[#201B19] hover:border-[#934317] flex items-center gap-1.5 cursor-pointer"
               >
                 <Download size={14} />
                 <span>Export</span>
@@ -903,7 +903,7 @@ export default function AdminControlCentrePage() {
               <button
                 type="button"
                 onClick={() => setShowAddProduct(true)}
-                className="px-4 py-2 rounded-xl bg-[#EA580C] hover:bg-[#D94E07] text-white text-xs font-bold flex items-center gap-1.5 shadow-xs cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-[#B75A22] hover:bg-[#934317] text-white text-xs font-bold flex items-center gap-1.5 shadow-xs cursor-pointer"
               >
                 <Plus size={14} />
                 <span>Add product</span>
@@ -917,7 +917,7 @@ export default function AdminControlCentrePage() {
               {/* Deep Maroon Welcome Banner */}
               <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#58161D] via-[#681C24] to-[#4A1218] text-white px-6 sm:px-8 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
                 <div className="relative z-10 space-y-2 max-w-xl">
-                  <span className="text-[10px] font-bold tracking-[0.16em] uppercase text-[#E5B56A] block">
+                  <span className="text-[10px] font-bold tracking-[0.16em] uppercase text-[#F6C542] block">
                     — NAMASTE, ADMIN
                   </span>
                   <h2 className="font-serif text-2xl sm:text-[26px] font-normal text-white leading-snug">
@@ -925,11 +925,11 @@ export default function AdminControlCentrePage() {
                   </h2>
                   <p className="text-xs text-[#E8D7CE]">
                     You have{' '}
-                    <span className="font-bold text-white underline decoration-[#E5B56A]/60">
+                    <span className="font-bold text-white underline decoration-[#F6C542]/60">
                       {attention.ordersToConfirm} orders
                     </span>{' '}
                     to confirm and{' '}
-                    <span className="font-bold text-white underline decoration-[#E5B56A]/60">
+                    <span className="font-bold text-white underline decoration-[#F6C542]/60">
                       {attention.paymentsToReview} payments
                     </span>{' '}
                     awaiting review.
@@ -947,7 +947,7 @@ export default function AdminControlCentrePage() {
                 </div>
 
                 {/* Subtle Om Watermark */}
-                <span className="hidden md:block font-serif text-[120px] leading-none text-[#E5B56A]/10 select-none pointer-events-none mr-12">
+                <span className="hidden md:block font-serif text-[120px] leading-none text-[#F6C542]/10 select-none pointer-events-none mr-12">
                   ॐ
                 </span>
 
@@ -964,10 +964,10 @@ export default function AdminControlCentrePage() {
 
               {/* 4 KPI Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="bg-white p-5 rounded-2xl border border-[#EDE4D8] shadow-2xs">
+                <div className="bg-white p-5 rounded-2xl border border-[#E6CAA0] shadow-2xs">
                   <div className="flex items-center justify-between">
                     <span className="text-xs text-[#7C6F66] font-medium">Verified revenue</span>
-                    <span className="w-8 h-8 rounded-xl bg-[#FAF0E0] text-[#B78332] flex items-center justify-center text-xs font-bold">
+                    <span className="w-8 h-8 rounded-xl bg-[#FFF9EF] text-[#B75A22] flex items-center justify-center text-xs font-bold">
                       ₹
                     </span>
                   </div>
@@ -977,10 +977,10 @@ export default function AdminControlCentrePage() {
                   <div className="text-[11px] text-[#8C7E74] mt-1.5">• Collected payments only</div>
                 </div>
 
-                <div className="bg-white p-5 rounded-2xl border border-[#EDE4D8] shadow-2xs">
+                <div className="bg-white p-5 rounded-2xl border border-[#E6CAA0] shadow-2xs">
                   <div className="flex items-center justify-between">
                     <span className="text-xs text-[#7C6F66] font-medium">Total orders</span>
-                    <span className="w-8 h-8 rounded-xl bg-[#FCECE8] text-[#8F1D21] flex items-center justify-center">
+                    <span className="w-8 h-8 rounded-xl bg-[#FFF9EF] text-[#B75A22] flex items-center justify-center">
                       <ShoppingBag size={15} />
                     </span>
                   </div>
@@ -992,7 +992,7 @@ export default function AdminControlCentrePage() {
                   </div>
                 </div>
 
-                <div className="bg-white p-5 rounded-2xl border border-[#EDE4D8] shadow-2xs">
+                <div className="bg-white p-5 rounded-2xl border border-[#E6CAA0] shadow-2xs">
                   <div className="flex items-center justify-between">
                     <span className="text-xs text-[#7C6F66] font-medium">Customers</span>
                     <span className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
@@ -1005,10 +1005,10 @@ export default function AdminControlCentrePage() {
                   <div className="text-[11px] text-[#8C7E74] mt-1.5">• Unique customers in this period</div>
                 </div>
 
-                <div className="bg-white p-5 rounded-2xl border border-[#EDE4D8] shadow-2xs">
+                <div className="bg-white p-5 rounded-2xl border border-[#E6CAA0] shadow-2xs">
                   <div className="flex items-center justify-between">
                     <span className="text-xs text-[#7C6F66] font-medium">Average order value</span>
-                    <span className="w-8 h-8 rounded-xl bg-[#FAF6F0] text-[#5C4E46] flex items-center justify-center">
+                    <span className="w-8 h-8 rounded-xl bg-[#F8E5C2] text-[#5C4E46] flex items-center justify-center">
                       <TrendingUp size={15} />
                     </span>
                   </div>
@@ -1021,7 +1021,7 @@ export default function AdminControlCentrePage() {
 
               {/* Sales Performance + Needs Your Attention */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                <div className="lg:col-span-8 bg-white p-6 rounded-2xl border border-[#EDE4D8] shadow-2xs">
+                <div className="lg:col-span-8 bg-white p-6 rounded-2xl border border-[#E6CAA0] shadow-2xs">
                   <div className="flex items-start justify-between mb-3">
                     <div>
                       <h3 className="font-serif font-bold text-base text-[#201B19]">Sales performance</h3>
@@ -1033,7 +1033,7 @@ export default function AdminControlCentrePage() {
                         </span>
                       </p>
                     </div>
-                    <div className="inline-flex rounded-xl bg-[#FAF6F0] p-1 border border-[#EDE4D8] text-xs font-semibold">
+                    <div className="inline-flex rounded-xl bg-[#F8E5C2] p-1 border border-[#E6CAA0] text-xs font-semibold">
                       <button
                         type="button"
                         onClick={() => setChartMode('revenue')}
@@ -1058,18 +1058,18 @@ export default function AdminControlCentrePage() {
                 </div>
 
                 {/* Needs Your Attention */}
-                <div className="lg:col-span-4 bg-white p-6 rounded-2xl border border-[#EDE4D8] shadow-2xs flex flex-col justify-between">
+                <div className="lg:col-span-4 bg-white p-6 rounded-2xl border border-[#E6CAA0] shadow-2xs flex flex-col justify-between">
                   <div>
                     <h3 className="font-serif font-bold text-base text-[#201B19]">Needs your attention</h3>
                     <p className="text-xs text-[#8C7E74] mb-4">Keep your business flowing</p>
 
-                    <div className="divide-y divide-[#F3EDE3]">
+                    <div className="divide-y divide-[#FFF9EF]">
                       {[
                         {
                           label: 'Orders to confirm',
                           count: attention.ordersToConfirm,
                           icon: ShoppingBag,
-                          iconBg: 'bg-[#FCECE8] text-[#8F1D21]',
+                          iconBg: 'bg-[#FFF9EF] text-[#B75A22]',
                           onClick: () => {
                             setOrderInitialFilter('Pending');
                             setActiveNav('orders');
@@ -1086,7 +1086,7 @@ export default function AdminControlCentrePage() {
                           label: 'Payments to review',
                           count: attention.paymentsToReview,
                           icon: IndianRupee,
-                          iconBg: 'bg-[#FAF0E0] text-[#B78332]',
+                          iconBg: 'bg-[#FFF9EF] text-[#B75A22]',
                           onClick: () => setActiveNav('payments'),
                         },
                         {
@@ -1103,7 +1103,7 @@ export default function AdminControlCentrePage() {
                             key={row.label}
                             type="button"
                             onClick={row.onClick}
-                            className="w-full py-3.5 flex items-center justify-between hover:bg-[#FAF6F0]/60 px-1 rounded-lg transition-colors cursor-pointer"
+                            className="w-full py-3.5 flex items-center justify-between hover:bg-[#F8E5C2]/60 px-1 rounded-lg transition-colors cursor-pointer"
                           >
                             <span className="flex items-center gap-3 text-xs font-semibold text-[#201B19]">
                               <span className={`w-8 h-8 rounded-xl flex items-center justify-center ${row.iconBg}`}>
@@ -1125,7 +1125,7 @@ export default function AdminControlCentrePage() {
 
               {/* Recent Orders + Revenue by Category */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                <div className="lg:col-span-8 bg-white rounded-2xl border border-[#EDE4D8] shadow-2xs overflow-hidden">
+                <div className="lg:col-span-8 bg-white rounded-2xl border border-[#E6CAA0] shadow-2xs overflow-hidden">
                   <div className="p-6 pb-4 flex items-center justify-between">
                     <div>
                       <h3 className="font-serif font-bold text-base text-[#201B19]">Recent orders</h3>
@@ -1134,7 +1134,7 @@ export default function AdminControlCentrePage() {
                     <button
                       type="button"
                       onClick={() => setActiveNav('orders')}
-                      className="text-xs font-semibold text-[#68171B] hover:underline flex items-center gap-1 cursor-pointer"
+                      className="text-xs font-semibold text-[#934317] hover:underline flex items-center gap-1 cursor-pointer"
                     >
                       <span>View all orders</span>
                       <ArrowUpRight size={13} />
@@ -1143,7 +1143,7 @@ export default function AdminControlCentrePage() {
 
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-[#FAF6F0] text-[#7C6F66] text-[11px] font-semibold border-y border-[#EDE4D8]">
+                      <thead className="bg-[#F8E5C2] text-[#7C6F66] text-[11px] font-semibold border-y border-[#E6CAA0]">
                         <tr>
                           <th className="py-2.5 px-6">Order ID</th>
                           <th className="py-2.5 px-4">Customer</th>
@@ -1153,19 +1153,19 @@ export default function AdminControlCentrePage() {
                           <th className="py-2.5 px-6 text-right"></th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#F3EDE3]">
+                      <tbody className="divide-y divide-[#FFF9EF]">
                         {recentOrders.slice(0, 5).map((ord: any) => {
                           const oid = ord.orderNumber || ord.id;
                           return (
-                            <tr key={oid} className="hover:bg-[#FAF6F0]/50">
+                            <tr key={oid} className="hover:bg-[#F8E5C2]/50">
                               <td className="py-3.5 px-6 font-mono font-semibold text-[#201B19]">
-                                <button type="button" onClick={() => setSelectedOrder(ord)} className="hover:text-[#68171B] cursor-pointer">
+                                <button type="button" onClick={() => setSelectedOrder(ord)} className="hover:text-[#934317] cursor-pointer">
                                   {oid}
                                 </button>
                               </td>
                               <td className="py-3.5 px-4">
                                 <div className="flex items-center gap-2.5">
-                                  <span className="w-7 h-7 rounded-full bg-[#F3EDE3] text-[#68171B] text-[10px] font-bold flex items-center justify-center">
+                                  <span className="w-7 h-7 rounded-full bg-[#FFF9EF] text-[#934317] text-[10px] font-bold flex items-center justify-center">
                                     {getInitials(ord.customer?.name)}
                                   </span>
                                   <span className="font-medium text-[#201B19]">{ord.customer?.name || 'Devotee'}</span>
@@ -1184,7 +1184,7 @@ export default function AdminControlCentrePage() {
                                 <button
                                   type="button"
                                   onClick={() => setSelectedOrder(ord)}
-                                  className="p-1.5 rounded-lg hover:bg-[#F3EDE3] text-[#8C7E74] hover:text-[#201B19] cursor-pointer"
+                                  className="p-1.5 rounded-lg hover:bg-[#FFF9EF] text-[#8C7E74] hover:text-[#201B19] cursor-pointer"
                                 >
                                   <MoreHorizontal size={15} />
                                 </button>
@@ -1197,7 +1197,7 @@ export default function AdminControlCentrePage() {
                   </div>
                 </div>
 
-                <div className="lg:col-span-4 bg-white p-6 rounded-2xl border border-[#EDE4D8] shadow-2xs">
+                <div className="lg:col-span-4 bg-white p-6 rounded-2xl border border-[#E6CAA0] shadow-2xs">
                   <h3 className="font-serif font-bold text-base text-[#201B19]">Revenue by category</h3>
                   <p className="text-xs text-[#8C7E74] mb-5">Where devotion meets demand</p>
                   <CategoryDonutChart data={overview?.revenueByCategory || []} />
@@ -1206,7 +1206,7 @@ export default function AdminControlCentrePage() {
 
               {/* Catalogue Highlights + Inventory Watch */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                <div className="lg:col-span-8 bg-white p-6 rounded-2xl border border-[#EDE4D8] shadow-2xs">
+                <div className="lg:col-span-8 bg-white p-6 rounded-2xl border border-[#E6CAA0] shadow-2xs">
                   <div className="flex items-center justify-between mb-4">
                     <div>
                       <h3 className="font-serif font-bold text-base text-[#201B19]">Catalogue highlights</h3>
@@ -1215,21 +1215,21 @@ export default function AdminControlCentrePage() {
                     <button
                       type="button"
                       onClick={() => setActiveNav('products')}
-                      className="text-xs font-semibold text-[#68171B] hover:underline flex items-center gap-1 cursor-pointer"
+                      className="text-xs font-semibold text-[#934317] hover:underline flex items-center gap-1 cursor-pointer"
                     >
                       <span>View catalogue</span>
                       <ArrowUpRight size={13} />
                     </button>
                   </div>
 
-                  <div className="divide-y divide-[#F3EDE3]">
+                  <div className="divide-y divide-[#FFF9EF]">
                     {catalogueHighlights.slice(0, 4).map((p: any) => (
                       <div key={p._id || p.id || p.slug} className="py-3 flex items-center justify-between text-xs">
                         <div className="flex items-center gap-3">
                           <img
                             src={p.images?.[0]?.url || p.image || '/assets/pooja-bhandar-emblem.png'}
                             alt={p.name}
-                            className="w-10 h-10 rounded-xl object-cover border border-[#EDE4D8]"
+                            className="w-10 h-10 rounded-xl object-cover border border-[#E6CAA0]"
                           />
                           <div>
                             <p className="font-bold text-[#201B19]">{p.name}</p>
@@ -1242,12 +1242,12 @@ export default function AdminControlCentrePage() {
                   </div>
                 </div>
 
-                <div className="lg:col-span-4 bg-white p-6 rounded-2xl border border-[#EDE4D8] shadow-2xs flex flex-col justify-between">
+                <div className="lg:col-span-4 bg-white p-6 rounded-2xl border border-[#E6CAA0] shadow-2xs flex flex-col justify-between">
                   <div>
                     <h3 className="font-serif font-bold text-base text-[#201B19]">Inventory watch</h3>
                     <p className="text-xs text-[#8C7E74] mb-4">A little attention goes a long way</p>
 
-                    <div className="divide-y divide-[#F3EDE3]">
+                    <div className="divide-y divide-[#FFF9EF]">
                       {inventoryWatch.length === 0 ? (
                         <p className="text-xs text-[#8C7E74] py-4">All products are well stocked.</p>
                       ) : (
@@ -1257,7 +1257,7 @@ export default function AdminControlCentrePage() {
                               <img
                                 src={p.images?.[0]?.url || p.image || '/assets/pooja-bhandar-emblem.png'}
                                 alt={p.name}
-                                className="w-9 h-9 rounded-lg object-cover border border-[#EDE4D8] shrink-0"
+                                className="w-9 h-9 rounded-lg object-cover border border-[#E6CAA0] shrink-0"
                               />
                               <div className="min-w-0">
                                 <p className="font-semibold text-[#201B19] truncate">{p.name}</p>
@@ -1276,7 +1276,7 @@ export default function AdminControlCentrePage() {
                   <button
                     type="button"
                     onClick={() => setActiveNav('inventory')}
-                    className="mt-4 text-xs font-bold text-[#68171B] hover:underline flex items-center gap-1 cursor-pointer"
+                    className="mt-4 text-xs font-bold text-[#934317] hover:underline flex items-center gap-1 cursor-pointer"
                   >
                     <span>Manage inventory</span>
                     <ArrowRight size={13} />
@@ -1400,7 +1400,7 @@ export default function AdminControlCentrePage() {
         </main>
 
         {/* Footer */}
-        <footer className="px-4 sm:px-7 py-4 border-t border-[#EDE4D8] text-[11px] text-[#8C7E74] flex flex-col sm:flex-row items-center justify-between gap-2">
+        <footer className="px-4 sm:px-7 py-4 border-t border-[#E6CAA0] text-[11px] text-[#8C7E74] flex flex-col sm:flex-row items-center justify-between gap-2">
           <span>ॐ Pooja Bhandar · Business Control Centre</span>
           <span>{backendConnected ? 'Connected to Express & MongoDB' : 'Local fallback mode'}</span>
         </footer>
@@ -1408,7 +1408,7 @@ export default function AdminControlCentrePage() {
 
       {/* Toast Notification */}
       {toast && (
-        <div className="fixed bottom-5 right-5 z-50 bg-[#431217] text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-xl border border-[#68232A]">
+        <div className="fixed bottom-5 right-5 z-50 bg-[#7A3510] text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-xl border border-[#68232A]">
           {toast}
         </div>
       )}
@@ -1423,6 +1423,7 @@ export default function AdminControlCentrePage() {
       <AddProductModal
         open={showAddProduct}
         categories={categories}
+        brands={brands}
         onClose={() => setShowAddProduct(false)}
         onCreate={handleCreateProduct}
       />

@@ -51,9 +51,9 @@ export function PriceBreakdown({
   };
 
   return (
-    <div className="bg-white p-5 rounded-2xl border border-[#E8DFD2] shadow-2xs space-y-4">
+    <div className="bg-white p-5 rounded-2xl border border-[#E6CAA0] shadow-2xs space-y-4">
       <div className="flex items-center gap-2 pb-2 border-b border-stone-100">
-        <Sparkles size={18} className="text-[#D4AF37]" />
+        <Sparkles size={18} className="text-[#F4B65F]" />
         <h3 className="font-serif font-bold text-stone-900 text-sm sm:text-base">
           4. Payment & Price Breakdown
         </h3>
@@ -74,13 +74,13 @@ export function PriceBreakdown({
                   placeholder="Promo Code (e.g. VEDIC10, FESTIVAL100)"
                   value={inputCode}
                   onChange={(e) => setInputCode(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 text-xs border border-stone-200 rounded-xl uppercase tracking-wider focus:outline-none focus:border-[#8F1D21]"
+                  className="w-full pl-9 pr-3 py-2 text-xs border border-stone-200 rounded-xl uppercase tracking-wider focus:outline-none focus:border-[#B75A22]"
                 />
               </div>
               <button
                 type="submit"
                 disabled={isApplying || !inputCode.trim()}
-                className="px-4 py-2 bg-[#8F1D21] text-white text-xs font-bold rounded-xl hover:bg-[#72171A] transition-all disabled:opacity-50 shrink-0"
+                className="px-4 py-2 bg-[#B75A22] text-white text-xs font-bold rounded-xl hover:bg-[#72171A] transition-all disabled:opacity-50 shrink-0"
               >
                 {isApplying ? 'Applying...' : 'Apply'}
               </button>
@@ -175,7 +175,7 @@ export function PriceBreakdown({
             </span>
           </div>
           <div className="text-right">
-            <span className="font-bold text-[#8F1D21] text-xl sm:text-2xl">
+            <span className="font-bold text-[#B75A22] text-xl sm:text-2xl">
               {formatPrice(total)}
             </span>
           </div>
@@ -183,8 +183,8 @@ export function PriceBreakdown({
       </div>
 
       {/* Trust & Guarantee */}
-      <div className="bg-[#FAF7F0] p-3 rounded-xl border border-[#E8DFD2] flex items-center gap-2.5 text-[11px] text-stone-600">
-        <ShieldCheck size={18} className="text-[#8F1D21] shrink-0" />
+      <div className="bg-[#F8E5C2] p-3 rounded-xl border border-[#E6CAA0] flex items-center gap-2.5 text-[11px] text-stone-600">
+        <ShieldCheck size={18} className="text-[#B75A22] shrink-0" />
         <p className="leading-snug">
           <strong>Pooja Bhandar Sanctity Guarantee:</strong> 100% consecrated, authentic Vedic rituals & unblemished samagri.
         </p>

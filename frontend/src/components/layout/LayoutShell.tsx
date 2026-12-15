@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { Suspense } from 'react';
 import { usePathname } from 'next/navigation';
 import { AnnouncementBar } from '@/components/layout/AnnouncementBar';
 import { Header } from '@/components/layout/Header';
@@ -18,7 +18,9 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
   return (
     <>
       <AnnouncementBar />
-      <Header />
+      <Suspense fallback={<div className="h-[68px] md:h-[118px] bg-[#FFF9EF] border-b border-[#E6CAA0]" />}>
+        <Header />
+      </Suspense>
       <main className="flex-1 pb-16 md:pb-0">{children}</main>
       <Footer />
       <MobileNav />

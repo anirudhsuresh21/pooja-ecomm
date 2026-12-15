@@ -113,7 +113,7 @@ export default function MyFlowerSubscriptionsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF7F0] text-[#201B19]">
+    <div className="min-h-screen bg-[#F8E5C2] text-[#201B19]">
       <PageHeader
         breadcrumbs={[
           { label: 'My Account', href: '/account' },
@@ -128,7 +128,7 @@ export default function MyFlowerSubscriptionsPage() {
         {/* Quick Back Nav */}
         <Link
           href="/account"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-600 hover:text-[#8F1D21]"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-600 hover:text-[#B75A22]"
         >
           <ArrowLeft size={14} />
           <span>Back to Devotee Account</span>
@@ -148,8 +148,8 @@ export default function MyFlowerSubscriptionsPage() {
         )}
 
         {subscriptions.length === 0 ? (
-          <div className="p-12 text-center bg-white rounded-3xl border border-[#E8DFD2] space-y-4">
-            <Flower2 size={40} className="mx-auto text-[#B78332]" />
+          <div className="p-12 text-center bg-white rounded-3xl border border-[#E6CAA0] space-y-4">
+            <Flower2 size={40} className="mx-auto text-[#B75A22]" />
             <h3 className="font-serif font-bold text-xl">No Active Flower Subscriptions</h3>
             <p className="text-xs text-stone-500 max-w-md mx-auto">
               Start your daily worship with farm-fresh flowers picked at 4:00 AM dawn and delivered straight to your home altar.
@@ -165,12 +165,12 @@ export default function MyFlowerSubscriptionsPage() {
               return (
                 <div
                   key={subId}
-                  className="bg-white rounded-3xl border border-[#E8DFD2] shadow-sm overflow-hidden"
+                  className="bg-white rounded-3xl border border-[#E6CAA0] shadow-sm overflow-hidden"
                 >
                   {/* Top Bar */}
-                  <div className="p-6 border-b border-stone-100 flex flex-wrap items-center justify-between gap-4 bg-gradient-to-r from-[#FAF7F0] to-white">
+                  <div className="p-6 border-b border-stone-100 flex flex-wrap items-center justify-between gap-4 bg-gradient-to-r from-[#F8E5C2] to-white">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-2xl bg-[#8F1D21]/10 text-[#8F1D21] flex items-center justify-center">
+                      <div className="w-10 h-10 rounded-2xl bg-[#B75A22]/10 text-[#B75A22] flex items-center justify-center">
                         <Flower2 size={20} />
                       </div>
                       <div>
@@ -228,7 +228,7 @@ export default function MyFlowerSubscriptionsPage() {
                     {/* Delivery Details */}
                     <div className="md:col-span-6 space-y-3">
                       <h4 className="font-bold text-stone-800 text-xs uppercase tracking-wider flex items-center gap-1.5">
-                        <Clock size={14} className="text-[#B78332]" />
+                        <Clock size={14} className="text-[#B75A22]" />
                         <span>Sacred Delivery Schedule</span>
                       </h4>
                       <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-100 space-y-2">
@@ -244,7 +244,7 @@ export default function MyFlowerSubscriptionsPage() {
                         </div>
                         <div className="flex justify-between">
                           <span className="text-stone-500">Rate per daily drop:</span>
-                          <span className="font-bold text-[#8F1D21]">{formatPrice(sub.pricePerDelivery)}</span>
+                          <span className="font-bold text-[#B75A22]">{formatPrice(sub.pricePerDelivery)}</span>
                         </div>
                         <div className="flex justify-between pt-1 border-t border-stone-200 text-[11px]">
                           <span className="text-stone-500">Delivery Address:</span>
@@ -258,10 +258,10 @@ export default function MyFlowerSubscriptionsPage() {
                     {/* Skip / Paused Calendar Dates (Going Out of Town) */}
                     <div className="md:col-span-6 space-y-3">
                       <h4 className="font-bold text-stone-800 text-xs uppercase tracking-wider flex items-center gap-1.5">
-                        <Calendar size={14} className="text-[#8F1D21]" />
+                        <Calendar size={14} className="text-[#B75A22]" />
                         <span>Skip Specific Days (Going Out of Town)</span>
                       </h4>
-                      <div className="p-3.5 rounded-2xl bg-[#FAF7F0] border border-[#E8DFD2] space-y-3">
+                      <div className="p-3.5 rounded-2xl bg-[#F8E5C2] border border-[#E6CAA0] space-y-3">
                         <p className="text-[11px] text-stone-600">
                           Traveling or fasting? Skip specific days below. Your subscription validity will automatically extend by those days.
                         </p>

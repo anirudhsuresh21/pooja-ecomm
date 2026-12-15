@@ -51,8 +51,8 @@ export function SubscriptionsManager() {
 
   if (!subscriptions || subscriptions.length === 0) {
     return (
-      <div className="bg-white rounded-2xl p-8 sm:p-12 border border-[#E8DFD2] text-center space-y-4">
-        <div className="w-16 h-16 rounded-full bg-[#FAF0E0] text-[#B78332] flex items-center justify-center mx-auto text-3xl">
+      <div className="bg-white rounded-2xl p-8 sm:p-12 border border-[#E6CAA0] text-center space-y-4">
+        <div className="w-16 h-16 rounded-full bg-[#FFF9EF] text-[#B75A22] flex items-center justify-center mx-auto text-3xl">
           🌸
         </div>
         <h3 className="font-serif text-lg font-bold text-[#201B19]">
@@ -63,7 +63,7 @@ export function SubscriptionsManager() {
         </p>
         <Link
           href="/flowers"
-          className="inline-flex items-center gap-2 bg-[#8F1D21] hover:bg-[#721619] text-white text-xs sm:text-sm font-semibold px-6 py-2.5 rounded-full shadow-md transition-all"
+          className="inline-flex items-center gap-2 bg-[#B75A22] hover:bg-[#934317] text-white text-xs sm:text-sm font-semibold px-6 py-2.5 rounded-full shadow-md transition-all"
         >
           <span>Explore Sacred Flowers</span>
           <ArrowRight size={15} />
@@ -75,9 +75,9 @@ export function SubscriptionsManager() {
   return (
     <div className="space-y-6">
       {/* Skip Dates Banner */}
-      <div className="p-4 rounded-2xl bg-[#FAF7F0] border border-[#E8DFD2] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+      <div className="p-4 rounded-2xl bg-[#F8E5C2] border border-[#E6CAA0] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
         <div className="flex items-center gap-2 text-stone-700">
-          <Sparkles size={16} className="text-[#B78332] shrink-0" />
+          <Sparkles size={16} className="text-[#B75A22] shrink-0" />
           <span>Traveling or fasting? Skip specific calendar dates or pause/resume in the dedicated portal.</span>
         </div>
         <Link
@@ -88,7 +88,7 @@ export function SubscriptionsManager() {
           <ArrowRight size={13} />
         </Link>
       </div>
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#E8DFD2]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#E6CAA0]">
         <div>
           <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#201B19]">
             My Daily Pooja Subscriptions
@@ -99,7 +99,7 @@ export function SubscriptionsManager() {
         </div>
         <Link
           href="/flowers"
-          className="text-xs font-bold text-[#8F1D21] hover:underline flex items-center gap-1 self-start sm:self-auto"
+          className="text-xs font-bold text-[#B75A22] hover:underline flex items-center gap-1 self-start sm:self-auto"
         >
           <span>+ Add New Subscription</span>
         </Link>
@@ -117,7 +117,7 @@ export function SubscriptionsManager() {
               key={sub.id}
               className={`bg-white rounded-2xl border p-5 sm:p-6 transition-all shadow-sm ${
                 sub.status === 'active'
-                  ? 'border-[#E8DFD2]'
+                  ? 'border-[#E6CAA0]'
                   : sub.status === 'paused'
                   ? 'border-amber-300 bg-amber-50/20'
                   : 'border-stone-200 opacity-60'
@@ -126,7 +126,7 @@ export function SubscriptionsManager() {
               {/* Top Banner Row */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-stone-100">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-xl overflow-hidden relative shrink-0 border border-stone-200 bg-[#FAF7F0]">
+                  <div className="w-12 h-12 rounded-xl overflow-hidden relative shrink-0 border border-stone-200 bg-[#F8E5C2]">
                     <Image
                       src={sub.productImage || '/assets/fresh-flowers-market.jpg'}
                       alt={sub.productName}
@@ -158,7 +158,7 @@ export function SubscriptionsManager() {
                 </div>
 
                 <div className="text-left sm:text-right">
-                  <span className="text-sm font-bold text-[#8F1D21]">
+                  <span className="text-sm font-bold text-[#B75A22]">
                     ₹{sub.pricing.finalTotal}
                   </span>
                   <span className="text-[11px] text-stone-500 block">
@@ -173,7 +173,7 @@ export function SubscriptionsManager() {
                 <div className="space-y-1">
                   <span className="text-stone-400 font-medium block">Delivery Slot</span>
                   <div className="flex items-center gap-1.5 font-semibold text-[#201B19]">
-                    <Clock size={14} className="text-[#B78332]" />
+                    <Clock size={14} className="text-[#B75A22]" />
                     <span>{sub.timeSlot}</span>
                   </div>
                   <span className="text-[10px] text-stone-500">
@@ -216,7 +216,7 @@ export function SubscriptionsManager() {
                             setEditingSubId(sub.id);
                             setNewQty(sub.quantity);
                           }}
-                          className="text-[#8F1D21] hover:underline text-[10px] flex items-center gap-0.5"
+                          className="text-[#B75A22] hover:underline text-[10px] flex items-center gap-0.5"
                         >
                           <Edit2 size={10} /> Edit
                         </button>
@@ -251,7 +251,7 @@ export function SubscriptionsManager() {
               {/* Delivery Address Row */}
               <div className="pt-3 pb-3 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-stone-600">
                 <div className="flex items-start gap-1.5">
-                  <MapPin size={14} className="text-[#8F1D21] shrink-0 mt-0.5" />
+                  <MapPin size={14} className="text-[#B75A22] shrink-0 mt-0.5" />
                   {editingAddressId === sub.id ? (
                     <div className="flex items-center gap-2 flex-1">
                       <input
@@ -287,7 +287,7 @@ export function SubscriptionsManager() {
                             setEditingAddressId(sub.id);
                             setAddressLine(sub.deliveryAddress.addressLine);
                           }}
-                          className="ml-2 text-[#8F1D21] hover:underline text-[10px]"
+                          className="ml-2 text-[#B75A22] hover:underline text-[10px]"
                         >
                           Change
                         </button>

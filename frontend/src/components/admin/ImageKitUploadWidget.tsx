@@ -95,7 +95,7 @@ export function ImageKitUploadWidget({
       )}
 
       {previewUrl ? (
-        <div className="relative rounded-2xl overflow-hidden border border-[#E8DFD2] bg-stone-50 p-2 flex items-center gap-3">
+        <div className="relative rounded-2xl overflow-hidden border border-[#E6CAA0] bg-stone-50 p-2 flex items-center gap-3">
           <div className="relative w-16 h-16 rounded-xl overflow-hidden bg-stone-200 shrink-0">
             <Image src={previewUrl} alt="Uploaded Image" fill className="object-cover" />
           </div>
@@ -118,7 +118,7 @@ export function ImageKitUploadWidget({
       ) : (
         <div
           onClick={() => fileInputRef.current?.click()}
-          className="border-2 border-dashed border-[#E8DFD2] hover:border-[#8F1D21] rounded-2xl p-5 text-center cursor-pointer bg-[#FAF7F0]/50 hover:bg-[#FAF7F0] transition-colors"
+          className="border-2 border-dashed border-[#E6CAA0] hover:border-[#B75A22] rounded-2xl p-5 text-center cursor-pointer bg-[#F8E5C2]/50 hover:bg-[#F8E5C2] transition-colors"
         >
           <input
             ref={fileInputRef}
@@ -129,12 +129,12 @@ export function ImageKitUploadWidget({
           />
           {isUploading ? (
             <div className="flex flex-col items-center justify-center space-y-2 py-2">
-              <Loader2 size={24} className="animate-spin text-[#8F1D21]" />
+              <Loader2 size={24} className="animate-spin text-[#B75A22]" />
               <span className="text-xs font-semibold text-stone-700">Uploading to ImageKit Storage...</span>
             </div>
           ) : (
             <div className="space-y-1">
-              <UploadCloud size={24} className="mx-auto text-[#B78332]" />
+              <UploadCloud size={24} className="mx-auto text-[#B75A22]" />
               <p className="text-xs font-bold text-stone-800">
                 Click to browse or drop image here
               </p>

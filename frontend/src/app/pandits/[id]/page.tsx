@@ -69,9 +69,9 @@ export default function PanditDetailPage({ params }: PageProps) {
 
   if (loading || !pandit) {
     return (
-      <div className="min-h-screen bg-[#FAF7F0] flex items-center justify-center">
+      <div className="min-h-screen bg-[#F8E5C2] flex items-center justify-center">
         <div className="text-center space-y-2">
-          <Sparkles className="animate-spin mx-auto text-[#B78332]" size={28} />
+          <Sparkles className="animate-spin mx-auto text-[#B75A22]" size={28} />
           <p className="text-xs text-stone-600 font-medium">Loading Vedic Acharya Profile...</p>
         </div>
       </div>
@@ -110,7 +110,7 @@ export default function PanditDetailPage({ params }: PageProps) {
   const reviews = pandit.reviews || pandit.reviewsList || [];
 
   return (
-    <div className="min-h-screen bg-[#FAF7F0] text-[#201B19]">
+    <div className="min-h-screen bg-[#F8E5C2] text-[#201B19]">
       <PageHeader
         breadcrumbs={[
           { label: 'Book a Pandit', href: '/pandits' },
@@ -123,10 +123,10 @@ export default function PanditDetailPage({ params }: PageProps) {
 
       <div className="pb-container py-8 sm:py-12 max-w-6xl mx-auto space-y-12">
         {/* ── TOP SECTION: Acharya Identity & Credentials (Page 4 Sketch Top) ── */}
-        <div className="bg-white rounded-3xl p-6 sm:p-10 border border-[#E8DFD2] shadow-sm grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <div className="bg-white rounded-3xl p-6 sm:p-10 border border-[#E6CAA0] shadow-sm grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
           {/* Photo */}
           <div className="md:col-span-4 flex justify-center">
-            <div className="relative w-48 h-48 sm:w-56 sm:h-56 rounded-3xl overflow-hidden shadow-md border-4 border-[#FAF7F0]">
+            <div className="relative w-48 h-48 sm:w-56 sm:h-56 rounded-3xl overflow-hidden shadow-md border-4 border-[#F8E5C2]">
               <Image
                 src={pandit.image || pandit.photo || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80'}
                 alt={pandit.name}
@@ -140,7 +140,7 @@ export default function PanditDetailPage({ params }: PageProps) {
           {/* Details */}
           <div className="md:col-span-8 space-y-4">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="bg-[#8F1D21] text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+              <span className="bg-[#B75A22] text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
                 {pandit.title || 'Senior Vedic Acharya'}
               </span>
               <span className="bg-emerald-50 text-emerald-800 text-[11px] font-bold px-3 py-1 rounded-full border border-emerald-200 flex items-center gap-1">
@@ -153,16 +153,16 @@ export default function PanditDetailPage({ params }: PageProps) {
             </h1>
 
             <div className="flex flex-wrap items-center gap-4 text-xs text-stone-600">
-              <span className="flex items-center gap-1 font-semibold text-[#8F1D21]">
+              <span className="flex items-center gap-1 font-semibold text-[#B75A22]">
                 <Award size={15} />
                 <span>{pandit.experience || `${pandit.yearsOfExperience}+ Years Experience`}</span>
               </span>
               <span className="flex items-center gap-1">
-                <MapPin size={15} className="text-[#B78332]" />
+                <MapPin size={15} className="text-[#B75A22]" />
                 <span>{pandit.location}</span>
               </span>
-              <span className="flex items-center gap-1 text-[#D4AF37] font-bold">
-                <Star size={15} className="fill-[#D4AF37]" />
+              <span className="flex items-center gap-1 text-[#F4B65F] font-bold">
+                <Star size={15} className="fill-[#F4B65F]" />
                 <span className="text-stone-900">{pandit.rating || 4.95}</span>
                 <span className="text-stone-400 font-normal">({pandit.reviewCount || 140} Reviews)</span>
               </span>
@@ -187,7 +187,7 @@ export default function PanditDetailPage({ params }: PageProps) {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#B78332]">
+              <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#B75A22]">
                 <Sparkles size={12} />
                 <span>EXPERIENCE REELS & CEREMONY HIGHLIGHTS</span>
               </div>
@@ -201,7 +201,7 @@ export default function PanditDetailPage({ params }: PageProps) {
             {videos.map((vid: any, idx: number) => (
               <div
                 key={idx}
-                className="group relative rounded-2xl overflow-hidden bg-stone-900 border border-[#E8DFD2] shadow-sm aspect-video flex items-end cursor-pointer"
+                className="group relative rounded-2xl overflow-hidden bg-stone-900 border border-[#E6CAA0] shadow-sm aspect-video flex items-end cursor-pointer"
                 onClick={() => setActiveVideoModal(vid.url || 'https://ik.imagekit.io/poojabandhar/sample-video.mp4')}
               >
                 <Image
@@ -212,7 +212,7 @@ export default function PanditDetailPage({ params }: PageProps) {
                 />
                 {/* Play Button Overlay */}
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-12 h-12 rounded-full bg-[#8F1D21]/90 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                  <div className="w-12 h-12 rounded-full bg-[#B75A22]/90 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
                     <Play size={20} className="fill-white ml-0.5" />
                   </div>
                 </div>
@@ -227,10 +227,10 @@ export default function PanditDetailPage({ params }: PageProps) {
         </div>
 
         {/* ── BOTTOM SECTION: Reviews & 1-5 Ratings Breakdown (Page 4 Sketch) ── */}
-        <div className="bg-white rounded-3xl p-6 sm:p-10 border border-[#E8DFD2] shadow-sm space-y-8">
+        <div className="bg-white rounded-3xl p-6 sm:p-10 border border-[#E6CAA0] shadow-sm space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-stone-100">
             <div>
-              <span className="text-[11px] font-bold text-[#B78332] uppercase tracking-wider block mb-1">
+              <span className="text-[11px] font-bold text-[#B75A22] uppercase tracking-wider block mb-1">
                 DEVOTEES REVIEWS & RATINGS
               </span>
               <h2 className="font-serif font-bold text-xl sm:text-2xl text-stone-900">
@@ -238,11 +238,11 @@ export default function PanditDetailPage({ params }: PageProps) {
               </h2>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-3xl font-serif font-black text-[#8F1D21]">{pandit.rating || 4.95}</span>
+              <span className="text-3xl font-serif font-black text-[#B75A22]">{pandit.rating || 4.95}</span>
               <div>
-                <div className="flex text-[#D4AF37]">
+                <div className="flex text-[#F4B65F]">
                   {[...Array(5)].map((_, i) => (
-                    <Star key={i} size={14} className="fill-[#D4AF37]" />
+                    <Star key={i} size={14} className="fill-[#F4B65F]" />
                   ))}
                 </div>
                 <span className="text-[11px] text-stone-400">Based on {reviews.length || 140} ceremonies</span>
@@ -261,10 +261,10 @@ export default function PanditDetailPage({ params }: PageProps) {
             ].map((r) => (
               <div key={r.star} className="flex items-center gap-3 text-xs">
                 <span className="w-8 font-bold text-stone-700 flex items-center gap-1">
-                  {r.star} <Star size={11} className="fill-[#D4AF37] text-[#D4AF37]" />
+                  {r.star} <Star size={11} className="fill-[#F4B65F] text-[#F4B65F]" />
                 </span>
                 <div className="flex-1 h-2 rounded-full bg-stone-100 overflow-hidden">
-                  <div className="h-full bg-[#D4AF37] rounded-full" style={{ width: `${r.pct}%` }} />
+                  <div className="h-full bg-[#F4B65F] rounded-full" style={{ width: `${r.pct}%` }} />
                 </div>
                 <span className="w-10 text-right text-stone-400 font-medium text-[11px]">{r.pct}%</span>
               </div>
@@ -274,16 +274,16 @@ export default function PanditDetailPage({ params }: PageProps) {
           {/* Reviews List */}
           <div className="space-y-4 pt-4">
             {reviews.map((rev: any, idx: number) => (
-              <div key={idx} className="p-4 rounded-2xl bg-[#FAF7F0] border border-[#E8DFD2] space-y-1.5">
+              <div key={idx} className="p-4 rounded-2xl bg-[#F8E5C2] border border-[#E6CAA0] space-y-1.5">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-xs text-stone-900">{rev.author}</span>
-                  <div className="flex text-[#D4AF37]">
+                  <div className="flex text-[#F4B65F]">
                     {[...Array(rev.rating || 5)].map((_, i) => (
-                      <Star key={i} size={11} className="fill-[#D4AF37]" />
+                      <Star key={i} size={11} className="fill-[#F4B65F]" />
                     ))}
                   </div>
                 </div>
-                <span className="text-[10px] text-[#8F1D21] font-semibold block">{rev.ritual}</span>
+                <span className="text-[10px] text-[#B75A22] font-semibold block">{rev.ritual}</span>
                 <p className="text-xs text-stone-600 leading-relaxed">{rev.text}</p>
               </div>
             ))}
@@ -291,9 +291,9 @@ export default function PanditDetailPage({ params }: PageProps) {
         </div>
 
         {/* ── ACTION SECTION: Book Your Pooja ([with samagri] / [without samagri]) ── */}
-        <div className="bg-gradient-to-r from-[#FCECE8] via-white to-[#FAF7F0] p-6 sm:p-10 rounded-3xl border-2 border-[#8F1D21]/30 shadow-lg space-y-6">
+        <div className="bg-gradient-to-r from-[#FFF9EF] via-white to-[#F8E5C2] p-6 sm:p-10 rounded-3xl border-2 border-[#B75A22]/30 shadow-lg space-y-6">
           <div className="text-center max-w-xl mx-auto space-y-1">
-            <span className="text-[11px] font-bold text-[#8F1D21] uppercase tracking-widest">
+            <span className="text-[11px] font-bold text-[#B75A22] uppercase tracking-widest">
               SCHEDULE AUSPICIOUS MUHURAT
             </span>
             <h3 className="font-serif font-black text-2xl sm:text-3xl text-stone-900">
@@ -311,7 +311,7 @@ export default function PanditDetailPage({ params }: PageProps) {
               <select
                 value={selectedCeremony}
                 onChange={(e) => setSelectedCeremony(e.target.value)}
-                className="w-full p-2.5 text-xs bg-white border border-[#E8DFD2] rounded-xl font-medium focus:outline-none"
+                className="w-full p-2.5 text-xs bg-white border border-[#E6CAA0] rounded-xl font-medium focus:outline-none"
               >
                 <option value="Satyanarayan Vrat Katha">Shri Satyanarayan Vrat Katha</option>
                 <option value="Griha Pravesh Pooja">Griha Pravesh & Vastu Shanti</option>
@@ -327,7 +327,7 @@ export default function PanditDetailPage({ params }: PageProps) {
                 type="date"
                 value={selectedDate}
                 onChange={(e) => setSelectedDate(e.target.value)}
-                className="w-full p-2.5 text-xs bg-white border border-[#E8DFD2] rounded-xl font-medium focus:outline-none"
+                className="w-full p-2.5 text-xs bg-white border border-[#E6CAA0] rounded-xl font-medium focus:outline-none"
               />
             </div>
 
@@ -336,7 +336,7 @@ export default function PanditDetailPage({ params }: PageProps) {
               <select
                 value={selectedTimeSlot}
                 onChange={(e) => setSelectedTimeSlot(e.target.value)}
-                className="w-full p-2.5 text-xs bg-white border border-[#E8DFD2] rounded-xl font-medium focus:outline-none"
+                className="w-full p-2.5 text-xs bg-white border border-[#E6CAA0] rounded-xl font-medium focus:outline-none"
               >
                 <option value="Morning Muhurat (07:00 AM – 09:30 AM)">Morning (07:00 AM – 09:30 AM)</option>
                 <option value="Midday Muhurat (10:30 AM – 01:00 PM)">Midday (10:30 AM – 01:00 PM)</option>
@@ -350,13 +350,13 @@ export default function PanditDetailPage({ params }: PageProps) {
             {/* 1. With Samagri */}
             <button
               onClick={() => handleBook(true)}
-              className="p-5 rounded-2xl bg-white border-2 border-[#8F1D21] hover:bg-[#8F1D21] text-[#8F1D21] hover:text-white transition-all shadow-md group text-left space-y-2"
+              className="p-5 rounded-2xl bg-white border-2 border-[#B75A22] hover:bg-[#B75A22] text-[#B75A22] hover:text-white transition-all shadow-md group text-left space-y-2"
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider group-hover:text-white/80">
                   Option A
                 </span>
-                <span className="text-base font-bold text-[#8F1D21] group-hover:text-white">
+                <span className="text-base font-bold text-[#B75A22] group-hover:text-white">
                   {formatPrice(pandit.priceWithSamagri || 3500)}
                 </span>
               </div>
@@ -369,7 +369,7 @@ export default function PanditDetailPage({ params }: PageProps) {
             {/* 2. Without Samagri */}
             <button
               onClick={() => handleBook(false)}
-              className="p-5 rounded-2xl bg-white border-2 border-stone-300 hover:border-[#8F1D21] hover:bg-[#FAF7F0] text-stone-900 transition-all shadow-md text-left space-y-2"
+              className="p-5 rounded-2xl bg-white border-2 border-stone-300 hover:border-[#B75A22] hover:bg-[#F8E5C2] text-stone-900 transition-all shadow-md text-left space-y-2"
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-stone-400">

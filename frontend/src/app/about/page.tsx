@@ -17,7 +17,7 @@ import { PageHeader } from '@/components/common/PageHeader';
 
 export default function AboutPage() {
   return (
-    <div className="bg-[#FAF7F0] min-h-screen text-[#201B19]">
+    <div className="bg-[#F8E5C2] min-h-screen text-[#201B19]">
       <PageHeader
         breadcrumbs={[
           { label: 'About Us', href: '/about' },
@@ -33,7 +33,7 @@ export default function AboutPage() {
         {/* Story Section */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-6 space-y-4">
-            <span className="text-xs font-bold text-[#B78332] uppercase tracking-widest block">
+            <span className="text-xs font-bold text-[#B75A22] uppercase tracking-widest block">
               OUR SACRED ORIGIN
             </span>
             <h2 className="font-serif text-2xl sm:text-4xl font-bold text-[#201B19] leading-tight">
@@ -47,19 +47,19 @@ export default function AboutPage() {
             </p>
 
             <div className="grid grid-cols-2 gap-4 pt-3">
-              <div className="p-4 rounded-2xl bg-white border border-[#E8DFD2] shadow-xs">
-                <span className="font-serif text-2xl font-bold text-[#8F1D21] block">10,000+</span>
+              <div className="p-4 rounded-2xl bg-white border border-[#E6CAA0] shadow-xs">
+                <span className="font-serif text-2xl font-bold text-[#B75A22] block">10,000+</span>
                 <span className="text-xs text-stone-500 font-medium">Sacred Rituals Enriched</span>
               </div>
-              <div className="p-4 rounded-2xl bg-white border border-[#E8DFD2] shadow-xs">
-                <span className="font-serif text-2xl font-bold text-[#8F1D21] block">100%</span>
+              <div className="p-4 rounded-2xl bg-white border border-[#E6CAA0] shadow-xs">
+                <span className="font-serif text-2xl font-bold text-[#B75A22] block">100%</span>
                 <span className="text-xs text-stone-500 font-medium">Vedic Purity Guarantee</span>
               </div>
             </div>
           </div>
 
           <div className="lg:col-span-6">
-            <div className="relative aspect-[4/3] rounded-3xl overflow-hidden border border-[#E8DFD2] shadow-xl">
+            <div className="relative aspect-[4/3] rounded-3xl overflow-hidden border border-[#E6CAA0] shadow-xl">
               <Image
                 src="/assets/panoramic-diya-banner.jpg"
                 alt="Sacred ritual atmosphere"
@@ -71,7 +71,7 @@ export default function AboutPage() {
                 <p className="font-serif text-lg font-semibold leading-snug">
                   &ldquo;In devotion, intention and purity are everything.&rdquo;
                 </p>
-                <p className="text-xs text-[#E5B56A] mt-1">
+                <p className="text-xs text-[#F6C542] mt-1">
                   — Ancient Vedic Principle
                 </p>
               </div>
@@ -80,9 +80,9 @@ export default function AboutPage() {
         </div>
 
         {/* 4 Core Pillars */}
-        <div className="bg-white rounded-3xl p-8 sm:p-12 border border-[#E8DFD2] shadow-sm">
+        <div className="bg-white rounded-3xl p-8 sm:p-12 border border-[#E6CAA0] shadow-sm">
           <div className="text-center max-w-xl mx-auto mb-10">
-            <span className="text-xs font-bold text-[#B78332] uppercase tracking-widest block mb-1">
+            <span className="text-xs font-bold text-[#B75A22] uppercase tracking-widest block mb-1">
               THE FOUR PILLARS OF POOJA BHANDAR
             </span>
             <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#201B19]">
@@ -91,8 +91,8 @@ export default function AboutPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="p-5 rounded-2xl bg-[#FAF7F0] border border-[#E8DFD2] space-y-2.5">
-              <div className="w-10 h-10 rounded-xl bg-[#8F1D21] text-white flex items-center justify-center">
+            <div className="p-5 rounded-2xl bg-[#F8E5C2] border border-[#E6CAA0] space-y-2.5">
+              <div className="w-10 h-10 rounded-xl bg-[#B75A22] text-white flex items-center justify-center">
                 <ShieldCheck size={20} />
               </div>
               <h4 className="font-serif font-bold text-base text-[#201B19]">
@@ -103,8 +103,8 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#FAF7F0] border border-[#E8DFD2] space-y-2.5">
-              <div className="w-10 h-10 rounded-xl bg-[#8F1D21] text-white flex items-center justify-center">
+            <div className="p-5 rounded-2xl bg-[#F8E5C2] border border-[#E6CAA0] space-y-2.5">
+              <div className="w-10 h-10 rounded-xl bg-[#B75A22] text-white flex items-center justify-center">
                 <Flower2 size={20} />
               </div>
               <h4 className="font-serif font-bold text-base text-[#201B19]">
@@ -115,8 +115,8 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#FAF7F0] border border-[#E8DFD2] space-y-2.5">
-              <div className="w-10 h-10 rounded-xl bg-[#8F1D21] text-white flex items-center justify-center">
+            <div className="p-5 rounded-2xl bg-[#F8E5C2] border border-[#E6CAA0] space-y-2.5">
+              <div className="w-10 h-10 rounded-xl bg-[#B75A22] text-white flex items-center justify-center">
                 <Award size={20} />
               </div>
               <h4 className="font-serif font-bold text-base text-[#201B19]">
@@ -127,8 +127,8 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#FAF7F0] border border-[#E8DFD2] space-y-2.5">
-              <div className="w-10 h-10 rounded-xl bg-[#8F1D21] text-white flex items-center justify-center">
+            <div className="p-5 rounded-2xl bg-[#F8E5C2] border border-[#E6CAA0] space-y-2.5">
+              <div className="w-10 h-10 rounded-xl bg-[#B75A22] text-white flex items-center justify-center">
                 <HeartHandshake size={20} />
               </div>
               <h4 className="font-serif font-bold text-base text-[#201B19]">
@@ -142,15 +142,15 @@ export default function AboutPage() {
         </div>
 
         {/* Shivoham Sacred Consciousness & Temple-to-Home Lineage */}
-        <div className="bg-gradient-to-br from-[#2B0E0F] via-[#5E1115] to-[#8F1D21] text-white rounded-3xl p-8 sm:p-12 shadow-xl border border-[#B78332]/40 space-y-10 overflow-hidden relative">
+        <div className="bg-gradient-to-br from-[#6B2D0C] via-[#934317] to-[#B75A22] text-white rounded-3xl p-8 sm:p-12 shadow-xl border border-[#B75A22]/40 space-y-10 overflow-hidden relative">
           <div className="max-w-3xl mx-auto text-center space-y-4">
-            <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#E5B56A] bg-white/10 px-4 py-1.5 rounded-full border border-[#E5B56A]/30">
+            <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#F6C542] bg-white/10 px-4 py-1.5 rounded-full border border-[#F6C542]/30">
               <Sparkles size={13} /> SHIVOHAM · SACRED CONSCIOUSNESS
             </span>
-            <p className="font-serif text-xl sm:text-3xl font-bold text-[#FAF0E0] tracking-wide">
+            <p className="font-serif text-xl sm:text-3xl font-bold text-[#FFF9EF] tracking-wide">
               ॥ चिदानन्दरूपः शिवोऽहम् शिवोऽहम् ॥
             </p>
-            <p className="text-xs sm:text-sm text-[#FAF0E0]/85 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#FFF9EF]/85 leading-relaxed">
               Inspired by timeless Shaiva-Vedic wisdom — every dawn bloom, consecrated brass vessel, and Vedic mantra is offered not merely as a product, but as a living bridge between the inner sanctum and your home mandir.
             </p>
           </div>
@@ -182,13 +182,13 @@ export default function AboutPage() {
                 key={stage.step}
                 className="bg-white/10 backdrop-blur-xs rounded-2xl p-5 border border-white/15 space-y-2 hover:bg-white/15 transition-colors"
               >
-                <span className="text-[10px] font-bold uppercase tracking-widest text-[#E5B56A] block">
+                <span className="text-[10px] font-bold uppercase tracking-widest text-[#F6C542] block">
                   {stage.step}
                 </span>
                 <h4 className="font-serif text-base font-bold text-white">
                   {stage.title}
                 </h4>
-                <p className="text-xs text-[#FAF0E0]/80 leading-relaxed">
+                <p className="text-xs text-[#FFF9EF]/80 leading-relaxed">
                   {stage.desc}
                 </p>
               </div>
@@ -197,7 +197,7 @@ export default function AboutPage() {
         </div>
 
         {/* CTA Strip */}
-        <div className="bg-[#FAF0E0] rounded-3xl p-8 sm:p-12 border border-[#E5B56A]/60 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="bg-[#FFF9EF] rounded-3xl p-8 sm:p-12 border border-[#F6C542]/60 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-1 text-center md:text-left">
             <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#201B19]">
               Begin Your Sacred Journey With Us
@@ -210,13 +210,13 @@ export default function AboutPage() {
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/flowers"
-              className="bg-[#8F1D21] hover:bg-[#721619] text-white text-xs sm:text-sm font-semibold px-6 py-3 rounded-full shadow-md transition-all"
+              className="bg-[#B75A22] hover:bg-[#934317] text-white text-xs sm:text-sm font-semibold px-6 py-3 rounded-full shadow-md transition-all"
             >
               Explore Fresh Flowers
             </Link>
             <Link
               href="/products"
-              className="bg-white hover:bg-stone-50 text-[#201B19] border border-[#E8DFD2] text-xs sm:text-sm font-semibold px-6 py-3 rounded-full shadow-xs transition-all"
+              className="bg-white hover:bg-stone-50 text-[#201B19] border border-[#E6CAA0] text-xs sm:text-sm font-semibold px-6 py-3 rounded-full shadow-xs transition-all"
             >
               Browse All Products
             </Link>

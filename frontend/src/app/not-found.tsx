@@ -5,24 +5,24 @@ import { NotFoundSearch } from '@/components/common/NotFoundSearch';
 
 export default function NotFound() {
   return (
-    <div className="min-h-[75vh] flex items-center justify-center bg-[#FAF7F0] px-4 py-12 sm:py-16 text-[#201B19]">
+    <div className="min-h-[75vh] flex items-center justify-center bg-[#F8E5C2] px-4 py-12 sm:py-16 text-[#201B19]">
       <div className="max-w-2xl w-full text-center space-y-6">
         {/* Sacred Devotional Emblem */}
         <div className="relative inline-flex items-center justify-center">
-          <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-[#FCECE8] border border-[#8F1D21]/20 shadow-sm flex items-center justify-center text-4xl sm:text-5xl animate-pulse">
+          <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-[#FFF9EF] border border-[#B75A22]/20 shadow-sm flex items-center justify-center text-4xl sm:text-5xl animate-pulse">
             🪔
           </div>
-          <span className="absolute -top-1 -right-1 px-3 py-1 rounded-full bg-[#8F1D21] text-white text-xs font-bold shadow-md">
+          <span className="absolute -top-1 -right-1 px-3 py-1 rounded-full bg-[#B75A22] text-white text-xs font-bold shadow-md">
             404
           </span>
         </div>
 
         {/* Shloka & Title */}
         <div className="space-y-2">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#B78332] block">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#B75A22] block">
             ॥ ॐ तत्सत् • मार्गदर्शक ॥
           </span>
-          <h1 className="font-serif font-bold text-2xl sm:text-4xl text-[#8F1D21]">
+          <h1 className="font-serif font-bold text-2xl sm:text-4xl text-[#B75A22]">
             This Sacred Page Could Not Be Found
           </h1>
           <p className="font-serif text-base sm:text-lg text-stone-700">
@@ -37,48 +37,48 @@ export default function NotFound() {
         <NotFoundSearch />
 
         {/* Popular Category Shortcuts */}
-        <div className="pt-4 border-t border-[#E8DFD2]/60">
+        <div className="pt-4 border-t border-[#E6CAA0]/60">
           <p className="text-xs font-bold text-stone-500 uppercase tracking-wider mb-3">
             Popular Sacred Destinations
           </p>
           <div className="flex flex-wrap items-center justify-center gap-2.5">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#E8DFD2] text-xs font-bold text-stone-700 hover:text-[#8F1D21] hover:border-[#8F1D21] transition-colors shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#E6CAA0] text-xs font-bold text-stone-700 hover:text-[#B75A22] hover:border-[#B75A22] transition-colors shadow-2xs"
             >
-              <Home size={14} className="text-[#8F1D21]" />
+              <Home size={14} className="text-[#B75A22]" />
               <span>Home (होम)</span>
             </Link>
 
             <Link
               href="/products"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#E8DFD2] text-xs font-bold text-stone-700 hover:text-[#8F1D21] hover:border-[#8F1D21] transition-colors shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#E6CAA0] text-xs font-bold text-stone-700 hover:text-[#B75A22] hover:border-[#B75A22] transition-colors shadow-2xs"
             >
-              <ShoppingBag size={14} className="text-[#8F1D21]" />
+              <ShoppingBag size={14} className="text-[#B75A22]" />
               <span>All Products (सभी सामग्री)</span>
             </Link>
 
             <Link
               href="/flowers"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#E8DFD2] text-xs font-bold text-stone-700 hover:text-[#8F1D21] hover:border-[#8F1D21] transition-colors shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#E6CAA0] text-xs font-bold text-stone-700 hover:text-[#B75A22] hover:border-[#B75A22] transition-colors shadow-2xs"
             >
-              <Flower2 size={14} className="text-[#E5B56A]" />
+              <Flower2 size={14} className="text-[#F6C542]" />
               <span>Fresh Flowers (पुष्प सेवा)</span>
             </Link>
 
             <Link
               href="/kits"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#E8DFD2] text-xs font-bold text-stone-700 hover:text-[#8F1D21] hover:border-[#8F1D21] transition-colors shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#E6CAA0] text-xs font-bold text-stone-700 hover:text-[#B75A22] hover:border-[#B75A22] transition-colors shadow-2xs"
             >
-              <Sparkles size={14} className="text-[#8F1D21]" />
+              <Sparkles size={14} className="text-[#B75A22]" />
               <span>Pooja Kits (पूजा किट)</span>
             </Link>
 
             <Link
               href="/pandits"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#E8DFD2] text-xs font-bold text-stone-700 hover:text-[#8F1D21] hover:border-[#8F1D21] transition-colors shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#E6CAA0] text-xs font-bold text-stone-700 hover:text-[#B75A22] hover:border-[#B75A22] transition-colors shadow-2xs"
             >
-              <Calendar size={14} className="text-[#8F1D21]" />
+              <Calendar size={14} className="text-[#B75A22]" />
               <span>Book Pandit (पंडित बुकिंग)</span>
             </Link>
           </div>

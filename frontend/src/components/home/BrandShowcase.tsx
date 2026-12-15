@@ -22,7 +22,7 @@ export function BrandShowcase() {
   const [isPaused, setIsPaused] = useState(false);
 
   return (
-    <section className="py-10 md:py-14 bg-[#FAF7F0] border-t border-b border-[#E8DFD2]/60">
+    <section className="py-10 md:py-14 bg-[#F8E5C2] border-t border-b border-[#E6CAA0]/60">
       <div className="pb-container">
         {/* Header with Pause/Play */}
         <div className="flex items-start justify-between mb-8 gap-4">
@@ -36,7 +36,7 @@ export function BrandShowcase() {
 
           <button
             onClick={() => setIsPaused(!isPaused)}
-            className="p-2 rounded-lg border border-[#E8DFD2] bg-white hover:bg-[#FAF7F0] text-[#706862] hover:text-[#201B19] transition-colors shrink-0"
+            className="p-2 rounded-lg border border-[#E6CAA0] bg-white hover:bg-[#F8E5C2] text-[#706862] hover:text-[#201B19] transition-colors shrink-0"
             aria-label={isPaused ? 'Resume scroll' : 'Pause scroll'}
           >
             {isPaused ? <Play size={14} /> : <Pause size={14} />}
@@ -49,11 +49,11 @@ export function BrandShowcase() {
             <Link
               key={brand.name}
               href={brand.href}
-              className="group p-4 sm:p-5 rounded-xl border border-[#E8DFD2] bg-white hover:border-[#8F1D21]/30 hover:shadow-md transition-all duration-200 flex flex-col justify-between min-h-[105px]"
+              className="group p-4 sm:p-5 rounded-xl border border-[#E6CAA0] bg-white hover:border-[#B75A22]/30 hover:shadow-md transition-all duration-200 flex flex-col justify-between min-h-[105px]"
             >
-              <div className="flex items-center gap-1.5 text-[#B78332]">
+              <div className="flex items-center gap-1.5 text-[#B75A22]">
                 <Sparkles size={14} />
-                <span className="font-serif text-lg md:text-xl font-bold text-[#8F1D21] group-hover:text-[#70161A] transition-colors tracking-tight">
+                <span className="font-serif text-lg md:text-xl font-bold text-[#B75A22] group-hover:text-[#934317] transition-colors tracking-tight">
                   {brand.name}
                 </span>
               </div>

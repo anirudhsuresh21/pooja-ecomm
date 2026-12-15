@@ -50,16 +50,16 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
   const displayName = lang === 'hi' && product.nameHi ? product.nameHi : product.name;
 
   return (
-    <div className="group relative flex flex-col justify-between rounded-2xl border border-[#E8DFD2] bg-white overflow-hidden p-4 hover:shadow-xl transition-all duration-300">
+    <div className="group relative flex flex-col justify-between rounded-2xl border border-[#E6CAA0] bg-white overflow-hidden p-4 hover:shadow-xl transition-all duration-300">
       {/* Top Floating Badges */}
       <div className="absolute top-3 left-3 z-10 flex flex-col gap-1 items-start">
         {product.discountPercent > 0 && (
-          <span className="text-[10px] font-bold text-[#8F1D21] bg-[#FCECE8] border border-[#8F1D21]/20 px-2.5 py-0.5 rounded-full shadow-xs">
+          <span className="text-[10px] font-bold text-[#B75A22] bg-[#FFF9EF] border border-[#B75A22]/20 px-2.5 py-0.5 rounded-full shadow-xs">
             {product.discountPercent}% OFF
           </span>
         )}
         {product.isBestseller && (
-          <span className="text-[10px] font-bold text-[#201B19] bg-[#FAF7F0] border border-[#E8DFD2] px-2 py-0.5 rounded-full shadow-xs">
+          <span className="text-[10px] font-bold text-[#201B19] bg-[#F8E5C2] border border-[#E6CAA0] px-2 py-0.5 rounded-full shadow-xs">
             ★ Bestseller
           </span>
         )}
@@ -69,18 +69,18 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
       <button
         onClick={handleToggleWishlist}
         aria-label={wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-        className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm border border-[#E8DFD2] flex items-center justify-center text-[#706862] hover:text-[#8F1D21] transition-all shadow-sm"
+        className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm border border-[#E6CAA0] flex items-center justify-center text-[#706862] hover:text-[#B75A22] transition-all shadow-sm"
       >
         <Heart
           size={15}
-          className={wishlisted ? 'fill-[#8F1D21] text-[#8F1D21]' : ''}
+          className={wishlisted ? 'fill-[#B75A22] text-[#B75A22]' : ''}
         />
       </button>
 
       {/* Product Image */}
       <Link
         href={`/products/${product.slug}`}
-        className="relative block aspect-square w-full rounded-xl overflow-hidden bg-[#FAF7F0] mb-3 flex items-center justify-center group-hover:scale-[1.02] transition-transform duration-300"
+        className="relative block aspect-square w-full rounded-xl overflow-hidden bg-[#F8E5C2] mb-3 flex items-center justify-center group-hover:scale-[1.02] transition-transform duration-300"
       >
         {!imgError && primaryImg?.url ? (
           <Image
@@ -104,14 +104,14 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
       <div className="flex flex-col flex-1 justify-between pt-1">
         <div>
           {/* Category Eyebrow */}
-          <span className="text-[10px] font-bold text-[#B78332] tracking-wider uppercase block mb-0.5">
+          <span className="text-[10px] font-bold text-[#B75A22] tracking-wider uppercase block mb-0.5">
             {product.categoryName}
           </span>
 
           {/* Title */}
           <Link
             href={`/products/${product.slug}`}
-            className="font-serif font-bold text-sm sm:text-base text-[#201B19] leading-snug line-clamp-2 group-hover:text-[#8F1D21] transition-colors"
+            className="font-serif font-bold text-sm sm:text-base text-[#201B19] leading-snug line-clamp-2 group-hover:text-[#B75A22] transition-colors"
             title={displayName}
           >
             {displayName}
@@ -124,13 +124,13 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
 
           {/* Rating */}
           <div className="flex items-center gap-1.5 mt-2">
-            <div className="flex items-center text-[#B78332]">
-              <Star size={12} className="fill-[#B78332] text-[#B78332]" />
+            <div className="flex items-center text-[#B75A22]">
+              <Star size={12} className="fill-[#B75A22] text-[#B75A22]" />
               <span className="text-xs font-bold ml-1 text-[#201B19]">{product.rating}</span>
             </div>
             <span className="text-[10px] text-stone-400">({product.reviewCount})</span>
             {product.availability === 'limited' && (
-              <span className="ml-auto text-[9px] text-[#8F1D21] bg-[#FCECE8] px-1.5 py-0.5 rounded font-semibold">
+              <span className="ml-auto text-[9px] text-[#B75A22] bg-[#FFF9EF] px-1.5 py-0.5 rounded font-semibold">
                 Limited Stock
               </span>
             )}
@@ -138,10 +138,10 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
         </div>
 
         {/* Price & Action Row */}
-        <div className="mt-3 pt-2.5 border-t border-[#E8DFD2]/60 flex items-center justify-between">
+        <div className="mt-3 pt-2.5 border-t border-[#E6CAA0]/60 flex items-center justify-between">
           <div>
             <div className="flex items-baseline gap-1.5">
-              <span className="font-bold text-base sm:text-lg text-[#8F1D21]">
+              <span className="font-bold text-base sm:text-lg text-[#B75A22]">
                 {formatPrice(product.discountedPrice)}
               </span>
               {product.price > product.discountedPrice && (
@@ -161,7 +161,7 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
             className={`w-9 h-9 rounded-full flex items-center justify-center transition-all shadow-xs ${
               added
                 ? 'bg-[#16A34A] text-white'
-                : 'bg-[#FAF7F0] hover:bg-[#8F1D21] text-[#201B19] hover:text-white border border-[#E8DFD2]'
+                : 'bg-[#F8E5C2] hover:bg-[#B75A22] text-[#201B19] hover:text-white border border-[#E6CAA0]'
             }`}
             title="Add to Cart"
             aria-label="Add to Cart"

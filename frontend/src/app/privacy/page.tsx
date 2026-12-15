@@ -5,7 +5,7 @@ import { ShieldCheck } from 'lucide-react';
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="min-h-screen bg-[#FAF7F0] pb-16">
+    <div className="min-h-screen bg-[#F8E5C2] pb-16">
       <PageHeader
         title="Privacy Policy"
         breadcrumbs={[
@@ -14,8 +14,8 @@ export default function PrivacyPolicyPage() {
         ]}
       />
       <div className="max-w-4xl mx-auto px-4 py-8">
-        <div className="bg-white rounded-2xl p-8 border border-[#E8DFD2] shadow-xs space-y-6">
-          <div className="flex items-center gap-3 text-[#8F1D21] border-b border-stone-200 pb-4">
+        <div className="bg-white rounded-2xl p-8 border border-[#E6CAA0] shadow-xs space-y-6">
+          <div className="flex items-center gap-3 text-[#B75A22] border-b border-stone-200 pb-4">
             <ShieldCheck size={28} />
             <h1 className="text-2xl font-serif font-bold">Privacy & Sacred Devotee Data Protection</h1>
           </div>

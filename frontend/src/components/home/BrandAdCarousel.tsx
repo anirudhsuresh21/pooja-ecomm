@@ -45,7 +45,7 @@ export function BrandAdCarousel() {
             isActive: c.isActive !== false,
             order: c.order || 1,
             badge: c.badge || 'FEATURED CAMPAIGN',
-            accentColor: c.accentColor || '#8F1D21',
+            accentColor: c.accentColor || '#B75A22',
           }));
           setCampaigns(apiMapped);
         }
@@ -100,7 +100,7 @@ export function BrandAdCarousel() {
 
   return (
     <section
-      className="w-full py-6 sm:py-8 bg-[#FAF7F0]"
+      className="w-full py-6 sm:py-8 bg-[#F8E5C2]"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onTouchStart={handleTouchStart}
@@ -110,12 +110,12 @@ export function BrandAdCarousel() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Banner Card Container */}
-        <div className="relative rounded-3xl overflow-hidden border border-[#E8DFD2] bg-stone-900 shadow-xl min-h-[380px] sm:min-h-[440px] flex items-center">
+        <div className="relative rounded-3xl overflow-hidden border border-[#E6CAA0] bg-stone-900 shadow-xl min-h-[380px] sm:min-h-[440px] flex items-center">
           {/* Animated Auto-Scroll Progress Bar */}
           <div className="absolute top-0 left-0 right-0 h-1 bg-white/10 z-30 overflow-hidden">
             <div
               key={`progress-${currentIndex}-${isPaused}`}
-              className={`h-full bg-gradient-to-r from-[#D4AF37] to-[#FFDF78] ${
+              className={`h-full bg-gradient-to-r from-[#F4B65F] to-[#FFDF78] ${
                 !isPaused ? 'animate-progress-fast' : 'w-full opacity-60'
               }`}
               style={{
@@ -148,10 +148,10 @@ export function BrandAdCarousel() {
           >
             {/* Brand Logo & Campaign Badge */}
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="bg-[#8F1D21] text-white px-3 py-1 rounded-lg font-serif font-black text-xs tracking-widest border border-white/20 shadow-md">
+              <span className="bg-[#B75A22] text-white px-3 py-1 rounded-lg font-serif font-black text-xs tracking-widest border border-white/20 shadow-md">
                 {current.brandLogoText}
               </span>
-              <span className="text-[11px] font-bold uppercase tracking-wider bg-[#B78332] text-white px-2.5 py-0.5 rounded-full shadow-xs flex items-center gap-1">
+              <span className="text-[11px] font-bold uppercase tracking-wider bg-[#B75A22] text-white px-2.5 py-0.5 rounded-full shadow-xs flex items-center gap-1">
                 <Sparkles size={11} />
                 <span>{current.badge}</span>
               </span>
@@ -192,7 +192,7 @@ export function BrandAdCarousel() {
             <div className="pt-2 flex flex-wrap items-center gap-4">
               <Link
                 href={current.ctaUrl}
-                className="btn-primary text-xs sm:text-sm py-3 px-6 rounded-2xl font-bold flex items-center gap-2 shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all bg-[#8F1D21] hover:bg-[#721619] border border-amber-300/30"
+                className="btn-primary text-xs sm:text-sm py-3 px-6 rounded-2xl font-bold flex items-center gap-2 shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all bg-[#B75A22] hover:bg-[#934317] border border-amber-300/30"
               >
                 <span>{current.ctaText}</span>
                 <ArrowRight size={15} />

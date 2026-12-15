@@ -126,11 +126,11 @@ export function ProductReviewsSection({
   };
 
   return (
-    <div className="mt-16 pt-12 border-t border-[#E8DFD2]">
+    <div className="mt-16 pt-12 border-t border-[#E6CAA0]">
       {/* Section Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
         <div>
-          <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#B78332] mb-1">
+          <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#B75A22] mb-1">
             <Sparkles size={14} />
             <span>Devotee Experiences & Verified Reviews</span>
           </div>
@@ -158,7 +158,7 @@ export function ProductReviewsSection({
 
       {/* Review Form Drawer/Card */}
       {showForm && (
-        <form onSubmit={handleSubmit} className="mb-10 p-6 bg-white rounded-2xl border border-[#E8DFD2] shadow-sm space-y-4">
+        <form onSubmit={handleSubmit} className="mb-10 p-6 bg-white rounded-2xl border border-[#E6CAA0] shadow-sm space-y-4">
           <h3 className="font-serif font-bold text-base text-stone-900">
             Share Your Experience with {productName}
           </h3>
@@ -176,7 +176,7 @@ export function ProductReviewsSection({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Enter your name"
-                className="w-full px-3 py-2 text-xs border border-stone-200 rounded-xl focus:outline-none focus:border-[#8F1D21]"
+                className="w-full px-3 py-2 text-xs border border-stone-200 rounded-xl focus:outline-none focus:border-[#B75A22]"
               />
             </div>
 
@@ -188,11 +188,11 @@ export function ProductReviewsSection({
                     key={star}
                     type="button"
                     onClick={() => setRating(star)}
-                    className="p-1 text-[#D4AF37] hover:scale-110 transition-transform"
+                    className="p-1 text-[#F4B65F] hover:scale-110 transition-transform"
                   >
                     <Star
                       size={20}
-                      className={star <= rating ? 'fill-[#D4AF37] text-[#D4AF37]' : 'text-stone-300'}
+                      className={star <= rating ? 'fill-[#F4B65F] text-[#F4B65F]' : 'text-stone-300'}
                     />
                   </button>
                 ))}
@@ -208,7 +208,7 @@ export function ProductReviewsSection({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Exceptional purity and divine presence"
-              className="w-full px-3 py-2 text-xs border border-stone-200 rounded-xl focus:outline-none focus:border-[#8F1D21]"
+              className="w-full px-3 py-2 text-xs border border-stone-200 rounded-xl focus:outline-none focus:border-[#B75A22]"
             />
           </div>
 
@@ -220,7 +220,7 @@ export function ProductReviewsSection({
               value={comment}
               onChange={(e) => setComment(e.target.value)}
               placeholder="Share how this sacred item enhanced your family puja, the quality of craftsmanship, or scent purity..."
-              className="w-full px-3 py-2 text-xs border border-stone-200 rounded-xl focus:outline-none focus:border-[#8F1D21]"
+              className="w-full px-3 py-2 text-xs border border-stone-200 rounded-xl focus:outline-none focus:border-[#B75A22]"
             />
           </div>
 
@@ -246,13 +246,13 @@ export function ProductReviewsSection({
       {/* Overall Score & Rating Summary Grid */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start mb-10">
         {/* Score Card */}
-        <div className="md:col-span-4 p-6 bg-white rounded-2xl border border-[#E8DFD2] shadow-2xs text-center space-y-2">
-          <div className="font-serif font-black text-5xl text-[#8F1D21]">
+        <div className="md:col-span-4 p-6 bg-white rounded-2xl border border-[#E6CAA0] shadow-2xs text-center space-y-2">
+          <div className="font-serif font-black text-5xl text-[#B75A22]">
             {averageRating.toFixed(1)}
           </div>
-          <div className="flex justify-center gap-1 text-[#D4AF37]">
+          <div className="flex justify-center gap-1 text-[#F4B65F]">
             {[...Array(5)].map((_, i) => (
-              <Star key={i} size={18} className="fill-[#D4AF37] text-[#D4AF37]" />
+              <Star key={i} size={18} className="fill-[#F4B65F] text-[#F4B65F]" />
             ))}
           </div>
           <p className="text-xs text-stone-500 font-medium">
@@ -265,7 +265,7 @@ export function ProductReviewsSection({
         </div>
 
         {/* Breakdown Progress Bars */}
-        <div className="md:col-span-8 p-6 bg-white rounded-2xl border border-[#E8DFD2] shadow-2xs space-y-2.5">
+        <div className="md:col-span-8 p-6 bg-white rounded-2xl border border-[#E6CAA0] shadow-2xs space-y-2.5">
           {[
             { stars: 5, pct: 88 },
             { stars: 4, pct: 9 },
@@ -275,11 +275,11 @@ export function ProductReviewsSection({
           ].map((bar) => (
             <div key={bar.stars} className="flex items-center gap-3 text-xs">
               <span className="w-12 font-medium text-stone-600 flex items-center gap-1">
-                {bar.stars} <Star size={11} className="fill-[#D4AF37] text-[#D4AF37]" />
+                {bar.stars} <Star size={11} className="fill-[#F4B65F] text-[#F4B65F]" />
               </span>
               <div className="flex-1 h-2 rounded-full bg-stone-100 overflow-hidden">
                 <div
-                  className="h-full bg-gradient-to-r from-[#D4AF37] to-[#8F1D21] rounded-full"
+                  className="h-full bg-gradient-to-r from-[#F4B65F] to-[#B75A22] rounded-full"
                   style={{ width: `${bar.pct}%` }}
                 />
               </div>
@@ -296,11 +296,11 @@ export function ProductReviewsSection({
         {reviews.map((rev, idx) => (
           <div
             key={rev._id || rev.id || idx}
-            className="p-5 bg-white rounded-2xl border border-[#E8DFD2] shadow-2xs space-y-2.5"
+            className="p-5 bg-white rounded-2xl border border-[#E6CAA0] shadow-2xs space-y-2.5"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-full bg-[#FAF7F0] border border-[#E8DFD2] flex items-center justify-center font-serif font-bold text-xs text-[#8F1D21]">
+                <div className="w-7 h-7 rounded-full bg-[#F8E5C2] border border-[#E6CAA0] flex items-center justify-center font-serif font-bold text-xs text-[#B75A22]">
                   {rev.userName.charAt(0)}
                 </div>
                 <div>
@@ -314,12 +314,12 @@ export function ProductReviewsSection({
               </div>
 
               <div className="flex items-center gap-2">
-                <div className="flex items-center gap-0.5 text-[#D4AF37]">
+                <div className="flex items-center gap-0.5 text-[#F4B65F]">
                   {[...Array(5)].map((_, i) => (
                     <Star
                       key={i}
                       size={13}
-                      className={i < rev.rating ? 'fill-[#D4AF37] text-[#D4AF37]' : 'text-stone-200'}
+                      className={i < rev.rating ? 'fill-[#F4B65F] text-[#F4B65F]' : 'text-stone-200'}
                     />
                   ))}
                 </div>

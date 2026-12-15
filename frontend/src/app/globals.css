@@ -2,30 +2,31 @@
 @import "tailwindcss";
 
 @theme {
-  --color-cream: #FAF7F0;
-  --color-cream-dark: #F3EBDD;
-  --color-saffron: #B78332;
-  --color-gold: #B78332;
-  --color-maroon: #8F1D21;
-  --color-maroon-dark: #68171B;
+  --color-cream: #F8E5C2;
+  --color-cream-dark: #FFF9EF;
+  --color-saffron: #B75A22;
+  --color-gold: #B75A22;
+  --color-maroon: #B75A22;
+  --color-maroon-dark: #934317;
   --color-brown: #201B19;
-  --color-border: #E8DFD2;
+  --color-border: #E6CAA0;
   --color-muted: #706862;
   --color-sage: #E8F0E6;
 }
 
 /* ── Brand Tokens ───────────────────────────────────────────────────── */
 :root {
-  --primary-maroon: #8F1D21;
-  --footer-maroon: #68171B;
-  --temple-gold: #B78332;
-  --cream: #FAF7F0;
-  --cream-dark: #F3EBDD;
+  --primary-maroon: #B75A22;
+  --footer-maroon: #934317;
+  --temple-gold: #F4B65F;
+  --marigold: #F6C542;
+  --cream: #F8E5C2;
+  --cream-dark: #FFF9EF;
   --sage-green: #E8F0E6;
   --text-dark: #201B19;
   --text-muted: #706862;
-  --border: #E8DFD2;
-  --card: #FFFFFF;
+  --border: #E6CAA0;
+  --card: #FFF9EF;
 
   --background: var(--cream);
   --foreground: var(--text-dark);
@@ -87,7 +88,7 @@ h1, h2, h3, h4, .font-serif, .font-heading {
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #B78332;
+  color: #B75A22;
   display: inline-block;
   margin-bottom: 0.5rem;
 }
