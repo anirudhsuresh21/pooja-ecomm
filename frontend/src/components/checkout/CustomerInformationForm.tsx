@@ -23,9 +23,9 @@ export function CustomerInformationForm({
   disabled = false,
 }: CustomerInformationFormProps) {
   return (
-    <div className="bg-white p-5 rounded-2xl border border-[#EED6B3] shadow-2xs space-y-4">
+    <div className="bg-white p-5 rounded-2xl border border-[#E8DFD2] shadow-2xs space-y-4">
       <div className="flex items-center gap-2 pb-2 border-b border-stone-100">
-        <User size={18} className="text-[#B75A22]" />
+        <User size={18} className="text-[#8F1D21]" />
         <h3 className="font-serif font-bold text-stone-900 text-sm sm:text-base">
           1. Customer Information
         </h3>
@@ -45,7 +45,7 @@ export function CustomerInformationForm({
               value={fullName}
               onChange={(e) => onChangeName(e.target.value)}
               placeholder="Enter your full name"
-              className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] font-medium text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#B75A22]"
+              className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] font-medium text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#8F1D21]"
             />
             <User size={15} className="absolute left-3 top-3 text-stone-400" />
           </div>
@@ -57,7 +57,7 @@ export function CustomerInformationForm({
               Mobile Number (WhatsApp Updates) *
             </label>
             <div className="relative flex">
-              <span className="inline-flex items-center px-3 rounded-l-xl border border-r-0 border-[#EED6B3] bg-stone-100 text-stone-600 font-bold text-xs">
+              <span className="inline-flex items-center px-3 rounded-l-xl border border-r-0 border-[#E8DFD2] bg-stone-100 text-stone-600 font-bold text-xs">
                 +91
               </span>
               <input
@@ -71,7 +71,7 @@ export function CustomerInformationForm({
                   onChangePhone(cleaned);
                 }}
                 placeholder="10-digit mobile number"
-                className="w-full px-3 py-2.5 rounded-r-xl border border-[#EED6B3] bg-[#FFF9EF] font-semibold text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#B75A22]"
+                className="w-full px-3 py-2.5 rounded-r-xl border border-[#E8DFD2] bg-[#FAF7F0] font-semibold text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#8F1D21]"
               />
             </div>
             <span className="text-[10px] text-stone-500 mt-1 block">
@@ -90,7 +90,7 @@ export function CustomerInformationForm({
                 value={email}
                 onChange={(e) => onChangeEmail(e.target.value)}
                 placeholder="devotee@example.com"
-                className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] font-medium text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#B75A22]"
+                className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] font-medium text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#8F1D21]"
               />
               <Mail size={15} className="absolute left-3 top-3 text-stone-400" />
             </div>

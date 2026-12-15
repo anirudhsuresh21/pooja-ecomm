@@ -140,7 +140,7 @@ export function Header() {
   return (
     <header className="w-full sticky top-0 z-50 shadow-sm bg-white">
       {/* ── 1. Top Utility Header ── */}
-      <div className="bg-white border-b border-[#EED6B3]">
+      <div className="bg-white border-b border-[#E8DFD2]">
         <div className="pb-container flex items-center justify-between h-[68px] md:h-[84px] gap-2 md:gap-6">
           
           {/* Left: Brand Logo & Location */}
@@ -157,10 +157,10 @@ export function Header() {
                 />
               </div>
               <div className="flex flex-col min-w-0">
-                <span className="font-serif text-lg sm:text-2xl md:text-[26px] font-semibold text-[#B75A22] tracking-tight leading-none group-hover:text-[#934317] transition-colors truncate">
+                <span className="font-serif text-lg sm:text-2xl md:text-[26px] font-semibold text-[#8F1D21] tracking-tight leading-none group-hover:text-[#68171B] transition-colors truncate">
                   pooja bhandar
                 </span>
-                <span className="hidden sm:block text-[8.5px] sm:text-[9.5px] font-bold text-[#B75A22] tracking-[0.16em] uppercase mt-1 truncate">
+                <span className="hidden sm:block text-[8.5px] sm:text-[9.5px] font-bold text-[#8F1D21] tracking-[0.16em] uppercase mt-1 truncate">
                   HAR POOJA KA AADHAR, POOJA BHANDAR
                 </span>
               </div>
@@ -170,7 +170,7 @@ export function Header() {
             <div className="hidden lg:block relative" ref={cityDropdownRef}>
               <button
                 onClick={() => setCityDropdownOpen(!cityDropdownOpen)}
-                className="flex items-center gap-1.5 text-left text-xs py-1 px-2 rounded-lg hover:bg-[#FFF9EF] transition-colors border border-transparent hover:border-[#EED6B3]"
+                className="flex items-center gap-1.5 text-left text-xs py-1 px-2 rounded-lg hover:bg-[#FAF7F0] transition-colors border border-transparent hover:border-[#E8DFD2]"
               >
                 <MapPin size={15} className="text-[#706862] shrink-0" />
                 <div className="flex flex-col leading-tight">
@@ -183,7 +183,7 @@ export function Header() {
               </button>
 
               {cityDropdownOpen && (
-                <div className="absolute top-full left-0 mt-1 w-44 bg-white border border-[#EED6B3] rounded-xl shadow-lg py-1.5 z-50 animate-in fade-in slide-in-from-top-1">
+                <div className="absolute top-full left-0 mt-1 w-44 bg-white border border-[#E8DFD2] rounded-xl shadow-lg py-1.5 z-50 animate-in fade-in slide-in-from-top-1">
                   {CITIES.map((city) => (
                     <button
                       key={city}
@@ -191,12 +191,12 @@ export function Header() {
                         setSelectedCity(city);
                         setCityDropdownOpen(false);
                       }}
-                      className={`w-full text-left px-3.5 py-1.5 text-xs font-medium hover:bg-[#FFF9EF] transition-colors flex items-center justify-between ${
-                        selectedCity === city ? 'text-[#B75A22] font-semibold bg-[#FFF9EF]' : 'text-[#201B19]'
+                      className={`w-full text-left px-3.5 py-1.5 text-xs font-medium hover:bg-[#FAF7F0] transition-colors flex items-center justify-between ${
+                        selectedCity === city ? 'text-[#8F1D21] font-semibold bg-[#FAF7F0]' : 'text-[#201B19]'
                       }`}
                     >
                       <span>{city}</span>
-                      {selectedCity === city && <span className="text-[#B75A22]">✓</span>}
+                      {selectedCity === city && <span className="text-[#8F1D21]">✓</span>}
                     </button>
                   ))}
                 </div>
@@ -215,7 +215,7 @@ export function Header() {
               }}
               className="w-full relative flex items-center"
             >
-              <div className="w-full flex items-center rounded-full bg-[#FFF9EF] border border-[#EED6B3] px-4 py-2 text-xs md:text-sm focus-within:border-[#B75A22] focus-within:bg-white transition-all shadow-inner">
+              <div className="w-full flex items-center rounded-full bg-[#FAF7F0] border border-[#E8DFD2] px-4 py-2 text-xs md:text-sm focus-within:border-[#8F1D21] focus-within:bg-white transition-all shadow-inner">
                 <Search size={16} className="text-[#706862] mr-2.5 shrink-0" />
                 <input
                   type="text"
@@ -228,7 +228,7 @@ export function Header() {
                 <button
                   type="submit"
                   aria-label="Submit search"
-                  className="w-7 h-7 rounded-full flex items-center justify-center hover:bg-[#EED6B3] transition-colors shrink-0 text-[#706862] hover:text-[#201B19]"
+                  className="w-7 h-7 rounded-full flex items-center justify-center hover:bg-[#E8DFD2] transition-colors shrink-0 text-[#706862] hover:text-[#201B19]"
                 >
                   <ArrowRight size={15} />
                 </button>
@@ -237,8 +237,8 @@ export function Header() {
 
             {/* Live Search Suggestions Dropdown */}
             {searchFocused && searchResults.length > 0 && (
-              <div className="absolute top-full left-0 right-0 mt-1.5 bg-white border border-[#EED6B3] rounded-xl shadow-xl overflow-hidden z-50 animate-in fade-in slide-in-from-top-1">
-                <div className="px-3 py-1.5 bg-[#FFF9EF] text-[10px] font-bold text-[#706862] tracking-wider uppercase border-b border-[#EED6B3]">
+              <div className="absolute top-full left-0 right-0 mt-1.5 bg-white border border-[#E8DFD2] rounded-xl shadow-xl overflow-hidden z-50 animate-in fade-in slide-in-from-top-1">
+                <div className="px-3 py-1.5 bg-[#FAF7F0] text-[10px] font-bold text-[#706862] tracking-wider uppercase border-b border-[#E8DFD2]">
                   Suggested Sacred Items
                 </div>
                 {searchResults.map((item, idx) => (
@@ -246,10 +246,10 @@ export function Header() {
                     key={idx}
                     href={item.href}
                     onClick={() => setSearchFocused(false)}
-                    className="flex items-center justify-between px-3.5 py-2 hover:bg-[#FFF9EF] text-xs transition-colors border-b last:border-0 border-[#EED6B3]/40"
+                    className="flex items-center justify-between px-3.5 py-2 hover:bg-[#FAF7F0] text-xs transition-colors border-b last:border-0 border-[#E8DFD2]/40"
                   >
                     <span className="font-medium text-[#201B19]">{item.name}</span>
-                    <span className="text-[10px] text-[#B75A22] bg-[#FFF9EF] px-2 py-0.5 rounded-full font-semibold">
+                    <span className="text-[10px] text-[#8F1D21] bg-[#FAF7F0] px-2 py-0.5 rounded-full font-semibold">
                       {item.tag}
                     </span>
                   </Link>
@@ -264,22 +264,22 @@ export function Header() {
             {/* Language Selector */}
             <button
               onClick={toggleLang}
-              className="flex items-center gap-1 text-[10px] sm:text-[11px] font-semibold text-[#B75A22] bg-[#FFF9EF] hover:bg-[#FFF9EF] border border-[#EED6B3] px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-full transition-colors"
+              className="flex items-center gap-1 text-[10px] sm:text-[11px] font-semibold text-[#8F1D21] bg-[#FAF7F0] hover:bg-[#FAF7F0] border border-[#E8DFD2] px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-full transition-colors"
               title="Toggle Hindi / English language"
             >
-              <Globe size={12} className="text-[#B75A22] shrink-0" />
+              <Globe size={12} className="text-[#8F1D21] shrink-0" />
               <span>{lang === 'hi' ? 'EN' : 'हिन्दी'}</span>
             </button>
 
             {/* Wishlist */}
             <Link
               href="/account/wishlist"
-              className="hidden sm:inline-flex relative p-1.5 rounded-full hover:bg-[#FFF9EF] transition-colors text-[#201B19] hover:text-[#B75A22]"
+              className="hidden sm:inline-flex relative p-1.5 rounded-full hover:bg-[#FAF7F0] transition-colors text-[#201B19] hover:text-[#8F1D21]"
               aria-label="Wishlist"
             >
               <Heart size={21} className="stroke-[1.6]" />
               {wishlistIds.length > 0 && (
-                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#B75A22] text-white text-[10px] font-bold flex items-center justify-center leading-none">
+                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#8F1D21] text-white text-[10px] font-bold flex items-center justify-center leading-none">
                   {wishlistIds.length}
                 </span>
               )}
@@ -291,18 +291,18 @@ export function Header() {
                 <button
                   type="button"
                   onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}
-                  className="flex items-center gap-1 text-xs md:text-[13px] font-medium hover:text-[#B75A22] transition-colors p-1 rounded-lg hover:bg-[#FFF9EF]"
+                  className="flex items-center gap-1 text-xs md:text-[13px] font-medium hover:text-[#8F1D21] transition-colors p-1 rounded-lg hover:bg-[#FAF7F0]"
                   aria-expanded={profileDropdownOpen}
                   aria-label="User account menu"
                 >
-                  <div className="w-6 h-6 rounded-full bg-[#B75A22] text-white flex items-center justify-center text-[10px] font-bold shrink-0">
+                  <div className="w-6 h-6 rounded-full bg-[#8F1D21] text-white flex items-center justify-center text-[10px] font-bold shrink-0">
                     {user.name ? user.name[0].toUpperCase() : 'U'}
                   </div>
                   <span className="hidden sm:inline font-semibold text-stone-900">{user.name.split(' ')[0]}</span>
                   <ChevronDown
                     size={14}
                     className={`hidden sm:block text-stone-400 transition-transform duration-200 ${
-                      profileDropdownOpen ? 'rotate-180 text-[#B75A22]' : ''
+                      profileDropdownOpen ? 'rotate-180 text-[#8F1D21]' : ''
                     }`}
                   />
                 </button>
@@ -310,7 +310,7 @@ export function Header() {
                 <button
                   type="button"
                   onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}
-                  className="flex items-center gap-1 text-xs md:text-[13px] font-medium hover:text-[#B75A22] transition-colors p-1 rounded-lg hover:bg-[#FFF9EF]"
+                  className="flex items-center gap-1 text-xs md:text-[13px] font-medium hover:text-[#8F1D21] transition-colors p-1 rounded-lg hover:bg-[#FAF7F0]"
                   aria-expanded={profileDropdownOpen}
                   aria-label="Account login menu"
                 >
@@ -319,7 +319,7 @@ export function Header() {
                   <ChevronDown
                     size={14}
                     className={`hidden sm:block text-stone-400 transition-transform duration-200 ${
-                      profileDropdownOpen ? 'rotate-180 text-[#B75A22]' : ''
+                      profileDropdownOpen ? 'rotate-180 text-[#8F1D21]' : ''
                     }`}
                   />
                 </button>
@@ -349,7 +349,7 @@ export function Header() {
 
                   {/* Guest Sign-in Promotion */}
                   {!user?.isLoggedIn && (
-                    <div className="p-3 mx-2 my-1.5 bg-[#FFF9EF] rounded-xl border border-[#EED6B3]/70 text-xs">
+                    <div className="p-3 mx-2 my-1.5 bg-[#FAF7F0] rounded-xl border border-[#E8DFD2]/70 text-xs">
                       <p className="font-bold text-stone-800 text-[12px]">Namaste Devotee 🙏</p>
                       <p className="text-[11px] text-stone-500 mt-0.5 leading-snug">
                         Sign in to access your sacred orders, addresses & flower subscriptions.
@@ -373,16 +373,16 @@ export function Header() {
                     <Link
                       href="/account"
                       onClick={() => setProfileDropdownOpen(false)}
-                      className="flex items-center gap-3 px-4 py-2.5 hover:bg-[#FFF9EF] hover:text-[#B75A22] transition-colors"
+                      className="flex items-center gap-3 px-4 py-2.5 hover:bg-[#FAF7F0] hover:text-[#8F1D21] transition-colors"
                     >
-                      <User size={16} className="text-[#B75A22] shrink-0" />
+                      <User size={16} className="text-[#8F1D21] shrink-0" />
                       <span className="font-medium">My Profile</span>
                     </Link>
 
                     <Link
                       href="/account/orders"
                       onClick={() => setProfileDropdownOpen(false)}
-                      className="flex items-center gap-3 px-4 py-2.5 hover:bg-[#FFF9EF] hover:text-[#B75A22] transition-colors"
+                      className="flex items-center gap-3 px-4 py-2.5 hover:bg-[#FAF7F0] hover:text-[#8F1D21] transition-colors"
                     >
                       <Package size={16} className="text-stone-600 shrink-0" />
                       <span className="font-medium">Orders</span>
@@ -391,16 +391,16 @@ export function Header() {
                     <Link
                       href="/account?tab=subscriptions"
                       onClick={() => setProfileDropdownOpen(false)}
-                      className="flex items-center gap-3 px-4 py-2.5 hover:bg-[#FFF9EF] hover:text-[#B75A22] transition-colors"
+                      className="flex items-center gap-3 px-4 py-2.5 hover:bg-[#FAF7F0] hover:text-[#8F1D21] transition-colors"
                     >
-                      <Layers size={16} className="text-[#B75A22] shrink-0" />
+                      <Layers size={16} className="text-[#8F1D21] shrink-0" />
                       <span className="font-medium">Daily Subscriptions</span>
                     </Link>
 
                     <Link
                       href="/account?tab=addresses"
                       onClick={() => setProfileDropdownOpen(false)}
-                      className="flex items-center gap-3 px-4 py-2.5 hover:bg-[#FFF9EF] hover:text-[#B75A22] transition-colors"
+                      className="flex items-center gap-3 px-4 py-2.5 hover:bg-[#FAF7F0] hover:text-[#8F1D21] transition-colors"
                     >
                       <MapPin size={16} className="text-stone-600 shrink-0" />
                       <span className="font-medium">Saved Addresses</span>
@@ -409,16 +409,16 @@ export function Header() {
                     <Link
                       href="/account/wishlist"
                       onClick={() => setProfileDropdownOpen(false)}
-                      className="flex items-center gap-3 px-4 py-2.5 hover:bg-[#FFF9EF] hover:text-[#B75A22] transition-colors"
+                      className="flex items-center gap-3 px-4 py-2.5 hover:bg-[#FAF7F0] hover:text-[#8F1D21] transition-colors"
                     >
-                      <Heart size={16} className="text-[#B75A22] shrink-0" />
+                      <Heart size={16} className="text-[#8F1D21] shrink-0" />
                       <span className="font-medium">Wishlist</span>
                     </Link>
 
                     <Link
                       href="/account"
                       onClick={() => setProfileDropdownOpen(false)}
-                      className="flex items-center gap-3 px-4 py-2.5 hover:bg-[#FFF9EF] hover:text-[#B75A22] transition-colors"
+                      className="flex items-center gap-3 px-4 py-2.5 hover:bg-[#FAF7F0] hover:text-[#8F1D21] transition-colors"
                     >
                       <Bell size={16} className="text-stone-600 shrink-0" />
                       <span className="font-medium">Notifications</span>
@@ -447,11 +447,11 @@ export function Header() {
             {/* Cart Bag */}
             <Link
               href="/cart"
-              className="relative p-1.5 rounded-full hover:bg-[#FFF9EF] transition-colors text-[#201B19]"
+              className="relative p-1.5 rounded-full hover:bg-[#FAF7F0] transition-colors text-[#201B19]"
               aria-label="Cart"
             >
               <ShoppingBag size={21} className="stroke-[1.6]" />
-              <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#B75A22] text-white text-[10px] font-bold flex items-center justify-center leading-none">
+              <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#8F1D21] text-white text-[10px] font-bold flex items-center justify-center leading-none">
                 {totalCartCount}
               </span>
             </Link>
@@ -459,7 +459,7 @@ export function Header() {
             {/* Mobile Hamburger Menu Toggle */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-1.5 rounded-md hover:bg-[#FFF9EF] text-[#201B19]"
+              className="md:hidden p-1.5 rounded-md hover:bg-[#FAF7F0] text-[#201B19]"
               aria-label="Toggle menu"
             >
               {mobileMenuOpen ? <X size={23} /> : <Menu size={23} />}
@@ -476,7 +476,7 @@ export function Header() {
                 window.location.href = `/products?q=${encodeURIComponent(searchQuery)}`;
               }
             }}
-            className="flex items-center rounded-full bg-[#FFF9EF] border border-[#EED6B3] px-3.5 py-1.5 text-xs"
+            className="flex items-center rounded-full bg-[#FAF7F0] border border-[#E8DFD2] px-3.5 py-1.5 text-xs"
           >
             <Search size={15} className="text-[#706862] mr-2 shrink-0" />
             <input
@@ -493,8 +493,8 @@ export function Header() {
         </div>
       </div>
 
-      {/* ── 2. Primary Navigation Bar (Deep Saffron #B75A22) ── */}
-      <nav className="bg-[#B75A22] text-white">
+      {/* ── 2. Primary Navigation Bar (Deep Saffron #8F1D21) ── */}
+      <nav className="bg-[#8F1D21] text-white">
         <div className="pb-container">
           <div className="hidden md:flex items-center justify-start gap-1 py-1 text-[13px] md:text-[13.5px] font-medium tracking-wide">
             {NAV_ITEMS.map((item) => {
@@ -517,13 +517,13 @@ export function Header() {
                   href={item.href}
                   className={`px-3 py-1.5 rounded transition-all duration-150 flex items-center gap-1.5 relative ${
                     isActive
-                      ? 'bg-[#934317] border border-[#F4B65F]/50 text-white font-semibold'
-                      : 'text-white/95 hover:text-white hover:bg-white/10'
+                      ? 'bg-[#761519] border border-white/20 text-white font-semibold'
+                      : 'text-white/90 hover:text-white hover:bg-white/10'
                   }`}
                 >
                   <span>{label}</span>
                   {item.badge && (
-                    <span className="text-[9px] font-bold text-[#201B19] bg-[#F6C542] px-1.5 py-0.2 rounded-full uppercase tracking-tight">
+                    <span className="text-[9px] font-bold text-[#201B19] bg-[#E5B56A] px-1.5 py-0.2 rounded-full uppercase tracking-tight">
                       {item.badge}
                     </span>
                   )}
@@ -544,7 +544,7 @@ export function Header() {
                 >
                   <span>{lang === 'hi' ? item.labelHi : item.label}</span>
                   {item.badge && (
-                    <span className="text-[10px] font-bold text-[#201B19] bg-[#F6C542] px-2 py-0.5 rounded-full">
+                    <span className="text-[10px] font-bold text-[#201B19] bg-[#E5B56A] px-2 py-0.5 rounded-full">
                       {item.badge}
                     </span>
                   )}

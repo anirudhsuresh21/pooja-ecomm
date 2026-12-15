@@ -18,15 +18,15 @@ export function RatingDisplay({
 }: RatingDisplayProps) {
   return (
     <div className="flex items-center gap-1.5">
-      <div className="flex items-center text-[#B75A22]">
+      <div className="flex items-center text-[#8F1D21]">
         {[1, 2, 3, 4, 5].map((i) => (
           <Star
             key={i}
             size={size}
             className={
               i <= Math.round(rating)
-                ? 'fill-[#B75A22] text-[#B75A22]'
-                : 'text-[#EED6B3]'
+                ? 'fill-[#8F1D21] text-[#8F1D21]'
+                : 'text-[#E8DFD2]'
             }
           />
         ))}

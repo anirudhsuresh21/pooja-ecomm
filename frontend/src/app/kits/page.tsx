@@ -264,7 +264,7 @@ export default function KitBuilderPage() {
 
   if (loadingKits || !activeKit) {
     return (
-      <div className="bg-[#FFF9EF] min-h-screen text-[#201B19]">
+      <div className="bg-[#FAF7F0] min-h-screen text-[#201B19]">
         <PageHeader
           eyebrow="HANDCRAFTED SACRED BUNDLES"
           title={t('kit.builder', lang)}
@@ -283,7 +283,7 @@ export default function KitBuilderPage() {
   }
 
   return (
-    <div className="bg-[#FFF9EF] min-h-screen text-[#201B19]">
+    <div className="bg-[#FAF7F0] min-h-screen text-[#201B19]">
       {/* Unified Page Header */}
       <PageHeader
         eyebrow="HANDCRAFTED SACRED BUNDLES"
@@ -373,7 +373,7 @@ export default function KitBuilderPage() {
                       type="checkbox"
                       checked={comp.enabled}
                       onChange={() => toggleComponent(comp.productId)}
-                      className="w-4 h-4 accent-[#B75A22] rounded cursor-pointer shrink-0"
+                      className="w-4 h-4 accent-[#8F1D21] rounded cursor-pointer shrink-0"
                       aria-label={`Include ${comp.productName}`}
                     />
                     <div className="w-10 h-10 rounded-lg bg-amber-100/70 flex items-center justify-center text-lg shrink-0">
@@ -517,7 +517,7 @@ export default function KitBuilderPage() {
                     value={extraSearch}
                     onChange={(e) => setExtraSearch(e.target.value)}
                     placeholder="Search all products..."
-                    className="w-full pl-8 pr-3 py-1.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] text-xs focus:bg-white focus:outline-none"
+                    className="w-full pl-8 pr-3 py-1.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] text-xs focus:bg-white focus:outline-none"
                   />
                 </div>
               </div>
@@ -530,10 +530,10 @@ export default function KitBuilderPage() {
                       key={p.id}
                       type="button"
                       onClick={() => handleAddExtraProduct(p)}
-                      className="p-2.5 rounded-xl border border-stone-200 text-left hover:border-[#B75A22] hover:bg-[#FFF9EF]/60 transition-colors text-xs flex flex-col justify-between cursor-pointer"
+                      className="p-2.5 rounded-xl border border-stone-200 text-left hover:border-[#8F1D21] hover:bg-[#FAF7F0]/60 transition-colors text-xs flex flex-col justify-between cursor-pointer"
                     >
                       <span className="font-medium text-stone-800 line-clamp-2">{p.name}</span>
-                      <span className="font-bold text-[#B75A22] mt-1.5 flex items-center justify-between">
+                      <span className="font-bold text-[#8F1D21] mt-1.5 flex items-center justify-between">
                         <span>{formatPrice(p.discountedPrice || p.price)}</span>
                         <Plus size={12} />
                       </span>
@@ -619,7 +619,7 @@ export default function KitBuilderPage() {
 
               <button
                 onClick={() => handleAddKitToCart(true)}
-                className="w-full py-3 text-xs font-bold rounded-xl border-2 border-[#B75A22] text-[#B75A22] hover:bg-[#FFF9EF] transition-all flex items-center justify-center gap-2"
+                className="w-full py-3 text-xs font-bold rounded-xl border-2 border-[#8F1D21] text-[#8F1D21] hover:bg-[#FAF7F0] transition-all flex items-center justify-center gap-2"
               >
                 <span>Customize & Checkout Now</span>
               </button>

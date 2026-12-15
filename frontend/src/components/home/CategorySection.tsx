@@ -74,7 +74,7 @@ const CATEGORIES: CategoryItem[] = [
 
 export function CategorySection() {
   return (
-    <section className="py-12 md:py-16 bg-[#FFF9EF]">
+    <section className="py-12 md:py-16 bg-[#FAF7F0]">
       <div className="pb-container">
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 md:mb-10 gap-2">
@@ -88,7 +88,7 @@ export function CategorySection() {
 
           <Link
             href="/products"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#B75A22] hover:text-[#B75A22] transition-colors group self-start sm:self-auto"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#8F1D21] hover:text-[#8F1D21] transition-colors group self-start sm:self-auto"
           >
             <span>View all</span>
             <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
@@ -104,7 +104,7 @@ export function CategorySection() {
               className="group flex flex-col items-center text-center cursor-pointer"
             >
               {/* Circular Thumbnail Container */}
-              <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden shadow-sm group-hover:shadow-md transition-all duration-300 group-hover:scale-105 border border-[#EED6B3] bg-white flex items-center justify-center p-1">
+              <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden shadow-sm group-hover:shadow-md transition-all duration-300 group-hover:scale-105 border border-[#E8DFD2] bg-white flex items-center justify-center p-1">
                 <div className="relative w-full h-full rounded-full overflow-hidden">
                   <Image
                     src={cat.image}
@@ -117,7 +117,7 @@ export function CategorySection() {
 
               {/* Title & Subtitle */}
               <div className="mt-3 flex flex-col items-center">
-                <span className="text-xs sm:text-[13px] font-semibold text-[#201B19] group-hover:text-[#B75A22] transition-colors leading-tight">
+                <span className="text-xs sm:text-[13px] font-semibold text-[#201B19] group-hover:text-[#8F1D21] transition-colors leading-tight">
                   {cat.name}
                 </span>
                 <span className="text-[10px] text-[#706862] mt-0.5 leading-tight line-clamp-1">

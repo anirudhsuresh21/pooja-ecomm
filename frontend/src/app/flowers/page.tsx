@@ -158,7 +158,7 @@ export default function FlowersPage() {
   const activeCategoryObj = flowerCategories.find((c) => c.id === selectedCategory);
 
   return (
-    <div className="bg-[#FFF9EF] min-h-screen text-[#201B19]">
+    <div className="bg-[#FAF7F0] min-h-screen text-[#201B19]">
       {/* Unified Page Header */}
       <PageHeader
         eyebrow="FRESH SACRED BLOOMS FOR EVERY WORSHIP"
@@ -175,7 +175,7 @@ export default function FlowersPage() {
       {/* Main Content Area: Top Filter Bar + 2 Columns */}
       <div className="pb-container py-8 sm:py-12 space-y-6">
         {/* Top Filter Bar: Day Specific, Deity Specific, Pooja Specific */}
-        <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#EED6B3] shadow-sm">
+        <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#E8DFD2] shadow-sm">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 flex-1">
               <div>
@@ -185,7 +185,7 @@ export default function FlowersPage() {
                 <select
                   value={selectedDay}
                   onChange={(e) => setSelectedDay(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] text-xs font-semibold text-[#201B19] focus:outline-none focus:ring-1 focus:ring-[#B75A22] cursor-pointer"
+                  className="w-full px-3 py-2 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] text-xs font-semibold text-[#201B19] focus:outline-none focus:ring-1 focus:ring-[#8F1D21] cursor-pointer"
                 >
                   {DAY_FILTERS.map((d) => (
                     <option key={d.value} value={d.value}>
@@ -202,7 +202,7 @@ export default function FlowersPage() {
                 <select
                   value={selectedDeity}
                   onChange={(e) => setSelectedDeity(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] text-xs font-semibold text-[#201B19] focus:outline-none focus:ring-1 focus:ring-[#B75A22] cursor-pointer"
+                  className="w-full px-3 py-2 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] text-xs font-semibold text-[#201B19] focus:outline-none focus:ring-1 focus:ring-[#8F1D21] cursor-pointer"
                 >
                   {DEITY_FILTERS.map((deity) => (
                     <option key={deity} value={deity}>
@@ -219,7 +219,7 @@ export default function FlowersPage() {
                 <select
                   value={selectedPooja}
                   onChange={(e) => setSelectedPooja(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] text-xs font-semibold text-[#201B19] focus:outline-none focus:ring-1 focus:ring-[#B75A22] cursor-pointer"
+                  className="w-full px-3 py-2 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] text-xs font-semibold text-[#201B19] focus:outline-none focus:ring-1 focus:ring-[#8F1D21] cursor-pointer"
                 >
                   {POOJA_FILTERS.map((pooja) => (
                     <option key={pooja} value={pooja}>
@@ -238,7 +238,7 @@ export default function FlowersPage() {
                   setSelectedDeity('all');
                   setSelectedPooja('all');
                 }}
-                className="text-xs font-bold text-[#B75A22] hover:underline self-start md:self-end pb-1.5 cursor-pointer shrink-0"
+                className="text-xs font-bold text-[#8F1D21] hover:underline self-start md:self-end pb-1.5 cursor-pointer shrink-0"
               >
                 Clear Top Filters
               </button>
@@ -252,16 +252,16 @@ export default function FlowersPage() {
               LEFT SIDEBAR: 12 FLOWER CATEGORIES
              ══════════════════════════════════════════════════════════════════ */}
           <aside className="lg:col-span-3 space-y-6">
-            <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#EED6B3] shadow-sm">
-              <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#EED6B3]">
+            <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#E8DFD2] shadow-sm">
+              <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#E8DFD2]">
                 <h3 className="font-serif text-base font-bold text-[#201B19] flex items-center gap-2">
-                  <Filter size={16} className="text-[#B75A22]" />
+                  <Filter size={16} className="text-[#8F1D21]" />
                   <span>Flower Categories</span>
                 </h3>
                 {selectedCategory !== 'all' && (
                   <button
                     onClick={() => setSelectedCategory('all')}
-                    className="text-[11px] text-[#B75A22] hover:underline font-semibold"
+                    className="text-[11px] text-[#8F1D21] hover:underline font-semibold"
                   >
                     Reset
                   </button>
@@ -273,8 +273,8 @@ export default function FlowersPage() {
                 onClick={() => setSelectedCategory('all')}
                 className={`w-full flex items-center justify-between p-2.5 rounded-xl text-xs font-semibold transition-all mb-1.5 ${
                   selectedCategory === 'all'
-                    ? 'bg-[#B75A22] text-white shadow-sm'
-                    : 'text-stone-700 hover:bg-[#FFF9EF]'
+                    ? 'bg-[#8F1D21] text-white shadow-sm'
+                    : 'text-stone-700 hover:bg-[#FAF7F0]'
                 }`}
               >
                 <span className="flex items-center gap-2.5">
@@ -300,8 +300,8 @@ export default function FlowersPage() {
                       onClick={() => setSelectedCategory(cat.id)}
                       className={`w-full flex items-center justify-between p-2 rounded-xl text-xs transition-all text-left group ${
                         isSelected
-                          ? 'bg-[#FFF9EF] text-[#B75A22] font-bold border border-[#B75A22]/30 shadow-xs'
-                          : 'text-stone-700 hover:bg-[#FFF9EF] hover:text-[#201B19]'
+                          ? 'bg-[#FAF7F0] text-[#8F1D21] font-bold border border-[#8F1D21]/30 shadow-xs'
+                          : 'text-stone-700 hover:bg-[#FAF7F0] hover:text-[#201B19]'
                       }`}
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
@@ -309,7 +309,7 @@ export default function FlowersPage() {
                         <div
                           className={`w-8 h-8 rounded-full overflow-hidden shrink-0 flex items-center justify-center p-1 border transition-all ${
                             isSelected
-                              ? 'border-[#B75A22] bg-white'
+                              ? 'border-[#8F1D21] bg-white'
                               : 'border-stone-200 bg-stone-50 group-hover:border-stone-300'
                           }`}
                         >
@@ -332,7 +332,7 @@ export default function FlowersPage() {
                       <span
                         className={`text-[10px] px-1.5 py-0.5 rounded-full shrink-0 ml-1.5 ${
                           isSelected
-                            ? 'bg-[#B75A22] text-white'
+                            ? 'bg-[#8F1D21] text-white'
                             : 'bg-stone-100 text-stone-500'
                         }`}
                       >
@@ -345,8 +345,8 @@ export default function FlowersPage() {
             </div>
 
             {/* Subscription Upsell Card in Sidebar */}
-            <div className="bg-[#FFF9EF] rounded-2xl p-5 border border-[#F6C542]/60 shadow-sm text-center relative overflow-hidden">
-              <div className="w-10 h-10 rounded-full bg-[#B75A22] text-white flex items-center justify-center mx-auto mb-3 shadow-md">
+            <div className="bg-[#FAF7F0] rounded-2xl p-5 border border-[#E5B56A]/60 shadow-sm text-center relative overflow-hidden">
+              <div className="w-10 h-10 rounded-full bg-[#8F1D21] text-white flex items-center justify-center mx-auto mb-3 shadow-md">
                 <CalendarHeart size={20} />
               </div>
               <h4 className="font-serif text-sm font-bold text-[#201B19] mb-1">
@@ -357,7 +357,7 @@ export default function FlowersPage() {
               </p>
               <button
                 onClick={() => setSelectedCategory('daily-flower')}
-                className="w-full bg-[#B75A22] hover:bg-[#934317] text-white text-xs font-semibold py-2.5 px-4 rounded-xl shadow-sm transition-all"
+                className="w-full bg-[#8F1D21] hover:bg-[#68171B] text-white text-xs font-semibold py-2.5 px-4 rounded-xl shadow-sm transition-all"
               >
                 Explore Daily Flowers
               </button>
@@ -370,7 +370,7 @@ export default function FlowersPage() {
           <main className="lg:col-span-9 space-y-6">
             
             {/* Filter & Search Bar */}
-            <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#EED6B3] shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+            <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#E8DFD2] shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
               
               {/* Search Box */}
               <div className="relative flex-1">
@@ -383,7 +383,7 @@ export default function FlowersPage() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search marigold, mogra, lotus, bilva patra, deity..."
-                  className="w-full pl-9 pr-8 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-200 bg-[#FFF9EF] focus:outline-none focus:ring-1 focus:ring-[#B75A22] focus:border-[#B75A22] transition-all"
+                  className="w-full pl-9 pr-8 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-200 bg-[#FAF7F0] focus:outline-none focus:ring-1 focus:ring-[#8F1D21] focus:border-[#8F1D21] transition-all"
                 />
                 {searchQuery && (
                   <button
@@ -398,7 +398,7 @@ export default function FlowersPage() {
               {/* Controls Group */}
               <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                 {/* Price Filter Dropdown / Selector */}
-                <div className="flex items-center gap-1.5 text-xs bg-[#FFF9EF] border border-stone-200 rounded-xl px-2.5 py-1.5">
+                <div className="flex items-center gap-1.5 text-xs bg-[#FAF7F0] border border-stone-200 rounded-xl px-2.5 py-1.5">
                   <span className="text-stone-500 font-medium">Price:</span>
                   <select
                     value={priceRange}
@@ -413,7 +413,7 @@ export default function FlowersPage() {
                 </div>
 
                 {/* Sort Selector */}
-                <div className="flex items-center gap-1.5 text-xs bg-[#FFF9EF] border border-stone-200 rounded-xl px-2.5 py-1.5">
+                <div className="flex items-center gap-1.5 text-xs bg-[#FAF7F0] border border-stone-200 rounded-xl px-2.5 py-1.5">
                   <ArrowUpDown size={13} className="text-stone-500" />
                   <select
                     value={sortBy}
@@ -444,7 +444,7 @@ export default function FlowersPage() {
                     setSearchQuery('');
                     setPriceRange('all');
                   }}
-                  className="text-[#B75A22] font-semibold hover:underline flex items-center gap-1"
+                  className="text-[#8F1D21] font-semibold hover:underline flex items-center gap-1"
                 >
                   <X size={12} />
                   <span>Clear All Filters</span>
@@ -463,8 +463,8 @@ export default function FlowersPage() {
               </div>
             ) : (
               /* Empty State */
-              <div className="bg-white rounded-3xl p-10 text-center border border-[#EED6B3] space-y-4">
-                <div className="w-16 h-16 rounded-full bg-[#FFF9EF] text-[#B75A22] flex items-center justify-center mx-auto text-2xl">
+              <div className="bg-white rounded-3xl p-10 text-center border border-[#E8DFD2] space-y-4">
+                <div className="w-16 h-16 rounded-full bg-[#FAF7F0] text-[#8F1D21] flex items-center justify-center mx-auto text-2xl">
                   🌸
                 </div>
                 <h3 className="font-serif text-lg font-bold text-[#201B19]">
@@ -479,7 +479,7 @@ export default function FlowersPage() {
                     setSearchQuery('');
                     setPriceRange('all');
                   }}
-                  className="bg-[#B75A22] text-white text-xs font-semibold px-5 py-2.5 rounded-full shadow-sm hover:bg-[#934317] transition-colors"
+                  className="bg-[#8F1D21] text-white text-xs font-semibold px-5 py-2.5 rounded-full shadow-sm hover:bg-[#68171B] transition-colors"
                 >
                   View All Flowers
                 </button>

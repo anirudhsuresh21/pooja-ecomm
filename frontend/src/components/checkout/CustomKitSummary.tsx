@@ -34,10 +34,10 @@ export function CustomKitSummary({
   const totalComponentsCount = components.reduce((sum, c) => sum + c.qty, 0);
 
   return (
-    <div className="p-4 rounded-2xl bg-white border border-[#EED6B3] shadow-2xs hover:border-[#F4B65F] transition-all space-y-3">
+    <div className="p-4 rounded-2xl bg-white border border-[#E8DFD2] shadow-2xs hover:border-[#D4AF37] transition-all space-y-3">
       {/* Kit Header */}
       <div className="flex gap-4">
-        <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden bg-[#FFF9EF] shrink-0 border border-[#F4B65F]">
+        <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden bg-[#FAF7F0] shrink-0 border border-[#D4AF37]">
           <Image
             src={item.imageUrl || '/assets/products/satyanarayan-pooja-kit.jpg'}
             alt={item.name}
@@ -45,7 +45,7 @@ export function CustomKitSummary({
             sizes="96px"
             className="object-cover"
           />
-          <span className="absolute bottom-1 right-1 bg-[#F4B65F] text-white p-1 rounded-md text-[9px] font-bold">
+          <span className="absolute bottom-1 right-1 bg-[#D4AF37] text-white p-1 rounded-md text-[9px] font-bold">
             <Package size={10} />
           </span>
         </div>
@@ -54,7 +54,7 @@ export function CustomKitSummary({
           <div className="flex items-start justify-between gap-2">
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-bold uppercase tracking-wider bg-[#FFF9EF] text-[#B75A22] px-2 py-0.5 rounded-full border border-[#B75A22]/20">
+                <span className="text-[10px] font-bold uppercase tracking-wider bg-[#FAF7F0] text-[#8F1D21] px-2 py-0.5 rounded-full border border-[#8F1D21]/20">
                   Customized Kit
                 </span>
                 {kitDetails?.occasion && (
@@ -72,7 +72,7 @@ export function CustomKitSummary({
               <button
                 type="button"
                 onClick={() => onRemove(item.id)}
-                className="text-stone-400 hover:text-[#B75A22] p-1 transition-colors"
+                className="text-stone-400 hover:text-[#8F1D21] p-1 transition-colors"
                 title="Remove kit"
               >
                 <Trash2 size={16} />
@@ -87,7 +87,7 @@ export function CustomKitSummary({
               </span>
             </div>
             <div className="text-right">
-              <span className="font-bold text-[#B75A22] text-base sm:text-lg">
+              <span className="font-bold text-[#8F1D21] text-base sm:text-lg">
                 {formatPrice(item.price)}
               </span>
             </div>
@@ -100,10 +100,10 @@ export function CustomKitSummary({
         <button
           type="button"
           onClick={() => setExpanded(!expanded)}
-          className="w-full flex items-center justify-between text-xs font-bold text-stone-700 hover:text-[#B75A22] py-1 transition-colors"
+          className="w-full flex items-center justify-between text-xs font-bold text-stone-700 hover:text-[#8F1D21] py-1 transition-colors"
         >
           <span className="flex items-center gap-1.5">
-            <Sparkles size={13} className="text-[#F4B65F]" />
+            <Sparkles size={13} className="text-[#D4AF37]" />
             <span>Included Kit Components ({components.length})</span>
           </span>
           {expanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
@@ -114,7 +114,7 @@ export function CustomKitSummary({
             {components.map((comp, idx) => (
               <div
                 key={`${comp.productId}-${idx}`}
-                className="flex items-center justify-between text-xs p-2 rounded-xl bg-[#FFF9EF] border border-[#EED6B3]/60 hover:bg-stone-50 transition-colors"
+                className="flex items-center justify-between text-xs p-2 rounded-xl bg-[#FAF7F0] border border-[#E8DFD2]/60 hover:bg-stone-50 transition-colors"
               >
                 <div className="flex items-center gap-2 min-w-0">
                   <div className="relative w-8 h-8 rounded-lg overflow-hidden bg-white shrink-0 border border-stone-200">
@@ -133,7 +133,7 @@ export function CustomKitSummary({
                     <div className="flex items-center gap-1.5 text-[10px] text-stone-500">
                       <span>Qty: {comp.qty}</span>
                       {comp.isMandatory ? (
-                        <span className="text-[#B75A22] font-semibold">
+                        <span className="text-[#8F1D21] font-semibold">
                           [Mandatory]
                         </span>
                       ) : (

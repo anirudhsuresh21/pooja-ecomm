@@ -28,14 +28,14 @@ const TRUST_ITEMS = [
 
 export function TrustBar() {
   return (
-    <section className="w-full bg-[#FFF9EF] border-b border-[#EED6B3] py-4 md:py-5">
+    <section className="w-full bg-[#FAF7F0] border-b border-[#E8DFD2] py-4 md:py-5">
       <div className="pb-container">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
           {TRUST_ITEMS.map((item, index) => {
             const Icon = item.icon;
             return (
               <div key={index} className="flex items-start gap-3">
-                <div className="shrink-0 p-1 text-[#B75A22] mt-0.5">
+                <div className="shrink-0 p-1 text-[#8F1D21] mt-0.5">
                   <Icon size={20} className="stroke-[1.6]" />
                 </div>
                 <div className="flex flex-col">

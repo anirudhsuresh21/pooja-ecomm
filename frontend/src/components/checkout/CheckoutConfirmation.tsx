@@ -28,13 +28,13 @@ export function CheckoutConfirmation({
 }: CheckoutConfirmationProps) {
   return (
     <div className="max-w-2xl mx-auto py-12 px-4 text-center">
-      <div className="bg-white rounded-3xl p-8 sm:p-10 border border-[#EED6B3] shadow-sm space-y-6">
+      <div className="bg-white rounded-3xl p-8 sm:p-10 border border-[#E8DFD2] shadow-sm space-y-6">
         <div className="w-16 h-16 rounded-full bg-emerald-100 text-[#16A34A] flex items-center justify-center mx-auto shadow-inner">
           <CheckCircle2 size={36} />
         </div>
 
         <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-[#F4B65F]">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#D4AF37]">
             ॥ शुभं भवतु कल्याणम् ॥
           </span>
           <h1 className="font-serif font-bold text-2xl sm:text-3xl text-stone-900 mt-1">
@@ -46,7 +46,7 @@ export function CheckoutConfirmation({
         </div>
 
         {/* Order Details Card */}
-        <div className="bg-[#FFF9EF] p-4 sm:p-5 rounded-2xl border border-[#EED6B3] text-left text-xs space-y-3">
+        <div className="bg-[#FAF7F0] p-4 sm:p-5 rounded-2xl border border-[#E8DFD2] text-left text-xs space-y-3">
           <div className="flex items-center justify-between pb-2 border-b border-stone-200">
             <div>
               <span className="text-[10px] text-stone-500 block">Order Reference</span>
@@ -54,13 +54,13 @@ export function CheckoutConfirmation({
             </div>
             <div className="text-right">
               <span className="text-[10px] text-stone-500 block">Amount Payable</span>
-              <span className="font-bold text-[#B75A22] text-base">{formatPrice(total)}</span>
+              <span className="font-bold text-[#8F1D21] text-base">{formatPrice(total)}</span>
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             <div className="flex items-start gap-2">
-              <Calendar size={14} className="text-[#B75A22] shrink-0 mt-0.5" />
+              <Calendar size={14} className="text-[#8F1D21] shrink-0 mt-0.5" />
               <div>
                 <span className="text-[10px] text-stone-500 block">Fulfillment / Muhurat Date</span>
                 <span className="font-semibold text-stone-800">
@@ -70,7 +70,7 @@ export function CheckoutConfirmation({
             </div>
 
             <div className="flex items-start gap-2">
-              <Phone size={14} className="text-[#B75A22] shrink-0 mt-0.5" />
+              <Phone size={14} className="text-[#8F1D21] shrink-0 mt-0.5" />
               <div>
                 <span className="text-[10px] text-stone-500 block">WhatsApp Updates Sent To</span>
                 <span className="font-semibold text-stone-800">+91 {customerPhone}</span>
@@ -78,7 +78,7 @@ export function CheckoutConfirmation({
             </div>
 
             <div className="flex items-start gap-2 sm:col-span-2">
-              <Home size={14} className="text-[#B75A22] shrink-0 mt-0.5" />
+              <Home size={14} className="text-[#8F1D21] shrink-0 mt-0.5" />
               <div>
                 <span className="text-[10px] text-stone-500 block">Delivery / Altar Venue</span>
                 <span className="font-medium text-stone-700">{addressSummary}</span>
@@ -106,7 +106,7 @@ export function CheckoutConfirmation({
           <Link
             href="/"
             onClick={onReset}
-            className="w-full sm:w-auto py-3 px-6 rounded-xl border border-[#EED6B3] text-stone-700 hover:bg-[#FFF9EF] font-bold text-xs"
+            className="w-full sm:w-auto py-3 px-6 rounded-xl border border-[#E8DFD2] text-stone-700 hover:bg-[#FAF7F0] font-bold text-xs"
           >
             Return to Homepage
           </Link>

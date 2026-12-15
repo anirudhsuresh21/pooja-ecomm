@@ -155,7 +155,7 @@ export function SalesPerformanceChart({
                   y1={padT}
                   x2={pt.x}
                   y2={padT + innerH}
-                  stroke="#F4B65F"
+                  stroke="#D4AF37"
                   strokeDasharray="2 2"
                 />
                 <circle cx={pt.x} cy={pt.y} r="4.5" fill="#C86418" stroke="#FFFFFF" strokeWidth="2" />
@@ -177,9 +177,9 @@ export function SalesPerformanceChart({
 
       {hoverIdx !== null && coords[hoverIdx] && (
         <div
-          className="absolute top-2 right-3 bg-[#7A3510] text-white text-[11px] px-3 py-1.5 rounded-lg shadow-md pointer-events-none"
+          className="absolute top-2 right-3 bg-[#431217] text-white text-[11px] px-3 py-1.5 rounded-lg shadow-md pointer-events-none"
         >
-          <span className="text-[#F6C542] font-semibold mr-2">{coords[hoverIdx].date}</span>
+          <span className="text-[#E5B56A] font-semibold mr-2">{coords[hoverIdx].date}</span>
           <span className="font-bold">
             {mode === 'revenue' ? formatPrice(coords[hoverIdx].val) : `${coords[hoverIdx].val} orders`}
           </span>
@@ -189,7 +189,7 @@ export function SalesPerformanceChart({
   );
 }
 
-const DONUT_COLORS = ['#934317', '#5A3A29', '#C86418', '#C9A24D', '#8F4F3E'];
+const DONUT_COLORS = ['#68171B', '#5A3A29', '#C86418', '#C9A24D', '#8F4F3E'];
 
 export function CategoryDonutChart({ data }: { data: CategorySlice[] }) {
   const slices =
@@ -211,7 +211,7 @@ export function CategoryDonutChart({ data }: { data: CategorySlice[] }) {
       <div className="flex justify-center">
         <div className="relative w-40 h-40">
           <svg viewBox="0 0 140 140" className="w-full h-full -rotate-90">
-            <circle cx="70" cy="70" r={radius} fill="none" stroke="#FFF9EF" strokeWidth="18" />
+            <circle cx="70" cy="70" r={radius} fill="none" stroke="#FAF7F0" strokeWidth="18" />
             {slices.map((slice, idx) => {
               const dashLen = (slice.percent / 100) * circumference;
               const dashOffset = -cumulative;

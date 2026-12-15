@@ -25,9 +25,9 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
         <li>
           <Link
             href="/"
-            className="flex items-center gap-1 hover:text-[#B75A22] transition-colors"
+            className="flex items-center gap-1 hover:text-[#8F1D21] transition-colors"
           >
-            <Home size={13} className="text-[#B75A22]" />
+            <Home size={13} className="text-[#8F1D21]" />
             <span>Home</span>
           </Link>
         </li>
@@ -36,7 +36,7 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
           return (
             <React.Fragment key={index}>
               <li>
-                <ChevronRight size={12} className="text-[#B75A22]/50" />
+                <ChevronRight size={12} className="text-[#8F1D21]/50" />
               </li>
               <li>
                 {isLast || !item.href ? (
@@ -46,7 +46,7 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
                 ) : (
                   <Link
                     href={item.href}
-                    className="hover:text-[#B75A22] transition-colors"
+                    className="hover:text-[#8F1D21] transition-colors"
                   >
                     {item.label}
                   </Link>

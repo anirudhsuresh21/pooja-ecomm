@@ -115,8 +115,8 @@ export function HeroCarousel() {
         {/* Text Container */}
         <div className="max-w-xl md:max-w-2xl text-left">
           {/* Eyebrow */}
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#F6C542] uppercase tracking-[0.18em] mb-4">
-            <Sparkles size={14} className="text-[#F6C542]" />
+          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E5B56A] uppercase tracking-[0.18em] mb-4">
+            <Sparkles size={14} className="text-[#E5B56A]" />
             <span>{slide.eyebrow}</span>
           </div>
 
@@ -134,7 +134,7 @@ export function HeroCarousel() {
           <div className="flex flex-wrap items-center gap-3.5">
             <Link
               href={slide.ctaHref}
-              className="inline-flex items-center gap-2 bg-white text-[#201B19] font-medium text-xs md:text-sm px-6 py-2.5 rounded-full hover:bg-[#FFF9EF] hover:shadow-lg transition-all"
+              className="inline-flex items-center gap-2 bg-white text-[#201B19] font-medium text-xs md:text-sm px-6 py-2.5 rounded-full hover:bg-[#FAF7F0] hover:shadow-lg transition-all"
             >
               <span>{slide.ctaText}</span>
               <ArrowRight size={15} />

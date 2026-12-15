@@ -34,7 +34,7 @@ export function PriceDisplay({
         </span>
       )}
       {discountPercent && discountPercent > 0 && (
-        <span className="text-[11px] font-bold text-[#B75A22] bg-[#FFF9EF] px-1.5 py-0.2 rounded">
+        <span className="text-[11px] font-bold text-[#8F1D21] bg-[#FAF7F0] px-1.5 py-0.2 rounded">
           {discountPercent}% OFF
         </span>
       )}

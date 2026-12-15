@@ -60,7 +60,7 @@ export function PaymentBadge({ status }: { status?: string }) {
 export function FulfillmentBadge({ status }: { status?: string }) {
   const s = status || 'Confirmed';
   const styles: Record<string, string> = {
-    Confirmed: 'bg-[#FFF9EF] text-[#B75A22] border-[#F4D0C8]',
+    Confirmed: 'bg-[#FAF7F0] text-[#8F1D21] border-[#F4D0C8]',
     Pending: 'bg-amber-50 text-amber-800 border-amber-200/80',
     Packed: 'bg-purple-50 text-purple-800 border-purple-200/80',
     Dispatched: 'bg-orange-50 text-orange-800 border-orange-200/80',
@@ -84,8 +84,8 @@ export function NotificationsView({
   onNavigate: (tab: string) => void;
 }) {
   return (
-    <div className="bg-white rounded-2xl border border-[#EED6B3] shadow-2xs overflow-hidden">
-      <div className="p-6 border-b border-[#FFF9EF]">
+    <div className="bg-white rounded-2xl border border-[#E8DFD2] shadow-2xs overflow-hidden">
+      <div className="p-6 border-b border-[#FAF7F0]">
         <h2 className="font-serif font-bold text-lg text-[#201B19]">Operational notifications</h2>
         <p className="text-xs text-[#8C7E74] mt-0.5">Current exceptions derived from your live database records</p>
       </div>
@@ -94,13 +94,13 @@ export function NotificationsView({
           All operational queues are clear. No pending exceptions.
         </div>
       ) : (
-        <div className="divide-y divide-[#FFF9EF]">
+        <div className="divide-y divide-[#FAF7F0]">
           {notifications.map((n) => (
             <button
               key={n.id}
               type="button"
               onClick={() => onNavigate(n.targetTab)}
-              className="w-full px-6 py-4 flex items-center justify-between hover:bg-[#FFF9EF]/70 transition-colors text-left cursor-pointer"
+              className="w-full px-6 py-4 flex items-center justify-between hover:bg-[#FAF7F0]/70 transition-colors text-left cursor-pointer"
             >
               <div className="flex items-center gap-4">
                 <div
@@ -109,7 +109,7 @@ export function NotificationsView({
                       ? 'bg-amber-50 text-amber-700'
                       : n.type === 'out_of_stock'
                       ? 'bg-rose-50 text-rose-700'
-                      : 'bg-[#FFF9EF] text-[#8F5B1E]'
+                      : 'bg-[#FAF7F0] text-[#8F5B1E]'
                   }`}
                 >
                   {n.type === 'payment' ? <IndianRupee size={16} /> : <Package size={16} />}
@@ -156,8 +156,8 @@ export function OrdersView({
   });
 
   return (
-    <div className="bg-white rounded-2xl border border-[#EED6B3] shadow-2xs overflow-hidden">
-      <div className="p-6 border-b border-[#FFF9EF] space-y-4">
+    <div className="bg-white rounded-2xl border border-[#E8DFD2] shadow-2xs overflow-hidden">
+      <div className="p-6 border-b border-[#FAF7F0] space-y-4">
         <div>
           <h2 className="font-serif font-bold text-lg text-[#201B19]">Order management</h2>
           <p className="text-xs text-[#8C7E74]">Up to 150 latest orders from MongoDB</p>
@@ -170,13 +170,13 @@ export function OrdersView({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search order ID or customer..."
-              className="w-full pl-10 pr-4 py-2 rounded-xl border border-[#EED6B3] bg-[#FFF9EF]/60 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#934317]"
+              className="w-full pl-10 pr-4 py-2 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0]/60 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#68171B]"
             />
           </div>
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-4 py-2 rounded-xl border border-[#EED6B3] bg-white text-xs font-semibold text-[#201B19] focus:outline-none"
+            className="px-4 py-2 rounded-xl border border-[#E8DFD2] bg-white text-xs font-semibold text-[#201B19] focus:outline-none"
           >
             <option value="all">All fulfillment statuses</option>
             <option value="Pending">Pending</option>
@@ -191,7 +191,7 @@ export function OrdersView({
 
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs">
-          <thead className="bg-[#FFF9EF] text-[#7C6F66] text-[11px] font-semibold border-b border-[#EED6B3]">
+          <thead className="bg-[#FAF7F0] text-[#7C6F66] text-[11px] font-semibold border-b border-[#E8DFD2]">
             <tr>
               <th className="py-3 px-6">Order ID</th>
               <th className="py-3 px-4">Customer</th>
@@ -201,7 +201,7 @@ export function OrdersView({
               <th className="py-3 px-6 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#FFF9EF]">
+          <tbody className="divide-y divide-[#FAF7F0]">
             {filtered.length === 0 ? (
               <tr>
                 <td colSpan={6} className="py-10 text-center text-[#8C7E74]">
@@ -213,12 +213,12 @@ export function OrdersView({
                 const oid = ord.orderNumber || ord.id || ord._id;
                 const amount = ord.pricing?.finalTotal ?? ord.total ?? 0;
                 return (
-                  <tr key={oid} className="hover:bg-[#FFF9EF]/50 transition-colors">
+                  <tr key={oid} className="hover:bg-[#FAF7F0]/50 transition-colors">
                     <td className="py-3.5 px-6">
                       <button
                         type="button"
                         onClick={() => onInspectOrder(ord)}
-                        className="font-mono font-semibold text-[#201B19] hover:text-[#934317] cursor-pointer block"
+                        className="font-mono font-semibold text-[#201B19] hover:text-[#68171B] cursor-pointer block"
                       >
                         {oid}
                       </button>
@@ -228,7 +228,7 @@ export function OrdersView({
                     </td>
                     <td className="py-3.5 px-4">
                       <div className="flex items-center gap-2.5">
-                        <span className="w-7 h-7 rounded-full bg-[#FFF9EF] text-[#934317] text-[10px] font-bold flex items-center justify-center shrink-0">
+                        <span className="w-7 h-7 rounded-full bg-[#FAF7F0] text-[#68171B] text-[10px] font-bold flex items-center justify-center shrink-0">
                           {getInitials(ord.customer?.name)}
                         </span>
                         <div>
@@ -245,7 +245,7 @@ export function OrdersView({
                       <select
                         value={ord.status || 'Confirmed'}
                         onChange={(e) => onQuickStatus(oid, e.target.value)}
-                        className="px-2.5 py-1 rounded-full text-[11px] font-semibold border border-[#EED6B3] bg-white text-[#201B19] cursor-pointer focus:outline-none"
+                        className="px-2.5 py-1 rounded-full text-[11px] font-semibold border border-[#E8DFD2] bg-white text-[#201B19] cursor-pointer focus:outline-none"
                       >
                         <option value="Pending">Pending</option>
                         <option value="Confirmed">Confirmed</option>
@@ -259,7 +259,7 @@ export function OrdersView({
                       <button
                         type="button"
                         onClick={() => onInspectOrder(ord)}
-                        className="p-1.5 rounded-lg hover:bg-[#FFF9EF] text-[#7C6F66] hover:text-[#201B19] cursor-pointer"
+                        className="p-1.5 rounded-lg hover:bg-[#FAF7F0] text-[#7C6F66] hover:text-[#201B19] cursor-pointer"
                         title="Open Order Inspector"
                       >
                         <MoreHorizontal size={16} />
@@ -288,8 +288,8 @@ export function BookingsView({
 }) {
   return (
     <div className="space-y-6">
-      <div className="bg-white rounded-2xl border border-[#EED6B3] shadow-2xs overflow-hidden">
-        <div className="p-6 border-b border-[#FFF9EF] flex items-center justify-between">
+      <div className="bg-white rounded-2xl border border-[#E8DFD2] shadow-2xs overflow-hidden">
+        <div className="p-6 border-b border-[#FAF7F0] flex items-center justify-between">
           <div>
             <h2 className="font-serif font-bold text-lg text-[#201B19]">Vedic Pandit Bookings ({bookings.length})</h2>
             <p className="text-xs text-[#8C7E74]">Ceremony & Muhurat reservations synced from checkout orders</p>
@@ -300,11 +300,11 @@ export function BookingsView({
             No pandit ceremony bookings recorded in the current period.
           </div>
         ) : (
-          <div className="divide-y divide-[#FFF9EF]">
+          <div className="divide-y divide-[#FAF7F0]">
             {bookings.map((b) => {
               const panditItem = (b.items || []).find((i: any) => i.type === 'pandit') || b.items?.[0];
               return (
-                <div key={b.orderNumber || b._id} className="px-6 py-4 flex items-center justify-between text-xs hover:bg-[#FFF9EF]/50">
+                <div key={b.orderNumber || b._id} className="px-6 py-4 flex items-center justify-between text-xs hover:bg-[#FAF7F0]/50">
                   <div>
                     <p className="font-bold text-[#201B19]">{panditItem?.name || 'Vedic Ceremony'}</p>
                     <p className="text-[#8C7E74] mt-0.5">
@@ -316,7 +316,7 @@ export function BookingsView({
                     <button
                       type="button"
                       onClick={() => onInspectOrder(b)}
-                      className="text-[#934317] font-bold hover:underline cursor-pointer"
+                      className="text-[#68171B] font-bold hover:underline cursor-pointer"
                     >
                       Inspect →
                     </button>
@@ -328,18 +328,18 @@ export function BookingsView({
         )}
       </div>
 
-      <div className="bg-white rounded-2xl border border-[#EED6B3] shadow-2xs p-6 space-y-4">
+      <div className="bg-white rounded-2xl border border-[#E8DFD2] shadow-2xs p-6 space-y-4">
         <h3 className="font-serif font-bold text-base text-[#201B19]">Verified Vedic Acharyas ({pandits.length})</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {pandits.map((p) => (
-            <div key={p._id || p.id} className="p-4 rounded-xl border border-[#EED6B3] bg-[#FFF9EF]/50 flex items-start gap-3">
-              <div className="w-10 h-10 rounded-full bg-[#7A3510] text-[#F6C542] font-serif font-bold flex items-center justify-center shrink-0">
+            <div key={p._id || p.id} className="p-4 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0]/50 flex items-start gap-3">
+              <div className="w-10 h-10 rounded-full bg-[#431217] text-[#E5B56A] font-serif font-bold flex items-center justify-center shrink-0">
                 {getInitials(p.name)}
               </div>
               <div className="text-xs space-y-1">
                 <p className="font-bold text-[#201B19]">{p.name}</p>
                 <p className="text-[#8C7E74]">{p.location} · ★ {p.rating || 4.9}</p>
-                <p className="font-semibold text-[#934317]">Dakshina from {formatPrice(p.startingDakshina || p.price || 1100)}</p>
+                <p className="font-semibold text-[#68171B]">Dakshina from {formatPrice(p.startingDakshina || p.price || 1100)}</p>
               </div>
             </div>
           ))}
@@ -358,8 +358,8 @@ export function SubscriptionsView({
   onUpdateStatus: (id: string, status: 'active' | 'paused' | 'cancelled') => void;
 }) {
   return (
-    <div className="bg-white rounded-2xl border border-[#EED6B3] shadow-2xs overflow-hidden">
-      <div className="p-6 border-b border-[#FFF9EF]">
+    <div className="bg-white rounded-2xl border border-[#E8DFD2] shadow-2xs overflow-hidden">
+      <div className="p-6 border-b border-[#FAF7F0]">
         <h2 className="font-serif font-bold text-lg text-[#201B19]">Daily Flower Subscriptions ({subscriptions.length})</h2>
         <p className="text-xs text-[#8C7E74]">Dawn-harvested pushpa plans & delivery schedules</p>
       </div>
@@ -368,7 +368,7 @@ export function SubscriptionsView({
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-[#FFF9EF] text-[#7C6F66] text-[11px] font-semibold border-b border-[#EED6B3]">
+            <thead className="bg-[#FAF7F0] text-[#7C6F66] text-[11px] font-semibold border-b border-[#E8DFD2]">
               <tr>
                 <th className="py-3 px-6">Subscription</th>
                 <th className="py-3 px-4">Devotee</th>
@@ -378,12 +378,12 @@ export function SubscriptionsView({
                 <th className="py-3 px-6 text-right">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#FFF9EF]">
+            <tbody className="divide-y divide-[#FAF7F0]">
               {subscriptions.map((sub) => {
                 const sid = sub.subscriptionNumber || sub._id || sub.id;
                 return (
-                  <tr key={sid} className="hover:bg-[#FFF9EF]/50">
-                    <td className="py-3.5 px-6 font-mono font-bold text-[#934317]">{sid}</td>
+                  <tr key={sid} className="hover:bg-[#FAF7F0]/50">
+                    <td className="py-3.5 px-6 font-mono font-bold text-[#68171B]">{sid}</td>
                     <td className="py-3.5 px-4">
                       <span className="font-semibold text-[#201B19] block">{sub.customer?.name || sub.deliveryAddress?.fullName || 'Devotee'}</span>
                       <span className="text-[10px] text-[#8C7E74]">{sub.customer?.phone || sub.deliveryAddress?.phone || ''}</span>
@@ -395,7 +395,7 @@ export function SubscriptionsView({
                       <select
                         value={sub.status || 'active'}
                         onChange={(e) => onUpdateStatus(sid, e.target.value as any)}
-                        className="px-2.5 py-1 rounded-full text-[11px] font-semibold border border-[#EED6B3] bg-white cursor-pointer"
+                        className="px-2.5 py-1 rounded-full text-[11px] font-semibold border border-[#E8DFD2] bg-white cursor-pointer"
                       >
                         <option value="active">Active</option>
                         <option value="paused">Paused</option>
@@ -425,22 +425,22 @@ export function ShippingDeliveryView({
 }) {
   const queue = orders.filter((o) => ['Confirmed', 'Packed', 'Dispatched'].includes(o.status));
   return (
-    <div className="bg-white rounded-2xl border border-[#EED6B3] shadow-2xs overflow-hidden">
-      <div className="p-6 border-b border-[#FFF9EF]">
+    <div className="bg-white rounded-2xl border border-[#E8DFD2] shadow-2xs overflow-hidden">
+      <div className="p-6 border-b border-[#FAF7F0]">
         <h2 className="font-serif font-bold text-lg text-[#201B19]">Shipping & Dispatch Queue ({queue.length})</h2>
         <p className="text-xs text-[#8C7E74]">Orders confirmed, packed, or currently in transit</p>
       </div>
       {queue.length === 0 ? (
         <div className="p-10 text-center text-xs text-[#8C7E74]">No shipments currently awaiting dispatch.</div>
       ) : (
-        <div className="divide-y divide-[#FFF9EF]">
+        <div className="divide-y divide-[#FAF7F0]">
           {queue.map((ord) => {
             const oid = ord.orderNumber || ord.id;
             return (
               <div key={oid} className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-mono font-bold text-[#934317]">{oid}</span>
+                    <span className="font-mono font-bold text-[#68171B]">{oid}</span>
                     <FulfillmentBadge status={ord.status} />
                   </div>
                   <p className="text-[#8C7E74] mt-1">
@@ -452,7 +452,7 @@ export function ShippingDeliveryView({
                     <button
                       type="button"
                       onClick={() => onQuickStatus(oid, 'Dispatched')}
-                      className="px-3 py-1.5 rounded-xl bg-[#B75A22] text-white font-bold cursor-pointer"
+                      className="px-3 py-1.5 rounded-xl bg-[#8F1D21] text-white font-bold cursor-pointer"
                     >
                       Mark Dispatched
                     </button>
@@ -460,7 +460,7 @@ export function ShippingDeliveryView({
                   <button
                     type="button"
                     onClick={() => onInspectOrder(ord)}
-                    className="px-3 py-1.5 rounded-xl border border-[#EED6B3] font-semibold text-[#201B19] hover:border-[#934317] cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl border border-[#E8DFD2] font-semibold text-[#201B19] hover:border-[#68171B] cursor-pointer"
                   >
                     Assign AWB
                   </button>
@@ -494,8 +494,8 @@ export function ProductsView({
   });
 
   return (
-    <div className="bg-white rounded-2xl border border-[#EED6B3] shadow-2xs overflow-hidden">
-      <div className="p-6 border-b border-[#FFF9EF] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div className="bg-white rounded-2xl border border-[#E8DFD2] shadow-2xs overflow-hidden">
+      <div className="p-6 border-b border-[#FAF7F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h2 className="font-serif font-bold text-lg text-[#201B19]">{title} ({filtered.length})</h2>
           <p className="text-xs text-[#8C7E74]">{subtitle}</p>
@@ -507,14 +507,14 @@ export function ProductsView({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search catalogue..."
-            className="w-full pl-9 pr-3 py-2 rounded-xl border border-[#EED6B3] bg-[#FFF9EF]/60 text-xs focus:bg-white focus:outline-none"
+            className="w-full pl-9 pr-3 py-2 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0]/60 text-xs focus:bg-white focus:outline-none"
           />
         </div>
       </div>
 
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs">
-          <thead className="bg-[#FFF9EF] text-[#7C6F66] text-[11px] font-semibold border-b border-[#EED6B3]">
+          <thead className="bg-[#FAF7F0] text-[#7C6F66] text-[11px] font-semibold border-b border-[#E8DFD2]">
             <tr>
               <th className="py-3 px-6">Product</th>
               <th className="py-3 px-4">Category</th>
@@ -523,17 +523,17 @@ export function ProductsView({
               <th className="py-3 px-6 text-right">Quick Restock</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#FFF9EF]">
+          <tbody className="divide-y divide-[#FAF7F0]">
             {filtered.map((p) => {
               const pid = p._id || p.id || p.slug;
               const img = p.images?.[0]?.url || p.image || '/assets/pooja-bhandar-emblem.png';
               const cat = p.category?.name || p.categoryName || 'Pooja Essentials';
               const stock = p.stock ?? 0;
               return (
-                <tr key={pid} className="hover:bg-[#FFF9EF]/50">
+                <tr key={pid} className="hover:bg-[#FAF7F0]/50">
                   <td className="py-3 px-6">
                     <div className="flex items-center gap-3">
-                      <img src={img} alt={p.name} className="w-9 h-9 rounded-lg object-cover border border-[#EED6B3]" />
+                      <img src={img} alt={p.name} className="w-9 h-9 rounded-lg object-cover border border-[#E8DFD2]" />
                       <span className="font-semibold text-[#201B19]">{p.name}</span>
                     </div>
                   </td>
@@ -557,14 +557,14 @@ export function ProductsView({
                       <button
                         type="button"
                         onClick={() => onAdjustStock(pid, Math.max(0, stock - 5))}
-                        className="px-2 py-1 rounded-lg border border-[#EED6B3] hover:bg-[#FFF9EF] cursor-pointer"
+                        className="px-2 py-1 rounded-lg border border-[#E8DFD2] hover:bg-[#FAF7F0] cursor-pointer"
                       >
                         -5
                       </button>
                       <button
                         type="button"
                         onClick={() => onAdjustStock(pid, stock + 10)}
-                        className="px-2 py-1 rounded-lg border border-[#EED6B3] hover:bg-[#FFF9EF] font-semibold text-[#934317] cursor-pointer"
+                        className="px-2 py-1 rounded-lg border border-[#E8DFD2] hover:bg-[#FAF7F0] font-semibold text-[#68171B] cursor-pointer"
                       >
                         +10
                       </button>
@@ -604,7 +604,7 @@ export function CategoriesBrandsView({
   const [brandName, setBrandName] = useState('');
   const [brandTagline, setBrandTagline] = useState('');
   const [brandLogoText, setBrandLogoText] = useState('');
-  const [brandColor, setBrandColor] = useState('#B75A22');
+  const [brandColor, setBrandColor] = useState('#8F1D21');
   const [brandCategory, setBrandCategory] = useState('Pooja Samagri');
   const [savingBrand, setSavingBrand] = useState(false);
 
@@ -672,16 +672,16 @@ export function CategoriesBrandsView({
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-7 bg-white rounded-2xl border border-[#EED6B3] shadow-2xs p-6 space-y-4">
+        <div className="lg:col-span-7 bg-white rounded-2xl border border-[#E8DFD2] shadow-2xs p-6 space-y-4">
           <h2 className="font-serif font-bold text-lg text-[#201B19]">Categories ({categories.length})</h2>
-          <div className="divide-y divide-[#FFF9EF]">
+          <div className="divide-y divide-[#FAF7F0]">
             {categories.map((c) => (
               <div key={c._id || c.id} className="py-3 flex items-center justify-between text-xs">
                 <div>
                   <p className="font-bold text-[#201B19]">{c.name}</p>
                   <p className="text-[#8C7E74]">{c.description || c.slug}</p>
                 </div>
-                <span className="px-2.5 py-0.5 rounded-full bg-[#FFF9EF] border border-[#EED6B3] font-semibold text-[#934317]">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#FAF7F0] border border-[#E8DFD2] font-semibold text-[#68171B]">
                   {c.productCount ?? 0} products
                 </span>
               </div>
@@ -690,7 +690,7 @@ export function CategoriesBrandsView({
         </div>
 
         <div className="lg:col-span-5 space-y-6">
-          <form onSubmit={handleCreate} className="bg-white rounded-2xl border border-[#EED6B3] shadow-2xs p-6 space-y-4 text-xs">
+          <form onSubmit={handleCreate} className="bg-white rounded-2xl border border-[#E8DFD2] shadow-2xs p-6 space-y-4 text-xs">
             <h3 className="font-serif font-bold text-base text-[#201B19]">Add New Category</h3>
             <input
               type="text"
@@ -698,25 +698,25 @@ export function CategoriesBrandsView({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Category name (e.g. Temple Brassware)"
-              className="w-full px-3 py-2 rounded-xl border border-[#EED6B3] bg-[#FFF9EF]"
+              className="w-full px-3 py-2 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0]"
             />
             <input
               type="text"
               value={desc}
               onChange={(e) => setDesc(e.target.value)}
               placeholder="Short description"
-              className="w-full px-3 py-2 rounded-xl border border-[#EED6B3] bg-[#FFF9EF]"
+              className="w-full px-3 py-2 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0]"
             />
             <button
               type="submit"
               disabled={saving}
-              className="w-full bg-[#B75A22] text-white py-2.5 rounded-xl font-bold cursor-pointer"
+              className="w-full bg-[#8F1D21] text-white py-2.5 rounded-xl font-bold cursor-pointer"
             >
               {saving ? 'Adding...' : '+ Create Category'}
             </button>
           </form>
 
-          <form onSubmit={handleCreateBrandSubmit} className="bg-white rounded-2xl border border-[#EED6B3] shadow-2xs p-6 space-y-3 text-xs">
+          <form onSubmit={handleCreateBrandSubmit} className="bg-white rounded-2xl border border-[#E8DFD2] shadow-2xs p-6 space-y-3 text-xs">
             <h3 className="font-serif font-bold text-base text-[#201B19]">Add New Partner Brand</h3>
             <input
               type="text"
@@ -724,14 +724,14 @@ export function CategoriesBrandsView({
               value={brandName}
               onChange={(e) => setBrandName(e.target.value)}
               placeholder="Brand name (e.g. Kashi Heritage)"
-              className="w-full px-3 py-2 rounded-xl border border-[#EED6B3] bg-[#FFF9EF]"
+              className="w-full px-3 py-2 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0]"
             />
             <input
               type="text"
               value={brandTagline}
               onChange={(e) => setBrandTagline(e.target.value)}
               placeholder="Brand tagline"
-              className="w-full px-3 py-2 rounded-xl border border-[#EED6B3] bg-[#FFF9EF]"
+              className="w-full px-3 py-2 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0]"
             />
             <div className="grid grid-cols-2 gap-2">
               <input
@@ -740,9 +740,9 @@ export function CategoriesBrandsView({
                 onChange={(e) => setBrandLogoText(e.target.value)}
                 placeholder="Logo text (e.g. KASHI)"
                 maxLength={6}
-                className="w-full px-3 py-2 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] uppercase"
+                className="w-full px-3 py-2 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] uppercase"
               />
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF]">
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0]">
                 <span className="text-[#7C6F66]">Color:</span>
                 <input
                   type="color"
@@ -757,12 +757,12 @@ export function CategoriesBrandsView({
               value={brandCategory}
               onChange={(e) => setBrandCategory(e.target.value)}
               placeholder="Primary category"
-              className="w-full px-3 py-2 rounded-xl border border-[#EED6B3] bg-[#FFF9EF]"
+              className="w-full px-3 py-2 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0]"
             />
             <button
               type="submit"
               disabled={savingBrand}
-              className="w-full bg-[#934317] hover:bg-[#7A3510] text-white py-2.5 rounded-xl font-bold cursor-pointer"
+              className="w-full bg-[#68171B] hover:bg-[#431217] text-white py-2.5 rounded-xl font-bold cursor-pointer"
             >
               {savingBrand ? 'Creating Brand...' : '+ Add Partner Brand'}
             </button>
@@ -771,7 +771,7 @@ export function CategoriesBrandsView({
       </div>
 
       {/* Brands & Product Mapping Section */}
-      <div className="bg-white rounded-2xl border border-[#EED6B3] shadow-2xs p-6 space-y-4">
+      <div className="bg-white rounded-2xl border border-[#E8DFD2] shadow-2xs p-6 space-y-4">
         <div>
           <h2 className="font-serif font-bold text-lg text-[#201B19]">
             Partner Brands & Product Mapping ({brands.length})
@@ -786,12 +786,12 @@ export function CategoriesBrandsView({
             const bid = b._id || b.slug || b.id;
             const mappedProducts = b.products || [];
             return (
-              <div key={bid} className="p-4 rounded-2xl border border-[#EED6B3] bg-[#FFF9EF]/60 space-y-3">
+              <div key={bid} className="p-4 rounded-2xl border border-[#E8DFD2] bg-[#FAF7F0]/60 space-y-3">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <div
                       className="w-10 h-10 rounded-xl flex items-center justify-center font-serif font-bold text-[10px] shrink-0"
-                      style={{ backgroundColor: b.logoBg || '#B75A22', color: b.logoTextColor || '#FFFFFF' }}
+                      style={{ backgroundColor: b.logoBg || '#8F1D21', color: b.logoTextColor || '#FFFFFF' }}
                     >
                       {(b.logoText || b.name).slice(0, 5)}
                     </div>
@@ -803,7 +803,7 @@ export function CategoriesBrandsView({
                   <button
                     type="button"
                     onClick={() => openMappingModal(b)}
-                    className="px-3 py-1.5 rounded-xl bg-white border border-[#EED6B3] hover:border-[#934317] text-[11px] font-bold text-[#934317] cursor-pointer shrink-0"
+                    className="px-3 py-1.5 rounded-xl bg-white border border-[#E8DFD2] hover:border-[#68171B] text-[11px] font-bold text-[#68171B] cursor-pointer shrink-0"
                   >
                     Map Products ({mappedProducts.length})
                   </button>
@@ -814,7 +814,7 @@ export function CategoriesBrandsView({
                     {mappedProducts.slice(0, 6).map((mp: any) => (
                       <span
                         key={mp._id || mp.slug}
-                        className="px-2 py-0.5 rounded-md bg-white border border-[#EED6B3] text-[10px] font-medium text-[#3C312B]"
+                        className="px-2 py-0.5 rounded-md bg-white border border-[#E8DFD2] text-[10px] font-medium text-[#3C312B]"
                       >
                         {mp.name}
                       </span>
@@ -839,8 +839,8 @@ export function CategoriesBrandsView({
       {/* Product Mapping Modal */}
       {mappingBrand && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-2xl border border-[#EED6B3] overflow-hidden max-h-[85vh] flex flex-col">
-            <div className="px-6 py-4 bg-[#FFF9EF] border-b border-[#EED6B3] flex items-center justify-between">
+          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-2xl border border-[#E8DFD2] overflow-hidden max-h-[85vh] flex flex-col">
+            <div className="px-6 py-4 bg-[#FAF7F0] border-b border-[#E8DFD2] flex items-center justify-between">
               <div>
                 <h3 className="font-serif font-bold text-lg text-[#201B19]">
                   Map Products to {mappingBrand.name}
@@ -852,41 +852,41 @@ export function CategoriesBrandsView({
               <button
                 type="button"
                 onClick={() => setMappingBrand(null)}
-                className="px-3 py-1 rounded-lg border border-[#EED6B3] bg-white text-xs font-bold cursor-pointer"
+                className="px-3 py-1 rounded-lg border border-[#E8DFD2] bg-white text-xs font-bold cursor-pointer"
               >
                 Close
               </button>
             </div>
 
-            <div className="p-5 overflow-y-auto divide-y divide-[#FFF9EF] text-xs">
+            <div className="p-5 overflow-y-auto divide-y divide-[#FAF7F0] text-xs">
               {products.map((p) => {
                 const pid = String(p._id || p.slug || p.id);
                 const checked = selectedProductIds.includes(pid);
                 return (
                   <label
                     key={pid}
-                    className="py-2.5 flex items-center justify-between gap-3 cursor-pointer hover:bg-[#FFF9EF]/60 px-2 rounded-lg"
+                    className="py-2.5 flex items-center justify-between gap-3 cursor-pointer hover:bg-[#FAF7F0]/60 px-2 rounded-lg"
                   >
                     <div className="flex items-center gap-3">
                       <input
                         type="checkbox"
                         checked={checked}
                         onChange={() => toggleProductInMapping(pid)}
-                        className="w-4 h-4 accent-[#934317] rounded"
+                        className="w-4 h-4 accent-[#68171B] rounded"
                       />
                       <span className="font-semibold text-[#201B19]">{p.name}</span>
                     </div>
-                    <span className="font-bold text-[#934317]">{formatPrice(p.discountedPrice || p.price)}</span>
+                    <span className="font-bold text-[#68171B]">{formatPrice(p.discountedPrice || p.price)}</span>
                   </label>
                 );
               })}
             </div>
 
-            <div className="px-6 py-4 bg-[#FFF9EF] border-t border-[#EED6B3] flex justify-end gap-2">
+            <div className="px-6 py-4 bg-[#FAF7F0] border-t border-[#E8DFD2] flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setMappingBrand(null)}
-                className="px-4 py-2 rounded-xl border border-[#EED6B3] bg-white text-xs font-semibold cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-[#E8DFD2] bg-white text-xs font-semibold cursor-pointer"
               >
                 Cancel
               </button>
@@ -894,7 +894,7 @@ export function CategoriesBrandsView({
                 type="button"
                 disabled={savingMapping}
                 onClick={handleSaveMapping}
-                className="px-5 py-2 rounded-xl bg-[#B75A22] text-white text-xs font-bold cursor-pointer disabled:opacity-60"
+                className="px-5 py-2 rounded-xl bg-[#8F1D21] text-white text-xs font-bold cursor-pointer disabled:opacity-60"
               >
                 {savingMapping ? 'Saving...' : 'Save Product Mapping'}
               </button>
@@ -922,8 +922,8 @@ export function CustomersView({
   });
 
   return (
-    <div className="bg-white rounded-2xl border border-[#EED6B3] shadow-2xs overflow-hidden">
-      <div className="p-6 border-b border-[#FFF9EF] space-y-4">
+    <div className="bg-white rounded-2xl border border-[#E8DFD2] shadow-2xs overflow-hidden">
+      <div className="p-6 border-b border-[#FAF7F0] space-y-4">
         <div>
           <h2 className="font-serif font-bold text-lg text-[#201B19]">Customer overview</h2>
           <p className="text-xs text-[#8C7E74]">Customers aggregated from your live orders & accounts</p>
@@ -935,14 +935,14 @@ export function CustomersView({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search customers..."
-            className="w-full pl-10 pr-4 py-2 rounded-xl border border-[#EED6B3] bg-[#FFF9EF]/60 text-xs focus:bg-white focus:outline-none"
+            className="w-full pl-10 pr-4 py-2 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0]/60 text-xs focus:bg-white focus:outline-none"
           />
         </div>
       </div>
 
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs">
-          <thead className="bg-[#FFF9EF] text-[#7C6F66] text-[11px] font-semibold border-b border-[#EED6B3]">
+          <thead className="bg-[#FAF7F0] text-[#7C6F66] text-[11px] font-semibold border-b border-[#E8DFD2]">
             <tr>
               <th className="py-3 px-6">Customer</th>
               <th className="py-3 px-4">Orders</th>
@@ -950,9 +950,9 @@ export function CustomersView({
               <th className="py-3 px-6 text-right">Latest order</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#FFF9EF]">
+          <tbody className="divide-y divide-[#FAF7F0]">
             {filtered.map((c, idx) => (
-              <tr key={`${c.phone}-${idx}`} className="hover:bg-[#FFF9EF]/50">
+              <tr key={`${c.phone}-${idx}`} className="hover:bg-[#FAF7F0]/50">
                 <td className="py-3.5 px-6 font-semibold text-[#201B19]">
                   {c.name}
                   <span className="block text-[10px] font-normal text-[#8C7E74]">{c.phone}</span>
@@ -964,7 +964,7 @@ export function CustomersView({
                     <button
                       type="button"
                       onClick={() => onOpenOrderById(c.latestOrder)}
-                      className="inline-flex items-center gap-1 font-mono text-[#934317] font-semibold hover:underline cursor-pointer"
+                      className="inline-flex items-center gap-1 font-mono text-[#68171B] font-semibold hover:underline cursor-pointer"
                     >
                       <span>{c.latestOrder}</span>
                       <ArrowUpRight size={13} />
@@ -1002,31 +1002,31 @@ export function PaymentsFinanceView({
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-[#EED6B3]">
+        <div className="bg-white p-5 rounded-2xl border border-[#E8DFD2]">
           <span className="text-xs text-[#7C6F66] font-medium">Verified Revenue</span>
           <p className="font-serif text-2xl font-bold text-[#201B19] mt-2">{formatPrice(verifiedTotal)}</p>
           <span className="text-[11px] text-emerald-700 font-medium">Collected & settled</span>
         </div>
-        <div className="bg-white p-5 rounded-2xl border border-[#EED6B3]">
+        <div className="bg-white p-5 rounded-2xl border border-[#E8DFD2]">
           <span className="text-xs text-[#7C6F66] font-medium">Pending Verification</span>
           <p className="font-serif text-2xl font-bold text-[#201B19] mt-2">{formatPrice(pendingTotal)}</p>
           <span className="text-[11px] text-amber-700 font-medium">Excluded from verified revenue</span>
         </div>
-        <div className="bg-white p-5 rounded-2xl border border-[#EED6B3]">
+        <div className="bg-white p-5 rounded-2xl border border-[#E8DFD2]">
           <span className="text-xs text-[#7C6F66] font-medium">Total Transactions</span>
           <p className="font-serif text-2xl font-bold text-[#201B19] mt-2">{orders.length}</p>
           <span className="text-[11px] text-[#8C7E74]">UPI, Cards & COD</span>
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl border border-[#EED6B3] shadow-2xs overflow-hidden">
-        <div className="p-6 border-b border-[#FFF9EF]">
+      <div className="bg-white rounded-2xl border border-[#E8DFD2] shadow-2xs overflow-hidden">
+        <div className="p-6 border-b border-[#FAF7F0]">
           <h2 className="font-serif font-bold text-lg text-[#201B19]">Payment Verification Ledger</h2>
           <p className="text-xs text-[#8C7E74]">Verify pending UPI/COD collections directly into settled revenue</p>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-[#FFF9EF] text-[#7C6F66] text-[11px] font-semibold border-b border-[#EED6B3]">
+            <thead className="bg-[#FAF7F0] text-[#7C6F66] text-[11px] font-semibold border-b border-[#E8DFD2]">
               <tr>
                 <th className="py-3 px-6">Order ID</th>
                 <th className="py-3 px-4">Customer</th>
@@ -1037,15 +1037,15 @@ export function PaymentsFinanceView({
                 <th className="py-3 px-6 text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#FFF9EF]">
+            <tbody className="divide-y divide-[#FAF7F0]">
               {orders.map((ord) => {
                 const oid = ord.orderNumber || ord.id;
                 const amt = ord.pricing?.finalTotal ?? ord.total ?? 0;
                 const pv = ord.paymentVerification;
                 const preStatus = pv?.preCheckStatus || 'unverified';
                 return (
-                  <tr key={oid} className="hover:bg-[#FFF9EF]/50">
-                    <td className="py-3.5 px-6 font-mono font-bold text-[#934317]">
+                  <tr key={oid} className="hover:bg-[#FAF7F0]/50">
+                    <td className="py-3.5 px-6 font-mono font-bold text-[#68171B]">
                       <button type="button" onClick={() => onInspectOrder(ord)} className="hover:underline cursor-pointer">
                         {oid}
                       </button>
@@ -1083,7 +1083,7 @@ export function PaymentsFinanceView({
                             href={pv.screenshotUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-[10px] font-bold text-[#B75A22] hover:underline inline-block"
+                            className="text-[10px] font-bold text-[#8F1D21] hover:underline inline-block"
                           >
                             View Screenshot ↗
                           </a>
@@ -1106,7 +1106,7 @@ export function PaymentsFinanceView({
                         <button
                           type="button"
                           onClick={() => onInspectOrder(ord)}
-                          className="text-[#934317] font-semibold hover:underline cursor-pointer"
+                          className="text-[#68171B] font-semibold hover:underline cursor-pointer"
                         >
                           View Receipt
                         </button>
@@ -1134,7 +1134,7 @@ export function MarketingView({
   onDelete: (id: string) => void;
 }) {
   return (
-    <div className="bg-white rounded-2xl border border-[#EED6B3] shadow-2xs p-6 space-y-5">
+    <div className="bg-white rounded-2xl border border-[#E8DFD2] shadow-2xs p-6 space-y-5">
       <div className="flex items-center justify-between">
         <div>
           <h2 className="font-serif font-bold text-lg text-[#201B19]">Brand Campaigns & Festival Banners ({campaigns.length})</h2>
@@ -1143,7 +1143,7 @@ export function MarketingView({
         <button
           type="button"
           onClick={onOpenAdd}
-          className="px-4 py-2 rounded-xl bg-[#B75A22] text-white text-xs font-bold cursor-pointer"
+          className="px-4 py-2 rounded-xl bg-[#8F1D21] text-white text-xs font-bold cursor-pointer"
         >
           + New Campaign
         </button>
@@ -1153,10 +1153,10 @@ export function MarketingView({
         {campaigns.map((c) => {
           const cid = c._id || c.id;
           return (
-            <div key={cid} className="rounded-2xl border border-[#EED6B3] overflow-hidden bg-[#FFF9EF]/50">
+            <div key={cid} className="rounded-2xl border border-[#E8DFD2] overflow-hidden bg-[#FAF7F0]/50">
               <div className="h-36 relative">
                 <img src={c.bannerDesktop || '/assets/fresh-flowers-market.jpg'} alt={c.headline} className="w-full h-full object-cover" />
-                <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#7A3510] text-[#F6C542] text-[10px] font-bold">
+                <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#431217] text-[#E5B56A] text-[10px] font-bold">
                   {c.badge || 'CAMPAIGN'}
                 </span>
               </div>
@@ -1202,29 +1202,29 @@ export function ReportsAnalyticsView({
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-[#EED6B3]">
+        <div className="bg-white p-5 rounded-2xl border border-[#E8DFD2]">
           <span className="text-xs text-[#7C6F66] font-medium">Verified revenue</span>
           <p className="font-serif text-2xl font-bold text-[#201B19] mt-2">{formatPrice(kpis.verifiedRevenue || 0)}</p>
           <span className="text-[11px] text-[#8C7E74]">• Collected payments only</span>
         </div>
-        <div className="bg-white p-5 rounded-2xl border border-[#EED6B3]">
+        <div className="bg-white p-5 rounded-2xl border border-[#E8DFD2]">
           <span className="text-xs text-[#7C6F66] font-medium">Pending payments</span>
           <p className="font-serif text-2xl font-bold text-[#201B19] mt-2">{formatPrice(kpis.pendingPaymentsTotal || 0)}</p>
           <span className="text-[11px] text-[#8C7E74]">• Not included in revenue</span>
         </div>
-        <div className="bg-white p-5 rounded-2xl border border-[#EED6B3]">
+        <div className="bg-white p-5 rounded-2xl border border-[#E8DFD2]">
           <span className="text-xs text-[#7C6F66] font-medium">Orders</span>
           <p className="font-serif text-2xl font-bold text-[#201B19] mt-2">{kpis.totalOrders || 0}</p>
           <span className="text-[11px] text-[#8C7E74]">• Selected reporting period</span>
         </div>
-        <div className="bg-white p-5 rounded-2xl border border-[#EED6B3]">
+        <div className="bg-white p-5 rounded-2xl border border-[#E8DFD2]">
           <span className="text-xs text-[#7C6F66] font-medium">Active products</span>
           <p className="font-serif text-2xl font-bold text-[#201B19] mt-2">{kpis.activeProducts || 0}</p>
           <span className="text-[11px] text-[#8C7E74]">• Current catalogue</span>
         </div>
       </div>
 
-      <div className="bg-white p-6 rounded-2xl border border-[#EED6B3]">
+      <div className="bg-white p-6 rounded-2xl border border-[#E8DFD2]">
         <div className="flex items-start justify-between mb-4">
           <div>
             <h3 className="font-serif font-bold text-base text-[#201B19]">Sales performance</h3>
@@ -1234,7 +1234,7 @@ export function ReportsAnalyticsView({
               <span className="font-sans text-[11px] font-normal text-[#8C7E74] ml-2">• selected period</span>
             </p>
           </div>
-          <div className="inline-flex rounded-xl bg-[#FFF9EF] p-1 border border-[#EED6B3] text-xs font-semibold">
+          <div className="inline-flex rounded-xl bg-[#FAF7F0] p-1 border border-[#E8DFD2] text-xs font-semibold">
             <button
               type="button"
               onClick={() => setChartMode('revenue')}
@@ -1262,20 +1262,20 @@ export function ReportsAnalyticsView({
 /* ── 12. AUDIT LOGS VIEW ── */
 export function AuditLogsView({ logs }: { logs: any[] }) {
   return (
-    <div className="bg-white rounded-2xl border border-[#EED6B3] shadow-2xs overflow-hidden">
-      <div className="p-6 border-b border-[#FFF9EF]">
+    <div className="bg-white rounded-2xl border border-[#E8DFD2] shadow-2xs overflow-hidden">
+      <div className="p-6 border-b border-[#FAF7F0]">
         <h2 className="font-serif font-bold text-lg text-[#201B19]">System Audit Logs ({logs.length})</h2>
         <p className="text-xs text-[#8C7E74]">Immutable activity trail of admin actions recorded in MongoDB</p>
       </div>
       {logs.length === 0 ? (
         <div className="p-10 text-center text-xs text-[#8C7E74]">No admin actions logged yet. Updates to orders, products, or settings will appear here.</div>
       ) : (
-        <div className="divide-y divide-[#FFF9EF]">
+        <div className="divide-y divide-[#FAF7F0]">
           {logs.map((log) => (
             <div key={log._id} className="px-6 py-3.5 flex items-center justify-between text-xs">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="px-2 py-0.5 rounded bg-[#FFF9EF] border border-[#EED6B3] font-mono text-[10px] font-bold text-[#934317]">
+                  <span className="px-2 py-0.5 rounded bg-[#FAF7F0] border border-[#E8DFD2] font-mono text-[10px] font-bold text-[#68171B]">
                     {log.action}
                   </span>
                   <span className="font-semibold text-[#201B19]">{log.details}</span>
@@ -1333,7 +1333,7 @@ export function SettingsView({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white rounded-2xl border border-[#EED6B3] shadow-2xs p-6 max-w-3xl space-y-5 text-xs">
+    <form onSubmit={handleSubmit} className="bg-white rounded-2xl border border-[#E8DFD2] shadow-2xs p-6 max-w-3xl space-y-5 text-xs">
       <div>
         <h2 className="font-serif font-bold text-lg text-[#201B19]">Workspace & Store Settings</h2>
         <p className="text-[#8C7E74]">Persisted directly to MongoDB StoreSettings collection</p>
@@ -1352,7 +1352,7 @@ export function SettingsView({
             type="text"
             value={form.storeName || ''}
             onChange={(e) => setForm({ ...form, storeName: e.target.value })}
-            className="w-full px-3 py-2 rounded-xl border border-[#EED6B3] bg-[#FFF9EF]"
+            className="w-full px-3 py-2 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0]"
           />
         </div>
         <div>
@@ -1361,7 +1361,7 @@ export function SettingsView({
             type="text"
             value={form.supportPhone || ''}
             onChange={(e) => setForm({ ...form, supportPhone: e.target.value })}
-            className="w-full px-3 py-2 rounded-xl border border-[#EED6B3] bg-[#FFF9EF]"
+            className="w-full px-3 py-2 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0]"
           />
         </div>
         <div>
@@ -1371,7 +1371,7 @@ export function SettingsView({
             value={form.merchantUpiId || 'poojabhandar@okaxis'}
             onChange={(e) => setForm({ ...form, merchantUpiId: e.target.value })}
             placeholder="e.g. poojabhandar@okaxis"
-            className="w-full px-3 py-2 rounded-xl border border-[#EED6B3] bg-[#FFF9EF]"
+            className="w-full px-3 py-2 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0]"
           />
         </div>
         <div>
@@ -1381,7 +1381,7 @@ export function SettingsView({
             value={form.merchantUpiName || 'Pooja Bhandar'}
             onChange={(e) => setForm({ ...form, merchantUpiName: e.target.value })}
             placeholder="e.g. Pooja Bhandar"
-            className="w-full px-3 py-2 rounded-xl border border-[#EED6B3] bg-[#FFF9EF]"
+            className="w-full px-3 py-2 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0]"
           />
         </div>
         <div>
@@ -1390,7 +1390,7 @@ export function SettingsView({
             type="number"
             value={form.freeDeliveryThreshold ?? 499}
             onChange={(e) => setForm({ ...form, freeDeliveryThreshold: Number(e.target.value) })}
-            className="w-full px-3 py-2 rounded-xl border border-[#EED6B3] bg-[#FFF9EF]"
+            className="w-full px-3 py-2 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0]"
           />
         </div>
         <div>
@@ -1399,7 +1399,7 @@ export function SettingsView({
             type="number"
             value={form.lowStockThreshold ?? 15}
             onChange={(e) => setForm({ ...form, lowStockThreshold: Number(e.target.value) })}
-            className="w-full px-3 py-2 rounded-xl border border-[#EED6B3] bg-[#FFF9EF]"
+            className="w-full px-3 py-2 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0]"
           />
         </div>
       </div>
@@ -1424,7 +1424,7 @@ export function SettingsView({
       </div>
 
       {/* Auspicious Dates Manager for Pandit Booking Calendar */}
-      <div className="pt-4 border-t border-[#FFF9EF] space-y-3">
+      <div className="pt-4 border-t border-[#FAF7F0] space-y-3">
         <div>
           <h3 className="font-serif font-bold text-sm text-[#201B19]">
             Auspicious Muhurat Dates (Pandit Booking Calendar)
@@ -1438,7 +1438,7 @@ export function SettingsView({
             type="date"
             value={newAuspiciousDate}
             onChange={(e) => setNewAuspiciousDate(e.target.value)}
-            className="px-3 py-2 rounded-xl border border-[#EED6B3] bg-[#FFF9EF]"
+            className="px-3 py-2 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0]"
           />
           <button
             type="button"
@@ -1450,7 +1450,7 @@ export function SettingsView({
               }
               setNewAuspiciousDate('');
             }}
-            className="px-4 py-2 rounded-xl bg-[#934317] text-white font-bold cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-[#68171B] text-white font-bold cursor-pointer"
           >
             + Add Date
           </button>
@@ -1459,7 +1459,7 @@ export function SettingsView({
           {(form.auspiciousDates || []).map((d: string) => (
             <span
               key={d}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF9EF] border border-[#F6C542] text-[#934317] font-semibold"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF7F0] border border-[#E5B56A] text-[#68171B] font-semibold"
             >
               <span>✦ {d}</span>
               <button
@@ -1470,7 +1470,7 @@ export function SettingsView({
                     auspiciousDates: (form.auspiciousDates || []).filter((x: string) => x !== d),
                   })
                 }
-                className="text-[#B75A22] hover:text-black font-bold cursor-pointer"
+                className="text-[#8F1D21] hover:text-black font-bold cursor-pointer"
               >
                 ×
               </button>
@@ -1482,7 +1482,7 @@ export function SettingsView({
       <button
         type="submit"
         disabled={saving}
-        className="px-5 py-2.5 rounded-xl bg-[#B75A22] text-white font-bold cursor-pointer"
+        className="px-5 py-2.5 rounded-xl bg-[#8F1D21] text-white font-bold cursor-pointer"
       >
         {saving ? 'Saving...' : 'Save Settings'}
       </button>
@@ -1493,21 +1493,21 @@ export function SettingsView({
 /* ── 14. HELP & SUPPORT VIEW ── */
 export function HelpSupportView() {
   return (
-    <div className="bg-white rounded-2xl border border-[#EED6B3] shadow-2xs p-6 max-w-3xl space-y-4 text-xs">
+    <div className="bg-white rounded-2xl border border-[#E8DFD2] shadow-2xs p-6 max-w-3xl space-y-4 text-xs">
       <h2 className="font-serif font-bold text-lg text-[#201B19]">Merchant Help & Support</h2>
       <p className="text-[#7C6F66]">
         Pooja Bhandar Business Control Centre operations guide & Seva Kendra escalation contacts.
       </p>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-        <div className="p-4 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] space-y-1">
+        <div className="p-4 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] space-y-1">
           <p className="font-bold text-[#201B19] flex items-center gap-1.5">
-            <Phone size={14} className="text-[#934317]" /> Operations Helpline
+            <Phone size={14} className="text-[#68171B]" /> Operations Helpline
           </p>
           <p className="text-[#5C4E46]">1800-POOJA-00 · +91 98765 43210</p>
         </div>
-        <div className="p-4 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] space-y-1">
+        <div className="p-4 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] space-y-1">
           <p className="font-bold text-[#201B19] flex items-center gap-1.5">
-            <Mail size={14} className="text-[#934317]" /> Merchant Desk
+            <Mail size={14} className="text-[#68171B]" /> Merchant Desk
           </p>
           <p className="text-[#5C4E46]">seva@poojabhandar.com</p>
         </div>
@@ -1646,7 +1646,7 @@ export function PoojaKitsManagerView({
 
   return (
     <div className="space-y-6">
-      <div className="bg-white rounded-2xl border border-[#EED6B3] shadow-2xs p-6 space-y-4">
+      <div className="bg-white rounded-2xl border border-[#E8DFD2] shadow-2xs p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 className="font-serif font-bold text-lg text-[#201B19]">
@@ -1659,7 +1659,7 @@ export function PoojaKitsManagerView({
           <button
             type="button"
             onClick={openNewBuilder}
-            className="px-4 py-2 rounded-xl bg-[#B75A22] hover:bg-[#934317] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shrink-0"
+            className="px-4 py-2 rounded-xl bg-[#8F1D21] hover:bg-[#68171B] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shrink-0"
           >
             <Plus size={14} />
             <span>Add Pooja Kit</span>
@@ -1671,10 +1671,10 @@ export function PoojaKitsManagerView({
             const mandatoryCount = (kit.components || []).filter((c: any) => c.isMandatory).length;
             const optionalCount = (kit.components || []).filter((c: any) => !c.isMandatory).length;
             return (
-              <div key={kit._id || kit.slug} className="p-4 rounded-2xl border border-[#EED6B3] bg-[#FFF9EF]/60 space-y-3 text-xs">
+              <div key={kit._id || kit.slug} className="p-4 rounded-2xl border border-[#E8DFD2] bg-[#FAF7F0]/60 space-y-3 text-xs">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#B75A22]">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#8F1D21]">
                       {kit.occasion} · {kit.discountPercent || 0}% Kit Discount
                     </span>
                     <h3 className="font-serif font-bold text-base text-[#201B19]">{kit.name}</h3>
@@ -1684,7 +1684,7 @@ export function PoojaKitsManagerView({
                     <button
                       type="button"
                       onClick={() => openEditBuilder(kit)}
-                      className="px-3 py-1 rounded-lg bg-white border border-[#EED6B3] font-bold text-[#934317] hover:border-[#934317] cursor-pointer"
+                      className="px-3 py-1 rounded-lg bg-white border border-[#E8DFD2] font-bold text-[#68171B] hover:border-[#68171B] cursor-pointer"
                     >
                       Edit
                     </button>
@@ -1706,7 +1706,7 @@ export function PoojaKitsManagerView({
                     {optionalCount} Optional
                   </span>
                   {kit.allowAllProductsAsOptional !== false && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#FFF9EF] text-[#B75A22] font-semibold text-[10px]">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#FAF7F0] text-[#8F1D21] font-semibold text-[10px]">
                       ✓ All Catalogue Products Allowed
                     </span>
                   )}
@@ -1722,16 +1722,16 @@ export function PoojaKitsManagerView({
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs overflow-y-auto">
           <form
             onSubmit={handleSave}
-            className="bg-white rounded-3xl shadow-2xl w-full max-w-3xl border border-[#EED6B3] overflow-hidden my-auto max-h-[90vh] flex flex-col"
+            className="bg-white rounded-3xl shadow-2xl w-full max-w-3xl border border-[#E8DFD2] overflow-hidden my-auto max-h-[90vh] flex flex-col"
           >
-            <div className="px-6 py-4 bg-[#FFF9EF] border-b border-[#EED6B3] flex items-center justify-between">
+            <div className="px-6 py-4 bg-[#FAF7F0] border-b border-[#E8DFD2] flex items-center justify-between">
               <h3 className="font-serif font-bold text-lg text-[#201B19]">
                 {editingKit ? `Edit Kit: ${editingKit.name}` : 'Create New Pooja Kit'}
               </h3>
               <button
                 type="button"
                 onClick={() => setShowBuilder(false)}
-                className="px-3 py-1 rounded-lg border border-[#EED6B3] bg-white text-xs font-bold cursor-pointer"
+                className="px-3 py-1 rounded-lg border border-[#E8DFD2] bg-white text-xs font-bold cursor-pointer"
               >
                 Close
               </button>
@@ -1747,7 +1747,7 @@ export function PoojaKitsManagerView({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Griha Pravesh Samagri Kit"
-                    className="w-full px-3 py-2 rounded-xl border border-[#EED6B3] bg-[#FFF9EF]"
+                    className="w-full px-3 py-2 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0]"
                   />
                 </div>
                 <div>
@@ -1758,7 +1758,7 @@ export function PoojaKitsManagerView({
                     value={occasion}
                     onChange={(e) => setOccasion(e.target.value)}
                     placeholder="e.g. Griha Pravesh, Diwali, Daily Worship"
-                    className="w-full px-3 py-2 rounded-xl border border-[#EED6B3] bg-[#FFF9EF]"
+                    className="w-full px-3 py-2 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0]"
                   />
                 </div>
               </div>
@@ -1771,7 +1771,7 @@ export function PoojaKitsManagerView({
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
                     placeholder="Complete authentic ritual kit..."
-                    className="w-full px-3 py-2 rounded-xl border border-[#EED6B3] bg-[#FFF9EF]"
+                    className="w-full px-3 py-2 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0]"
                   />
                 </div>
                 <div>
@@ -1782,26 +1782,26 @@ export function PoojaKitsManagerView({
                     max={80}
                     value={discountPercent}
                     onChange={(e) => setDiscountPercent(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-xl border border-[#EED6B3] bg-[#FFF9EF]"
+                    className="w-full px-3 py-2 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0]"
                   />
                 </div>
               </div>
 
               {/* Allow All Products Option */}
-              <div className="p-3.5 rounded-2xl bg-[#FFF9EF]/60 border border-[#F6C542] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <label className="flex items-center gap-2.5 font-bold text-[#934317] cursor-pointer">
+              <div className="p-3.5 rounded-2xl bg-[#FAF7F0]/60 border border-[#E5B56A] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <label className="flex items-center gap-2.5 font-bold text-[#68171B] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={allowAllProductsAsOptional}
                     onChange={(e) => setAllowAllProductsAsOptional(e.target.checked)}
-                    className="w-4 h-4 accent-[#934317]"
+                    className="w-4 h-4 accent-[#68171B]"
                   />
                   <span>Keep ALL catalogue products available to user as optional add-ons</span>
                 </label>
                 <button
                   type="button"
                   onClick={addAllRemainingAsOptional}
-                  className="px-3 py-1.5 rounded-xl bg-white border border-[#F6C542] text-[#934317] font-bold hover:bg-[#FFF9EF] cursor-pointer shrink-0"
+                  className="px-3 py-1.5 rounded-xl bg-white border border-[#E5B56A] text-[#68171B] font-bold hover:bg-[#FAF7F0] cursor-pointer shrink-0"
                 >
                   + Add All Products as Optional
                 </button>
@@ -1818,22 +1818,22 @@ export function PoojaKitsManagerView({
                     value={productSearch}
                     onChange={(e) => setProductSearch(e.target.value)}
                     placeholder="Filter products..."
-                    className="px-3 py-1 rounded-lg border border-[#EED6B3] bg-[#FFF9EF] w-48"
+                    className="px-3 py-1 rounded-lg border border-[#E8DFD2] bg-[#FAF7F0] w-48"
                   />
                 </div>
 
-                <div className="max-h-60 overflow-y-auto border border-[#EED6B3] rounded-2xl divide-y divide-[#FFF9EF]">
+                <div className="max-h-60 overflow-y-auto border border-[#E8DFD2] rounded-2xl divide-y divide-[#FAF7F0]">
                   {filteredCatalog.map((p) => {
                     const pid = String(p.slug || p._id || p.id);
                     const selected = components.find((c) => c.productId === pid);
                     return (
-                      <div key={pid} className="px-3 py-2 flex items-center justify-between gap-2 hover:bg-[#FFF9EF]/50">
+                      <div key={pid} className="px-3 py-2 flex items-center justify-between gap-2 hover:bg-[#FAF7F0]/50">
                         <label className="flex items-center gap-2.5 cursor-pointer flex-1 min-w-0">
                           <input
                             type="checkbox"
                             checked={Boolean(selected)}
                             onChange={() => toggleProductInKit(p)}
-                            className="w-4 h-4 accent-[#934317] shrink-0"
+                            className="w-4 h-4 accent-[#68171B] shrink-0"
                           />
                           <span className="font-semibold text-[#201B19] truncate">{p.name}</span>
                           <span className="text-[#8C7E74] shrink-0">{formatPrice(p.discountedPrice || p.price)}</span>
@@ -1857,7 +1857,7 @@ export function PoojaKitsManagerView({
                               onClick={() => setComponentRole(pid, false)}
                               className={`px-2 py-0.5 rounded-md text-[10px] font-bold cursor-pointer ${
                                 !selected.isMandatory
-                                  ? 'bg-[#B75A22] text-white'
+                                  ? 'bg-[#8F1D21] text-white'
                                   : 'bg-stone-100 text-stone-600'
                               }`}
                             >
@@ -1872,18 +1872,18 @@ export function PoojaKitsManagerView({
               </div>
             </div>
 
-            <div className="px-6 py-4 bg-[#FFF9EF] border-t border-[#EED6B3] flex justify-end gap-2">
+            <div className="px-6 py-4 bg-[#FAF7F0] border-t border-[#E8DFD2] flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setShowBuilder(false)}
-                className="px-4 py-2 rounded-xl border border-[#EED6B3] bg-white text-xs font-semibold cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-[#E8DFD2] bg-white text-xs font-semibold cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className="px-5 py-2 rounded-xl bg-[#B75A22] text-white text-xs font-bold cursor-pointer disabled:opacity-60"
+                className="px-5 py-2 rounded-xl bg-[#8F1D21] text-white text-xs font-bold cursor-pointer disabled:opacity-60"
               >
                 {saving ? 'Saving Kit...' : editingKit ? 'Save Kit Changes' : 'Create Pooja Kit'}
               </button>

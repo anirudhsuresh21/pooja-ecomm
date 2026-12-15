@@ -7,7 +7,7 @@ import { ArrowRight } from 'lucide-react';
 
 export function Footer() {
   return (
-    <footer className="w-full bg-[#934317] text-[#F8E5C2] pt-14 pb-8 border-t border-[#B75A22]">
+    <footer className="w-full bg-[#68171B] text-[#FAF0E0] pt-14 pb-8 border-t border-[#8F1D21]">
       <div className="pb-container">
         {/* Main 4-Column Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 md:gap-12 pb-12">
@@ -28,7 +28,7 @@ export function Footer() {
               </span>
             </Link>
 
-            <p className="text-xs font-semibold text-[#F6C542] tracking-wider uppercase">
+            <p className="text-xs font-semibold text-[#E5B56A] tracking-wider uppercase">
               Rooted in faith. Connected by tradition.
             </p>
 

@@ -141,13 +141,13 @@ export function FlowerSubscriptionModal({
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200">
       <div
-        className="bg-[#FFF9EF] w-full max-w-2xl rounded-2xl sm:rounded-3xl shadow-2xl border border-[#EED6B3] overflow-hidden relative my-6 text-[#201B19]"
+        className="bg-[#FAF7F0] w-full max-w-2xl rounded-2xl sm:rounded-3xl shadow-2xl border border-[#E8DFD2] overflow-hidden relative my-6 text-[#201B19]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-stone-600 hover:text-black flex items-center justify-center shadow-sm border border-[#EED6B3] transition-colors"
+          className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-stone-600 hover:text-black flex items-center justify-center shadow-sm border border-[#E8DFD2] transition-colors"
           aria-label="Close"
         >
           <X size={18} />
@@ -161,7 +161,7 @@ export function FlowerSubscriptionModal({
             </div>
 
             <div className="space-y-2">
-              <span className="text-xs font-bold text-[#B75A22] uppercase tracking-widest">
+              <span className="text-xs font-bold text-[#8F1D21] uppercase tracking-widest">
                 DAWN HARVEST SUBSCRIPTION ACTIVATED
               </span>
               <h3 className="font-serif text-2xl sm:text-3xl text-[#201B19] font-bold">
@@ -174,7 +174,7 @@ export function FlowerSubscriptionModal({
             </div>
 
             {/* Quick Summary Card */}
-            <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#EED6B3] text-left text-xs sm:text-sm space-y-2 shadow-sm max-w-md mx-auto">
+            <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#E8DFD2] text-left text-xs sm:text-sm space-y-2 shadow-sm max-w-md mx-auto">
               <div className="flex justify-between pb-2 border-b border-stone-100">
                 <span className="text-stone-500">Flower Item:</span>
                 <span className="font-semibold">{product.name}</span>
@@ -193,7 +193,7 @@ export function FlowerSubscriptionModal({
                 <span className="text-stone-500">Delivery Slot:</span>
                 <span className="font-semibold">{timeSlot}</span>
               </div>
-              <div className="flex justify-between pt-1 text-sm font-bold text-[#B75A22]">
+              <div className="flex justify-between pt-1 text-sm font-bold text-[#8F1D21]">
                 <span>Total Amount:</span>
                 <span>₹{pricing.finalTotal}</span>
               </div>
@@ -203,7 +203,7 @@ export function FlowerSubscriptionModal({
               <Link
                 href="/account"
                 onClick={onClose}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#B75A22] hover:bg-[#934317] text-white text-xs sm:text-sm font-semibold px-6 py-3 rounded-full shadow-md transition-all"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#8F1D21] hover:bg-[#68171B] text-white text-xs sm:text-sm font-semibold px-6 py-3 rounded-full shadow-md transition-all"
               >
                 <span>Manage in My Subscriptions</span>
                 <ArrowRight size={15} />
@@ -221,8 +221,8 @@ export function FlowerSubscriptionModal({
           /* Subscription Configuration Form */
           <div>
             {/* Modal Header */}
-            <div className="bg-[#B75A22] text-white p-5 sm:p-6 relative">
-              <div className="flex items-center gap-2 text-xs text-[#F6C542] font-semibold tracking-wider uppercase mb-1">
+            <div className="bg-[#8F1D21] text-white p-5 sm:p-6 relative">
+              <div className="flex items-center gap-2 text-xs text-[#E5B56A] font-semibold tracking-wider uppercase mb-1">
                 <Sparkles size={14} />
                 <span>DAWN HARVEST SUBSCRIPTION PLAN</span>
               </div>
@@ -237,8 +237,8 @@ export function FlowerSubscriptionModal({
             {/* Modal Body */}
             <form onSubmit={handleConfirm} className="p-5 sm:p-6 space-y-5 max-h-[75vh] overflow-y-auto">
               {/* Product Brief Banner */}
-              <div className="flex items-center gap-3.5 bg-white p-3.5 rounded-xl border border-[#EED6B3] shadow-sm">
-                <div className="w-14 h-14 rounded-lg overflow-hidden relative shrink-0 border border-stone-200 bg-[#FFF9EF]">
+              <div className="flex items-center gap-3.5 bg-white p-3.5 rounded-xl border border-[#E8DFD2] shadow-sm">
+                <div className="w-14 h-14 rounded-lg overflow-hidden relative shrink-0 border border-stone-200 bg-[#FAF7F0]">
                   <Image
                     src={product.images[0]?.url || '/assets/fresh-flowers-market.jpg'}
                     alt={product.name}
@@ -247,7 +247,7 @@ export function FlowerSubscriptionModal({
                   />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <span className="text-[10px] font-bold text-[#B75A22] uppercase tracking-wide">
+                  <span className="text-[10px] font-bold text-[#8F1D21] uppercase tracking-wide">
                     {product.categoryName}
                   </span>
                   <h4 className="font-serif text-sm font-bold text-[#201B19] truncate">
@@ -274,12 +274,12 @@ export function FlowerSubscriptionModal({
                         onClick={() => setDurationDays(duration.days)}
                         className={`relative p-3 rounded-xl border text-center transition-all ${
                           isSelected
-                            ? 'bg-[#FFF9EF] border-[#B75A22] ring-2 ring-[#B75A22]/20 shadow-sm'
-                            : 'bg-white border-[#EED6B3] hover:border-stone-400'
+                            ? 'bg-[#FAF7F0] border-[#8F1D21] ring-2 ring-[#8F1D21]/20 shadow-sm'
+                            : 'bg-white border-[#E8DFD2] hover:border-stone-400'
                         }`}
                       >
                         {duration.badge && (
-                          <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-[#B75A22] text-white text-[9px] font-bold px-2 py-0.5 rounded-full shadow-sm whitespace-nowrap">
+                          <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-[#8F1D21] text-white text-[9px] font-bold px-2 py-0.5 rounded-full shadow-sm whitespace-nowrap">
                             {duration.badge}
                           </span>
                         )}
@@ -313,8 +313,8 @@ export function FlowerSubscriptionModal({
                       onClick={() => setQuantity(qty)}
                       className={`py-2 px-3 rounded-lg border text-xs font-bold transition-all ${
                         quantity === qty
-                          ? 'bg-[#B75A22] text-white border-[#B75A22]'
-                          : 'bg-white text-stone-700 border-[#EED6B3] hover:bg-stone-50'
+                          ? 'bg-[#8F1D21] text-white border-[#8F1D21]'
+                          : 'bg-white text-stone-700 border-[#E8DFD2] hover:bg-stone-50'
                       }`}
                     >
                       {qty} {product.quantityUnit}
@@ -336,8 +336,8 @@ export function FlowerSubscriptionModal({
                         key={sched.id}
                         className={`flex items-center gap-2 p-2.5 rounded-lg border text-xs cursor-pointer transition-all ${
                           frequency === sched.type
-                            ? 'bg-[#FFF9EF] border-[#B75A22] font-semibold text-[#B75A22]'
-                            : 'bg-white border-[#EED6B3] text-stone-700 hover:bg-stone-50'
+                            ? 'bg-[#FAF7F0] border-[#8F1D21] font-semibold text-[#8F1D21]'
+                            : 'bg-white border-[#E8DFD2] text-stone-700 hover:bg-stone-50'
                         }`}
                       >
                         <input
@@ -346,7 +346,7 @@ export function FlowerSubscriptionModal({
                           value={sched.type}
                           checked={frequency === sched.type}
                           onChange={() => setFrequency(sched.type as any)}
-                          className="accent-[#B75A22]"
+                          className="accent-[#8F1D21]"
                         />
                         <span>{sched.label}</span>
                       </label>
@@ -369,8 +369,8 @@ export function FlowerSubscriptionModal({
                         key={item.slot}
                         className={`flex items-center gap-2 p-2.5 rounded-lg border text-xs cursor-pointer transition-all ${
                           timeSlot === item.slot
-                            ? 'bg-[#FFF9EF] border-[#B75A22] font-semibold text-[#B75A22]'
-                            : 'bg-white border-[#EED6B3] text-stone-700 hover:bg-stone-50'
+                            ? 'bg-[#FAF7F0] border-[#8F1D21] font-semibold text-[#8F1D21]'
+                            : 'bg-white border-[#E8DFD2] text-stone-700 hover:bg-stone-50'
                         }`}
                       >
                         <input
@@ -379,7 +379,7 @@ export function FlowerSubscriptionModal({
                           value={item.slot}
                           checked={timeSlot === item.slot}
                           onChange={() => setTimeSlot(item.slot)}
-                          className="accent-[#B75A22]"
+                          className="accent-[#8F1D21]"
                         />
                         <span className="truncate">{item.label}</span>
                       </label>
@@ -389,7 +389,7 @@ export function FlowerSubscriptionModal({
               </div>
 
               {/* Step 4: Start Date & Pincode Checker */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-white p-3.5 rounded-xl border border-[#EED6B3]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-white p-3.5 rounded-xl border border-[#E8DFD2]">
                 <div>
                   <label className="block text-xs font-bold text-stone-700 mb-1">
                     First Delivery Date
@@ -399,7 +399,7 @@ export function FlowerSubscriptionModal({
                     value={startDate}
                     min={new Date().toISOString().split('T')[0]}
                     onChange={(e) => setStartDate(e.target.value)}
-                    className="w-full text-xs p-2 rounded-lg border border-stone-300 bg-stone-50 focus:outline-[#B75A22]"
+                    className="w-full text-xs p-2 rounded-lg border border-stone-300 bg-stone-50 focus:outline-[#8F1D21]"
                   />
                 </div>
                 <div>
@@ -412,7 +412,7 @@ export function FlowerSubscriptionModal({
                       value={pincode}
                       onChange={handlePincodeChange}
                       placeholder="e.g. 110001"
-                      className={`w-full text-xs p-2 rounded-lg border bg-stone-50 focus:outline-[#B75A22] ${
+                      className={`w-full text-xs p-2 rounded-lg border bg-stone-50 focus:outline-[#8F1D21] ${
                         pincodeValid ? 'border-stone-300' : 'border-red-400'
                       }`}
                     />
@@ -431,9 +431,9 @@ export function FlowerSubscriptionModal({
               </div>
 
               {/* Delivery Address Summary */}
-              <div className="bg-white p-3.5 rounded-xl border border-[#EED6B3] space-y-2 text-xs">
+              <div className="bg-white p-3.5 rounded-xl border border-[#E8DFD2] space-y-2 text-xs">
                 <span className="font-bold text-stone-700 flex items-center gap-1.5">
-                  <MapPin size={14} className="text-[#B75A22]" />
+                  <MapPin size={14} className="text-[#8F1D21]" />
                   Deliver To (Pooja Mandir / Home)
                 </span>
                 <div className="grid grid-cols-2 gap-2">
@@ -465,7 +465,7 @@ export function FlowerSubscriptionModal({
               </div>
 
               {/* Live Price Breakdown Box */}
-              <div className="bg-[#FFF9EF]/60 p-4 rounded-xl border border-[#F6C542]/50 space-y-1.5 text-xs">
+              <div className="bg-[#FAF7F0]/60 p-4 rounded-xl border border-[#E5B56A]/50 space-y-1.5 text-xs">
                 <div className="flex justify-between text-stone-600">
                   <span>
                     Subtotal ({pricing.activeDeliveryDays} deliveries × ₹{pricing.costPerDelivery}):
@@ -482,7 +482,7 @@ export function FlowerSubscriptionModal({
                   <span>Dawn Express Delivery:</span>
                   <span>{pricing.deliveryFee === 0 ? <strong className="text-[#16A34A]">FREE</strong> : `₹${pricing.deliveryFee}`}</span>
                 </div>
-                <div className="pt-2 border-t border-[#F6C542]/40 flex justify-between items-center text-sm font-bold text-[#B75A22]">
+                <div className="pt-2 border-t border-[#E5B56A]/40 flex justify-between items-center text-sm font-bold text-[#8F1D21]">
                   <span>Total Subscription Cost:</span>
                   <div className="text-right">
                     <span className="text-lg">₹{pricing.finalTotal}</span>
@@ -498,7 +498,7 @@ export function FlowerSubscriptionModal({
                 <button
                   type="submit"
                   disabled={!pincodeValid || pincode.length !== 6}
-                  className="w-full bg-[#B75A22] hover:bg-[#934317] disabled:bg-stone-300 disabled:cursor-not-allowed text-white font-semibold py-3.5 px-6 rounded-full shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 text-sm"
+                  className="w-full bg-[#8F1D21] hover:bg-[#68171B] disabled:bg-stone-300 disabled:cursor-not-allowed text-white font-semibold py-3.5 px-6 rounded-full shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 text-sm"
                 >
                   <ShieldCheck size={18} />
                   <span>Confirm & Start Sacred Subscription (₹{pricing.finalTotal})</span>

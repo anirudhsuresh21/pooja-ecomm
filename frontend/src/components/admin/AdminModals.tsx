@@ -78,10 +78,10 @@ export function AddProductModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-xs">
-      <div className="bg-white rounded-3xl shadow-2xl w-full max-w-lg border border-[#EED6B3] overflow-hidden">
-        <div className="bg-[#FFF9EF] px-6 py-4 border-b border-[#EED6B3] flex items-center justify-between">
+      <div className="bg-white rounded-3xl shadow-2xl w-full max-w-lg border border-[#E8DFD2] overflow-hidden">
+        <div className="bg-[#FAF7F0] px-6 py-4 border-b border-[#E8DFD2] flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Plus size={18} className="text-[#B75A22]" />
+            <Plus size={18} className="text-[#8F1D21]" />
             <h3 className="font-serif font-bold text-lg text-[#201B19]">Add New Product</h3>
           </div>
           <button type="button" onClick={onClose} className="text-[#7C6F66] hover:text-[#201B19] cursor-pointer">
@@ -98,7 +98,7 @@ export function AddProductModal({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Pure Brass Akhand Diya (Medium)"
-              className="w-full px-3 py-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#934317]"
+              className="w-full px-3 py-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#68171B]"
             />
           </div>
 
@@ -108,7 +108,7 @@ export function AddProductModal({
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] focus:bg-white focus:outline-none"
+                className="w-full px-3 py-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] focus:bg-white focus:outline-none"
               >
                 {categories.map((c) => (
                   <option key={c._id || c.id || c.slug} value={c._id || c.slug || c.id}>
@@ -123,7 +123,7 @@ export function AddProductModal({
               <select
                 value={brand}
                 onChange={(e) => setBrand(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] focus:bg-white focus:outline-none"
+                className="w-full px-3 py-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] focus:bg-white focus:outline-none"
               >
                 <option value="">Pooja Bhandar (In-House)</option>
                 {brandsList.map((b) => (
@@ -142,7 +142,7 @@ export function AddProductModal({
                 required
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] focus:bg-white focus:outline-none"
+                className="w-full px-3 py-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] focus:bg-white focus:outline-none"
               />
             </div>
           </div>
@@ -156,7 +156,7 @@ export function AddProductModal({
                 required
                 value={stock}
                 onChange={(e) => setStock(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] focus:bg-white focus:outline-none"
+                className="w-full px-3 py-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] focus:bg-white focus:outline-none"
               />
             </div>
             <div>
@@ -166,7 +166,7 @@ export function AddProductModal({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Handcrafted temple grade..."
-                className="w-full px-3 py-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] focus:bg-white focus:outline-none"
+                className="w-full px-3 py-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] focus:bg-white focus:outline-none"
               />
             </div>
           </div>
@@ -179,18 +179,18 @@ export function AddProductModal({
             />
           </div>
 
-          <div className="pt-3 flex justify-end gap-2 border-t border-[#FFF9EF]">
+          <div className="pt-3 flex justify-end gap-2 border-t border-[#FAF7F0]">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl border border-[#EED6B3] text-[#5C4E46] font-semibold cursor-pointer"
+              className="px-4 py-2 rounded-xl border border-[#E8DFD2] text-[#5C4E46] font-semibold cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="bg-[#B75A22] hover:bg-[#934317] text-white px-5 py-2 rounded-xl font-bold cursor-pointer disabled:opacity-60"
+              className="bg-[#8F1D21] hover:bg-[#68171B] text-white px-5 py-2 rounded-xl font-bold cursor-pointer disabled:opacity-60"
             >
               {submitting ? 'Saving...' : 'Create Product'}
             </button>
@@ -243,7 +243,7 @@ export function AddCampaignModal({
         brandId: brand?.slug || brandId || 'pooja-bhandar',
         brandName: brand?.name || 'Pooja Bhandar',
         brandLogoText: brand?.logoText || 'PB',
-        accentColor: brand?.logoBg || '#B75A22',
+        accentColor: brand?.logoBg || '#8F1D21',
         headline: headline.trim(),
         description: description.trim() || headline.trim(),
         offerTag,
@@ -265,10 +265,10 @@ export function AddCampaignModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-xs">
-      <div className="bg-white rounded-3xl shadow-2xl w-full max-w-lg border border-[#EED6B3] overflow-hidden">
-        <div className="bg-[#FFF9EF] px-6 py-4 border-b border-[#EED6B3] flex items-center justify-between">
+      <div className="bg-white rounded-3xl shadow-2xl w-full max-w-lg border border-[#E8DFD2] overflow-hidden">
+        <div className="bg-[#FAF7F0] px-6 py-4 border-b border-[#E8DFD2] flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Megaphone size={18} className="text-[#934317]" />
+            <Megaphone size={18} className="text-[#68171B]" />
             <h3 className="font-serif font-bold text-lg text-[#201B19]">Create Brand Campaign</h3>
           </div>
           <button type="button" onClick={onClose} className="text-[#7C6F66] hover:text-[#201B19] cursor-pointer">
@@ -283,7 +283,7 @@ export function AddCampaignModal({
               <select
                 value={brandId}
                 onChange={(e) => setBrandId(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF]"
+                className="w-full px-3 py-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0]"
               >
                 {brandsList.map((b) => (
                   <option key={b.slug || b._id} value={b.slug || b._id}>
@@ -298,7 +298,7 @@ export function AddCampaignModal({
                 type="text"
                 value={badge}
                 onChange={(e) => setBadge(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF]"
+                className="w-full px-3 py-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0]"
               />
             </div>
           </div>
@@ -311,7 +311,7 @@ export function AddCampaignModal({
               value={headline}
               onChange={(e) => setHeadline(e.target.value)}
               placeholder="e.g. Temple-Grade Natural Agarbatti Collection"
-              className="w-full px-3 py-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF]"
+              className="w-full px-3 py-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0]"
             />
           </div>
 
@@ -322,7 +322,7 @@ export function AddCampaignModal({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Promotional highlights..."
-              className="w-full px-3 py-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF]"
+              className="w-full px-3 py-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0]"
             />
           </div>
 
@@ -332,7 +332,7 @@ export function AddCampaignModal({
               type="text"
               value={offerTag}
               onChange={(e) => setOfferTag(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF]"
+              className="w-full px-3 py-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0]"
             />
           </div>
 
@@ -344,18 +344,18 @@ export function AddCampaignModal({
             />
           </div>
 
-          <div className="pt-3 flex justify-end gap-2 border-t border-[#FFF9EF]">
+          <div className="pt-3 flex justify-end gap-2 border-t border-[#FAF7F0]">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl border border-[#EED6B3] text-[#5C4E46] font-semibold cursor-pointer"
+              className="px-4 py-2 rounded-xl border border-[#E8DFD2] text-[#5C4E46] font-semibold cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="bg-[#B75A22] hover:bg-[#934317] text-white px-5 py-2 rounded-xl font-bold cursor-pointer disabled:opacity-60"
+              className="bg-[#8F1D21] hover:bg-[#68171B] text-white px-5 py-2 rounded-xl font-bold cursor-pointer disabled:opacity-60"
             >
               {submitting ? 'Publishing...' : 'Publish Campaign'}
             </button>

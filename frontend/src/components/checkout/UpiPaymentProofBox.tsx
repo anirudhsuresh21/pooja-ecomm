@@ -83,10 +83,10 @@ export function UpiPaymentProofBox({ totalAmount, proof, onChange }: UpiPaymentP
   };
 
   return (
-    <div className="bg-white rounded-3xl border border-[#EED6B3] p-5 sm:p-6 shadow-sm space-y-4">
-      <div className="flex items-center justify-between border-b border-[#EED6B3]/70 pb-3">
+    <div className="bg-white rounded-3xl border border-[#E8DFD2] p-5 sm:p-6 shadow-sm space-y-4">
+      <div className="flex items-center justify-between border-b border-[#E8DFD2]/70 pb-3">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-xl bg-[#FFF9EF] border border-[#EED6B3] flex items-center justify-center text-[#B75A22]">
+          <div className="w-8 h-8 rounded-xl bg-[#FAF7F0] border border-[#E8DFD2] flex items-center justify-center text-[#8F1D21]">
             <QrCode size={18} />
           </div>
           <div>
@@ -98,14 +98,14 @@ export function UpiPaymentProofBox({ totalAmount, proof, onChange }: UpiPaymentP
             </p>
           </div>
         </div>
-        <span className="text-xs font-bold text-[#B75A22] bg-[#FFF9EF] border border-[#EED6B3] px-2.5 py-1 rounded-full">
+        <span className="text-xs font-bold text-[#8F1D21] bg-[#FAF7F0] border border-[#E8DFD2] px-2.5 py-1 rounded-full">
           {formatPrice(totalAmount)}
         </span>
       </div>
 
       {/* QR Code & Merchant UPI Info */}
-      <div className="flex flex-col sm:flex-row items-center gap-4 bg-[#FFF9EF] p-4 rounded-2xl border border-[#EED6B3]">
-        <div className="bg-white p-2 rounded-xl border border-[#EED6B3] shrink-0 shadow-2xs">
+      <div className="flex flex-col sm:flex-row items-center gap-4 bg-[#FAF7F0] p-4 rounded-2xl border border-[#E8DFD2]">
+        <div className="bg-white p-2 rounded-xl border border-[#E8DFD2] shrink-0 shadow-2xs">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={qrImageUrl}
@@ -118,7 +118,7 @@ export function UpiPaymentProofBox({ totalAmount, proof, onChange }: UpiPaymentP
 
         <div className="flex-1 space-y-2 text-center sm:text-left min-w-0">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[#B75A22] block">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#8F1D21] block">
               Receiver Name
             </span>
             <p className="font-serif font-bold text-sm text-[#201B19] truncate">
@@ -130,12 +130,12 @@ export function UpiPaymentProofBox({ totalAmount, proof, onChange }: UpiPaymentP
             <span className="text-[10px] font-bold uppercase tracking-wider text-[#706862] block">
               UPI ID
             </span>
-            <div className="inline-flex items-center gap-1.5 bg-white border border-[#EED6B3] px-2.5 py-1 rounded-lg text-xs font-mono text-[#201B19]">
+            <div className="inline-flex items-center gap-1.5 bg-white border border-[#E8DFD2] px-2.5 py-1 rounded-lg text-xs font-mono text-[#201B19]">
               <span className="truncate max-w-[170px]">{upiConfig.merchantUpiId}</span>
               <button
                 type="button"
                 onClick={handleCopy}
-                className="text-[#B75A22] hover:text-[#934317] cursor-pointer"
+                className="text-[#8F1D21] hover:text-[#68171B] cursor-pointer"
                 title="Copy UPI ID"
               >
                 {copied ? <Check size={13} className="text-emerald-600" /> : <Copy size={13} />}
@@ -145,7 +145,7 @@ export function UpiPaymentProofBox({ totalAmount, proof, onChange }: UpiPaymentP
 
           <a
             href={upiUri}
-            className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#B75A22] hover:underline"
+            className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#8F1D21] hover:underline"
           >
             <span>Open in GPay / PhonePe / Paytm</span>
             <ExternalLink size={12} />
@@ -166,7 +166,7 @@ export function UpiPaymentProofBox({ totalAmount, proof, onChange }: UpiPaymentP
               value={proof.utrNumber}
               onChange={(e) => onChange({ ...proof, utrNumber: e.target.value })}
               placeholder="e.g. 432918475612"
-              className="w-full px-3 py-2 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] focus:bg-white focus:outline-none focus:border-[#B75A22]"
+              className="w-full px-3 py-2 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] focus:bg-white focus:outline-none focus:border-[#8F1D21]"
             />
           </div>
 
@@ -182,7 +182,7 @@ export function UpiPaymentProofBox({ totalAmount, proof, onChange }: UpiPaymentP
               value={proof.paidAmount}
               onChange={(e) => onChange({ ...proof, paidAmount: e.target.value })}
               placeholder={String(totalAmount)}
-              className="w-full px-3 py-2 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] focus:bg-white focus:outline-none focus:border-[#B75A22]"
+              className="w-full px-3 py-2 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] focus:bg-white focus:outline-none focus:border-[#8F1D21]"
             />
           </div>
         </div>
@@ -197,7 +197,7 @@ export function UpiPaymentProofBox({ totalAmount, proof, onChange }: UpiPaymentP
             value={proof.receiverUpiName}
             onChange={(e) => onChange({ ...proof, receiverUpiName: e.target.value })}
             placeholder={`e.g. ${upiConfig.merchantUpiName}`}
-            className="w-full px-3 py-2 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] focus:bg-white focus:outline-none focus:border-[#B75A22]"
+            className="w-full px-3 py-2 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] focus:bg-white focus:outline-none focus:border-[#8F1D21]"
           />
         </div>
 
@@ -211,7 +211,7 @@ export function UpiPaymentProofBox({ totalAmount, proof, onChange }: UpiPaymentP
             onUploadSuccess={handleScreenshotUploaded}
           />
           {ocrScanning && (
-            <p className="mt-1.5 text-[11px] font-semibold text-[#B75A22] flex items-center gap-1.5 animate-pulse">
+            <p className="mt-1.5 text-[11px] font-semibold text-[#8F1D21] flex items-center gap-1.5 animate-pulse">
               <Sparkles size={12} /> Scanning screenshot with Tesseract OCR...
             </p>
           )}
@@ -222,8 +222,8 @@ export function UpiPaymentProofBox({ totalAmount, proof, onChange }: UpiPaymentP
           )}
         </div>
 
-        <div className="flex items-start gap-2 text-[11px] text-[#706862] bg-[#FFF9EF] p-2.5 rounded-xl border border-[#EED6B3]">
-          <ShieldCheck size={14} className="text-[#B75A22] shrink-0 mt-0.5" />
+        <div className="flex items-start gap-2 text-[11px] text-[#706862] bg-[#FAF7F0] p-2.5 rounded-xl border border-[#E8DFD2]">
+          <ShieldCheck size={14} className="text-[#8F1D21] shrink-0 mt-0.5" />
           <span>
             Our system automatically pre-checks your paid amount, receiver UPI name, and unique UTR before our team gives final approval.
           </span>

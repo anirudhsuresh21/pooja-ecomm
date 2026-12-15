@@ -113,21 +113,21 @@ export function AddressSelector({
   const getLabelIcon = (label: string) => {
     switch (label) {
       case 'Home':
-        return <Home size={14} className="text-[#B75A22]" />;
+        return <Home size={14} className="text-[#8F1D21]" />;
       case 'Office':
-        return <Building size={14} className="text-[#B75A22]" />;
+        return <Building size={14} className="text-[#8F1D21]" />;
       case 'Mandir':
-        return <Church size={14} className="text-[#B75A22]" />;
+        return <Church size={14} className="text-[#8F1D21]" />;
       default:
-        return <MapPin size={14} className="text-[#B75A22]" />;
+        return <MapPin size={14} className="text-[#8F1D21]" />;
     }
   };
 
   return (
-    <div className="bg-white p-5 rounded-2xl border border-[#EED6B3] shadow-2xs space-y-4">
+    <div className="bg-white p-5 rounded-2xl border border-[#E8DFD2] shadow-2xs space-y-4">
       <div className="flex items-center justify-between pb-2 border-b border-stone-100">
         <div className="flex items-center gap-2">
-          <MapPin size={18} className="text-[#B75A22]" />
+          <MapPin size={18} className="text-[#8F1D21]" />
           <h3 className="font-serif font-bold text-stone-900 text-sm sm:text-base">
             2. Delivery & Venue Address
           </h3>
@@ -136,7 +136,7 @@ export function AddressSelector({
           <button
             type="button"
             onClick={() => setIsAddingNew(true)}
-            className="text-xs font-bold text-[#B75A22] hover:underline flex items-center gap-1"
+            className="text-xs font-bold text-[#8F1D21] hover:underline flex items-center gap-1"
           >
             <Plus size={14} />
             <span>Add New Address</span>
@@ -155,15 +155,15 @@ export function AddressSelector({
                 onClick={() => onSelectAddress(addr)}
                 className={`p-3.5 rounded-xl border transition-all cursor-pointer flex items-start gap-3 ${
                   isSelected
-                    ? 'border-[#B75A22] bg-[#FFF9EF] shadow-xs'
-                    : 'border-stone-200 hover:border-[#F4B65F] bg-white'
+                    ? 'border-[#8F1D21] bg-[#FAF7F0] shadow-xs'
+                    : 'border-stone-200 hover:border-[#D4AF37] bg-white'
                 }`}
               >
                 <div className="pt-0.5">
                   <div
                     className={`w-4 h-4 rounded-full border flex items-center justify-center ${
                       isSelected
-                        ? 'border-[#B75A22] bg-[#B75A22]'
+                        ? 'border-[#8F1D21] bg-[#8F1D21]'
                         : 'border-stone-300 bg-white'
                     }`}
                   >
@@ -228,7 +228,7 @@ export function AddressSelector({
                 onClick={() => setNewAddr((prev) => ({ ...prev, label: lbl }))}
                 className={`py-1.5 px-3 rounded-lg border font-semibold flex items-center justify-center gap-1.5 transition-all ${
                   newAddr.label === lbl
-                    ? 'border-[#B75A22] bg-[#FFF9EF] text-[#B75A22]'
+                    ? 'border-[#8F1D21] bg-[#FAF7F0] text-[#8F1D21]'
                     : 'border-stone-200 bg-white text-stone-600'
                 }`}
               >
@@ -248,7 +248,7 @@ export function AddressSelector({
               value={newAddr.line1}
               onChange={(e) => setNewAddr((prev) => ({ ...prev, line1: e.target.value }))}
               placeholder="e.g. Flat 402, Shanti Kunj, Near Shiv Mandir"
-              className="w-full p-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] font-medium"
+              className="w-full p-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] font-medium"
             />
           </div>
 
@@ -261,7 +261,7 @@ export function AddressSelector({
               value={newAddr.line2 || ''}
               onChange={(e) => setNewAddr((prev) => ({ ...prev, line2: e.target.value }))}
               placeholder="e.g. Sector 15 / Temple Road"
-              className="w-full p-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] font-medium"
+              className="w-full p-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] font-medium"
             />
           </div>
 
@@ -275,9 +275,9 @@ export function AddressSelector({
                 value={newAddr.pincode}
                 onChange={(e) => handlePincodeChange(e.target.value)}
                 placeholder="201301"
-                className="w-full p-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] font-bold"
+                className="w-full p-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] font-bold"
               />
-              {pinError && <p className="text-[#B75A22] text-[10px] mt-1">{pinError}</p>}
+              {pinError && <p className="text-[#8F1D21] text-[10px] mt-1">{pinError}</p>}
             </div>
 
             <div>
@@ -287,7 +287,7 @@ export function AddressSelector({
                 required
                 value={newAddr.city}
                 onChange={(e) => setNewAddr((prev) => ({ ...prev, city: e.target.value }))}
-                className="w-full p-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] font-medium"
+                className="w-full p-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] font-medium"
               />
             </div>
 
@@ -296,7 +296,7 @@ export function AddressSelector({
               <select
                 value={newAddr.state}
                 onChange={(e) => setNewAddr((prev) => ({ ...prev, state: e.target.value }))}
-                className="w-full p-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] font-semibold"
+                className="w-full p-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] font-semibold"
               >
                 {INDIAN_STATES.map((s) => (
                   <option key={s} value={s}>
@@ -316,7 +316,7 @@ export function AddressSelector({
               value={newAddr.landmark || ''}
               onChange={(e) => setNewAddr((prev) => ({ ...prev, landmark: e.target.value }))}
               placeholder="e.g. Near Big Banyan Tree or Main Ghat Gate"
-              className="w-full p-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] font-medium"
+              className="w-full p-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] font-medium"
             />
           </div>
 
@@ -326,7 +326,7 @@ export function AddressSelector({
               id="set-default-check"
               checked={newAddr.isDefault}
               onChange={(e) => setNewAddr((prev) => ({ ...prev, isDefault: e.target.checked }))}
-              className="accent-[#B75A22]"
+              className="accent-[#8F1D21]"
             />
             <label htmlFor="set-default-check" className="text-stone-700 font-medium">
               Save as my default sacred address

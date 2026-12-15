@@ -50,7 +50,7 @@ export function AnnouncementBar() {
   return (
     <aside
       aria-label="Announcements"
-      className="w-full bg-[#934317] text-[#F8E5C2] border-b border-[#B75A22] transition-all"
+      className="w-full bg-[#68171B] text-[#FAF0E0] border-b border-[#8F1D21] transition-all"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -80,7 +80,7 @@ export function AnnouncementBar() {
                 onClick={() => setCurrent(i)}
                 aria-label={`Go to announcement ${i + 1}`}
                 className={`rounded-full transition-all ${
-                  i === current ? 'w-3 h-1 bg-[#F6C542]' : 'w-1 h-1 bg-white/40'
+                  i === current ? 'w-3 h-1 bg-[#E5B56A]' : 'w-1 h-1 bg-white/40'
                 }`}
               />
             ))}

@@ -23,7 +23,7 @@ export function PageHeader({
   const displayEyebrow = eyebrow || badge;
 
   return (
-    <div className="border-b border-[#EED6B3] bg-gradient-to-b from-[#F8E5C2]/80 to-[#F8E5C2] py-6 sm:py-8">
+    <div className="border-b border-[#E8DFD2] bg-gradient-to-b from-[#FAF0E0]/80 to-[#FAF0E0] py-6 sm:py-8">
       <div className="pb-container space-y-3">
         {breadcrumbs && breadcrumbs.length > 0 && (
           <Breadcrumbs items={breadcrumbs} />
@@ -32,7 +32,7 @@ export function PageHeader({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="max-w-3xl">
             {displayEyebrow && (
-              <span className="text-[11px] font-bold text-[#B75A22] uppercase tracking-[0.16em] block mb-1">
+              <span className="text-[11px] font-bold text-[#8F1D21] uppercase tracking-[0.16em] block mb-1">
                 {displayEyebrow}
               </span>
             )}

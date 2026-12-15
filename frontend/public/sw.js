@@ -1,5 +1,5 @@
 // Service Worker for Pooja Bhandar PWA
-const CACHE_NAME = 'pooja-bhandar-cache-v6';
+const CACHE_NAME = 'pooja-bhandar-cache-v7';
 
 const STATIC_ASSETS = [
   '/',

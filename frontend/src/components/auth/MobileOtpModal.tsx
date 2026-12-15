@@ -297,12 +297,12 @@ export function MobileOtpModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="auth-modal-title"
-        className="bg-[#FFF9EF] rounded-3xl shadow-2xl p-6 sm:p-8 w-full max-w-md border border-[#EED6B3] relative"
+        className="bg-[#FAF7F0] rounded-3xl shadow-2xl p-6 sm:p-8 w-full max-w-md border border-[#E8DFD2] relative"
       >
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white hover:bg-stone-100 border border-[#EED6B3] flex items-center justify-center text-stone-500 hover:text-stone-800 transition-colors"
+          className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white hover:bg-stone-100 border border-[#E8DFD2] flex items-center justify-center text-stone-500 hover:text-stone-800 transition-colors"
           aria-label="Close"
         >
           <X size={16} />
@@ -310,10 +310,10 @@ export function MobileOtpModal({
 
         {/* Header with Devotional Emblem */}
         <div className="text-center mb-6">
-          <div className="w-12 h-12 rounded-full bg-[#FFF9EF] text-[#B75A22] flex items-center justify-center mx-auto mb-2 border border-[#B75A22]/20 shadow-xs">
+          <div className="w-12 h-12 rounded-full bg-[#FAF7F0] text-[#8F1D21] flex items-center justify-center mx-auto mb-2 border border-[#8F1D21]/20 shadow-xs">
             {step === 'profile' ? <User size={22} /> : <Lock size={22} />}
           </div>
-          <span className="text-[10px] font-bold uppercase tracking-widest text-[#B75A22] block">
+          <span className="text-[10px] font-bold uppercase tracking-widest text-[#8F1D21] block">
             ॥ श्री गणेशाय नमः ॥
           </span>
           <h3 id="auth-modal-title" className="font-serif font-bold text-xl sm:text-2xl text-stone-900 mt-0.5">
@@ -344,7 +344,7 @@ export function MobileOtpModal({
                 Mobile Number *
               </label>
               <div className="flex">
-                <span className="inline-flex items-center px-3.5 rounded-l-xl border border-r-0 border-[#EED6B3] bg-stone-100 text-stone-700 font-bold text-xs">
+                <span className="inline-flex items-center px-3.5 rounded-l-xl border border-r-0 border-[#E8DFD2] bg-stone-100 text-stone-700 font-bold text-xs">
                   🇮🇳 +91
                 </span>
                 <input
@@ -355,7 +355,7 @@ export function MobileOtpModal({
                   value={phoneNumber}
                   onChange={(e) => setPhoneNumber(e.target.value.replace(/\D/g, '').slice(0, 10))}
                   placeholder="Enter 10-digit number"
-                  className="w-full px-3.5 py-3 rounded-r-xl border border-[#EED6B3] bg-white font-bold text-sm text-stone-900 placeholder:font-normal placeholder:text-stone-400 focus:outline-none focus:ring-1 focus:ring-[#B75A22]"
+                  className="w-full px-3.5 py-3 rounded-r-xl border border-[#E8DFD2] bg-white font-bold text-sm text-stone-900 placeholder:font-normal placeholder:text-stone-400 focus:outline-none focus:ring-1 focus:ring-[#8F1D21]"
                 />
               </div>
             </div>
@@ -392,7 +392,7 @@ export function MobileOtpModal({
                     onChange={(e) => handleOtpChange(idx, e.target.value)}
                     onKeyDown={(e) => handleKeyDown(idx, e)}
                     onPaste={handlePasteOtp}
-                    className="w-11 h-12 text-center text-lg font-bold rounded-xl border border-[#EED6B3] bg-white text-[#B75A22] focus:outline-none focus:ring-2 focus:ring-[#B75A22]"
+                    className="w-11 h-12 text-center text-lg font-bold rounded-xl border border-[#E8DFD2] bg-white text-[#8F1D21] focus:outline-none focus:ring-2 focus:ring-[#8F1D21]"
                   />
                 ))}
               </div>
@@ -414,7 +414,7 @@ export function MobileOtpModal({
               <button
                 type="button"
                 onClick={() => setStep('phone')}
-                className="hover:text-[#B75A22] font-semibold underline"
+                className="hover:text-[#8F1D21] font-semibold underline"
               >
                 Change Number
               </button>
@@ -428,7 +428,7 @@ export function MobileOtpModal({
                     setCountdown(30);
                     setError(null);
                   }}
-                  className="text-[#B75A22] font-bold hover:underline"
+                  className="text-[#8F1D21] font-bold hover:underline"
                 >
                   Resend OTP Code
                 </button>
@@ -453,7 +453,7 @@ export function MobileOtpModal({
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Enter your full name"
-                  className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-[#EED6B3] bg-white font-medium text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#B75A22]"
+                  className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-[#E8DFD2] bg-white font-medium text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#8F1D21]"
                 />
               </div>
             </div>
@@ -469,7 +469,7 @@ export function MobileOtpModal({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@example.com"
-                  className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-[#EED6B3] bg-white font-medium text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#B75A22]"
+                  className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-[#E8DFD2] bg-white font-medium text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#8F1D21]"
                 />
               </div>
             </div>
@@ -485,7 +485,7 @@ export function MobileOtpModal({
                   value={gotra}
                   onChange={(e) => setGotra(e.target.value)}
                   placeholder="e.g. Kashyap, Bhardwaj, Vashistha"
-                  className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-[#EED6B3] bg-white font-medium text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#B75A22]"
+                  className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-[#E8DFD2] bg-white font-medium text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#8F1D21]"
                 />
               </div>
             </div>

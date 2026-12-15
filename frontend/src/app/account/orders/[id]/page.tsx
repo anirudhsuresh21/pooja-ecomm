@@ -171,7 +171,7 @@ export default function OrderTrackingAndInvoicePage({ params }: PageProps) {
 
   if (loading || !order) {
     return (
-      <div className="min-h-screen bg-[#FFF9EF] flex items-center justify-center text-xs text-stone-500">
+      <div className="min-h-screen bg-[#FAF7F0] flex items-center justify-center text-xs text-stone-500">
         Loading Order Details & Live Tracking...
       </div>
     );
@@ -181,7 +181,7 @@ export default function OrderTrackingAndInvoicePage({ params }: PageProps) {
   const canCancel = ['Pending', 'Confirmed'].includes(order.status) && !isCancelled;
 
   return (
-    <div className="min-h-screen bg-[#FFF9EF] text-[#201B19]">
+    <div className="min-h-screen bg-[#FAF7F0] text-[#201B19]">
       {/* Screen Header (Hidden on Print) */}
       <div className="print:hidden">
         <PageHeader
@@ -201,7 +201,7 @@ export default function OrderTrackingAndInvoicePage({ params }: PageProps) {
         <div className="flex flex-wrap items-center justify-between gap-4 print:hidden">
           <Link
             href="/account/orders"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-600 hover:text-[#B75A22]"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-600 hover:text-[#8F1D21]"
           >
             <ArrowLeft size={14} />
             <span>Back to All Orders</span>
@@ -237,14 +237,14 @@ export default function OrderTrackingAndInvoicePage({ params }: PageProps) {
 
         {/* ── 1. LIVE ORDER TRACKING STEPPER (Hidden on Print) ── */}
         {!isCancelled ? (
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#EED6B3] shadow-sm space-y-6 print:hidden">
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E8DFD2] shadow-sm space-y-6 print:hidden">
             <div className="flex items-center justify-between">
               <div>
-                <span className="text-[10px] font-bold text-[#B75A22] uppercase tracking-wider block mb-1">
+                <span className="text-[10px] font-bold text-[#8F1D21] uppercase tracking-wider block mb-1">
                   ORDER FULFILLMENT TIMELINE
                 </span>
                 <h3 className="font-serif font-bold text-xl text-stone-900">
-                  Current Status: <span className="text-[#B75A22]">{order.status}</span>
+                  Current Status: <span className="text-[#8F1D21]">{order.status}</span>
                 </h3>
               </div>
               <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200 flex items-center gap-1">
@@ -262,7 +262,7 @@ export default function OrderTrackingAndInvoicePage({ params }: PageProps) {
                         m.completed
                           ? 'bg-[#16A34A] text-white shadow-md'
                           : m.current
-                          ? 'bg-[#B75A22] text-white ring-4 ring-[#B75A22]/20 animate-pulse'
+                          ? 'bg-[#8F1D21] text-white ring-4 ring-[#8F1D21]/20 animate-pulse'
                           : 'bg-stone-100 text-stone-400 border border-stone-200'
                       }`}
                     >
@@ -290,11 +290,11 @@ export default function OrderTrackingAndInvoicePage({ params }: PageProps) {
         )}
 
         {/* ── 2. OFFICIAL TAX INVOICE & SACRED RECEIPT (Printable & Screen) ── */}
-        <div className="bg-white rounded-3xl p-8 sm:p-12 border border-[#EED6B3] shadow-sm space-y-8 print:border-none print:shadow-none print:p-0">
+        <div className="bg-white rounded-3xl p-8 sm:p-12 border border-[#E8DFD2] shadow-sm space-y-8 print:border-none print:shadow-none print:p-0">
           {/* Invoice Header */}
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6 pb-6 border-b border-stone-200">
             <div>
-              <div className="font-serif font-black text-2xl sm:text-3xl text-[#B75A22] tracking-tight">
+              <div className="font-serif font-black text-2xl sm:text-3xl text-[#8F1D21] tracking-tight">
                 पूजा भंडार • Pooja Bhandar
               </div>
               <p className="text-[11px] text-stone-500 mt-1">
@@ -365,7 +365,7 @@ export default function OrderTrackingAndInvoicePage({ params }: PageProps) {
           <div>
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-[#FFF9EF] border-y border-[#EED6B3] text-[11px] font-bold text-stone-800">
+                <tr className="bg-[#FAF7F0] border-y border-[#E8DFD2] text-[11px] font-bold text-stone-800">
                   <th className="py-2.5 px-3">Item Description</th>
                   <th className="py-2.5 px-3">Category</th>
                   <th className="py-2.5 px-3 text-center">Qty</th>
@@ -419,7 +419,7 @@ export default function OrderTrackingAndInvoicePage({ params }: PageProps) {
                 <span>Taxes (GST Included):</span>
                 <span>₹0.00</span>
               </div>
-              <div className="pt-2 border-t border-stone-200 flex justify-between font-serif font-black text-base text-[#B75A22]">
+              <div className="pt-2 border-t border-stone-200 flex justify-between font-serif font-black text-base text-[#8F1D21]">
                 <span>Total Amount Paid:</span>
                 <span>{formatPrice(order.pricing?.finalTotal || order.total || 0)}</span>
               </div>
@@ -442,7 +442,7 @@ export default function OrderTrackingAndInvoicePage({ params }: PageProps) {
       {/* Cancel Order Confirmation Modal */}
       {cancelModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 border border-[#EED6B3] shadow-2xl space-y-4">
+          <div className="bg-white rounded-3xl max-w-md w-full p-6 border border-[#E8DFD2] shadow-2xl space-y-4">
             <div className="flex items-center gap-2.5 text-red-600 font-serif font-bold text-lg">
               <AlertTriangle size={20} />
               <span>Cancel Order Confirmation</span>

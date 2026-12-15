@@ -26,7 +26,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#B75A22',
+  themeColor: '#8F1D21',
 };
 
 export default function RootLayout({
@@ -36,7 +36,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="h-full" suppressHydrationWarning>
-      <body className="min-h-full flex flex-col font-sans antialiased bg-[#FFF9EF] text-[#201B19] selection:bg-[#FFF9EF] selection:text-[#B75A22]" suppressHydrationWarning>
+      <body className="min-h-full flex flex-col font-sans antialiased bg-[#FAF7F0] text-[#201B19] selection:bg-[#FAF7F0] selection:text-[#8F1D21]" suppressHydrationWarning>
         <PwaRegister />
         <LayoutShell>{children}</LayoutShell>
       </body>

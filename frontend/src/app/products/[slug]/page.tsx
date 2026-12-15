@@ -110,7 +110,7 @@ export default function ProductDetailPage({ params }: PageProps) {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#FFF9EF]">
+      <div className="min-h-screen bg-[#FAF7F0]">
         <SacredLoader />
       </div>
     );
@@ -189,9 +189,9 @@ export default function ProductDetailPage({ params }: PageProps) {
   const activeImage = product.images[selectedImageIndex]?.url || product.images[0]?.url;
 
   return (
-    <div className="bg-[#FFF9EF] min-h-screen text-[#201B19]">
+    <div className="bg-[#FAF7F0] min-h-screen text-[#201B19]">
       {/* Breadcrumb Header */}
-      <div className="border-b border-[#EED6B3] bg-[#FFF9EF]/70 py-3">
+      <div className="border-b border-[#E8DFD2] bg-[#FAF7F0]/70 py-3">
         <div className="pb-container">
           <Breadcrumbs
             items={[
@@ -209,14 +209,14 @@ export default function ProductDetailPage({ params }: PageProps) {
           
           {/* Left Column: Image Gallery & Badges */}
           <div className="lg:col-span-6 space-y-4">
-            <div className="relative aspect-square w-full rounded-3xl overflow-hidden border border-[#EED6B3] bg-white shadow-md flex items-center justify-center">
+            <div className="relative aspect-square w-full rounded-3xl overflow-hidden border border-[#E8DFD2] bg-white shadow-md flex items-center justify-center">
               {/* Badges */}
               <div className="absolute top-4 left-4 z-10 flex flex-col gap-1.5 items-start">
-                <span className="bg-[#B75A22] text-white text-xs font-bold px-3 py-1 rounded-full shadow-md">
+                <span className="bg-[#8F1D21] text-white text-xs font-bold px-3 py-1 rounded-full shadow-md">
                   {product.categoryName}
                 </span>
                 {product.discountPercent > 0 && (
-                  <span className="bg-white/95 text-[#B75A22] text-xs font-bold px-2.5 py-0.5 rounded-md shadow-xs border border-[#EED6B3]">
+                  <span className="bg-white/95 text-[#8F1D21] text-xs font-bold px-2.5 py-0.5 rounded-md shadow-xs border border-[#E8DFD2]">
                     {product.discountPercent}% OFF
                   </span>
                 )}
@@ -227,8 +227,8 @@ export default function ProductDetailPage({ params }: PageProps) {
                 onClick={() => toggle(product.id)}
                 className={`absolute top-4 right-4 z-10 w-10 h-10 rounded-full flex items-center justify-center transition-all ${
                   wishlisted
-                    ? 'bg-[#B75A22] text-white shadow-md'
-                    : 'bg-white/90 hover:bg-white text-stone-600 hover:text-[#B75A22] shadow-sm'
+                    ? 'bg-[#8F1D21] text-white shadow-md'
+                    : 'bg-white/90 hover:bg-white text-stone-600 hover:text-[#8F1D21] shadow-sm'
                 }`}
                 aria-label="Wishlist"
               >
@@ -263,8 +263,8 @@ export default function ProductDetailPage({ params }: PageProps) {
                     onClick={() => setSelectedImageIndex(idx)}
                     className={`relative w-20 h-20 rounded-xl overflow-hidden border-2 shrink-0 bg-white p-1 transition-all ${
                       selectedImageIndex === idx
-                        ? 'border-[#B75A22] ring-2 ring-[#B75A22]/20'
-                        : 'border-[#EED6B3] opacity-70 hover:opacity-100'
+                        ? 'border-[#8F1D21] ring-2 ring-[#8F1D21]/20'
+                        : 'border-[#E8DFD2] opacity-70 hover:opacity-100'
                     }`}
                   >
                     <Image src={img.url} alt={img.alt} fill unoptimized className="object-contain" />
@@ -274,26 +274,26 @@ export default function ProductDetailPage({ params }: PageProps) {
             )}
 
             {/* Sacred Purity & Authenticity Promise */}
-            <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#EED6B3] shadow-sm space-y-3">
+            <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#E8DFD2] shadow-sm space-y-3">
               <h4 className="font-serif text-sm font-bold text-[#201B19] flex items-center gap-2">
                 <ShieldCheck size={18} className="text-[#16A34A]" />
                 <span>The Pooja Bhandar Authenticity Promise</span>
               </h4>
               <div className="grid grid-cols-2 gap-3 text-xs text-stone-600">
                 <div className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#B75A22]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#8F1D21]" />
                   <span>100% Pure & Untampered</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#B75A22]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#8F1D21]" />
                   <span>Traditional Artisan Origin</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#B75A22]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#8F1D21]" />
                   <span>Vedic Sanctity Guaranteed</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#B75A22]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#8F1D21]" />
                   <span>Free Shipping on Orders ₹499+</span>
                 </div>
               </div>
@@ -305,16 +305,16 @@ export default function ProductDetailPage({ params }: PageProps) {
             <div>
               {/* Category & Tags */}
               <div className="flex items-center gap-2 flex-wrap mb-2">
-                <span className="text-[11px] font-bold text-[#B75A22] uppercase tracking-wider">
+                <span className="text-[11px] font-bold text-[#8F1D21] uppercase tracking-wider">
                   {product.categoryName}
                 </span>
                 {product.isBestseller && (
-                  <span className="text-[10px] font-bold text-[#B75A22] bg-[#FFF9EF] px-2 py-0.5 rounded-full border border-[#B75A22]/20">
+                  <span className="text-[10px] font-bold text-[#8F1D21] bg-[#FAF7F0] px-2 py-0.5 rounded-full border border-[#8F1D21]/20">
                     ★ Bestseller
                   </span>
                 )}
                 {product.isTrending && (
-                  <span className="text-[10px] font-bold text-[#B75A22] bg-[#FFF9EF] px-2 py-0.5 rounded-full border border-[#F6C542]/50">
+                  <span className="text-[10px] font-bold text-[#8F1D21] bg-[#FAF7F0] px-2 py-0.5 rounded-full border border-[#E5B56A]/50">
                     ⚡ Trending
                   </span>
                 )}
@@ -326,7 +326,7 @@ export default function ProductDetailPage({ params }: PageProps) {
 
               {/* Rating & Stock */}
               <div className="flex items-center gap-4 mt-3 text-xs">
-                <div className="flex items-center gap-1 font-bold text-[#B75A22]">
+                <div className="flex items-center gap-1 font-bold text-[#8F1D21]">
                   <span>★</span>
                   <span>{product.rating}</span>
                   <span className="text-stone-400 font-normal">({product.reviewCount} reviews)</span>
@@ -340,10 +340,10 @@ export default function ProductDetailPage({ params }: PageProps) {
             </div>
 
             {/* Pricing Box */}
-            <div className="bg-white rounded-2xl p-5 border border-[#EED6B3] shadow-sm space-y-4">
+            <div className="bg-white rounded-2xl p-5 border border-[#E8DFD2] shadow-sm space-y-4">
               <div className="flex items-baseline justify-between">
                 <div>
-                  <span className="text-3xl font-bold text-[#B75A22]">
+                  <span className="text-3xl font-bold text-[#8F1D21]">
                     {formatPrice(product.discountedPrice)}
                   </span>
                   {product.price > product.discountedPrice && (
@@ -368,7 +368,7 @@ export default function ProductDetailPage({ params }: PageProps) {
                   <span className="text-xs font-bold text-stone-700 uppercase tracking-wider">
                     Quantity:
                   </span>
-                  <div className="flex items-center border border-stone-300 rounded-xl bg-[#FFF9EF] overflow-hidden">
+                  <div className="flex items-center border border-stone-300 rounded-xl bg-[#FAF7F0] overflow-hidden">
                     <button
                       onClick={() => setQuantity(Math.max(1, quantity - 1))}
                       className="p-2 text-stone-600 hover:bg-stone-200 transition-colors"
@@ -395,7 +395,7 @@ export default function ProductDetailPage({ params }: PageProps) {
                     className={`w-full py-3.5 px-4 rounded-full font-bold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 ${
                       added
                         ? 'bg-[#16A34A] text-white'
-                        : 'bg-[#B75A22] hover:bg-[#934317] text-white'
+                        : 'bg-[#8F1D21] hover:bg-[#68171B] text-white'
                     }`}
                   >
                     {added ? (
@@ -414,7 +414,7 @@ export default function ProductDetailPage({ params }: PageProps) {
                   <Link
                     href="/checkout"
                     onClick={handleAddToCart}
-                    className="w-full bg-[#B75A22] hover:bg-[#9E6E25] text-white py-3.5 px-4 rounded-full font-bold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center text-center"
+                    className="w-full bg-[#8F1D21] hover:bg-[#9E6E25] text-white py-3.5 px-4 rounded-full font-bold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center text-center"
                   >
                     <span>Buy Now</span>
                   </Link>
@@ -423,9 +423,9 @@ export default function ProductDetailPage({ params }: PageProps) {
             </div>
 
             {/* Pincode Delivery Checker */}
-            <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#EED6B3] shadow-sm space-y-2">
+            <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#E8DFD2] shadow-sm space-y-2">
               <span className="text-xs font-bold text-stone-700 flex items-center gap-1.5">
-                <MapPin size={14} className="text-[#B75A22]" />
+                <MapPin size={14} className="text-[#8F1D21]" />
                 Check Delivery & Availability in Your Area
               </span>
               <form onSubmit={handleCheckDelivery} className="flex gap-2">
@@ -434,11 +434,11 @@ export default function ProductDetailPage({ params }: PageProps) {
                   value={pincode}
                   onChange={(e) => setPincode(e.target.value.replace(/\D/g, '').slice(0, 6))}
                   placeholder="Enter 6-digit PIN code (e.g. 110001)"
-                  className="flex-1 p-2.5 rounded-xl border border-stone-300 bg-[#FFF9EF] text-xs focus:outline-[#B75A22]"
+                  className="flex-1 p-2.5 rounded-xl border border-stone-300 bg-[#FAF7F0] text-xs focus:outline-[#8F1D21]"
                 />
                 <button
                   type="submit"
-                  className="bg-[#201B19] hover:bg-[#B75A22] text-white text-xs font-semibold px-4 rounded-xl transition-colors"
+                  className="bg-[#201B19] hover:bg-[#8F1D21] text-white text-xs font-semibold px-4 rounded-xl transition-colors"
                 >
                   Check
                 </button>
@@ -451,8 +451,8 @@ export default function ProductDetailPage({ params }: PageProps) {
             </div>
 
             {/* Tabbed Info: Description, Specifications, Reviews */}
-            <div className="bg-white rounded-2xl border border-[#EED6B3] shadow-sm overflow-hidden">
-              <div className="flex border-b border-[#EED6B3] bg-[#FFF9EF]/60">
+            <div className="bg-white rounded-2xl border border-[#E8DFD2] shadow-sm overflow-hidden">
+              <div className="flex border-b border-[#E8DFD2] bg-[#FAF7F0]/60">
                 {[
                   { key: 'desc', label: 'Description' },
                   { key: 'specs', label: 'Specifications' },
@@ -463,7 +463,7 @@ export default function ProductDetailPage({ params }: PageProps) {
                     onClick={() => setActiveTab(tab.key as any)}
                     className={`py-3 px-5 text-xs sm:text-sm font-bold transition-all border-b-2 ${
                       activeTab === tab.key
-                        ? 'border-[#B75A22] text-[#B75A22] bg-white'
+                        ? 'border-[#8F1D21] text-[#8F1D21] bg-white'
                         : 'border-transparent text-stone-500 hover:text-[#201B19]'
                     }`}
                   >
@@ -516,8 +516,8 @@ export default function ProductDetailPage({ params }: PageProps) {
 
         {/* Frequently Bought Together Bundle */}
         {bundleCompanion && (
-          <div className="mt-12 bg-white rounded-3xl p-6 sm:p-8 border border-[#EED6B3] shadow-sm">
-            <span className="text-[11px] font-bold text-[#B75A22] uppercase tracking-wider block mb-1">
+          <div className="mt-12 bg-white rounded-3xl p-6 sm:p-8 border border-[#E8DFD2] shadow-sm">
+            <span className="text-[11px] font-bold text-[#8F1D21] uppercase tracking-wider block mb-1">
               AUSPICIOUS PAIRING
             </span>
             <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#201B19] mb-4">
@@ -526,11 +526,11 @@ export default function ProductDetailPage({ params }: PageProps) {
 
             <div className="flex flex-col md:flex-row items-center justify-between gap-6">
               <div className="flex items-center gap-4">
-                <div className="w-20 h-20 rounded-xl overflow-hidden relative border border-stone-200 bg-[#FFF9EF] p-2">
+                <div className="w-20 h-20 rounded-xl overflow-hidden relative border border-stone-200 bg-[#FAF7F0] p-2">
                   <Image src={product.images[0]?.url} alt={product.name} fill unoptimized className="object-contain" />
                 </div>
-                <span className="text-xl font-bold text-[#B75A22]">+</span>
-                <div className="w-20 h-20 rounded-xl overflow-hidden relative border border-stone-200 bg-[#FFF9EF] p-2">
+                <span className="text-xl font-bold text-[#8F1D21]">+</span>
+                <div className="w-20 h-20 rounded-xl overflow-hidden relative border border-stone-200 bg-[#FAF7F0] p-2">
                   <Image src={bundleCompanion.images[0]?.url} alt={bundleCompanion.name} fill unoptimized className="object-contain" />
                 </div>
                 <div className="text-xs text-stone-700">
@@ -542,12 +542,12 @@ export default function ProductDetailPage({ params }: PageProps) {
               <div className="flex items-center gap-4 shrink-0">
                 <div className="text-right">
                   <span className="text-xs text-stone-400 block">Combo Price:</span>
-                  <span className="text-2xl font-bold text-[#B75A22]">{formatPrice(bundleTotal)}</span>
+                  <span className="text-2xl font-bold text-[#8F1D21]">{formatPrice(bundleTotal)}</span>
                 </div>
                 <button
                   onClick={handleAddBundleToCart}
                   className={`py-3 px-5 rounded-full font-bold text-xs sm:text-sm shadow-md transition-all ${
-                    bundleAdded ? 'bg-[#16A34A] text-white' : 'bg-[#B75A22] hover:bg-[#934317] text-white'
+                    bundleAdded ? 'bg-[#16A34A] text-white' : 'bg-[#8F1D21] hover:bg-[#68171B] text-white'
                   }`}
                 >
                   {bundleAdded ? 'Added Both to Cart!' : 'Add Both to Cart'}
@@ -567,10 +567,10 @@ export default function ProductDetailPage({ params }: PageProps) {
 
         {/* Recommended Products Carousel/Grid */}
         {recommendedProducts.length > 0 && (
-          <div className="mt-14 sm:mt-20 pt-10 border-t border-[#EED6B3]">
+          <div className="mt-14 sm:mt-20 pt-10 border-t border-[#E8DFD2]">
             <div className="flex items-center justify-between mb-8">
               <div>
-                <span className="text-xs font-bold text-[#B75A22] uppercase tracking-wider block mb-1">
+                <span className="text-xs font-bold text-[#8F1D21] uppercase tracking-wider block mb-1">
                   DEVOTEES ALSO PURCHASED
                 </span>
                 <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#201B19]">
@@ -579,7 +579,7 @@ export default function ProductDetailPage({ params }: PageProps) {
               </div>
               <Link
                 href="/products"
-                className="text-xs sm:text-sm font-semibold text-[#B75A22] hover:underline flex items-center gap-1"
+                className="text-xs sm:text-sm font-semibold text-[#8F1D21] hover:underline flex items-center gap-1"
               >
                 <span>View All Products</span>
                 <ChevronRight size={15} />

@@ -22,7 +22,7 @@ export default function CategoryGrid() {
               description: c.description || '',
               icon: c.icon || '🪔',
               productCount: c.productCount || 12,
-              color: c.color || '#FFF9EF',
+              color: c.color || '#FAF7F0',
             }))
           );
         }
@@ -60,7 +60,7 @@ export default function CategoryGrid() {
             href={`/products?category=${category.slug}`}
             className="group relative flex flex-col items-center justify-between rounded-2xl p-5 md:p-6 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl cursor-pointer border min-h-[175px] md:min-h-[195px] overflow-hidden"
             style={{
-              backgroundColor: category.color || '#FFF9EF',
+              backgroundColor: category.color || '#FAF7F0',
               borderColor: 'var(--border)',
               boxShadow: 'var(--shadow-sm)',
             }}

@@ -19,7 +19,7 @@ export function BrandLogoCarousel() {
               name: b.name,
               tagline: b.tagline,
               logoText: b.logoText || b.name.slice(0, 5).toUpperCase(),
-              logoBg: b.logoBg || '#B75A22',
+              logoBg: b.logoBg || '#8F1D21',
               logoTextColor: b.logoTextColor || '#FFFFFF',
               destinationUrl: `/products?brand=${encodeURIComponent(b.slug || b.name)}`,
               productCount: b.productCount || 12,
@@ -34,7 +34,7 @@ export function BrandLogoCarousel() {
 
   return (
     <section
-      className="w-full py-8 bg-[#F8E5C2]/55 border-y border-[#EED6B3] overflow-hidden"
+      className="w-full py-8 bg-[#FAF0E0]/55 border-y border-[#E8DFD2] overflow-hidden"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       aria-label="Trusted Heritage Brands"
@@ -48,7 +48,7 @@ export function BrandLogoCarousel() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-5 flex items-center justify-between">
         <div>
-          <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#B75A22]">
+          <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#8F1D21]">
             <Sparkles size={12} />
             <span>Trusted Heritage Brands • Continuous Scroll</span>
           </div>
@@ -59,7 +59,7 @@ export function BrandLogoCarousel() {
 
         <Link
           href="/products"
-          className="text-xs font-bold text-[#B75A22] hover:underline flex items-center gap-1"
+          className="text-xs font-bold text-[#8F1D21] hover:underline flex items-center gap-1"
         >
           <span>Explore All Brands</span>
           <ArrowRight size={14} />
@@ -79,7 +79,7 @@ export function BrandLogoCarousel() {
             <Link
               key={`${brand.id}-${index}`}
               href={brand.destinationUrl || `/products?brand=${encodeURIComponent(brand.id)}`}
-              className="shrink-0 group flex items-center gap-3.5 bg-white px-5 py-3.5 rounded-2xl border border-[#EED6B3] hover:border-[#B75A22] hover:shadow-md transition-all duration-300 min-w-[250px]"
+              className="shrink-0 group flex items-center gap-3.5 bg-white px-5 py-3.5 rounded-2xl border border-[#E8DFD2] hover:border-[#8F1D21] hover:shadow-md transition-all duration-300 min-w-[250px]"
             >
               <div
                 className="w-12 h-12 rounded-xl flex items-center justify-center font-serif font-extrabold text-xs tracking-wider shrink-0 shadow-xs group-hover:scale-105 transition-transform"
@@ -92,13 +92,13 @@ export function BrandLogoCarousel() {
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-serif font-bold text-sm text-stone-900 group-hover:text-[#B75A22] truncate">
+                  <span className="font-serif font-bold text-sm text-stone-900 group-hover:text-[#8F1D21] truncate">
                     {brand.name}
                   </span>
-                  <ArrowRight size={13} className="text-stone-400 group-hover:text-[#B75A22] shrink-0" />
+                  <ArrowRight size={13} className="text-stone-400 group-hover:text-[#8F1D21] shrink-0" />
                 </div>
                 <p className="text-[11px] text-stone-500 truncate mt-0.5">{brand.tagline}</p>
-                <span className="inline-block mt-1.5 text-[10px] font-bold text-[#B75A22] bg-[#FFF9EF] px-2 py-0.5 rounded-md">
+                <span className="inline-block mt-1.5 text-[10px] font-bold text-[#8F1D21] bg-[#FAF7F0] px-2 py-0.5 rounded-md">
                   {brand.productCount || 12}+ items
                 </span>
               </div>

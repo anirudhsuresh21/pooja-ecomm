@@ -7,19 +7,19 @@ import { ArrowRight, CheckCircle2, Sparkles, Clock, ShieldCheck, CalendarCheck }
 
 export function FlowerSubscriptionPromo() {
   return (
-    <section className="py-14 md:py-20 bg-gradient-to-b from-[#F8E5C2] via-[#FFF9EF]/60 to-[#F8E5C2] border-t border-b border-[#EED6B3]/70">
+    <section className="py-14 md:py-20 bg-gradient-to-b from-[#FAF0E0] via-[#FAF7F0]/60 to-[#FAF0E0] border-t border-b border-[#E8DFD2]/70">
       <div className="pb-container">
-        <div className="bg-white rounded-3xl p-6 sm:p-10 md:p-14 border border-[#EED6B3] shadow-xl overflow-hidden relative">
+        <div className="bg-white rounded-3xl p-6 sm:p-10 md:p-14 border border-[#E8DFD2] shadow-xl overflow-hidden relative">
           
           {/* Subtle Background Ornamentation */}
-          <div className="absolute top-0 right-0 w-80 h-80 rounded-full bg-[#FFF9EF]/60 blur-3xl pointer-events-none" />
+          <div className="absolute top-0 right-0 w-80 h-80 rounded-full bg-[#FAF7F0]/60 blur-3xl pointer-events-none" />
           <div className="absolute -bottom-10 -left-10 w-60 h-60 rounded-full bg-[#E8F0E6]/50 blur-2xl pointer-events-none" />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-center relative z-10">
             
             {/* Left Column: Flower Visual Cards Showcase */}
             <div className="lg:col-span-5 space-y-4">
-              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-lg border border-[#EED6B3] group">
+              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-lg border border-[#E8DFD2] group">
                 <Image
                   src="/assets/fresh-flowers-market.jpg"
                   alt="Fresh morning pooja flowers"
@@ -28,7 +28,7 @@ export function FlowerSubscriptionPromo() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4 text-white">
-                  <span className="text-[10px] font-bold text-[#F6C542] uppercase tracking-wider bg-black/40 px-2.5 py-1 rounded-full backdrop-blur-sm">
+                  <span className="text-[10px] font-bold text-[#E5B56A] uppercase tracking-wider bg-black/40 px-2.5 py-1 rounded-full backdrop-blur-sm">
                     🌅 Plucked 4:00 AM Daily
                   </span>
                   <h4 className="font-serif text-lg font-semibold mt-1.5 leading-snug">
@@ -38,12 +38,12 @@ export function FlowerSubscriptionPromo() {
               </div>
 
               {/* Delivery Schedule Chip Box */}
-              <div className="bg-[#FFF9EF] rounded-xl p-3.5 border border-[#EED6B3] flex items-center justify-between text-xs">
+              <div className="bg-[#FAF7F0] rounded-xl p-3.5 border border-[#E8DFD2] flex items-center justify-between text-xs">
                 <div className="flex items-center gap-2.5 text-[#201B19]">
-                  <Clock size={16} className="text-[#B75A22] shrink-0" />
+                  <Clock size={16} className="text-[#8F1D21] shrink-0" />
                   <span className="font-medium">Dawn Delivery: <strong>6:00 AM – 7:30 AM</strong></span>
                 </div>
-                <span className="text-[11px] font-semibold text-[#B75A22] bg-[#FFF9EF] px-2 py-0.5 rounded-full">
+                <span className="text-[11px] font-semibold text-[#8F1D21] bg-[#FAF7F0] px-2 py-0.5 rounded-full">
                   Daily
                 </span>
               </div>
@@ -51,8 +51,8 @@ export function FlowerSubscriptionPromo() {
 
             {/* Right Column: Copy, Benefits & CTAs */}
             <div className="lg:col-span-7 flex flex-col justify-center text-left">
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#B75A22] uppercase tracking-[0.16em] mb-2">
-                <Sparkles size={14} className="text-[#B75A22]" />
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#8F1D21] uppercase tracking-[0.16em] mb-2">
+                <Sparkles size={14} className="text-[#8F1D21]" />
                 <span>DAWN HARVEST SUBSCRIPTION</span>
               </div>
 
@@ -88,7 +88,7 @@ export function FlowerSubscriptionPromo() {
               <div className="flex flex-wrap items-center gap-4">
                 <Link
                   href="/flowers"
-                  className="inline-flex items-center gap-2 bg-[#B75A22] hover:bg-[#934317] text-white text-xs sm:text-sm font-semibold px-6 py-3 rounded-full shadow-md hover:shadow-lg transition-all hover:scale-105"
+                  className="inline-flex items-center gap-2 bg-[#8F1D21] hover:bg-[#68171B] text-white text-xs sm:text-sm font-semibold px-6 py-3 rounded-full shadow-md hover:shadow-lg transition-all hover:scale-105"
                 >
                   <span>Subscribe Now</span>
                   <ArrowRight size={15} />
@@ -96,7 +96,7 @@ export function FlowerSubscriptionPromo() {
 
                 <Link
                   href="/flowers"
-                  className="inline-flex items-center gap-2 bg-transparent text-[#201B19] hover:text-[#B75A22] border border-[#EED6B3] hover:border-[#B75A22] text-xs sm:text-sm font-semibold px-6 py-3 rounded-full transition-colors"
+                  className="inline-flex items-center gap-2 bg-transparent text-[#201B19] hover:text-[#8F1D21] border border-[#E8DFD2] hover:border-[#8F1D21] text-xs sm:text-sm font-semibold px-6 py-3 rounded-full transition-colors"
                 >
                   <span>Explore Flowers Catalogue</span>
                 </Link>

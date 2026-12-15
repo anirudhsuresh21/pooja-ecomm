@@ -86,14 +86,14 @@ export default function CartPage() {
       <section className="mt-8 bg-white rounded-2xl border p-5 sm:p-6 shadow-sm text-left" style={{ borderColor: 'var(--border)' }}>
         <div className="flex items-center justify-between gap-2 mb-4">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-widest text-[#B75A22] flex items-center gap-1">
+            <span className="text-[10px] font-bold uppercase tracking-widest text-[#8F1D21] flex items-center gap-1">
               <Sparkles size={12} /> Complete Your Ritual
             </span>
-            <h3 className="font-heading font-bold text-base sm:text-lg text-[#B75A22]">
+            <h3 className="font-heading font-bold text-base sm:text-lg text-[#8F1D21]">
               Recommended Sacred Essentials
             </h3>
           </div>
-          <Link href="/products" className="text-xs font-bold text-[#B75A22] hover:underline shrink-0">
+          <Link href="/products" className="text-xs font-bold text-[#8F1D21] hover:underline shrink-0">
             View All →
           </Link>
         </div>
@@ -107,10 +107,10 @@ export default function CartPage() {
             return (
               <div
                 key={pid}
-                className="rounded-xl border border-[#EED6B3] bg-[#FFF9EF]/60 p-2.5 flex flex-col justify-between hover:border-[#B75A22]/40 transition-colors"
+                className="rounded-xl border border-[#E8DFD2] bg-[#FAF7F0]/60 p-2.5 flex flex-col justify-between hover:border-[#8F1D21]/40 transition-colors"
               >
                 <div>
-                  <Link href={`/products/${p.slug || pid}`} className="block relative aspect-square rounded-lg overflow-hidden bg-white border border-[#EED6B3] mb-2">
+                  <Link href={`/products/${p.slug || pid}`} className="block relative aspect-square rounded-lg overflow-hidden bg-white border border-[#E8DFD2] mb-2">
                     <Image src={imgUrl} alt={p.name} fill unoptimized className="object-cover" />
                   </Link>
                   <span className="text-[10px] font-semibold text-[#8C7E74] block truncate">
@@ -118,15 +118,15 @@ export default function CartPage() {
                   </span>
                   <Link
                     href={`/products/${p.slug || pid}`}
-                    className="font-heading font-semibold text-xs text-stone-900 line-clamp-2 hover:text-[#B75A22] mt-0.5 leading-snug"
+                    className="font-heading font-semibold text-xs text-stone-900 line-clamp-2 hover:text-[#8F1D21] mt-0.5 leading-snug"
                   >
                     {p.name}
                   </Link>
                 </div>
 
-                <div className="mt-2.5 pt-2 border-t border-[#EED6B3]/60 flex items-center justify-between gap-1.5">
+                <div className="mt-2.5 pt-2 border-t border-[#E8DFD2]/60 flex items-center justify-between gap-1.5">
                   <div>
-                    <span className="font-bold text-xs text-[#B75A22]">{formatPrice(price)}</span>
+                    <span className="font-bold text-xs text-[#8F1D21]">{formatPrice(price)}</span>
                     {p.price > price && (
                       <span className="text-[10px] text-stone-400 line-through ml-1">{formatPrice(p.price)}</span>
                     )}
@@ -137,7 +137,7 @@ export default function CartPage() {
                     className={`px-2.5 py-1 rounded-lg text-[11px] font-bold inline-flex items-center gap-1 transition-colors cursor-pointer ${
                       isJustAdded
                         ? 'bg-emerald-600 text-white'
-                        : 'bg-[#B75A22] hover:bg-[#934317] text-white'
+                        : 'bg-[#8F1D21] hover:bg-[#68171B] text-white'
                     }`}
                   >
                     {isJustAdded ? (
@@ -184,7 +184,7 @@ export default function CartPage() {
 
   if (items.length === 0) {
     return (
-      <div className="min-h-screen bg-[#FFF9EF]">
+      <div className="min-h-screen bg-[#FAF7F0]">
         <PageHeader
           breadcrumbs={[
             { label: 'Cart', href: '/cart' },
@@ -217,7 +217,7 @@ export default function CartPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FFF9EF]">
+    <div className="min-h-screen bg-[#FAF7F0]">
       <PageHeader
         breadcrumbs={[
           { label: 'Cart', href: '/cart' },
@@ -426,7 +426,7 @@ export default function CartPage() {
             {/* Checkout Gate Notice if not logged in */}
             {!user?.isLoggedIn && (
               <div className="p-3 rounded-xl bg-amber-50 border border-amber-200/80 text-[11px] text-amber-900 flex items-center gap-2 mt-2">
-                <Lock size={15} className="text-[#B75A22] shrink-0" />
+                <Lock size={15} className="text-[#8F1D21] shrink-0" />
                 <span>Mobile sign in is required before proceeding to checkout.</span>
               </div>
             )}

@@ -20,7 +20,7 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
     <>
       <HindiTranslator />
       <AnnouncementBar />
-      <Suspense fallback={<div className="h-[68px] md:h-[118px] bg-[#FFF9EF] border-b border-[#EED6B3]" />}>
+      <Suspense fallback={<div className="h-[68px] md:h-[118px] bg-[#FAF7F0] border-b border-[#E8DFD2]" />}>
         <Header />
       </Suspense>
       <main className="flex-1 pb-16 md:pb-0">{children}</main>

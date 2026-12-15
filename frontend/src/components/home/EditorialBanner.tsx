@@ -24,7 +24,7 @@ export function EditorialBanner() {
       {/* Content */}
       <div className="relative z-10 pb-container">
         <div className="max-w-xl text-left space-y-4">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#F6C542] uppercase tracking-[0.16em]">
+          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E5B56A] uppercase tracking-[0.16em]">
             <Sparkles size={13} />
             <span>FOR LIFE’S BEAUTIFUL BEGINNINGS</span>
           </div>
@@ -41,7 +41,7 @@ export function EditorialBanner() {
           <div className="pt-2">
             <Link
               href="/pandits"
-              className="inline-flex items-center gap-2 bg-white text-[#201B19] text-xs md:text-sm font-semibold px-6 py-2.5 rounded-full hover:bg-[#FFF9EF] hover:shadow-lg transition-all"
+              className="inline-flex items-center gap-2 bg-white text-[#201B19] text-xs md:text-sm font-semibold px-6 py-2.5 rounded-full hover:bg-[#FAF7F0] hover:shadow-lg transition-all"
             >
               <span>Book a Pandit</span>
               <span aria-hidden="true">🪔</span>

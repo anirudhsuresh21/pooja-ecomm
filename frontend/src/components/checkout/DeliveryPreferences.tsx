@@ -29,9 +29,9 @@ export function DeliveryPreferences({
   isSubscription = false,
 }: DeliveryPreferencesProps) {
   return (
-    <div className="bg-white p-5 rounded-2xl border border-[#EED6B3] shadow-2xs space-y-4">
+    <div className="bg-white p-5 rounded-2xl border border-[#E8DFD2] shadow-2xs space-y-4">
       <div className="flex items-center gap-2 pb-2 border-b border-stone-100">
-        <Clock size={18} className="text-[#B75A22]" />
+        <Clock size={18} className="text-[#8F1D21]" />
         <h3 className="font-serif font-bold text-stone-900 text-sm sm:text-base">
           3. {isCeremony ? 'Muhurat & Ritual Preferences' : 'Delivery & Ritual Preferences'}
         </h3>
@@ -49,7 +49,7 @@ export function DeliveryPreferences({
                 required={isCeremony || isSubscription}
                 value={preferredDate}
                 onChange={(e) => onChangeDate(e.target.value)}
-                className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] font-semibold text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#B75A22]"
+                className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] font-semibold text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#8F1D21]"
               />
               <Calendar size={15} className="absolute left-3 top-3 text-stone-400" />
             </div>
@@ -63,7 +63,7 @@ export function DeliveryPreferences({
               <select
                 value={preferredTimeSlot}
                 onChange={(e) => onChangeTimeSlot(e.target.value)}
-                className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] font-semibold text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#B75A22]"
+                className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] font-semibold text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#8F1D21]"
               >
                 {isCeremony ? (
                   <>
@@ -101,7 +101,7 @@ export function DeliveryPreferences({
                   ? 'e.g. Kashyap Gotra, please include special Sankalp for family health and new business...'
                   : 'e.g. Please ring bell twice and leave flowers basket outside mandir door...'
               }
-              className="w-full p-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] font-medium text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#B75A22]"
+              className="w-full p-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] font-medium text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#8F1D21]"
             />
           </div>
         </div>
