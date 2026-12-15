@@ -12,6 +12,8 @@ export interface IStoreSettings extends Document {
   dawnCutoffHour: string;
   enableCod: boolean;
   enableDawnDelivery: boolean;
+  merchantUpiId: string;
+  merchantUpiName: string;
   auspiciousDates: string[];
   updatedAt: Date;
 }
@@ -29,6 +31,8 @@ const StoreSettingsSchema = new Schema<IStoreSettings>(
     dawnCutoffHour: { type: String, default: '07:00 AM' },
     enableCod: { type: Boolean, default: true },
     enableDawnDelivery: { type: Boolean, default: true },
+    merchantUpiId: { type: String, default: 'poojabhandar@okaxis' },
+    merchantUpiName: { type: String, default: 'Pooja Bhandar' },
     auspiciousDates: {
       type: [String],
       default: [

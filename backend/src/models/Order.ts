@@ -46,6 +46,19 @@ export interface IOrder extends Document {
   status: 'Pending' | 'Confirmed' | 'Packed' | 'Dispatched' | 'Delivered' | 'Completed' | 'Cancelled';
   paymentStatus: 'Pending' | 'Paid' | 'CashOnDelivery' | 'Refunded';
   paymentMethod: string;
+  paymentVerification?: {
+    utrNumber?: string;
+    paidAmount?: number;
+    receiverUpiName?: string;
+    receiverUpiId?: string;
+    screenshotUrl?: string;
+    preCheckStatus: 'auto_matched' | 'mismatch' | 'unverified';
+    preCheckNotes?: string;
+    amountMatched: boolean;
+    receiverMatched: boolean;
+    utrUnique: boolean;
+    checkedAt?: Date;
+  };
   courierPartner?: string;
   trackingNumber?: string;
   adminNotes?: string;
@@ -111,7 +124,24 @@ const OrderSchema = new Schema<IOrder>(
       enum: ['Pending', 'Paid', 'CashOnDelivery', 'Refunded'],
       default: 'Paid',
     },
-    paymentMethod: { type: String, default: 'Simulated Demo UPI' },
+    paymentMethod: { type: String, default: 'UPI QR' },
+    paymentVerification: {
+      utrNumber: { type: String, index: true },
+      paidAmount: { type: Number },
+      receiverUpiName: { type: String },
+      receiverUpiId: { type: String },
+      screenshotUrl: { type: String },
+      preCheckStatus: {
+        type: String,
+        enum: ['auto_matched', 'mismatch', 'unverified'],
+        default: 'unverified',
+      },
+      preCheckNotes: { type: String },
+      amountMatched: { type: Boolean, default: false },
+      receiverMatched: { type: Boolean, default: false },
+      utrUnique: { type: Boolean, default: true },
+      checkedAt: { type: Date },
+    },
     courierPartner: { type: String },
     trackingNumber: { type: String },
     adminNotes: { type: String },

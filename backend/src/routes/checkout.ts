@@ -4,8 +4,31 @@ import { Order } from '../models/Order';
 import { Product } from '../models/Product';
 import { Coupon } from '../models/Coupon';
 import { User } from '../models/User';
+import { StoreSettings } from '../models/StoreSettings';
 
 const router = Router();
+
+/**
+ * GET /api/checkout/upi-config
+ * Returns merchant UPI ID & receiver name for dynamic UPI QR generation.
+ */
+router.get('/upi-config', async (_req: Request, res: Response) => {
+  try {
+    let settings: any = await StoreSettings.findOne({ key: 'default' }).lean();
+    if (!settings) {
+      const created = await StoreSettings.create({ key: 'default' });
+      settings = created.toObject();
+    }
+    return res.json({
+      success: true,
+      merchantUpiId: settings?.merchantUpiId || 'poojabhandar@okaxis',
+      merchantUpiName: settings?.merchantUpiName || settings?.storeName || 'Pooja Bhandar',
+      storeName: settings?.storeName || 'Pooja Bhandar',
+    });
+  } catch (error: any) {
+    return res.status(500).json({ error: error.message || 'Failed to load UPI configuration.' });
+  }
+});
 
 /**
  * POST /api/checkout/calculate
@@ -81,7 +104,7 @@ router.post('/calculate', async (req: Request, res: Response) => {
  * Saves authoritative order to MongoDB and updates stock
  */
 router.post('/orders', async (req: Request, res: Response) => {
-  const { customer, shippingAddress, deliveryPreferences, items, paymentMethod, discountCode } = req.body;
+  const { customer, shippingAddress, deliveryPreferences, items, paymentMethod, discountCode, paymentProof } = req.body;
 
   if (!customer?.phone || !shippingAddress?.line1) {
     return res.status(400).json({ error: 'Customer phone and shipping address are required.' });
@@ -151,6 +174,71 @@ router.post('/orders', async (req: Request, res: Response) => {
     const finalTotal = Math.max(0, subtotal - discount + deliveryCharge);
     const orderNumber = `PB-${Date.now().toString().slice(-6)}-${Math.floor(100 + Math.random() * 900)}`;
 
+    // Internal Pre-Verification of UPI Proof (Amount, Receiver UPI Name/ID, Unique UTR)
+    const settings = await StoreSettings.findOne({ key: 'default' }).lean();
+    const expectedUpiName = (settings?.merchantUpiName || settings?.storeName || 'Pooja Bhandar').trim().toLowerCase();
+    const expectedUpiId = (settings?.merchantUpiId || 'poojabhandar@okaxis').trim().toLowerCase();
+
+    const utrRaw = String(paymentProof?.utrNumber || '').trim().toUpperCase();
+    const paidAmt = paymentProof?.paidAmount !== undefined && paymentProof?.paidAmount !== ''
+      ? Number(paymentProof.paidAmount)
+      : undefined;
+    const recName = String(paymentProof?.receiverUpiName || '').trim();
+    const recId = String(paymentProof?.receiverUpiId || '').trim();
+    const screenshotUrl = String(paymentProof?.screenshotUrl || '').trim();
+
+    let paymentVerification: any = {
+      preCheckStatus: 'unverified',
+      preCheckNotes: 'No UPI proof submitted yet; awaiting manual verification.',
+      amountMatched: false,
+      receiverMatched: false,
+      utrUnique: true,
+      checkedAt: new Date(),
+    };
+
+    if (utrRaw || paidAmt !== undefined || recName || recId || screenshotUrl) {
+      const amountMatched = paidAmt !== undefined && Math.abs(paidAmt - finalTotal) < 0.01;
+
+      const normRecName = recName.toLowerCase().replace(/\s+/g, ' ');
+      const normRecId = recId.toLowerCase().replace(/\s+/g, '');
+      const receiverMatched =
+        (normRecName.length >= 3 && (normRecName.includes(expectedUpiName) || expectedUpiName.includes(normRecName))) ||
+        (normRecId.length >= 3 && normRecId === expectedUpiId);
+
+      let utrUnique = true;
+      const utrValidFormat = /^[A-Z0-9]{8,24}$/.test(utrRaw);
+      if (utrRaw) {
+        const dup = await Order.findOne({ 'paymentVerification.utrNumber': utrRaw }).select('orderNumber').lean();
+        if (dup) utrUnique = false;
+      }
+
+      const notes: string[] = [];
+      notes.push(amountMatched ? `Amount ₹${finalTotal} matched` : `Amount mismatch (paid ${paidAmt ?? 'N/A'} vs ₹${finalTotal})`);
+      notes.push(receiverMatched ? 'Receiver UPI matched' : `Receiver mismatch (got "${recName || recId || 'N/A'}", expected "${settings?.merchantUpiName || 'Pooja Bhandar'}")`);
+      if (!utrRaw) notes.push('Missing UTR');
+      else if (!utrValidFormat) notes.push('Invalid UTR format');
+      else if (!utrUnique) notes.push(`Duplicate UTR (${utrRaw} already used)`);
+      else notes.push(`Unique UTR ${utrRaw}`);
+
+      const allPassed = amountMatched && receiverMatched && utrUnique && utrValidFormat;
+
+      paymentVerification = {
+        utrNumber: utrRaw || undefined,
+        paidAmount: paidAmt,
+        receiverUpiName: recName || undefined,
+        receiverUpiId: recId || undefined,
+        screenshotUrl: screenshotUrl || undefined,
+        preCheckStatus: allPassed ? 'auto_matched' : 'mismatch',
+        preCheckNotes: notes.join(' • '),
+        amountMatched,
+        receiverMatched,
+        utrUnique: utrUnique && utrValidFormat,
+        checkedAt: new Date(),
+      };
+    }
+
+    const isCod = String(paymentMethod || '').toLowerCase().includes('cod');
+
     const order = await Order.create({
       orderNumber,
       user: userDoc?._id,
@@ -174,8 +262,9 @@ router.post('/orders', async (req: Request, res: Response) => {
         finalTotal,
       },
       status: 'Confirmed',
-      paymentStatus: 'Paid',
-      paymentMethod: paymentMethod || 'Simulated Demo UPI',
+      paymentStatus: isCod ? 'CashOnDelivery' : 'Pending',
+      paymentMethod: paymentMethod || 'UPI QR',
+      paymentVerification,
     });
 
     return res.status(201).json({

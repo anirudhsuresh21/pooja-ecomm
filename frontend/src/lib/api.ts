@@ -482,3 +482,7 @@ export async function getPublicPanditById(id: string) {
 export async function getPublicReviews() {
   return fetchFromApi('/api/reviews');
 }
+
+export async function getUpiConfig() {
+  return fetchFromApi('/api/checkout/upi-config');
+}

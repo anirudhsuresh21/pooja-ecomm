@@ -9,6 +9,7 @@ import { AddressSelector } from './AddressSelector';
 import { DeliveryPreferences } from './DeliveryPreferences';
 import { PriceBreakdown } from './PriceBreakdown';
 import { CheckoutConfirmation } from './CheckoutConfirmation';
+import { UpiPaymentProofBox, UpiProofData } from './UpiPaymentProofBox';
 import { MobileOtpModal } from '@/components/auth/MobileOtpModal';
 import { useCartStore, CartItem } from '@/store/cartStore';
 import { useUserStore, SavedAddress } from '@/store/userStore';
@@ -89,6 +90,14 @@ export function UnifiedCheckoutLayout({
   const [appliedCoupon, setAppliedCoupon] = useState<{ code: string; discountAmount: number; description: string } | null>(null);
   const [couponError, setCouponError] = useState<string | null>(null);
 
+  // UPI QR Payment Proof State
+  const [paymentProof, setPaymentProof] = useState<UpiProofData>({
+    utrNumber: '',
+    paidAmount: '',
+    receiverUpiName: '',
+    screenshotUrl: '',
+  });
+
   const handleApplyCoupon = async (code: string) => {
     setCouponError(null);
     try {
@@ -144,6 +153,10 @@ export function UnifiedCheckoutLayout({
       setError('Please select or provide a complete delivery address.');
       return;
     }
+    if (!paymentProof.utrNumber.trim() || !paymentProof.paidAmount || !paymentProof.receiverUpiName.trim()) {
+      setError('Please enter your UPI UTR number, paid amount, and receiver UPI name.');
+      return;
+    }
 
     setIsSubmitting(true);
 
@@ -175,7 +188,13 @@ export function UnifiedCheckoutLayout({
           clothesDetails: i.clothesDetails,
         })),
         discountCode: appliedCoupon?.code,
-        paymentMethod: 'Simulated Demo UPI',
+        paymentMethod: 'UPI QR',
+        paymentProof: {
+          utrNumber: paymentProof.utrNumber.trim(),
+          paidAmount: Number(paymentProof.paidAmount),
+          receiverUpiName: paymentProof.receiverUpiName.trim(),
+          screenshotUrl: paymentProof.screenshotUrl.trim(),
+        },
       };
 
       // 1. Persist to live MongoDB Atlas
@@ -421,6 +440,13 @@ export function UnifiedCheckoutLayout({
                   onApplyCoupon={handleApplyCoupon}
                   onRemoveCoupon={handleRemoveCoupon}
                   couponError={couponError}
+                />
+
+                {/* 4b. Dynamic UPI QR & Pre-Verification Proof */}
+                <UpiPaymentProofBox
+                  totalAmount={effectiveTotal}
+                  proof={paymentProof}
+                  onChange={setPaymentProof}
                 />
 
                 {/* 5. Checkout Action Button */}

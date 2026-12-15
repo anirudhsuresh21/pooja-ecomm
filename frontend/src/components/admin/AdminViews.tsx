@@ -1032,6 +1032,7 @@ export function PaymentsFinanceView({
                 <th className="py-3 px-4">Customer</th>
                 <th className="py-3 px-4">Method</th>
                 <th className="py-3 px-4">Amount</th>
+                <th className="py-3 px-4">Pre-Check (Amount / UPI)</th>
                 <th className="py-3 px-4">Status</th>
                 <th className="py-3 px-6 text-right">Action</th>
               </tr>
@@ -1040,6 +1041,8 @@ export function PaymentsFinanceView({
               {orders.map((ord) => {
                 const oid = ord.orderNumber || ord.id;
                 const amt = ord.pricing?.finalTotal ?? ord.total ?? 0;
+                const pv = ord.paymentVerification;
+                const preStatus = pv?.preCheckStatus || 'unverified';
                 return (
                   <tr key={oid} className="hover:bg-[#FFF9EF]/50">
                     <td className="py-3.5 px-6 font-mono font-bold text-[#934317]">
@@ -1048,8 +1051,45 @@ export function PaymentsFinanceView({
                       </button>
                     </td>
                     <td className="py-3.5 px-4">{ord.customer?.name || 'Devotee'}</td>
-                    <td className="py-3.5 px-4 text-[#7C6F66]">{ord.paymentMethod || 'UPI'}</td>
+                    <td className="py-3.5 px-4 text-[#7C6F66]">{ord.paymentMethod || 'UPI QR'}</td>
                     <td className="py-3.5 px-4 font-bold">{formatPrice(amt)}</td>
+                    <td className="py-3.5 px-4">
+                      <div className="space-y-0.5 max-w-[230px]">
+                        <span
+                          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                            preStatus === 'auto_matched'
+                              ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                              : preStatus === 'mismatch'
+                                ? 'bg-rose-50 text-rose-700 border border-rose-200'
+                                : 'bg-stone-100 text-stone-600'
+                          }`}
+                        >
+                          {preStatus === 'auto_matched'
+                            ? '✓ Auto-Matched'
+                            : preStatus === 'mismatch'
+                              ? '⚠ Mismatch'
+                              : 'Unverified'}
+                        </span>
+                        {pv?.utrNumber && (
+                          <p className="text-[10px] font-mono text-stone-600">UTR: {pv.utrNumber}</p>
+                        )}
+                        {pv?.preCheckNotes && (
+                          <p className="text-[10px] text-[#7C6F66] line-clamp-2" title={pv.preCheckNotes}>
+                            {pv.preCheckNotes}
+                          </p>
+                        )}
+                        {pv?.screenshotUrl && (
+                          <a
+                            href={pv.screenshotUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-[10px] font-bold text-[#B75A22] hover:underline inline-block"
+                          >
+                            View Screenshot ↗
+                          </a>
+                        )}
+                      </div>
+                    </td>
                     <td className="py-3.5 px-4">
                       <PaymentBadge status={ord.paymentStatus} />
                     </td>
@@ -1321,6 +1361,26 @@ export function SettingsView({
             type="text"
             value={form.supportPhone || ''}
             onChange={(e) => setForm({ ...form, supportPhone: e.target.value })}
+            className="w-full px-3 py-2 rounded-xl border border-[#EED6B3] bg-[#FFF9EF]"
+          />
+        </div>
+        <div>
+          <label className="block font-bold text-[#5C4E46] mb-1">Merchant UPI ID (for Checkout QR)</label>
+          <input
+            type="text"
+            value={form.merchantUpiId || 'poojabhandar@okaxis'}
+            onChange={(e) => setForm({ ...form, merchantUpiId: e.target.value })}
+            placeholder="e.g. poojabhandar@okaxis"
+            className="w-full px-3 py-2 rounded-xl border border-[#EED6B3] bg-[#FFF9EF]"
+          />
+        </div>
+        <div>
+          <label className="block font-bold text-[#5C4E46] mb-1">Merchant Receiver UPI Name</label>
+          <input
+            type="text"
+            value={form.merchantUpiName || 'Pooja Bhandar'}
+            onChange={(e) => setForm({ ...form, merchantUpiName: e.target.value })}
+            placeholder="e.g. Pooja Bhandar"
             className="w-full px-3 py-2 rounded-xl border border-[#EED6B3] bg-[#FFF9EF]"
           />
         </div>
