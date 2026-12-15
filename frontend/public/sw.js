@@ -1,5 +1,5 @@
 // Service Worker for Pooja Bhandar PWA
-const CACHE_NAME = 'pooja-bhandar-cache-v5';
+const CACHE_NAME = 'pooja-bhandar-cache-v6';
 
 const STATIC_ASSETS = [
   '/',
@@ -39,10 +39,10 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(event.request.url);
 
-  // Never cache backend API requests or Next.js internal image/data routes
+  // Never cache backend API requests or Next.js internal build/image/data routes
   if (
     url.pathname.startsWith('/api/') ||
-    url.pathname.startsWith('/_next/image') ||
+    url.pathname.startsWith('/_next/') ||
     url.origin !== self.location.origin
   ) {
     return;
