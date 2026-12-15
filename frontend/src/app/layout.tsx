@@ -36,7 +36,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="h-full" suppressHydrationWarning>
-      <body className="min-h-full flex flex-col font-sans antialiased bg-[#F8E5C2] text-[#201B19] selection:bg-[#FFF9EF] selection:text-[#B75A22]" suppressHydrationWarning>
+      <body className="min-h-full flex flex-col font-sans antialiased bg-[#FFF9EF] text-[#201B19] selection:bg-[#FFF9EF] selection:text-[#B75A22]" suppressHydrationWarning>
         <PwaRegister />
         <LayoutShell>{children}</LayoutShell>
       </body>

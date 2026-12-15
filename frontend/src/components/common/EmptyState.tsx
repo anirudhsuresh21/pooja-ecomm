@@ -21,8 +21,8 @@ export function EmptyState({
   onActionClick,
 }: EmptyStateProps) {
   return (
-    <div className="flex flex-col items-center justify-center p-8 sm:p-12 text-center rounded-2xl border border-dashed border-[#E6CAA0] bg-white my-6 max-w-lg mx-auto">
-      <div className="w-16 h-16 rounded-full bg-[#F8E5C2] border border-[#E6CAA0] flex items-center justify-center text-3xl mb-4 shadow-sm">
+    <div className="flex flex-col items-center justify-center p-8 sm:p-12 text-center rounded-2xl border border-dashed border-[#EED6B3] bg-white my-6 max-w-lg mx-auto">
+      <div className="w-16 h-16 rounded-full bg-[#FFF9EF] border border-[#EED6B3] flex items-center justify-center text-3xl mb-4 shadow-sm">
         <span aria-hidden="true">{icon}</span>
       </div>
       <h3 className="font-serif text-xl font-semibold text-[#201B19] mb-1.5">

@@ -256,7 +256,7 @@ export function UnifiedCheckoutLayout({
   if (items.length === 0) {
     return (
       <div className="max-w-xl mx-auto py-16 px-4 text-center">
-        <div className="bg-white rounded-3xl p-8 border border-[#E6CAA0] shadow-sm">
+        <div className="bg-white rounded-3xl p-8 border border-[#EED6B3] shadow-sm">
           <ShoppingBag size={40} className="mx-auto text-stone-400 mb-3" />
           <h2 className="font-serif font-bold text-xl text-stone-800">Your Cart is Empty</h2>
           <p className="text-xs text-stone-500 mt-1 mb-6">
@@ -283,7 +283,7 @@ export function UnifiedCheckoutLayout({
           <span>/</span>
           <span className="text-[#B75A22] font-semibold">Checkout & Booking</span>
         </div>
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[#E6CAA0] pb-4">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[#EED6B3] pb-4">
           <div>
             <h1 className="font-serif font-bold text-2xl sm:text-3xl text-stone-900">
               {pageTitle}
@@ -329,7 +329,7 @@ export function UnifiedCheckoutLayout({
             />
 
             {/* Sacred Guarantee Trust Banner */}
-            <div className="p-4 rounded-2xl bg-[#F8E5C2] border border-[#E6CAA0] hidden lg:flex items-center gap-3">
+            <div className="p-4 rounded-2xl bg-[#FFF9EF] border border-[#EED6B3] hidden lg:flex items-center gap-3">
               <ShieldCheck size={28} className="text-[#B75A22] shrink-0" />
               <div className="text-xs">
                 <h5 className="font-serif font-bold text-stone-900">
@@ -345,7 +345,7 @@ export function UnifiedCheckoutLayout({
           {/* ──────────────── RIGHT COLUMN (~45%) ──────────────── */}
           <div className="lg:col-span-5 space-y-5">
             {!user?.isLoggedIn ? (
-              <div className="bg-white rounded-3xl border border-[#E6CAA0] p-6 sm:p-8 shadow-sm text-center space-y-5">
+              <div className="bg-white rounded-3xl border border-[#EED6B3] p-6 sm:p-8 shadow-sm text-center space-y-5">
                 <div className="w-14 h-14 rounded-full bg-[#FFF9EF] text-[#B75A22] flex items-center justify-center mx-auto border border-[#B75A22]/20 shadow-xs">
                   <Lock size={26} />
                 </div>

@@ -62,14 +62,14 @@ function PoojaFirstDirectoryContent() {
   }, [vedicCeremonies, selectedCategory, searchQuery]);
 
   return (
-    <div className="min-h-screen bg-[#F8E5C2] text-[#201B19]">
+    <div className="min-h-screen bg-[#FFF9EF] text-[#201B19]">
       <PageHeader
         breadcrumbs={[{ label: 'Book a Pandit', href: '/pandits' }]}
         eyebrow="STEP 1: CHOOSE YOUR SACRED POOJA • शास्त्रीय विधि विधान"
         title={t('section.bookPandit', lang)}
         subtitle="Select the pooja or ceremony you wish to perform, then choose an auspicious Muhurat date, time, and a verified Vedic Pandit of your preferred language."
         rightAction={
-          <div className="flex items-center gap-2 bg-white/90 backdrop-blur-sm border border-[#E6CAA0] px-3.5 py-1.5 rounded-full text-xs text-[#B75A22] font-medium shadow-sm">
+          <div className="flex items-center gap-2 bg-white/90 backdrop-blur-sm border border-[#EED6B3] px-3.5 py-1.5 rounded-full text-xs text-[#B75A22] font-medium shadow-sm">
             <ShieldCheck className="w-3.5 h-3.5 text-[#B75A22]" />
             <span>100% Background Verified Acharyas</span>
           </div>
@@ -78,7 +78,7 @@ function PoojaFirstDirectoryContent() {
 
       <div className="pb-container py-8 sm:py-12 space-y-6">
         {/* Step Progress Indicator */}
-        <div className="bg-white rounded-2xl p-4 border border-[#E6CAA0] shadow-2xs flex flex-wrap items-center justify-center sm:justify-between gap-3 text-xs">
+        <div className="bg-white rounded-2xl p-4 border border-[#EED6B3] shadow-2xs flex flex-wrap items-center justify-center sm:justify-between gap-3 text-xs">
           <div className="flex items-center gap-2 font-bold text-[#B75A22]">
             <span className="w-6 h-6 rounded-full bg-[#B75A22] text-white flex items-center justify-center text-[11px]">1</span>
             <span>Select Pooja Ceremony</span>
@@ -96,7 +96,7 @@ function PoojaFirstDirectoryContent() {
         </div>
 
         {/* Search & Category Filter */}
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#E6CAA0] shadow-xs space-y-4">
+        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#EED6B3] shadow-xs space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="relative flex-1 max-w-md">
               <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" />
@@ -105,7 +105,7 @@ function PoojaFirstDirectoryContent() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search Satyanarayan, Griha Pravesh, Rudrabhishek..."
-                className="w-full pl-10 pr-4 py-2 rounded-xl border border-[#E6CAA0] bg-[#F8E5C2] text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#B75A22]"
+                className="w-full pl-10 pr-4 py-2 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#B75A22]"
               />
             </div>
             <span className="text-xs text-stone-500 font-medium">
@@ -122,7 +122,7 @@ function PoojaFirstDirectoryContent() {
                 className={`px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 border transition-all cursor-pointer ${
                   selectedCategory === cat.id
                     ? 'bg-[#B75A22] text-white border-[#B75A22]'
-                    : 'bg-[#F8E5C2] text-stone-700 border-[#E6CAA0] hover:border-[#B75A22]'
+                    : 'bg-[#FFF9EF] text-stone-700 border-[#EED6B3] hover:border-[#B75A22]'
                 }`}
               >
                 {cat.label}
@@ -137,10 +137,10 @@ function PoojaFirstDirectoryContent() {
             <Link
               key={c.id}
               href={`/pandits/book?ceremony=${encodeURIComponent(c.id)}`}
-              className="group bg-white rounded-2xl border border-[#E6CAA0] overflow-hidden shadow-sm hover:shadow-xl hover:border-[#B75A22]/40 transition-all duration-300 flex flex-col justify-between"
+              className="group bg-white rounded-2xl border border-[#EED6B3] overflow-hidden shadow-sm hover:shadow-xl hover:border-[#B75A22]/40 transition-all duration-300 flex flex-col justify-between"
             >
               <div>
-                <div className="relative aspect-[16/10] bg-[#F8E5C2] overflow-hidden">
+                <div className="relative aspect-[16/10] bg-[#FFF9EF] overflow-hidden">
                   <Image
                     src={c.image || '/assets/hero-sacred-home.jpg'}
                     alt={c.name}
@@ -172,7 +172,7 @@ function PoojaFirstDirectoryContent() {
                     {c.deities.slice(0, 3).map((d) => (
                       <span
                         key={d}
-                        className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-[#F8E5C2] border border-[#E6CAA0] text-stone-600"
+                        className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-[#FFF9EF] border border-[#EED6B3] text-stone-600"
                       >
                         {d}
                       </span>
@@ -181,7 +181,7 @@ function PoojaFirstDirectoryContent() {
                 </div>
               </div>
 
-              <div className="px-5 py-3.5 bg-[#F8E5C2]/70 border-t border-[#E6CAA0] flex items-center justify-between">
+              <div className="px-5 py-3.5 bg-[#FFF9EF]/70 border-t border-[#EED6B3] flex items-center justify-between">
                 <div>
                   <span className="text-[10px] text-stone-500 block">Dakshina starts at</span>
                   <span className="font-bold text-base text-[#B75A22]">
@@ -203,7 +203,7 @@ function PoojaFirstDirectoryContent() {
 
 export default function PanditsDirectoryPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#F8E5C2]"><SacredLoader /></div>}>
+    <Suspense fallback={<div className="min-h-screen bg-[#FFF9EF]"><SacredLoader /></div>}>
       <PoojaFirstDirectoryContent />
     </Suspense>
   );

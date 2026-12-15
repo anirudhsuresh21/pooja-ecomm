@@ -18,7 +18,7 @@ export function NotFoundSearch() {
   return (
     <form
       onSubmit={handleSearch}
-      className="max-w-md mx-auto flex items-center rounded-2xl bg-white border border-[#E6CAA0] p-1.5 shadow-sm focus-within:ring-2 focus-within:ring-[#B75A22] focus-within:border-[#B75A22] transition-all"
+      className="max-w-md mx-auto flex items-center rounded-2xl bg-white border border-[#EED6B3] p-1.5 shadow-sm focus-within:ring-2 focus-within:ring-[#B75A22] focus-within:border-[#B75A22] transition-all"
     >
       <Search size={18} className="text-stone-400 ml-3 mr-2 shrink-0" />
       <input

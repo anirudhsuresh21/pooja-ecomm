@@ -264,7 +264,7 @@ export default function KitBuilderPage() {
 
   if (loadingKits || !activeKit) {
     return (
-      <div className="bg-[#F8E5C2] min-h-screen text-[#201B19]">
+      <div className="bg-[#FFF9EF] min-h-screen text-[#201B19]">
         <PageHeader
           eyebrow="HANDCRAFTED SACRED BUNDLES"
           title={t('kit.builder', lang)}
@@ -283,7 +283,7 @@ export default function KitBuilderPage() {
   }
 
   return (
-    <div className="bg-[#F8E5C2] min-h-screen text-[#201B19]">
+    <div className="bg-[#FFF9EF] min-h-screen text-[#201B19]">
       {/* Unified Page Header */}
       <PageHeader
         eyebrow="HANDCRAFTED SACRED BUNDLES"
@@ -517,7 +517,7 @@ export default function KitBuilderPage() {
                     value={extraSearch}
                     onChange={(e) => setExtraSearch(e.target.value)}
                     placeholder="Search all products..."
-                    className="w-full pl-8 pr-3 py-1.5 rounded-xl border border-[#E6CAA0] bg-[#F8E5C2] text-xs focus:bg-white focus:outline-none"
+                    className="w-full pl-8 pr-3 py-1.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] text-xs focus:bg-white focus:outline-none"
                   />
                 </div>
               </div>
@@ -530,7 +530,7 @@ export default function KitBuilderPage() {
                       key={p.id}
                       type="button"
                       onClick={() => handleAddExtraProduct(p)}
-                      className="p-2.5 rounded-xl border border-stone-200 text-left hover:border-[#B75A22] hover:bg-[#F8E5C2]/60 transition-colors text-xs flex flex-col justify-between cursor-pointer"
+                      className="p-2.5 rounded-xl border border-stone-200 text-left hover:border-[#B75A22] hover:bg-[#FFF9EF]/60 transition-colors text-xs flex flex-col justify-between cursor-pointer"
                     >
                       <span className="font-medium text-stone-800 line-clamp-2">{p.name}</span>
                       <span className="font-bold text-[#B75A22] mt-1.5 flex items-center justify-between">

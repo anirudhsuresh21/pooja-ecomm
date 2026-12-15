@@ -7,9 +7,9 @@ import { ArrowRight, CheckCircle2, Sparkles, Clock, ShieldCheck, CalendarCheck }
 
 export function FlowerSubscriptionPromo() {
   return (
-    <section className="py-14 md:py-20 bg-gradient-to-b from-[#F8E5C2] via-[#FFF9EF]/60 to-[#F8E5C2] border-t border-b border-[#E6CAA0]/70">
+    <section className="py-14 md:py-20 bg-gradient-to-b from-[#F8E5C2] via-[#FFF9EF]/60 to-[#F8E5C2] border-t border-b border-[#EED6B3]/70">
       <div className="pb-container">
-        <div className="bg-white rounded-3xl p-6 sm:p-10 md:p-14 border border-[#E6CAA0] shadow-xl overflow-hidden relative">
+        <div className="bg-white rounded-3xl p-6 sm:p-10 md:p-14 border border-[#EED6B3] shadow-xl overflow-hidden relative">
           
           {/* Subtle Background Ornamentation */}
           <div className="absolute top-0 right-0 w-80 h-80 rounded-full bg-[#FFF9EF]/60 blur-3xl pointer-events-none" />
@@ -19,7 +19,7 @@ export function FlowerSubscriptionPromo() {
             
             {/* Left Column: Flower Visual Cards Showcase */}
             <div className="lg:col-span-5 space-y-4">
-              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-lg border border-[#E6CAA0] group">
+              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-lg border border-[#EED6B3] group">
                 <Image
                   src="/assets/fresh-flowers-market.jpg"
                   alt="Fresh morning pooja flowers"
@@ -38,7 +38,7 @@ export function FlowerSubscriptionPromo() {
               </div>
 
               {/* Delivery Schedule Chip Box */}
-              <div className="bg-[#F8E5C2] rounded-xl p-3.5 border border-[#E6CAA0] flex items-center justify-between text-xs">
+              <div className="bg-[#FFF9EF] rounded-xl p-3.5 border border-[#EED6B3] flex items-center justify-between text-xs">
                 <div className="flex items-center gap-2.5 text-[#201B19]">
                   <Clock size={16} className="text-[#B75A22] shrink-0" />
                   <span className="font-medium">Dawn Delivery: <strong>6:00 AM – 7:30 AM</strong></span>
@@ -96,7 +96,7 @@ export function FlowerSubscriptionPromo() {
 
                 <Link
                   href="/flowers"
-                  className="inline-flex items-center gap-2 bg-transparent text-[#201B19] hover:text-[#B75A22] border border-[#E6CAA0] hover:border-[#B75A22] text-xs sm:text-sm font-semibold px-6 py-3 rounded-full transition-colors"
+                  className="inline-flex items-center gap-2 bg-transparent text-[#201B19] hover:text-[#B75A22] border border-[#EED6B3] hover:border-[#B75A22] text-xs sm:text-sm font-semibold px-6 py-3 rounded-full transition-colors"
                 >
                   <span>Explore Flowers Catalogue</span>
                 </Link>

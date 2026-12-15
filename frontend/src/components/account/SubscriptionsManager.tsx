@@ -51,7 +51,7 @@ export function SubscriptionsManager() {
 
   if (!subscriptions || subscriptions.length === 0) {
     return (
-      <div className="bg-white rounded-2xl p-8 sm:p-12 border border-[#E6CAA0] text-center space-y-4">
+      <div className="bg-white rounded-2xl p-8 sm:p-12 border border-[#EED6B3] text-center space-y-4">
         <div className="w-16 h-16 rounded-full bg-[#FFF9EF] text-[#B75A22] flex items-center justify-center mx-auto text-3xl">
           🌸
         </div>
@@ -75,7 +75,7 @@ export function SubscriptionsManager() {
   return (
     <div className="space-y-6">
       {/* Skip Dates Banner */}
-      <div className="p-4 rounded-2xl bg-[#F8E5C2] border border-[#E6CAA0] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+      <div className="p-4 rounded-2xl bg-[#FFF9EF] border border-[#EED6B3] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
         <div className="flex items-center gap-2 text-stone-700">
           <Sparkles size={16} className="text-[#B75A22] shrink-0" />
           <span>Traveling or fasting? Skip specific calendar dates or pause/resume in the dedicated portal.</span>
@@ -88,7 +88,7 @@ export function SubscriptionsManager() {
           <ArrowRight size={13} />
         </Link>
       </div>
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#E6CAA0]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#EED6B3]">
         <div>
           <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#201B19]">
             My Daily Pooja Subscriptions
@@ -117,7 +117,7 @@ export function SubscriptionsManager() {
               key={sub.id}
               className={`bg-white rounded-2xl border p-5 sm:p-6 transition-all shadow-sm ${
                 sub.status === 'active'
-                  ? 'border-[#E6CAA0]'
+                  ? 'border-[#EED6B3]'
                   : sub.status === 'paused'
                   ? 'border-amber-300 bg-amber-50/20'
                   : 'border-stone-200 opacity-60'
@@ -126,7 +126,7 @@ export function SubscriptionsManager() {
               {/* Top Banner Row */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-stone-100">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-xl overflow-hidden relative shrink-0 border border-stone-200 bg-[#F8E5C2]">
+                  <div className="w-12 h-12 rounded-xl overflow-hidden relative shrink-0 border border-stone-200 bg-[#FFF9EF]">
                     <Image
                       src={sub.productImage || '/assets/fresh-flowers-market.jpg'}
                       alt={sub.productName}

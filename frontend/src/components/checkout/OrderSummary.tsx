@@ -33,7 +33,7 @@ export function OrderSummary({
 
   if (!items || items.length === 0) {
     return (
-      <div className="p-8 text-center bg-white rounded-2xl border border-[#E6CAA0]">
+      <div className="p-8 text-center bg-white rounded-2xl border border-[#EED6B3]">
         <ShoppingBag size={36} className="mx-auto text-stone-400 mb-3" />
         <h3 className="font-serif font-bold text-lg text-stone-800">Your Cart is Empty</h3>
         <p className="text-xs text-stone-500 mt-1 mb-4">Add sacred pooja essentials to proceed</p>
@@ -48,7 +48,7 @@ export function OrderSummary({
     <div className="space-y-4">
       {/* Mobile Collapsible Header */}
       {isCollapsibleOnMobile && (
-        <div className="block lg:hidden bg-white p-4 rounded-2xl border border-[#E6CAA0] shadow-2xs">
+        <div className="block lg:hidden bg-white p-4 rounded-2xl border border-[#EED6B3] shadow-2xs">
           <button
             type="button"
             onClick={() => setMobileExpanded(!mobileExpanded)}
@@ -71,13 +71,13 @@ export function OrderSummary({
       {/* Summary Container */}
       <div className={`${isCollapsibleOnMobile && !mobileExpanded ? 'hidden lg:block' : 'block'} space-y-4`}>
         {/* Desktop Header */}
-        <div className="hidden lg:flex items-center justify-between pb-2 border-b border-[#E6CAA0]">
+        <div className="hidden lg:flex items-center justify-between pb-2 border-b border-[#EED6B3]">
           <div className="flex items-center gap-2">
             <ShoppingBag size={20} className="text-[#B75A22]" />
             <h3 className="font-serif font-bold text-lg text-stone-900">
               Order & Booking Summary
             </h3>
-            <span className="text-xs font-semibold bg-[#F8E5C2] text-stone-600 px-2.5 py-0.5 rounded-full border border-[#E6CAA0]">
+            <span className="text-xs font-semibold bg-[#FFF9EF] text-stone-600 px-2.5 py-0.5 rounded-full border border-[#EED6B3]">
               {items.length} {items.length === 1 ? 'Item' : 'Items'}
             </span>
           </div>

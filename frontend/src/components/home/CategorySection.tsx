@@ -74,7 +74,7 @@ const CATEGORIES: CategoryItem[] = [
 
 export function CategorySection() {
   return (
-    <section className="py-12 md:py-16 bg-[#F8E5C2]">
+    <section className="py-12 md:py-16 bg-[#FFF9EF]">
       <div className="pb-container">
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 md:mb-10 gap-2">
@@ -104,7 +104,7 @@ export function CategorySection() {
               className="group flex flex-col items-center text-center cursor-pointer"
             >
               {/* Circular Thumbnail Container */}
-              <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden shadow-sm group-hover:shadow-md transition-all duration-300 group-hover:scale-105 border border-[#E6CAA0] bg-white flex items-center justify-center p-1">
+              <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden shadow-sm group-hover:shadow-md transition-all duration-300 group-hover:scale-105 border border-[#EED6B3] bg-white flex items-center justify-center p-1">
                 <div className="relative w-full h-full rounded-full overflow-hidden">
                   <Image
                     src={cat.image}

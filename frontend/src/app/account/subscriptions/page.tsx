@@ -113,7 +113,7 @@ export default function MyFlowerSubscriptionsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8E5C2] text-[#201B19]">
+    <div className="min-h-screen bg-[#FFF9EF] text-[#201B19]">
       <PageHeader
         breadcrumbs={[
           { label: 'My Account', href: '/account' },
@@ -148,7 +148,7 @@ export default function MyFlowerSubscriptionsPage() {
         )}
 
         {subscriptions.length === 0 ? (
-          <div className="p-12 text-center bg-white rounded-3xl border border-[#E6CAA0] space-y-4">
+          <div className="p-12 text-center bg-white rounded-3xl border border-[#EED6B3] space-y-4">
             <Flower2 size={40} className="mx-auto text-[#B75A22]" />
             <h3 className="font-serif font-bold text-xl">No Active Flower Subscriptions</h3>
             <p className="text-xs text-stone-500 max-w-md mx-auto">
@@ -165,7 +165,7 @@ export default function MyFlowerSubscriptionsPage() {
               return (
                 <div
                   key={subId}
-                  className="bg-white rounded-3xl border border-[#E6CAA0] shadow-sm overflow-hidden"
+                  className="bg-white rounded-3xl border border-[#EED6B3] shadow-sm overflow-hidden"
                 >
                   {/* Top Bar */}
                   <div className="p-6 border-b border-stone-100 flex flex-wrap items-center justify-between gap-4 bg-gradient-to-r from-[#F8E5C2] to-white">
@@ -261,7 +261,7 @@ export default function MyFlowerSubscriptionsPage() {
                         <Calendar size={14} className="text-[#B75A22]" />
                         <span>Skip Specific Days (Going Out of Town)</span>
                       </h4>
-                      <div className="p-3.5 rounded-2xl bg-[#F8E5C2] border border-[#E6CAA0] space-y-3">
+                      <div className="p-3.5 rounded-2xl bg-[#FFF9EF] border border-[#EED6B3] space-y-3">
                         <p className="text-[11px] text-stone-600">
                           Traveling or fasting? Skip specific days below. Your subscription validity will automatically extend by those days.
                         </p>

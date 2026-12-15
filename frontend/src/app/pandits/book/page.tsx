@@ -327,7 +327,7 @@ function PanditProductDetail() {
   };
 
   return (
-    <div className="bg-[#F8E5C2] min-h-screen text-[#201B19]">
+    <div className="bg-[#FFF9EF] min-h-screen text-[#201B19]">
       {/* Breadcrumb Header */}
       <PageHeader
         breadcrumbs={[
@@ -360,7 +360,7 @@ function PanditProductDetail() {
           <div className="lg:col-span-6 space-y-6">
             
             {/* Primary Main Visual Display */}
-            <div className="relative aspect-[4/3] rounded-3xl overflow-hidden bg-white border border-[#E6CAA0] shadow-md group">
+            <div className="relative aspect-[4/3] rounded-3xl overflow-hidden bg-white border border-[#EED6B3] shadow-md group">
               <Image
                 src={mediaGallery[selectedMediaIndex]?.url || ceremony.image}
                 alt={ceremony.name}
@@ -386,7 +386,7 @@ function PanditProductDetail() {
                   className={`relative aspect-[4/3] rounded-2xl overflow-hidden border transition-all ${
                     selectedMediaIndex === idx
                       ? 'border-[#B75A22] ring-2 ring-[#B75A22]/30 shadow-sm'
-                      : 'border-[#E6CAA0] opacity-70 hover:opacity-100 bg-white'
+                      : 'border-[#EED6B3] opacity-70 hover:opacity-100 bg-white'
                   }`}
                 >
                   <Image src={item.url} alt={item.label} fill className="object-cover" />
@@ -405,26 +405,26 @@ function PanditProductDetail() {
             </div>
 
             {/* Authenticity Guarantee Box (Amazon Trust Standards) */}
-            <div className="bg-white rounded-3xl p-5 sm:p-6 border border-[#E6CAA0] shadow-sm space-y-4">
+            <div className="bg-white rounded-3xl p-5 sm:p-6 border border-[#EED6B3] shadow-sm space-y-4">
               <h4 className="font-serif text-base font-bold text-[#201B19] flex items-center gap-2">
                 <ShieldCheck size={18} className="text-[#16A34A]" />
                 <span>The Pooja Bhandar Vedic Promise</span>
               </h4>
 
               <div className="grid grid-cols-2 gap-3 text-xs">
-                <div className="p-3 rounded-2xl bg-[#F8E5C2] border border-[#E6CAA0] space-y-1">
+                <div className="p-3 rounded-2xl bg-[#FFF9EF] border border-[#EED6B3] space-y-1">
                   <span className="font-bold text-[#B75A22] block">100% Verified Acharyas</span>
                   <p className="text-[11px] text-stone-600">Gurukul certified priests with rigorous Sanskrit background verification.</p>
                 </div>
-                <div className="p-3 rounded-2xl bg-[#F8E5C2] border border-[#E6CAA0] space-y-1">
+                <div className="p-3 rounded-2xl bg-[#FFF9EF] border border-[#EED6B3] space-y-1">
                   <span className="font-bold text-[#B75A22] block">Punctual Muhurat Arrival</span>
                   <p className="text-[11px] text-stone-600">Acharya arrives 30 minutes prior to setup altar and verify auspicious lagna.</p>
                 </div>
-                <div className="p-3 rounded-2xl bg-[#F8E5C2] border border-[#E6CAA0] space-y-1">
+                <div className="p-3 rounded-2xl bg-[#FFF9EF] border border-[#EED6B3] space-y-1">
                   <span className="font-bold text-[#B75A22] block">100% Pure Samagri</span>
                   <p className="text-[11px] text-stone-600">Desi Cow Ghee, organic herbs, unadulterated camphor, and fresh flora.</p>
                 </div>
-                <div className="p-3 rounded-2xl bg-[#F8E5C2] border border-[#E6CAA0] space-y-1">
+                <div className="p-3 rounded-2xl bg-[#FFF9EF] border border-[#EED6B3] space-y-1">
                   <span className="font-bold text-[#B75A22] block">Transparent Dakshina</span>
                   <p className="text-[11px] text-stone-600">Fixed ceremony pricing with no hidden charges or unexpected demands.</p>
                 </div>
@@ -432,7 +432,7 @@ function PanditProductDetail() {
             </div>
 
             {/* Itemized Samagri Checklist (Customer Customizable) */}
-            <div className="bg-white rounded-3xl p-5 sm:p-6 border border-[#E6CAA0] shadow-sm space-y-4">
+            <div className="bg-white rounded-3xl p-5 sm:p-6 border border-[#EED6B3] shadow-sm space-y-4">
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <h4 className="font-serif text-base font-bold text-[#201B19] flex items-center gap-2">
                   <Package size={18} className="text-[#B75A22]" />
@@ -470,7 +470,7 @@ function PanditProductDetail() {
                       key={idx}
                       className={`p-2.5 rounded-xl border flex items-start gap-2.5 cursor-pointer transition-all ${
                         isChecked
-                          ? 'bg-[#F8E5C2] border-[#B75A22]/30 text-stone-800'
+                          ? 'bg-[#FFF9EF] border-[#B75A22]/30 text-stone-800'
                           : 'bg-stone-50 border-stone-200 text-stone-400 line-through opacity-70'
                       }`}
                     >
@@ -499,7 +499,7 @@ function PanditProductDetail() {
           <div className="lg:col-span-6 space-y-6">
             
             {/* Title & Rating Box */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E6CAA0] shadow-sm space-y-5">
+            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#EED6B3] shadow-sm space-y-5">
               
               <div>
                 <div className="flex items-center gap-2 mb-1.5">
@@ -528,7 +528,7 @@ function PanditProductDetail() {
               </div>
 
               {/* Price Banner */}
-              <div className="p-4 rounded-2xl bg-[#F8E5C2] border border-[#E6CAA0] flex items-baseline justify-between">
+              <div className="p-4 rounded-2xl bg-[#FFF9EF] border border-[#EED6B3] flex items-baseline justify-between">
                 <div>
                   <span className="text-3xl font-bold text-[#B75A22]">
                     {formatPrice(finalPrice)}
@@ -562,7 +562,7 @@ function PanditProductDetail() {
                     className={`p-4 rounded-2xl border-2 text-left transition-all relative ${
                       isWithSamagri
                         ? 'border-[#B75A22] bg-[#FFF9EF] shadow-sm'
-                        : 'border-[#E6CAA0] bg-white hover:border-stone-400'
+                        : 'border-[#EED6B3] bg-white hover:border-stone-400'
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1">
@@ -593,7 +593,7 @@ function PanditProductDetail() {
                     className={`p-4 rounded-2xl border-2 text-left transition-all relative ${
                       !isWithSamagri
                         ? 'border-[#B75A22] bg-[#FFF9EF] shadow-sm'
-                        : 'border-[#E6CAA0] bg-white hover:border-stone-400'
+                        : 'border-[#EED6B3] bg-white hover:border-stone-400'
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1">
@@ -642,7 +642,7 @@ function PanditProductDetail() {
                 </div>
 
                 {/* Interactive Calendar View */}
-                <div className="rounded-2xl border border-[#E6CAA0] bg-[#F8E5C2] p-4 space-y-3">
+                <div className="rounded-2xl border border-[#EED6B3] bg-[#FFF9EF] p-4 space-y-3">
                   <div className="flex items-center justify-between">
                     <button
                       type="button"
@@ -651,7 +651,7 @@ function PanditProductDetail() {
                           new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() - 1, 1)
                         )
                       }
-                      className="p-1.5 rounded-lg bg-white border border-[#E6CAA0] hover:border-[#B75A22] cursor-pointer"
+                      className="p-1.5 rounded-lg bg-white border border-[#EED6B3] hover:border-[#B75A22] cursor-pointer"
                     >
                       <ChevronLeft size={14} />
                     </button>
@@ -665,7 +665,7 @@ function PanditProductDetail() {
                           new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + 1, 1)
                         )
                       }
-                      className="p-1.5 rounded-lg bg-white border border-[#E6CAA0] hover:border-[#B75A22] cursor-pointer"
+                      className="p-1.5 rounded-lg bg-white border border-[#EED6B3] hover:border-[#B75A22] cursor-pointer"
                     >
                       <ChevronRight size={14} />
                     </button>
@@ -722,7 +722,7 @@ function PanditProductDetail() {
                     })()}
                   </div>
 
-                  <div className="flex items-center justify-between text-[10px] text-stone-500 pt-1 border-t border-[#E6CAA0]">
+                  <div className="flex items-center justify-between text-[10px] text-stone-500 pt-1 border-t border-[#EED6B3]">
                     <span className="flex items-center gap-1.5">
                       <span className="w-3 h-3 rounded bg-[#FFF9EF] border border-[#B75A22] inline-block" />
                       <span>Highlighted = Admin Auspicious Muhurat (✦)</span>
@@ -732,7 +732,7 @@ function PanditProductDetail() {
                 </div>
 
                 {/* Custom Date & Time Inputs (Customer Self-Entry) */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs p-3.5 rounded-2xl border border-[#E6CAA0] bg-white">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs p-3.5 rounded-2xl border border-[#EED6B3] bg-white">
                   <div>
                     <label className="block font-bold text-stone-700 mb-1">
                       Or Enter Custom Date
@@ -741,7 +741,7 @@ function PanditProductDetail() {
                       type="date"
                       value={bookingDate}
                       onChange={(e) => setBookingDate(e.target.value)}
-                      className="w-full p-2.5 rounded-xl border border-[#E6CAA0] bg-[#F8E5C2] font-semibold text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#B75A22]"
+                      className="w-full p-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] font-semibold text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#B75A22]"
                     />
                   </div>
                   <div>
@@ -755,7 +755,7 @@ function PanditProductDetail() {
                         setCustomTime(e.target.value);
                         if (e.target.value) setTimeSlot(`Custom Time (${e.target.value})`);
                       }}
-                      className="w-full p-2.5 rounded-xl border border-[#E6CAA0] bg-[#F8E5C2] font-semibold text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#B75A22]"
+                      className="w-full p-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] font-semibold text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#B75A22]"
                     />
                   </div>
                 </div>
@@ -772,7 +772,7 @@ function PanditProductDetail() {
                         setCustomTime('');
                         setTimeSlot(e.target.value);
                       }}
-                      className="w-full p-2.5 rounded-xl border border-[#E6CAA0] bg-[#F8E5C2] font-semibold text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#B75A22]"
+                      className="w-full p-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] font-semibold text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#B75A22]"
                     >
                       <option value="Dawn Aarti (06:00 AM – 08:30 AM)">Dawn Aarti (06:00 AM – 08:30 AM)</option>
                       <option value="Morning Muhurat (07:00 AM – 09:30 AM)">Morning Muhurat (07:00 AM – 09:30 AM)</option>
@@ -792,7 +792,7 @@ function PanditProductDetail() {
                     <select
                       value={language}
                       onChange={(e) => setLanguage(e.target.value)}
-                      className="w-full p-2.5 rounded-xl border border-[#E6CAA0] bg-[#F8E5C2] font-semibold text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#B75A22]"
+                      className="w-full p-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] font-semibold text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#B75A22]"
                     >
                       <option value="Hindi">Hindi / North Indian (हिंदी)</option>
                       <option value="Sanskrit">Vedic Sanskrit (संस्कृत)</option>
@@ -839,7 +839,7 @@ function PanditProductDetail() {
                           className={`w-full p-3.5 rounded-2xl border text-left transition-all flex flex-col gap-2.5 cursor-pointer ${
                             isSelected
                               ? 'border-[#B75A22] bg-[#FFF9EF]/60 ring-1 ring-[#B75A22]'
-                              : 'border-[#E6CAA0] bg-[#F8E5C2] hover:border-[#B75A22]/40'
+                              : 'border-[#EED6B3] bg-[#FFF9EF] hover:border-[#B75A22]/40'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-3">
@@ -865,7 +865,7 @@ function PanditProductDetail() {
                           </div>
 
                           {/* Pandit Video Highlight Bar inside Pandit Section */}
-                          <div className="flex items-center justify-between pt-2 border-t border-[#E6CAA0]/70">
+                          <div className="flex items-center justify-between pt-2 border-t border-[#EED6B3]/70">
                             <span className="text-[10px] text-stone-500 font-medium">
                               Sample Vedic Chanting & Aarti Video
                             </span>
@@ -875,7 +875,7 @@ function PanditProductDetail() {
                                 e.stopPropagation();
                                 setVideoPreviewPandit(p);
                               }}
-                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-[#E6CAA0] hover:border-[#B75A22] text-[11px] font-bold text-[#B75A22] cursor-pointer"
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-[#EED6B3] hover:border-[#B75A22] text-[11px] font-bold text-[#B75A22] cursor-pointer"
                             >
                               <Play size={11} className="fill-[#B75A22]" />
                               <span>Watch Chanting Video</span>
@@ -899,7 +899,7 @@ function PanditProductDetail() {
                     value={pincode}
                     onChange={(e) => setPincode(e.target.value)}
                     placeholder="e.g. 201301"
-                    className="w-full p-2.5 rounded-xl border border-[#E6CAA0] bg-[#F8E5C2] font-semibold text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#B75A22]"
+                    className="w-full p-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] font-semibold text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#B75A22]"
                   />
                 </div>
               </div>
@@ -914,7 +914,7 @@ function PanditProductDetail() {
                       required
                       value={customerName}
                       onChange={(e) => setCustomerName(e.target.value)}
-                      className="w-full p-2.5 rounded-xl border border-[#E6CAA0] bg-[#F8E5C2] font-medium"
+                      className="w-full p-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] font-medium"
                     />
                   </div>
                   <div>
@@ -924,7 +924,7 @@ function PanditProductDetail() {
                       required
                       value={customerPhone}
                       onChange={(e) => setCustomerPhone(e.target.value)}
-                      className="w-full p-2.5 rounded-xl border border-[#E6CAA0] bg-[#F8E5C2] font-medium"
+                      className="w-full p-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] font-medium"
                     />
                   </div>
                 </div>
@@ -937,7 +937,7 @@ function PanditProductDetail() {
                     value={addressLine}
                     onChange={(e) => setAddressLine(e.target.value)}
                     placeholder="House/Flat No., Building, Street Name, Area"
-                    className="w-full p-2.5 rounded-xl border border-[#E6CAA0] bg-[#F8E5C2] font-medium"
+                    className="w-full p-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] font-medium"
                   />
                 </div>
               </div>
@@ -979,7 +979,7 @@ function PanditProductDetail() {
         <div className="mt-12 space-y-10">
           
           {/* Section 1: Detailed Ceremony Description */}
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E6CAA0] shadow-sm space-y-4">
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#EED6B3] shadow-sm space-y-4">
             <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#B75A22]">
               About {ceremony.name}
             </h3>
@@ -992,7 +992,7 @@ function PanditProductDetail() {
               {ceremony.deities.map((d) => (
                 <span
                   key={d}
-                  className="bg-[#F8E5C2] border border-[#E6CAA0] text-[#B75A22] px-3 py-1 rounded-full text-xs font-semibold"
+                  className="bg-[#FFF9EF] border border-[#EED6B3] text-[#B75A22] px-3 py-1 rounded-full text-xs font-semibold"
                 >
                   🕉️ {d}
                 </span>
@@ -1001,8 +1001,8 @@ function PanditProductDetail() {
           </div>
 
           {/* Section 2: Acharya Bio & Gurukul Credentials */}
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E6CAA0] shadow-sm flex flex-col md:flex-row items-start gap-6">
-            <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden bg-stone-100 border border-[#E6CAA0] shrink-0">
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#EED6B3] shadow-sm flex flex-col md:flex-row items-start gap-6">
+            <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden bg-stone-100 border border-[#EED6B3] shrink-0">
               <Image
                 src={currentPandit.photo}
                 alt={currentPandit.name}
@@ -1040,13 +1040,13 @@ function PanditProductDetail() {
           </div>
 
           {/* Section 3: Customer Reviews & Ratings Breakdown (Amazon 5-Star Breakdown) */}
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E6CAA0] shadow-sm space-y-6">
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#EED6B3] shadow-sm space-y-6">
             <h3 className="font-serif text-xl font-bold text-[#201B19]">
               Customer Ratings & Devotee Reviews
             </h3>
 
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-              <div className="md:col-span-4 text-center md:text-left bg-[#F8E5C2] p-6 rounded-2xl border border-[#E6CAA0]">
+              <div className="md:col-span-4 text-center md:text-left bg-[#FFF9EF] p-6 rounded-2xl border border-[#EED6B3]">
                 <span className="text-4xl font-bold text-[#B75A22]">{currentPandit.rating}</span>
                 <span className="text-stone-400 text-sm"> / 5</span>
                 <div className="flex items-center justify-center md:justify-start gap-1 text-amber-500 my-2">
@@ -1099,7 +1099,7 @@ function PanditProductDetail() {
                   <Link
                     key={otherCeremony.id}
                     href={`/pandits/book?ceremony=${otherCeremony.id}`}
-                    className="bg-white rounded-2xl border border-[#E6CAA0] overflow-hidden hover:shadow-lg transition-all flex flex-col justify-between group"
+                    className="bg-white rounded-2xl border border-[#EED6B3] overflow-hidden hover:shadow-lg transition-all flex flex-col justify-between group"
                   >
                     <div>
                       <div className="relative aspect-[16/10] bg-stone-100 overflow-hidden">
@@ -1140,8 +1140,8 @@ function PanditProductDetail() {
       {/* Matching Pandit Selection Popup Modal */}
       {panditModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-2xl border border-[#E6CAA0] overflow-hidden max-h-[85vh] flex flex-col">
-            <div className="px-6 py-4 bg-[#F8E5C2] border-b border-[#E6CAA0] flex items-center justify-between">
+          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-2xl border border-[#EED6B3] overflow-hidden max-h-[85vh] flex flex-col">
+            <div className="px-6 py-4 bg-[#FFF9EF] border-b border-[#EED6B3] flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-widest text-[#B75A22] block">
                   {ceremony.name} · {language}
@@ -1174,7 +1174,7 @@ function PanditProductDetail() {
                     className={`p-4 rounded-2xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
                       isSelected
                         ? 'border-[#B75A22] bg-[#FFF9EF]/40'
-                        : 'border-[#E6CAA0] bg-white hover:border-[#B75A22]/40'
+                        : 'border-[#EED6B3] bg-white hover:border-[#B75A22]/40'
                     }`}
                   >
                     <div className="space-y-1">
@@ -1220,8 +1220,8 @@ function PanditProductDetail() {
       {/* Pandit Chanting Video Preview Modal */}
       {videoPreviewPandit && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-xl border border-[#E6CAA0] overflow-hidden">
-            <div className="px-6 py-4 bg-[#F8E5C2] border-b border-[#E6CAA0] flex items-center justify-between">
+          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-xl border border-[#EED6B3] overflow-hidden">
+            <div className="px-6 py-4 bg-[#FFF9EF] border-b border-[#EED6B3] flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-widest text-[#B75A22] block">
                   Vedic Chanting & Vidhi Preview
@@ -1240,7 +1240,7 @@ function PanditProductDetail() {
             </div>
 
             <div className="p-6 space-y-4">
-              <div className="relative aspect-video rounded-2xl overflow-hidden bg-stone-900 border border-[#E6CAA0]">
+              <div className="relative aspect-video rounded-2xl overflow-hidden bg-stone-900 border border-[#EED6B3]">
                 <Image
                   src={videoPreviewPandit.photo}
                   alt={videoPreviewPandit.name}
@@ -1262,7 +1262,7 @@ function PanditProductDetail() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 bg-[#F8E5C2] p-3.5 rounded-xl border border-[#E6CAA0] text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-3 bg-[#FFF9EF] p-3.5 rounded-xl border border-[#EED6B3] text-xs">
                 <div className="text-stone-600">
                   <span className="font-bold text-[#201B19]">Origin:</span> {videoPreviewPandit.location} ·{' '}
                   <span className="font-bold text-[#201B19]">Languages:</span> {videoPreviewPandit.languages.join(', ')}
@@ -1288,7 +1288,7 @@ function PanditProductDetail() {
 
 export default function PanditBookingPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#F8E5C2]"><SacredLoader /></div>}>
+    <Suspense fallback={<div className="min-h-screen bg-[#FFF9EF]"><SacredLoader /></div>}>
       <PanditProductDetail />
     </Suspense>
   );

@@ -56,10 +56,10 @@ export function PanditServiceSummary({
   };
 
   return (
-    <div className="p-4 rounded-2xl bg-white border border-[#E6CAA0] shadow-2xs hover:border-[#B75A22] transition-all space-y-3">
+    <div className="p-4 rounded-2xl bg-white border border-[#EED6B3] shadow-2xs hover:border-[#B75A22] transition-all space-y-3">
       {/* Ceremony & Pandit Header */}
       <div className="flex gap-4">
-        <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden bg-[#F8E5C2] shrink-0 border border-[#B75A22]">
+        <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden bg-[#FFF9EF] shrink-0 border border-[#B75A22]">
           <Image
             src={pandit.panditPhoto || item.imageUrl || '/images/pandits/pandit-1.svg'}
             alt={pandit.panditName}
@@ -106,7 +106,7 @@ export function PanditServiceSummary({
           <div className="flex items-center justify-between mt-2 pt-2 border-t border-stone-100">
             <div>
               <span className={`text-[11px] font-bold px-2 py-0.5 rounded-md ${
-                pandit.isWithSamagri ? 'bg-[#F8E5C2] text-[#B75A22] border border-[#E6CAA0]' : 'bg-stone-100 text-stone-700'
+                pandit.isWithSamagri ? 'bg-[#FFF9EF] text-[#B75A22] border border-[#EED6B3]' : 'bg-stone-100 text-stone-700'
               }`}>
                 {pandit.isWithSamagri ? '✓ Booked With Samagri Kit' : 'Dakshina Only'}
               </span>
@@ -122,7 +122,7 @@ export function PanditServiceSummary({
 
       {/* Booking Parameters Grid */}
       <div className="pt-2 border-t border-stone-100 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-        <div className="flex items-center gap-2 bg-[#F8E5C2] p-2 rounded-xl border border-[#E6CAA0]/60">
+        <div className="flex items-center gap-2 bg-[#FFF9EF] p-2 rounded-xl border border-[#EED6B3]/60">
           <Calendar size={13} className="text-[#B75A22] shrink-0" />
           <div>
             <span className="text-[10px] text-stone-500 block">Ceremony Date</span>
@@ -130,7 +130,7 @@ export function PanditServiceSummary({
           </div>
         </div>
 
-        <div className="flex items-center gap-2 bg-[#F8E5C2] p-2 rounded-xl border border-[#E6CAA0]/60">
+        <div className="flex items-center gap-2 bg-[#FFF9EF] p-2 rounded-xl border border-[#EED6B3]/60">
           <Clock size={13} className="text-[#B75A22] shrink-0" />
           <div>
             <span className="text-[10px] text-stone-500 block">Muhurat Time Slot</span>
@@ -138,7 +138,7 @@ export function PanditServiceSummary({
           </div>
         </div>
 
-        <div className="flex items-center gap-2 bg-[#F8E5C2] p-2 rounded-xl border border-[#E6CAA0]/60 sm:col-span-2">
+        <div className="flex items-center gap-2 bg-[#FFF9EF] p-2 rounded-xl border border-[#EED6B3]/60 sm:col-span-2">
           <MapPin size={13} className="text-[#B75A22] shrink-0" />
           <div className="min-w-0">
             <span className="text-[10px] text-stone-500 block">Ritual Venue</span>
@@ -162,7 +162,7 @@ export function PanditServiceSummary({
           </button>
 
           {showChecklist && (
-            <div className="mt-2 max-h-40 overflow-y-auto bg-[#F8E5C2] p-2.5 rounded-xl border border-[#E6CAA0] text-[11px] space-y-1">
+            <div className="mt-2 max-h-40 overflow-y-auto bg-[#FFF9EF] p-2.5 rounded-xl border border-[#EED6B3] text-[11px] space-y-1">
               {pandit.samagriList.map((item, idx) => (
                 <div key={idx} className="flex items-center gap-2 text-stone-700">
                   <CheckCircle2 size={12} className="text-[#16A34A] shrink-0" />

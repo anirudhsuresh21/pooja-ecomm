@@ -221,9 +221,9 @@ function AccountContent() {
   };
 
   return (
-    <div className="bg-[#F8E5C2] min-h-screen text-[#201B19]">
+    <div className="bg-[#FFF9EF] min-h-screen text-[#201B19]">
       {/* Breadcrumb Header */}
-      <div className="border-b border-[#E6CAA0] bg-[#F8E5C2]/70 py-3.5">
+      <div className="border-b border-[#EED6B3] bg-[#FFF9EF]/70 py-3.5">
         <div className="pb-container">
           <Breadcrumbs
             items={[
@@ -253,7 +253,7 @@ function AccountContent() {
         {mounted && user?.isLoggedIn ? (
           <div className="space-y-6">
             {/* User Profile Header Card */}
-            <div className="p-6 rounded-3xl bg-white border border-[#E6CAA0] shadow-sm flex flex-col sm:flex-row items-center sm:items-start justify-between gap-5">
+            <div className="p-6 rounded-3xl bg-white border border-[#EED6B3] shadow-sm flex flex-col sm:flex-row items-center sm:items-start justify-between gap-5">
               <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
                 <div className="w-16 h-16 rounded-full bg-[#B75A22] flex items-center justify-center font-serif font-bold text-2xl text-white shadow-md shrink-0 border-2 border-[#F8E5C2]">
                   {user.name.slice(0, 2).toUpperCase()}
@@ -282,7 +282,7 @@ function AccountContent() {
             </div>
 
             {/* Account Navigation Tabs */}
-            <div className="flex flex-wrap items-center gap-2 p-1.5 bg-[#F2EDE2] rounded-2xl border border-[#E6CAA0]">
+            <div className="flex flex-wrap items-center gap-2 p-1.5 bg-[#F2EDE2] rounded-2xl border border-[#EED6B3]">
               <button
                 type="button"
                 onClick={() => setActiveTab('overview')}
@@ -350,7 +350,7 @@ function AccountContent() {
                   {/* Flower Subscriptions Card */}
                   <div
                     onClick={() => setActiveTab('subscriptions')}
-                    className="p-5 rounded-2xl bg-white border border-[#E6CAA0] hover:border-[#B75A22] hover:shadow-md transition-all flex flex-col items-center text-center cursor-pointer group"
+                    className="p-5 rounded-2xl bg-white border border-[#EED6B3] hover:border-[#B75A22] hover:shadow-md transition-all flex flex-col items-center text-center cursor-pointer group"
                   >
                     <div className="w-12 h-12 rounded-full bg-[#FFF9EF] text-[#B75A22] flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
                       <Repeat size={22} />
@@ -366,7 +366,7 @@ function AccountContent() {
                   {/* Orders Card */}
                   <div
                     onClick={() => setActiveTab('orders')}
-                    className="p-5 rounded-2xl bg-white border border-[#E6CAA0] hover:border-[#B75A22] hover:shadow-md transition-all flex flex-col items-center text-center cursor-pointer group"
+                    className="p-5 rounded-2xl bg-white border border-[#EED6B3] hover:border-[#B75A22] hover:shadow-md transition-all flex flex-col items-center text-center cursor-pointer group"
                   >
                     <div className="w-12 h-12 rounded-full bg-[#FFF9EF] text-[#B75A22] flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
                       <ShoppingBag size={22} />
@@ -382,7 +382,7 @@ function AccountContent() {
                   {/* Wishlist */}
                   <Link
                     href="/account"
-                    className="p-5 rounded-2xl bg-white border border-[#E6CAA0] hover:border-[#B75A22] hover:shadow-md transition-all flex flex-col items-center text-center group"
+                    className="p-5 rounded-2xl bg-white border border-[#EED6B3] hover:border-[#B75A22] hover:shadow-md transition-all flex flex-col items-center text-center group"
                   >
                     <div className="w-12 h-12 rounded-full bg-red-50 text-red-600 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
                       <Heart size={22} />
@@ -398,7 +398,7 @@ function AccountContent() {
                   {/* Pandit Bookings */}
                   <Link
                     href="/pandits"
-                    className="p-5 rounded-2xl bg-white border border-[#E6CAA0] hover:border-[#B75A22] hover:shadow-md transition-all flex flex-col items-center text-center group"
+                    className="p-5 rounded-2xl bg-white border border-[#EED6B3] hover:border-[#B75A22] hover:shadow-md transition-all flex flex-col items-center text-center group"
                   >
                     <div className="w-12 h-12 rounded-full bg-amber-50 text-[#B75A22] flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
                       <Calendar size={22} />
@@ -413,7 +413,7 @@ function AccountContent() {
                 </div>
 
                 {/* Active Subscriptions Quick Glance */}
-                <div className="bg-white rounded-3xl p-6 border border-[#E6CAA0] shadow-sm">
+                <div className="bg-white rounded-3xl p-6 border border-[#EED6B3] shadow-sm">
                   <div className="flex items-center justify-between mb-4">
                     <h3 className="font-serif text-lg font-bold text-[#201B19]">
                       Active Flower Subscriptions ({subscriptions.length})
@@ -438,7 +438,7 @@ function AccountContent() {
 
             {/* Tab 3: Order History */}
             {activeTab === 'orders' && (
-              <div className="bg-white rounded-2xl p-6 border border-[#E6CAA0] shadow-sm space-y-4">
+              <div className="bg-white rounded-2xl p-6 border border-[#EED6B3] shadow-sm space-y-4">
                 <div className="flex justify-between items-center">
                   <h3 className="font-serif text-lg font-bold text-[#201B19]">
                     Order History & Invoices
@@ -457,7 +457,7 @@ function AccountContent() {
                 ) : (
                   <div className="space-y-3">
                     {accountOrders.map((ord: any) => (
-                      <div key={ord.id || ord.orderNumber} className="p-4 rounded-xl border border-stone-200 bg-[#F8E5C2] text-xs space-y-2">
+                      <div key={ord.id || ord.orderNumber} className="p-4 rounded-xl border border-stone-200 bg-[#FFF9EF] text-xs space-y-2">
                         <div className="flex justify-between font-bold text-stone-800">
                           <span>Order #{ord.id || ord.orderNumber}</span>
                           <span className="text-[#16A34A]">{ord.status || 'Confirmed'} • {ord.date || ord.createdAt?.split('T')[0]}</span>
@@ -480,7 +480,7 @@ function AccountContent() {
 
             {/* Tab 4: Saved Addresses */}
             {activeTab === 'addresses' && (
-              <div className="bg-white rounded-2xl p-6 border border-[#E6CAA0] shadow-sm space-y-4">
+              <div className="bg-white rounded-2xl p-6 border border-[#EED6B3] shadow-sm space-y-4">
                 <h3 className="font-serif text-lg font-bold text-[#201B19]">
                   Saved Mandir & Home Addresses
                 </h3>
@@ -523,7 +523,7 @@ function AccountContent() {
           </div>
         ) : (
           /* Pure Mobile Phone OTP Authentication Form (No passwords, Mobile-first) */
-          <div className="max-w-md mx-auto bg-white p-6 sm:p-8 rounded-3xl border border-[#E6CAA0] shadow-md text-[#201B19]">
+          <div className="max-w-md mx-auto bg-white p-6 sm:p-8 rounded-3xl border border-[#EED6B3] shadow-md text-[#201B19]">
             {/* reCAPTCHA container for Firebase Phone Auth */}
             <div id="recaptcha-container-account"></div>
             <div className="text-center mb-6">
@@ -558,7 +558,7 @@ function AccountContent() {
                     Mobile Number *
                   </label>
                   <div className="flex">
-                    <span className="inline-flex items-center px-3.5 rounded-l-xl border border-r-0 border-[#E6CAA0] bg-stone-100 text-stone-700 font-bold text-xs">
+                    <span className="inline-flex items-center px-3.5 rounded-l-xl border border-r-0 border-[#EED6B3] bg-stone-100 text-stone-700 font-bold text-xs">
                       🇮🇳 +91
                     </span>
                     <input
@@ -569,7 +569,7 @@ function AccountContent() {
                       value={phoneInput}
                       onChange={(e) => setPhoneInput(e.target.value.replace(/\D/g, '').slice(0, 10))}
                       placeholder="Enter 10-digit mobile number"
-                      className="w-full px-3.5 py-3 rounded-r-xl border border-[#E6CAA0] bg-[#F8E5C2] font-bold text-sm text-stone-900 placeholder:font-normal placeholder:text-stone-400 focus:outline-none focus:ring-1 focus:ring-[#B75A22]"
+                      className="w-full px-3.5 py-3 rounded-r-xl border border-[#EED6B3] bg-[#FFF9EF] font-bold text-sm text-stone-900 placeholder:font-normal placeholder:text-stone-400 focus:outline-none focus:ring-1 focus:ring-[#B75A22]"
                     />
                   </div>
                 </div>
@@ -610,7 +610,7 @@ function AccountContent() {
                           updated[idx] = val;
                           setOtpDigits(updated);
                         }}
-                        className="w-11 h-12 text-center text-lg font-bold rounded-xl border border-[#E6CAA0] bg-[#F8E5C2] text-[#B75A22] focus:outline-none focus:ring-2 focus:ring-[#B75A22]"
+                        className="w-11 h-12 text-center text-lg font-bold rounded-xl border border-[#EED6B3] bg-[#FFF9EF] text-[#B75A22] focus:outline-none focus:ring-2 focus:ring-[#B75A22]"
                       />
                     ))}
                   </div>
@@ -663,7 +663,7 @@ function AccountContent() {
                     value={nameInput}
                     onChange={(e) => setNameInput(e.target.value)}
                     placeholder="Enter your full name"
-                    className="w-full p-3 rounded-xl border border-[#E6CAA0] bg-[#F8E5C2] font-medium text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#B75A22]"
+                    className="w-full p-3 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] font-medium text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#B75A22]"
                   />
                 </div>
 
@@ -676,7 +676,7 @@ function AccountContent() {
                     value={emailInput}
                     onChange={(e) => setEmailInput(e.target.value)}
                     placeholder="name@example.com"
-                    className="w-full p-3 rounded-xl border border-[#E6CAA0] bg-[#F8E5C2] font-medium text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#B75A22]"
+                    className="w-full p-3 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] font-medium text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#B75A22]"
                   />
                 </div>
 
@@ -689,7 +689,7 @@ function AccountContent() {
                     value={gotraInput}
                     onChange={(e) => setGotraInput(e.target.value)}
                     placeholder="e.g. Kashyap, Bhardwaj"
-                    className="w-full p-3 rounded-xl border border-[#E6CAA0] bg-[#F8E5C2] font-medium text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#B75A22]"
+                    className="w-full p-3 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] font-medium text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#B75A22]"
                   />
                 </div>
 

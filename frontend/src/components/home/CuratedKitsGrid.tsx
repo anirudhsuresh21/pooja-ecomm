@@ -63,7 +63,7 @@ export function CuratedKitsGrid() {
   const { toggle, isWishlisted } = useWishlistStore();
 
   return (
-    <section className="py-12 md:py-16 bg-[#F8E5C2]">
+    <section className="py-12 md:py-16 bg-[#FFF9EF]">
       <div className="pb-container">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 md:mb-10 gap-2">
@@ -91,7 +91,7 @@ export function CuratedKitsGrid() {
             return (
               <div
                 key={prod.id}
-                className="group relative flex flex-col justify-between rounded-xl border border-[#E6CAA0] bg-white overflow-hidden p-4 hover:shadow-lg transition-all duration-300"
+                className="group relative flex flex-col justify-between rounded-xl border border-[#EED6B3] bg-white overflow-hidden p-4 hover:shadow-lg transition-all duration-300"
               >
                 {/* Wishlist Button */}
                 <button
@@ -100,7 +100,7 @@ export function CuratedKitsGrid() {
                     toggle(prod.id);
                   }}
                   aria-label={wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-                  className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm border border-[#E6CAA0] flex items-center justify-center text-[#706862] hover:text-[#B75A22] transition-colors shadow-sm"
+                  className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm border border-[#EED6B3] flex items-center justify-center text-[#706862] hover:text-[#B75A22] transition-colors shadow-sm"
                 >
                   <Heart size={16} className={wishlisted ? 'fill-[#B75A22] text-[#B75A22]' : ''} />
                 </button>
@@ -115,7 +115,7 @@ export function CuratedKitsGrid() {
                 {/* Product Image */}
                 <Link
                   href={prod.href}
-                  className="relative block aspect-square w-full rounded-lg overflow-hidden bg-[#F8E5C2] mb-3 flex items-center justify-center"
+                  className="relative block aspect-square w-full rounded-lg overflow-hidden bg-[#FFF9EF] mb-3 flex items-center justify-center"
                 >
                   <Image
                     src={prod.image}
@@ -140,7 +140,7 @@ export function CuratedKitsGrid() {
                   </div>
 
                   {/* Price & Link Row */}
-                  <div className="mt-3 pt-2.5 border-t border-[#E6CAA0]/60 flex items-center justify-between">
+                  <div className="mt-3 pt-2.5 border-t border-[#EED6B3]/60 flex items-center justify-between">
                     <div>
                       <span className="text-sm font-bold text-[#201B19]">
                         {prod.price}
@@ -148,7 +148,7 @@ export function CuratedKitsGrid() {
                     </div>
                     <Link
                       href={prod.href}
-                      className="w-7 h-7 rounded-full bg-[#F8E5C2] group-hover:bg-[#B75A22] text-[#706862] group-hover:text-white flex items-center justify-center transition-colors"
+                      className="w-7 h-7 rounded-full bg-[#FFF9EF] group-hover:bg-[#B75A22] text-[#706862] group-hover:text-white flex items-center justify-center transition-colors"
                       aria-label={`View ${prod.name}`}
                     >
                       <ArrowRight size={14} />

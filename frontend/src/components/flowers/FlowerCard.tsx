@@ -57,7 +57,7 @@ export function FlowerCard({ flower }: FlowerCardProps) {
 
   return (
     <>
-      <div className="group bg-white rounded-2xl border border-[#E6CAA0] overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col justify-between relative">
+      <div className="group bg-white rounded-2xl border border-[#EED6B3] overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col justify-between relative">
         {/* Wishlist Button */}
         <button
           onClick={handleToggleWishlist}
@@ -79,7 +79,7 @@ export function FlowerCard({ flower }: FlowerCardProps) {
         </div>
 
         {/* Product Visual Container */}
-        <Link href={`/flowers/${flower.slug}`} className="block relative aspect-[4/3] overflow-hidden bg-[#F8E5C2]">
+        <Link href={`/flowers/${flower.slug}`} className="block relative aspect-[4/3] overflow-hidden bg-[#FFF9EF]">
           <Image
             src={primaryImage}
             alt={flower.name}
@@ -121,7 +121,7 @@ export function FlowerCard({ flower }: FlowerCardProps) {
                   className={`px-2 py-0.5 text-xs font-semibold rounded-md border transition-all ${
                     selectedQty === qty
                       ? 'bg-[#B75A22] text-white border-[#B75A22] shadow-xs'
-                      : 'bg-[#F8E5C2] text-stone-700 border-[#E6CAA0] hover:bg-stone-100'
+                      : 'bg-[#FFF9EF] text-stone-700 border-[#EED6B3] hover:bg-stone-100'
                   }`}
                 >
                   {qty}
@@ -131,7 +131,7 @@ export function FlowerCard({ flower }: FlowerCardProps) {
           </div>
 
           {/* Pricing & Rating */}
-          <div className="pt-2 border-t border-[#E6CAA0]/60 flex items-baseline justify-between">
+          <div className="pt-2 border-t border-[#EED6B3]/60 flex items-baseline justify-between">
             <div>
               <div className="flex items-baseline gap-1.5">
                 <span className="text-lg sm:text-xl font-bold text-[#B75A22]">

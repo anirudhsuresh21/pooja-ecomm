@@ -141,13 +141,13 @@ export function FlowerSubscriptionModal({
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200">
       <div
-        className="bg-[#F8E5C2] w-full max-w-2xl rounded-2xl sm:rounded-3xl shadow-2xl border border-[#E6CAA0] overflow-hidden relative my-6 text-[#201B19]"
+        className="bg-[#FFF9EF] w-full max-w-2xl rounded-2xl sm:rounded-3xl shadow-2xl border border-[#EED6B3] overflow-hidden relative my-6 text-[#201B19]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-stone-600 hover:text-black flex items-center justify-center shadow-sm border border-[#E6CAA0] transition-colors"
+          className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-stone-600 hover:text-black flex items-center justify-center shadow-sm border border-[#EED6B3] transition-colors"
           aria-label="Close"
         >
           <X size={18} />
@@ -174,7 +174,7 @@ export function FlowerSubscriptionModal({
             </div>
 
             {/* Quick Summary Card */}
-            <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#E6CAA0] text-left text-xs sm:text-sm space-y-2 shadow-sm max-w-md mx-auto">
+            <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#EED6B3] text-left text-xs sm:text-sm space-y-2 shadow-sm max-w-md mx-auto">
               <div className="flex justify-between pb-2 border-b border-stone-100">
                 <span className="text-stone-500">Flower Item:</span>
                 <span className="font-semibold">{product.name}</span>
@@ -237,8 +237,8 @@ export function FlowerSubscriptionModal({
             {/* Modal Body */}
             <form onSubmit={handleConfirm} className="p-5 sm:p-6 space-y-5 max-h-[75vh] overflow-y-auto">
               {/* Product Brief Banner */}
-              <div className="flex items-center gap-3.5 bg-white p-3.5 rounded-xl border border-[#E6CAA0] shadow-sm">
-                <div className="w-14 h-14 rounded-lg overflow-hidden relative shrink-0 border border-stone-200 bg-[#F8E5C2]">
+              <div className="flex items-center gap-3.5 bg-white p-3.5 rounded-xl border border-[#EED6B3] shadow-sm">
+                <div className="w-14 h-14 rounded-lg overflow-hidden relative shrink-0 border border-stone-200 bg-[#FFF9EF]">
                   <Image
                     src={product.images[0]?.url || '/assets/fresh-flowers-market.jpg'}
                     alt={product.name}
@@ -275,7 +275,7 @@ export function FlowerSubscriptionModal({
                         className={`relative p-3 rounded-xl border text-center transition-all ${
                           isSelected
                             ? 'bg-[#FFF9EF] border-[#B75A22] ring-2 ring-[#B75A22]/20 shadow-sm'
-                            : 'bg-white border-[#E6CAA0] hover:border-stone-400'
+                            : 'bg-white border-[#EED6B3] hover:border-stone-400'
                         }`}
                       >
                         {duration.badge && (
@@ -314,7 +314,7 @@ export function FlowerSubscriptionModal({
                       className={`py-2 px-3 rounded-lg border text-xs font-bold transition-all ${
                         quantity === qty
                           ? 'bg-[#B75A22] text-white border-[#B75A22]'
-                          : 'bg-white text-stone-700 border-[#E6CAA0] hover:bg-stone-50'
+                          : 'bg-white text-stone-700 border-[#EED6B3] hover:bg-stone-50'
                       }`}
                     >
                       {qty} {product.quantityUnit}
@@ -337,7 +337,7 @@ export function FlowerSubscriptionModal({
                         className={`flex items-center gap-2 p-2.5 rounded-lg border text-xs cursor-pointer transition-all ${
                           frequency === sched.type
                             ? 'bg-[#FFF9EF] border-[#B75A22] font-semibold text-[#B75A22]'
-                            : 'bg-white border-[#E6CAA0] text-stone-700 hover:bg-stone-50'
+                            : 'bg-white border-[#EED6B3] text-stone-700 hover:bg-stone-50'
                         }`}
                       >
                         <input
@@ -370,7 +370,7 @@ export function FlowerSubscriptionModal({
                         className={`flex items-center gap-2 p-2.5 rounded-lg border text-xs cursor-pointer transition-all ${
                           timeSlot === item.slot
                             ? 'bg-[#FFF9EF] border-[#B75A22] font-semibold text-[#B75A22]'
-                            : 'bg-white border-[#E6CAA0] text-stone-700 hover:bg-stone-50'
+                            : 'bg-white border-[#EED6B3] text-stone-700 hover:bg-stone-50'
                         }`}
                       >
                         <input
@@ -389,7 +389,7 @@ export function FlowerSubscriptionModal({
               </div>
 
               {/* Step 4: Start Date & Pincode Checker */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-white p-3.5 rounded-xl border border-[#E6CAA0]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-white p-3.5 rounded-xl border border-[#EED6B3]">
                 <div>
                   <label className="block text-xs font-bold text-stone-700 mb-1">
                     First Delivery Date
@@ -431,7 +431,7 @@ export function FlowerSubscriptionModal({
               </div>
 
               {/* Delivery Address Summary */}
-              <div className="bg-white p-3.5 rounded-xl border border-[#E6CAA0] space-y-2 text-xs">
+              <div className="bg-white p-3.5 rounded-xl border border-[#EED6B3] space-y-2 text-xs">
                 <span className="font-bold text-stone-700 flex items-center gap-1.5">
                   <MapPin size={14} className="text-[#B75A22]" />
                   Deliver To (Pooja Mandir / Home)

@@ -100,7 +100,7 @@ export function BrandAdCarousel() {
 
   return (
     <section
-      className="w-full py-6 sm:py-8 bg-[#F8E5C2]"
+      className="w-full py-6 sm:py-8 bg-[#FFF9EF]"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onTouchStart={handleTouchStart}
@@ -110,7 +110,7 @@ export function BrandAdCarousel() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Banner Card Container */}
-        <div className="relative rounded-3xl overflow-hidden border border-[#E6CAA0] bg-stone-900 shadow-xl min-h-[380px] sm:min-h-[440px] flex items-center">
+        <div className="relative rounded-3xl overflow-hidden border border-[#EED6B3] bg-stone-900 shadow-xl min-h-[380px] sm:min-h-[440px] flex items-center">
           {/* Animated Auto-Scroll Progress Bar */}
           <div className="absolute top-0 left-0 right-0 h-1 bg-white/10 z-30 overflow-hidden">
             <div

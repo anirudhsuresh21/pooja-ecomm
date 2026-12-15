@@ -18,7 +18,7 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
   return (
     <>
       <AnnouncementBar />
-      <Suspense fallback={<div className="h-[68px] md:h-[118px] bg-[#FFF9EF] border-b border-[#E6CAA0]" />}>
+      <Suspense fallback={<div className="h-[68px] md:h-[118px] bg-[#FFF9EF] border-b border-[#EED6B3]" />}>
         <Header />
       </Suspense>
       <main className="flex-1 pb-16 md:pb-0">{children}</main>

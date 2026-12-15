@@ -22,7 +22,7 @@ export function BrandShowcase() {
   const [isPaused, setIsPaused] = useState(false);
 
   return (
-    <section className="py-10 md:py-14 bg-[#F8E5C2] border-t border-b border-[#E6CAA0]/60">
+    <section className="py-10 md:py-14 bg-[#FFF9EF] border-t border-b border-[#EED6B3]/60">
       <div className="pb-container">
         {/* Header with Pause/Play */}
         <div className="flex items-start justify-between mb-8 gap-4">
@@ -36,7 +36,7 @@ export function BrandShowcase() {
 
           <button
             onClick={() => setIsPaused(!isPaused)}
-            className="p-2 rounded-lg border border-[#E6CAA0] bg-white hover:bg-[#F8E5C2] text-[#706862] hover:text-[#201B19] transition-colors shrink-0"
+            className="p-2 rounded-lg border border-[#EED6B3] bg-white hover:bg-[#FFF9EF] text-[#706862] hover:text-[#201B19] transition-colors shrink-0"
             aria-label={isPaused ? 'Resume scroll' : 'Pause scroll'}
           >
             {isPaused ? <Play size={14} /> : <Pause size={14} />}
@@ -49,7 +49,7 @@ export function BrandShowcase() {
             <Link
               key={brand.name}
               href={brand.href}
-              className="group p-4 sm:p-5 rounded-xl border border-[#E6CAA0] bg-white hover:border-[#B75A22]/30 hover:shadow-md transition-all duration-200 flex flex-col justify-between min-h-[105px]"
+              className="group p-4 sm:p-5 rounded-xl border border-[#EED6B3] bg-white hover:border-[#B75A22]/30 hover:shadow-md transition-all duration-200 flex flex-col justify-between min-h-[105px]"
             >
               <div className="flex items-center gap-1.5 text-[#B75A22]">
                 <Sparkles size={14} />

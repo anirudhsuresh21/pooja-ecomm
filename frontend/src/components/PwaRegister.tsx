@@ -95,7 +95,7 @@ export function PwaRegister() {
   }
 
   return (
-    <div className="fixed bottom-20 md:bottom-5 left-4 right-4 sm:left-auto sm:right-5 sm:w-80 z-40 bg-white border border-[#E6CAA0] rounded-2xl shadow-xl p-3.5 flex items-center gap-3 animate-in fade-in slide-in-from-bottom-3">
+    <div className="fixed bottom-20 md:bottom-5 left-4 right-4 sm:left-auto sm:right-5 sm:w-80 z-40 bg-white border border-[#EED6B3] rounded-2xl shadow-xl p-3.5 flex items-center gap-3 animate-in fade-in slide-in-from-bottom-3">
       <div className="w-10 h-10 rounded-xl bg-[#B75A22] text-white flex items-center justify-center shrink-0">
         <Smartphone size={19} />
       </div>

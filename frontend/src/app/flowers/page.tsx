@@ -158,7 +158,7 @@ export default function FlowersPage() {
   const activeCategoryObj = flowerCategories.find((c) => c.id === selectedCategory);
 
   return (
-    <div className="bg-[#F8E5C2] min-h-screen text-[#201B19]">
+    <div className="bg-[#FFF9EF] min-h-screen text-[#201B19]">
       {/* Unified Page Header */}
       <PageHeader
         eyebrow="FRESH SACRED BLOOMS FOR EVERY WORSHIP"
@@ -175,7 +175,7 @@ export default function FlowersPage() {
       {/* Main Content Area: Top Filter Bar + 2 Columns */}
       <div className="pb-container py-8 sm:py-12 space-y-6">
         {/* Top Filter Bar: Day Specific, Deity Specific, Pooja Specific */}
-        <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#E6CAA0] shadow-sm">
+        <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#EED6B3] shadow-sm">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 flex-1">
               <div>
@@ -185,7 +185,7 @@ export default function FlowersPage() {
                 <select
                   value={selectedDay}
                   onChange={(e) => setSelectedDay(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-[#E6CAA0] bg-[#F8E5C2] text-xs font-semibold text-[#201B19] focus:outline-none focus:ring-1 focus:ring-[#B75A22] cursor-pointer"
+                  className="w-full px-3 py-2 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] text-xs font-semibold text-[#201B19] focus:outline-none focus:ring-1 focus:ring-[#B75A22] cursor-pointer"
                 >
                   {DAY_FILTERS.map((d) => (
                     <option key={d.value} value={d.value}>
@@ -202,7 +202,7 @@ export default function FlowersPage() {
                 <select
                   value={selectedDeity}
                   onChange={(e) => setSelectedDeity(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-[#E6CAA0] bg-[#F8E5C2] text-xs font-semibold text-[#201B19] focus:outline-none focus:ring-1 focus:ring-[#B75A22] cursor-pointer"
+                  className="w-full px-3 py-2 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] text-xs font-semibold text-[#201B19] focus:outline-none focus:ring-1 focus:ring-[#B75A22] cursor-pointer"
                 >
                   {DEITY_FILTERS.map((deity) => (
                     <option key={deity} value={deity}>
@@ -219,7 +219,7 @@ export default function FlowersPage() {
                 <select
                   value={selectedPooja}
                   onChange={(e) => setSelectedPooja(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-[#E6CAA0] bg-[#F8E5C2] text-xs font-semibold text-[#201B19] focus:outline-none focus:ring-1 focus:ring-[#B75A22] cursor-pointer"
+                  className="w-full px-3 py-2 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] text-xs font-semibold text-[#201B19] focus:outline-none focus:ring-1 focus:ring-[#B75A22] cursor-pointer"
                 >
                   {POOJA_FILTERS.map((pooja) => (
                     <option key={pooja} value={pooja}>
@@ -252,8 +252,8 @@ export default function FlowersPage() {
               LEFT SIDEBAR: 12 FLOWER CATEGORIES
              ══════════════════════════════════════════════════════════════════ */}
           <aside className="lg:col-span-3 space-y-6">
-            <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#E6CAA0] shadow-sm">
-              <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#E6CAA0]">
+            <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#EED6B3] shadow-sm">
+              <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#EED6B3]">
                 <h3 className="font-serif text-base font-bold text-[#201B19] flex items-center gap-2">
                   <Filter size={16} className="text-[#B75A22]" />
                   <span>Flower Categories</span>
@@ -274,7 +274,7 @@ export default function FlowersPage() {
                 className={`w-full flex items-center justify-between p-2.5 rounded-xl text-xs font-semibold transition-all mb-1.5 ${
                   selectedCategory === 'all'
                     ? 'bg-[#B75A22] text-white shadow-sm'
-                    : 'text-stone-700 hover:bg-[#F8E5C2]'
+                    : 'text-stone-700 hover:bg-[#FFF9EF]'
                 }`}
               >
                 <span className="flex items-center gap-2.5">
@@ -301,7 +301,7 @@ export default function FlowersPage() {
                       className={`w-full flex items-center justify-between p-2 rounded-xl text-xs transition-all text-left group ${
                         isSelected
                           ? 'bg-[#FFF9EF] text-[#B75A22] font-bold border border-[#B75A22]/30 shadow-xs'
-                          : 'text-stone-700 hover:bg-[#F8E5C2] hover:text-[#201B19]'
+                          : 'text-stone-700 hover:bg-[#FFF9EF] hover:text-[#201B19]'
                       }`}
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
@@ -370,7 +370,7 @@ export default function FlowersPage() {
           <main className="lg:col-span-9 space-y-6">
             
             {/* Filter & Search Bar */}
-            <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#E6CAA0] shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+            <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#EED6B3] shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
               
               {/* Search Box */}
               <div className="relative flex-1">
@@ -383,7 +383,7 @@ export default function FlowersPage() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search marigold, mogra, lotus, bilva patra, deity..."
-                  className="w-full pl-9 pr-8 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-200 bg-[#F8E5C2] focus:outline-none focus:ring-1 focus:ring-[#B75A22] focus:border-[#B75A22] transition-all"
+                  className="w-full pl-9 pr-8 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-200 bg-[#FFF9EF] focus:outline-none focus:ring-1 focus:ring-[#B75A22] focus:border-[#B75A22] transition-all"
                 />
                 {searchQuery && (
                   <button
@@ -398,7 +398,7 @@ export default function FlowersPage() {
               {/* Controls Group */}
               <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                 {/* Price Filter Dropdown / Selector */}
-                <div className="flex items-center gap-1.5 text-xs bg-[#F8E5C2] border border-stone-200 rounded-xl px-2.5 py-1.5">
+                <div className="flex items-center gap-1.5 text-xs bg-[#FFF9EF] border border-stone-200 rounded-xl px-2.5 py-1.5">
                   <span className="text-stone-500 font-medium">Price:</span>
                   <select
                     value={priceRange}
@@ -413,7 +413,7 @@ export default function FlowersPage() {
                 </div>
 
                 {/* Sort Selector */}
-                <div className="flex items-center gap-1.5 text-xs bg-[#F8E5C2] border border-stone-200 rounded-xl px-2.5 py-1.5">
+                <div className="flex items-center gap-1.5 text-xs bg-[#FFF9EF] border border-stone-200 rounded-xl px-2.5 py-1.5">
                   <ArrowUpDown size={13} className="text-stone-500" />
                   <select
                     value={sortBy}
@@ -463,7 +463,7 @@ export default function FlowersPage() {
               </div>
             ) : (
               /* Empty State */
-              <div className="bg-white rounded-3xl p-10 text-center border border-[#E6CAA0] space-y-4">
+              <div className="bg-white rounded-3xl p-10 text-center border border-[#EED6B3] space-y-4">
                 <div className="w-16 h-16 rounded-full bg-[#FFF9EF] text-[#B75A22] flex items-center justify-center mx-auto text-2xl">
                   🌸
                 </div>

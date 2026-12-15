@@ -134,7 +134,7 @@ export function HeroCarousel() {
           <div className="flex flex-wrap items-center gap-3.5">
             <Link
               href={slide.ctaHref}
-              className="inline-flex items-center gap-2 bg-white text-[#201B19] font-medium text-xs md:text-sm px-6 py-2.5 rounded-full hover:bg-[#F8E5C2] hover:shadow-lg transition-all"
+              className="inline-flex items-center gap-2 bg-white text-[#201B19] font-medium text-xs md:text-sm px-6 py-2.5 rounded-full hover:bg-[#FFF9EF] hover:shadow-lg transition-all"
             >
               <span>{slide.ctaText}</span>
               <ArrowRight size={15} />

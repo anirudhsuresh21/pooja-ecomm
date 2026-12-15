@@ -171,7 +171,7 @@ export default function OrderTrackingAndInvoicePage({ params }: PageProps) {
 
   if (loading || !order) {
     return (
-      <div className="min-h-screen bg-[#F8E5C2] flex items-center justify-center text-xs text-stone-500">
+      <div className="min-h-screen bg-[#FFF9EF] flex items-center justify-center text-xs text-stone-500">
         Loading Order Details & Live Tracking...
       </div>
     );
@@ -181,7 +181,7 @@ export default function OrderTrackingAndInvoicePage({ params }: PageProps) {
   const canCancel = ['Pending', 'Confirmed'].includes(order.status) && !isCancelled;
 
   return (
-    <div className="min-h-screen bg-[#F8E5C2] text-[#201B19]">
+    <div className="min-h-screen bg-[#FFF9EF] text-[#201B19]">
       {/* Screen Header (Hidden on Print) */}
       <div className="print:hidden">
         <PageHeader
@@ -237,7 +237,7 @@ export default function OrderTrackingAndInvoicePage({ params }: PageProps) {
 
         {/* ── 1. LIVE ORDER TRACKING STEPPER (Hidden on Print) ── */}
         {!isCancelled ? (
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E6CAA0] shadow-sm space-y-6 print:hidden">
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#EED6B3] shadow-sm space-y-6 print:hidden">
             <div className="flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-bold text-[#B75A22] uppercase tracking-wider block mb-1">
@@ -290,7 +290,7 @@ export default function OrderTrackingAndInvoicePage({ params }: PageProps) {
         )}
 
         {/* ── 2. OFFICIAL TAX INVOICE & SACRED RECEIPT (Printable & Screen) ── */}
-        <div className="bg-white rounded-3xl p-8 sm:p-12 border border-[#E6CAA0] shadow-sm space-y-8 print:border-none print:shadow-none print:p-0">
+        <div className="bg-white rounded-3xl p-8 sm:p-12 border border-[#EED6B3] shadow-sm space-y-8 print:border-none print:shadow-none print:p-0">
           {/* Invoice Header */}
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6 pb-6 border-b border-stone-200">
             <div>
@@ -365,7 +365,7 @@ export default function OrderTrackingAndInvoicePage({ params }: PageProps) {
           <div>
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-[#F8E5C2] border-y border-[#E6CAA0] text-[11px] font-bold text-stone-800">
+                <tr className="bg-[#FFF9EF] border-y border-[#EED6B3] text-[11px] font-bold text-stone-800">
                   <th className="py-2.5 px-3">Item Description</th>
                   <th className="py-2.5 px-3">Category</th>
                   <th className="py-2.5 px-3 text-center">Qty</th>
@@ -442,7 +442,7 @@ export default function OrderTrackingAndInvoicePage({ params }: PageProps) {
       {/* Cancel Order Confirmation Modal */}
       {cancelModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 border border-[#E6CAA0] shadow-2xl space-y-4">
+          <div className="bg-white rounded-3xl max-w-md w-full p-6 border border-[#EED6B3] shadow-2xl space-y-4">
             <div className="flex items-center gap-2.5 text-red-600 font-serif font-bold text-lg">
               <AlertTriangle size={20} />
               <span>Cancel Order Confirmation</span>

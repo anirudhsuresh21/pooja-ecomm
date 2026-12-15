@@ -51,7 +51,7 @@ export function PriceBreakdown({
   };
 
   return (
-    <div className="bg-white p-5 rounded-2xl border border-[#E6CAA0] shadow-2xs space-y-4">
+    <div className="bg-white p-5 rounded-2xl border border-[#EED6B3] shadow-2xs space-y-4">
       <div className="flex items-center gap-2 pb-2 border-b border-stone-100">
         <Sparkles size={18} className="text-[#F4B65F]" />
         <h3 className="font-serif font-bold text-stone-900 text-sm sm:text-base">
@@ -183,7 +183,7 @@ export function PriceBreakdown({
       </div>
 
       {/* Trust & Guarantee */}
-      <div className="bg-[#F8E5C2] p-3 rounded-xl border border-[#E6CAA0] flex items-center gap-2.5 text-[11px] text-stone-600">
+      <div className="bg-[#FFF9EF] p-3 rounded-xl border border-[#EED6B3] flex items-center gap-2.5 text-[11px] text-stone-600">
         <ShieldCheck size={18} className="text-[#B75A22] shrink-0" />
         <p className="leading-snug">
           <strong>Pooja Bhandar Sanctity Guarantee:</strong> 100% consecrated, authentic Vedic rituals & unblemished samagri.

@@ -31,10 +31,10 @@ export function SubscriptionSummary({
   };
 
   return (
-    <div className="p-4 rounded-2xl bg-white border border-[#E6CAA0] shadow-2xs hover:border-[#16A34A] transition-all space-y-3">
+    <div className="p-4 rounded-2xl bg-white border border-[#EED6B3] shadow-2xs hover:border-[#16A34A] transition-all space-y-3">
       {/* Header */}
       <div className="flex gap-4">
-        <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden bg-[#F8E5C2] shrink-0 border border-[#16A34A]">
+        <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden bg-[#FFF9EF] shrink-0 border border-[#16A34A]">
           <Image
             src={item.imageUrl || '/assets/fresh-flowers-market.jpg'}
             alt={item.name}
@@ -95,7 +95,7 @@ export function SubscriptionSummary({
 
       {/* Subscription Breakdown Grid */}
       <div className="pt-2 border-t border-stone-100 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-        <div className="bg-[#F8E5C2] p-2 rounded-xl border border-[#E6CAA0]/60">
+        <div className="bg-[#FFF9EF] p-2 rounded-xl border border-[#EED6B3]/60">
           <span className="text-[10px] text-stone-500 block">Frequency</span>
           <span className="font-bold text-stone-800 capitalize flex items-center gap-1 mt-0.5">
             <Clock size={11} className="text-[#B75A22]" />
@@ -103,7 +103,7 @@ export function SubscriptionSummary({
           </span>
         </div>
 
-        <div className="bg-[#F8E5C2] p-2 rounded-xl border border-[#E6CAA0]/60">
+        <div className="bg-[#FFF9EF] p-2 rounded-xl border border-[#EED6B3]/60">
           <span className="text-[10px] text-stone-500 block">Duration</span>
           <span className="font-bold text-stone-800 flex items-center gap-1 mt-0.5">
             <Calendar size={11} className="text-[#B75A22]" />
@@ -111,14 +111,14 @@ export function SubscriptionSummary({
           </span>
         </div>
 
-        <div className="bg-[#F8E5C2] p-2 rounded-xl border border-[#E6CAA0]/60">
+        <div className="bg-[#FFF9EF] p-2 rounded-xl border border-[#EED6B3]/60">
           <span className="text-[10px] text-stone-500 block">Deliveries</span>
           <span className="font-bold text-stone-800 block mt-0.5">
             {sub.deliveriesCount} Total Drops
           </span>
         </div>
 
-        <div className="bg-[#F8E5C2] p-2 rounded-xl border border-[#E6CAA0]/60">
+        <div className="bg-[#FFF9EF] p-2 rounded-xl border border-[#EED6B3]/60">
           <span className="text-[10px] text-stone-500 block">Rate / Drop</span>
           <span className="font-bold text-[#16A34A] block mt-0.5">
             {formatPrice(sub.pricePerDelivery)}

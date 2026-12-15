@@ -103,9 +103,9 @@ export function FlowerDetailClient({ flower, relatedFlowers }: FlowerDetailClien
   };
 
   return (
-    <div className="bg-[#F8E5C2] min-h-screen text-[#201B19]">
+    <div className="bg-[#FFF9EF] min-h-screen text-[#201B19]">
       {/* Breadcrumbs */}
-      <div className="border-b border-[#E6CAA0] bg-[#F8E5C2]/70 py-3">
+      <div className="border-b border-[#EED6B3] bg-[#FFF9EF]/70 py-3">
         <div className="pb-container">
           <Breadcrumbs
             items={[
@@ -124,7 +124,7 @@ export function FlowerDetailClient({ flower, relatedFlowers }: FlowerDetailClien
           {/* Left: Product Images Gallery */}
           <div className="lg:col-span-6 space-y-4">
             {/* Primary High-Resolution Display */}
-            <div className="relative aspect-[4/3] rounded-3xl overflow-hidden border border-[#E6CAA0] bg-white shadow-md">
+            <div className="relative aspect-[4/3] rounded-3xl overflow-hidden border border-[#EED6B3] bg-white shadow-md">
               <Image
                 src={activeImage}
                 alt={flower.name}
@@ -138,7 +138,7 @@ export function FlowerDetailClient({ flower, relatedFlowers }: FlowerDetailClien
                 <span className="bg-[#B75A22] text-white text-xs font-bold px-3 py-1 rounded-full shadow-md">
                   {flower.categoryName}
                 </span>
-                <span className="bg-white/95 text-[#201B19] text-xs font-semibold px-2.5 py-1 rounded-md shadow-xs border border-[#E6CAA0] flex items-center gap-1.5">
+                <span className="bg-white/95 text-[#201B19] text-xs font-semibold px-2.5 py-1 rounded-md shadow-xs border border-[#EED6B3] flex items-center gap-1.5">
                   <Sparkles size={13} className="text-[#B75A22]" />
                   {flower.freshnessGuarantee}
                 </span>
@@ -168,7 +168,7 @@ export function FlowerDetailClient({ flower, relatedFlowers }: FlowerDetailClien
                     className={`relative w-20 h-20 rounded-xl overflow-hidden border-2 shrink-0 transition-all ${
                       selectedImageIndex === idx
                         ? 'border-[#B75A22] ring-2 ring-[#B75A22]/20'
-                        : 'border-[#E6CAA0] opacity-70 hover:opacity-100'
+                        : 'border-[#EED6B3] opacity-70 hover:opacity-100'
                     }`}
                   >
                     <Image src={img.url} alt={img.alt} fill className="object-cover" />
@@ -178,7 +178,7 @@ export function FlowerDetailClient({ flower, relatedFlowers }: FlowerDetailClien
             )}
 
             {/* Sacred Devotion & Purity Guarantee Banner */}
-            <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#E6CAA0] shadow-sm space-y-3">
+            <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#EED6B3] shadow-sm space-y-3">
               <h4 className="font-serif text-sm font-bold text-[#201B19] flex items-center gap-2">
                 <ShieldCheck size={18} className="text-[#16A34A]" />
                 <span>The Pooja Bhandar Sacred Bloom Promise</span>
@@ -245,7 +245,7 @@ export function FlowerDetailClient({ flower, relatedFlowers }: FlowerDetailClien
             </div>
 
             {/* Pack Size / Quantity Selector */}
-            <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#E6CAA0] shadow-sm">
+            <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#EED6B3] shadow-sm">
               <div className="flex items-center justify-between mb-2">
                 <label className="text-xs font-bold text-[#201B19] uppercase tracking-wider">
                   Select Pack Size ({flower.quantityUnit}):
@@ -263,7 +263,7 @@ export function FlowerDetailClient({ flower, relatedFlowers }: FlowerDetailClien
                     className={`py-2.5 px-3 rounded-xl border text-xs sm:text-sm font-bold transition-all ${
                       selectedQty === qty
                         ? 'bg-[#B75A22] text-white border-[#B75A22] shadow-sm'
-                        : 'bg-[#F8E5C2] text-stone-700 border-[#E6CAA0] hover:bg-stone-100'
+                        : 'bg-[#FFF9EF] text-stone-700 border-[#EED6B3] hover:bg-stone-100'
                     }`}
                   >
                     {qty} {flower.quantityUnit}
@@ -273,9 +273,9 @@ export function FlowerDetailClient({ flower, relatedFlowers }: FlowerDetailClien
             </div>
 
             {/* PURCHASE MODE TABS: Subscription vs One-Time */}
-            <div className="bg-white rounded-3xl p-5 sm:p-6 border border-[#E6CAA0] shadow-md space-y-5">
+            <div className="bg-white rounded-3xl p-5 sm:p-6 border border-[#EED6B3] shadow-md space-y-5">
               {/* Tab Selector */}
-              <div className="grid grid-cols-2 p-1 bg-[#F8E5C2] rounded-2xl border border-[#E6CAA0]">
+              <div className="grid grid-cols-2 p-1 bg-[#FFF9EF] rounded-2xl border border-[#EED6B3]">
                 <button
                   type="button"
                   onClick={() => setPurchaseMode('subscription')}
@@ -333,7 +333,7 @@ export function FlowerDetailClient({ flower, relatedFlowers }: FlowerDetailClien
                           className={`p-3 rounded-xl border text-center transition-all ${
                             selectedDuration === d.days
                               ? 'bg-[#FFF9EF] border-[#B75A22] ring-2 ring-[#B75A22]/20 font-bold'
-                              : 'bg-[#F8E5C2] border-[#E6CAA0] text-stone-700 hover:bg-stone-50'
+                              : 'bg-[#FFF9EF] border-[#EED6B3] text-stone-700 hover:bg-stone-50'
                           }`}
                         >
                           <span className="block text-xs sm:text-sm text-[#201B19]">{d.days} Days</span>
@@ -344,7 +344,7 @@ export function FlowerDetailClient({ flower, relatedFlowers }: FlowerDetailClien
                   </div>
 
                   {/* Delivery Slot Pill */}
-                  <div className="bg-[#F8E5C2] p-3 rounded-xl border border-[#E6CAA0] flex items-center justify-between text-xs">
+                  <div className="bg-[#FFF9EF] p-3 rounded-xl border border-[#EED6B3] flex items-center justify-between text-xs">
                     <div className="flex items-center gap-2 text-stone-700">
                       <Clock size={16} className="text-[#B75A22]" />
                       <span>Dawn Aarti Slot: <strong>6:00 AM – 7:30 AM Daily</strong></span>
@@ -391,7 +391,7 @@ export function FlowerDetailClient({ flower, relatedFlowers }: FlowerDetailClien
                   </div>
 
                   {/* Delivery Note */}
-                  <div className="bg-[#F8E5C2] p-3 rounded-xl border border-[#E6CAA0] text-xs text-stone-700 flex items-center gap-2">
+                  <div className="bg-[#FFF9EF] p-3 rounded-xl border border-[#EED6B3] text-xs text-stone-700 flex items-center gap-2">
                     <Clock size={15} className="text-[#B75A22] shrink-0" />
                     <span>Delivered fresh tomorrow morning at 6:00 AM – 7:30 AM.</span>
                   </div>
@@ -433,7 +433,7 @@ export function FlowerDetailClient({ flower, relatedFlowers }: FlowerDetailClien
             </div>
 
             {/* Description & Ritual Significance */}
-            <div className="bg-white rounded-2xl p-5 sm:p-6 border border-[#E6CAA0] shadow-sm space-y-4">
+            <div className="bg-white rounded-2xl p-5 sm:p-6 border border-[#EED6B3] shadow-sm space-y-4">
               <h3 className="font-serif text-base font-bold text-[#201B19]">
                 Ritual Significance & Devotional Use
               </h3>
@@ -459,7 +459,7 @@ export function FlowerDetailClient({ flower, relatedFlowers }: FlowerDetailClien
 
         {/* Related Flowers Section */}
         {relatedFlowers.length > 0 && (
-          <div className="mt-14 sm:mt-20 pt-10 border-t border-[#E6CAA0]">
+          <div className="mt-14 sm:mt-20 pt-10 border-t border-[#EED6B3]">
             <div className="flex items-center justify-between mb-8">
               <div>
                 <span className="text-xs font-bold text-[#B75A22] uppercase tracking-wider block mb-1">

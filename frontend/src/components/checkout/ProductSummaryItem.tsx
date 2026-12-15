@@ -27,9 +27,9 @@ export function ProductSummaryItem({
   const savings = Math.max(0, originalTotal - itemTotal);
 
   return (
-    <div className="flex gap-4 p-4 rounded-2xl bg-white border border-[#E6CAA0] shadow-2xs hover:border-[#F4B65F] transition-all">
+    <div className="flex gap-4 p-4 rounded-2xl bg-white border border-[#EED6B3] shadow-2xs hover:border-[#F4B65F] transition-all">
       {/* Thumbnail */}
-      <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden bg-[#F8E5C2] shrink-0 border border-stone-200">
+      <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden bg-[#FFF9EF] shrink-0 border border-stone-200">
         <Image
           src={item.imageUrl || '/assets/products/kumkum.jpg'}
           alt={item.name}
@@ -66,12 +66,12 @@ export function ProductSummaryItem({
           {/* Variant / Size info */}
           <div className="flex flex-wrap items-center gap-2 mt-1">
             {item.variant && (
-              <span className="text-[11px] font-medium bg-[#F8E5C2] text-stone-600 px-2 py-0.5 rounded-md border border-[#E6CAA0]">
+              <span className="text-[11px] font-medium bg-[#FFF9EF] text-stone-600 px-2 py-0.5 rounded-md border border-[#EED6B3]">
                 Variant: {item.variant}
               </span>
             )}
             {item.clothesDetails?.size && (
-              <span className="text-[11px] font-bold bg-[#F8E5C2] text-[#B75A22] px-2 py-0.5 rounded-md border border-[#E6CAA0]">
+              <span className="text-[11px] font-bold bg-[#FFF9EF] text-[#B75A22] px-2 py-0.5 rounded-md border border-[#EED6B3]">
                 Size: {item.clothesDetails.size}
               </span>
             )}
@@ -104,7 +104,7 @@ export function ProductSummaryItem({
           </div>
 
           {!readOnly && onUpdateQuantity ? (
-            <div className="flex items-center border border-[#E6CAA0] rounded-xl overflow-hidden bg-[#F8E5C2]">
+            <div className="flex items-center border border-[#EED6B3] rounded-xl overflow-hidden bg-[#FFF9EF]">
               <button
                 type="button"
                 onClick={() => onUpdateQuantity(item.id, item.quantity - 1)}
@@ -126,7 +126,7 @@ export function ProductSummaryItem({
               </button>
             </div>
           ) : (
-            <span className="text-xs font-semibold text-stone-600 bg-[#F8E5C2] px-2.5 py-1 rounded-lg border border-[#E6CAA0]">
+            <span className="text-xs font-semibold text-stone-600 bg-[#FFF9EF] px-2.5 py-1 rounded-lg border border-[#EED6B3]">
               Qty: {item.quantity}
             </span>
           )}

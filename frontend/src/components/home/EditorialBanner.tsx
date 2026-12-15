@@ -41,7 +41,7 @@ export function EditorialBanner() {
           <div className="pt-2">
             <Link
               href="/pandits"
-              className="inline-flex items-center gap-2 bg-white text-[#201B19] text-xs md:text-sm font-semibold px-6 py-2.5 rounded-full hover:bg-[#F8E5C2] hover:shadow-lg transition-all"
+              className="inline-flex items-center gap-2 bg-white text-[#201B19] text-xs md:text-sm font-semibold px-6 py-2.5 rounded-full hover:bg-[#FFF9EF] hover:shadow-lg transition-all"
             >
               <span>Book a Pandit</span>
               <span aria-hidden="true">🪔</span>

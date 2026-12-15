@@ -23,7 +23,7 @@ export function PageHeader({
   const displayEyebrow = eyebrow || badge;
 
   return (
-    <div className="border-b border-[#E6CAA0] bg-gradient-to-b from-[#F8E5C2]/80 to-[#F8E5C2] py-6 sm:py-8">
+    <div className="border-b border-[#EED6B3] bg-gradient-to-b from-[#F8E5C2]/80 to-[#F8E5C2] py-6 sm:py-8">
       <div className="pb-container space-y-3">
         {breadcrumbs && breadcrumbs.length > 0 && (
           <Breadcrumbs items={breadcrumbs} />

@@ -7,7 +7,7 @@ import { ArrowRight } from 'lucide-react';
 
 export function FlowerBand() {
   return (
-    <section className="py-10 md:py-14 bg-[#F8E5C2]">
+    <section className="py-10 md:py-14 bg-[#FFF9EF]">
       <div className="pb-container">
         <div className="bg-[#E8F0E6] rounded-2xl p-6 sm:p-8 md:p-12 overflow-hidden border border-[#D5E3D2]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">

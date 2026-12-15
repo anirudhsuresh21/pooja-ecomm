@@ -95,7 +95,7 @@ export function ImageKitUploadWidget({
       )}
 
       {previewUrl ? (
-        <div className="relative rounded-2xl overflow-hidden border border-[#E6CAA0] bg-stone-50 p-2 flex items-center gap-3">
+        <div className="relative rounded-2xl overflow-hidden border border-[#EED6B3] bg-stone-50 p-2 flex items-center gap-3">
           <div className="relative w-16 h-16 rounded-xl overflow-hidden bg-stone-200 shrink-0">
             <Image src={previewUrl} alt="Uploaded Image" fill className="object-cover" />
           </div>
@@ -118,7 +118,7 @@ export function ImageKitUploadWidget({
       ) : (
         <div
           onClick={() => fileInputRef.current?.click()}
-          className="border-2 border-dashed border-[#E6CAA0] hover:border-[#B75A22] rounded-2xl p-5 text-center cursor-pointer bg-[#F8E5C2]/50 hover:bg-[#F8E5C2] transition-colors"
+          className="border-2 border-dashed border-[#EED6B3] hover:border-[#B75A22] rounded-2xl p-5 text-center cursor-pointer bg-[#FFF9EF]/50 hover:bg-[#FFF9EF] transition-colors"
         >
           <input
             ref={fileInputRef}

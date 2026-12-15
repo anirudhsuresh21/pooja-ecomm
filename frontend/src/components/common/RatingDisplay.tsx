@@ -26,7 +26,7 @@ export function RatingDisplay({
             className={
               i <= Math.round(rating)
                 ? 'fill-[#B75A22] text-[#B75A22]'
-                : 'text-[#E6CAA0]'
+                : 'text-[#EED6B3]'
             }
           />
         ))}

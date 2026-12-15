@@ -50,7 +50,7 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
   const displayName = lang === 'hi' && product.nameHi ? product.nameHi : product.name;
 
   return (
-    <div className="group relative flex flex-col justify-between rounded-2xl border border-[#E6CAA0] bg-white overflow-hidden p-4 hover:shadow-xl transition-all duration-300">
+    <div className="group relative flex flex-col justify-between rounded-2xl border border-[#EED6B3] bg-white overflow-hidden p-4 hover:shadow-xl transition-all duration-300">
       {/* Top Floating Badges */}
       <div className="absolute top-3 left-3 z-10 flex flex-col gap-1 items-start">
         {product.discountPercent > 0 && (
@@ -59,7 +59,7 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
           </span>
         )}
         {product.isBestseller && (
-          <span className="text-[10px] font-bold text-[#201B19] bg-[#F8E5C2] border border-[#E6CAA0] px-2 py-0.5 rounded-full shadow-xs">
+          <span className="text-[10px] font-bold text-[#201B19] bg-[#FFF9EF] border border-[#EED6B3] px-2 py-0.5 rounded-full shadow-xs">
             ★ Bestseller
           </span>
         )}
@@ -69,7 +69,7 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
       <button
         onClick={handleToggleWishlist}
         aria-label={wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-        className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm border border-[#E6CAA0] flex items-center justify-center text-[#706862] hover:text-[#B75A22] transition-all shadow-sm"
+        className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm border border-[#EED6B3] flex items-center justify-center text-[#706862] hover:text-[#B75A22] transition-all shadow-sm"
       >
         <Heart
           size={15}
@@ -80,7 +80,7 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
       {/* Product Image */}
       <Link
         href={`/products/${product.slug}`}
-        className="relative block aspect-square w-full rounded-xl overflow-hidden bg-[#F8E5C2] mb-3 flex items-center justify-center group-hover:scale-[1.02] transition-transform duration-300"
+        className="relative block aspect-square w-full rounded-xl overflow-hidden bg-[#FFF9EF] mb-3 flex items-center justify-center group-hover:scale-[1.02] transition-transform duration-300"
       >
         {!imgError && primaryImg?.url ? (
           <Image
@@ -138,7 +138,7 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
         </div>
 
         {/* Price & Action Row */}
-        <div className="mt-3 pt-2.5 border-t border-[#E6CAA0]/60 flex items-center justify-between">
+        <div className="mt-3 pt-2.5 border-t border-[#EED6B3]/60 flex items-center justify-between">
           <div>
             <div className="flex items-baseline gap-1.5">
               <span className="font-bold text-base sm:text-lg text-[#B75A22]">
@@ -161,7 +161,7 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
             className={`w-9 h-9 rounded-full flex items-center justify-center transition-all shadow-xs ${
               added
                 ? 'bg-[#16A34A] text-white'
-                : 'bg-[#F8E5C2] hover:bg-[#B75A22] text-[#201B19] hover:text-white border border-[#E6CAA0]'
+                : 'bg-[#FFF9EF] hover:bg-[#B75A22] text-[#201B19] hover:text-white border border-[#EED6B3]'
             }`}
             title="Add to Cart"
             aria-label="Add to Cart"

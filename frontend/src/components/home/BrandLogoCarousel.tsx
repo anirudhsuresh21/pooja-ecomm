@@ -34,7 +34,7 @@ export function BrandLogoCarousel() {
 
   return (
     <section
-      className="w-full py-8 bg-[#F8E5C2] border-y border-[#E6CAA0] overflow-hidden"
+      className="w-full py-8 bg-[#F8E5C2]/55 border-y border-[#EED6B3] overflow-hidden"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       aria-label="Trusted Heritage Brands"
@@ -79,7 +79,7 @@ export function BrandLogoCarousel() {
             <Link
               key={`${brand.id}-${index}`}
               href={brand.destinationUrl || `/products?brand=${encodeURIComponent(brand.id)}`}
-              className="shrink-0 group flex items-center gap-3.5 bg-white px-5 py-3.5 rounded-2xl border border-[#E6CAA0] hover:border-[#B75A22] hover:shadow-md transition-all duration-300 min-w-[250px]"
+              className="shrink-0 group flex items-center gap-3.5 bg-white px-5 py-3.5 rounded-2xl border border-[#EED6B3] hover:border-[#B75A22] hover:shadow-md transition-all duration-300 min-w-[250px]"
             >
               <div
                 className="w-12 h-12 rounded-xl flex items-center justify-center font-serif font-extrabold text-xs tracking-wider shrink-0 shadow-xs group-hover:scale-105 transition-transform"

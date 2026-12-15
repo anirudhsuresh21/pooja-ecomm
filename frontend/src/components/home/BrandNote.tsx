@@ -6,10 +6,10 @@ import { Flower2, ArrowRight } from 'lucide-react';
 
 export function BrandNote() {
   return (
-    <section id="story" className="py-16 md:py-24 bg-[#F8E5C2] border-t border-[#E6CAA0]/60">
+    <section id="story" className="py-16 md:py-24 bg-[#FFF9EF] border-t border-[#EED6B3]/60">
       <div className="pb-container max-w-3xl text-center flex flex-col items-center">
         {/* Sacred Lotus Icon */}
-        <div className="w-12 h-12 rounded-full bg-[#FFF9EF] border border-[#E6CAA0] flex items-center justify-center text-[#B75A22] mb-4">
+        <div className="w-12 h-12 rounded-full bg-[#FFF9EF] border border-[#EED6B3] flex items-center justify-center text-[#B75A22] mb-4">
           <Flower2 size={24} className="stroke-[1.6]" />
         </div>
 

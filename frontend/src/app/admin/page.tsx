@@ -475,7 +475,7 @@ export default function AdminControlCentrePage() {
   // ── Auth Gate ──
   if (!mounted || isAuthChecking) {
     return (
-      <div className="min-h-screen bg-[#F8E5C2] flex flex-col items-center justify-center p-4">
+      <div className="min-h-screen bg-[#FFF9EF] flex flex-col items-center justify-center p-4">
         <div className="w-12 h-12 rounded-full border-4 border-[#934317] border-t-transparent animate-spin mb-3" />
         <p className="font-serif text-[#934317] font-bold">॥ श्री गणेशाय नमः ॥</p>
         <p className="text-xs text-[#8C7E74] mt-1">Verifying Business Control Centre session...</p>
@@ -485,8 +485,8 @@ export default function AdminControlCentrePage() {
 
   if (!adminUser) {
     return (
-      <div className="min-h-screen bg-[#F8E5C2] flex flex-col justify-center items-center p-4 text-[#201B19]">
-        <div className="max-w-md w-full bg-white rounded-3xl border border-[#E6CAA0] shadow-xl p-7 sm:p-8 space-y-6">
+      <div className="min-h-screen bg-[#FFF9EF] flex flex-col justify-center items-center p-4 text-[#201B19]">
+        <div className="max-w-md w-full bg-white rounded-3xl border border-[#EED6B3] shadow-xl p-7 sm:p-8 space-y-6">
           <div className="text-center space-y-2">
             <div className="w-14 h-14 rounded-2xl bg-[#7A3510] text-[#F6C542] flex items-center justify-center font-serif font-bold text-2xl mx-auto shadow-md">
               ॐ
@@ -518,7 +518,7 @@ export default function AdminControlCentrePage() {
                   value={adminEmail}
                   onChange={(e) => setAdminEmail(e.target.value)}
                   placeholder="admin@poojabhandar.com"
-                  className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-[#E6CAA0] bg-[#F8E5C2] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#934317]"
+                  className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#934317]"
                 />
               </div>
             </div>
@@ -532,7 +532,7 @@ export default function AdminControlCentrePage() {
                   value={adminPassword}
                   onChange={(e) => setAdminPassword(e.target.value)}
                   placeholder="••••••••••••"
-                  className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-[#E6CAA0] bg-[#F8E5C2] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#934317]"
+                  className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#934317]"
                 />
               </div>
             </div>
@@ -639,7 +639,7 @@ export default function AdminControlCentrePage() {
   const pageMeta = PAGE_TITLES[activeNav];
 
   return (
-    <div className="min-h-screen flex bg-[#F8E5C2] text-[#201B19]">
+    <div className="min-h-screen flex bg-[#FFF9EF] text-[#201B19]">
       {/* Mobile Sidebar Backdrop */}
       {sidebarOpen && (
         <div
@@ -762,12 +762,12 @@ export default function AdminControlCentrePage() {
       {/* ── RIGHT WORKSPACE COLUMN ── */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Top White Utility Bar */}
-        <header className="sticky top-0 z-30 h-14 bg-[#FFF9EF] border-b border-[#E6CAA0] px-4 sm:px-7 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-30 h-14 bg-[#FFF9EF] border-b border-[#EED6B3] px-4 sm:px-7 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 text-xs">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-1.5 rounded-lg border border-[#E6CAA0] text-[#5C4E46]"
+              className="lg:hidden p-1.5 rounded-lg border border-[#EED6B3] text-[#5C4E46]"
             >
               <Menu size={17} />
             </button>
@@ -788,7 +788,7 @@ export default function AdminControlCentrePage() {
                 onChange={(e) => setGlobalSearch(e.target.value)}
                 onKeyDown={handleGlobalSearchKeyDown}
                 placeholder="Search products, orders, customers..."
-                className="w-full pl-9 pr-3 py-1.5 rounded-xl border border-[#E6CAA0] bg-[#F8E5C2]/60 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#934317]"
+                className="w-full pl-9 pr-3 py-1.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF]/60 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#934317]"
               />
             </div>
 
@@ -796,7 +796,7 @@ export default function AdminControlCentrePage() {
             <button
               type="button"
               onClick={loadDashboardData}
-              className="p-1.5 rounded-lg border border-[#E6CAA0] text-[#7C6F66] hover:text-[#201B19] bg-white cursor-pointer"
+              className="p-1.5 rounded-lg border border-[#EED6B3] text-[#7C6F66] hover:text-[#201B19] bg-white cursor-pointer"
               title="Refresh live data"
             >
               <RefreshCw size={13} className={loadingData ? 'animate-spin' : ''} />
@@ -812,7 +812,7 @@ export default function AdminControlCentrePage() {
             <button
               type="button"
               onClick={() => setActiveNav('notifications')}
-              className="relative p-1.5 rounded-lg hover:bg-[#F8E5C2] text-[#5C4E46] cursor-pointer"
+              className="relative p-1.5 rounded-lg hover:bg-[#FFF9EF] text-[#5C4E46] cursor-pointer"
               title="Operational notifications"
             >
               <Bell size={16} />
@@ -822,7 +822,7 @@ export default function AdminControlCentrePage() {
             </button>
 
             {/* Admin Profile Dropdown */}
-            <div className="relative pl-2 border-l border-[#E6CAA0]">
+            <div className="relative pl-2 border-l border-[#EED6B3]">
               <button
                 type="button"
                 onClick={() => setProfileMenuOpen((v) => !v)}
@@ -841,7 +841,7 @@ export default function AdminControlCentrePage() {
               </button>
 
               {profileMenuOpen && (
-                <div className="absolute right-0 mt-2 w-48 bg-white rounded-2xl border border-[#E6CAA0] shadow-xl py-2 z-50 text-xs">
+                <div className="absolute right-0 mt-2 w-48 bg-white rounded-2xl border border-[#EED6B3] shadow-xl py-2 z-50 text-xs">
                   <div className="px-4 py-2 border-b border-[#FFF9EF]">
                     <p className="font-bold text-[#201B19] truncate">{adminUser.email}</p>
                     <p className="text-[10px] text-[#8C7E74]">Administrator</p>
@@ -849,7 +849,7 @@ export default function AdminControlCentrePage() {
                   <Link
                     href="/"
                     target="_blank"
-                    className="block px-4 py-2 text-[#3C312B] hover:bg-[#F8E5C2]"
+                    className="block px-4 py-2 text-[#3C312B] hover:bg-[#FFF9EF]"
                   >
                     Open Live Storefront ↗
                   </Link>
@@ -884,7 +884,7 @@ export default function AdminControlCentrePage() {
               <select
                 value={daysFilter}
                 onChange={(e) => setDaysFilter(Number(e.target.value))}
-                className="px-3.5 py-2 rounded-xl border border-[#E6CAA0] bg-white text-xs font-semibold text-[#201B19] cursor-pointer focus:outline-none"
+                className="px-3.5 py-2 rounded-xl border border-[#EED6B3] bg-white text-xs font-semibold text-[#201B19] cursor-pointer focus:outline-none"
               >
                 <option value={7}>Last 7 days</option>
                 <option value={30}>Last 30 days</option>
@@ -894,7 +894,7 @@ export default function AdminControlCentrePage() {
               <button
                 type="button"
                 onClick={handleExportCsv}
-                className="px-3.5 py-2 rounded-xl border border-[#E6CAA0] bg-white text-xs font-semibold text-[#201B19] hover:border-[#934317] flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-2 rounded-xl border border-[#EED6B3] bg-white text-xs font-semibold text-[#201B19] hover:border-[#934317] flex items-center gap-1.5 cursor-pointer"
               >
                 <Download size={14} />
                 <span>Export</span>
@@ -964,7 +964,7 @@ export default function AdminControlCentrePage() {
 
               {/* 4 KPI Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="bg-white p-5 rounded-2xl border border-[#E6CAA0] shadow-2xs">
+                <div className="bg-white p-5 rounded-2xl border border-[#EED6B3] shadow-2xs">
                   <div className="flex items-center justify-between">
                     <span className="text-xs text-[#7C6F66] font-medium">Verified revenue</span>
                     <span className="w-8 h-8 rounded-xl bg-[#FFF9EF] text-[#B75A22] flex items-center justify-center text-xs font-bold">
@@ -977,7 +977,7 @@ export default function AdminControlCentrePage() {
                   <div className="text-[11px] text-[#8C7E74] mt-1.5">• Collected payments only</div>
                 </div>
 
-                <div className="bg-white p-5 rounded-2xl border border-[#E6CAA0] shadow-2xs">
+                <div className="bg-white p-5 rounded-2xl border border-[#EED6B3] shadow-2xs">
                   <div className="flex items-center justify-between">
                     <span className="text-xs text-[#7C6F66] font-medium">Total orders</span>
                     <span className="w-8 h-8 rounded-xl bg-[#FFF9EF] text-[#B75A22] flex items-center justify-center">
@@ -992,7 +992,7 @@ export default function AdminControlCentrePage() {
                   </div>
                 </div>
 
-                <div className="bg-white p-5 rounded-2xl border border-[#E6CAA0] shadow-2xs">
+                <div className="bg-white p-5 rounded-2xl border border-[#EED6B3] shadow-2xs">
                   <div className="flex items-center justify-between">
                     <span className="text-xs text-[#7C6F66] font-medium">Customers</span>
                     <span className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
@@ -1005,10 +1005,10 @@ export default function AdminControlCentrePage() {
                   <div className="text-[11px] text-[#8C7E74] mt-1.5">• Unique customers in this period</div>
                 </div>
 
-                <div className="bg-white p-5 rounded-2xl border border-[#E6CAA0] shadow-2xs">
+                <div className="bg-white p-5 rounded-2xl border border-[#EED6B3] shadow-2xs">
                   <div className="flex items-center justify-between">
                     <span className="text-xs text-[#7C6F66] font-medium">Average order value</span>
-                    <span className="w-8 h-8 rounded-xl bg-[#F8E5C2] text-[#5C4E46] flex items-center justify-center">
+                    <span className="w-8 h-8 rounded-xl bg-[#FFF9EF] text-[#5C4E46] flex items-center justify-center">
                       <TrendingUp size={15} />
                     </span>
                   </div>
@@ -1021,7 +1021,7 @@ export default function AdminControlCentrePage() {
 
               {/* Sales Performance + Needs Your Attention */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                <div className="lg:col-span-8 bg-white p-6 rounded-2xl border border-[#E6CAA0] shadow-2xs">
+                <div className="lg:col-span-8 bg-white p-6 rounded-2xl border border-[#EED6B3] shadow-2xs">
                   <div className="flex items-start justify-between mb-3">
                     <div>
                       <h3 className="font-serif font-bold text-base text-[#201B19]">Sales performance</h3>
@@ -1033,7 +1033,7 @@ export default function AdminControlCentrePage() {
                         </span>
                       </p>
                     </div>
-                    <div className="inline-flex rounded-xl bg-[#F8E5C2] p-1 border border-[#E6CAA0] text-xs font-semibold">
+                    <div className="inline-flex rounded-xl bg-[#FFF9EF] p-1 border border-[#EED6B3] text-xs font-semibold">
                       <button
                         type="button"
                         onClick={() => setChartMode('revenue')}
@@ -1058,7 +1058,7 @@ export default function AdminControlCentrePage() {
                 </div>
 
                 {/* Needs Your Attention */}
-                <div className="lg:col-span-4 bg-white p-6 rounded-2xl border border-[#E6CAA0] shadow-2xs flex flex-col justify-between">
+                <div className="lg:col-span-4 bg-white p-6 rounded-2xl border border-[#EED6B3] shadow-2xs flex flex-col justify-between">
                   <div>
                     <h3 className="font-serif font-bold text-base text-[#201B19]">Needs your attention</h3>
                     <p className="text-xs text-[#8C7E74] mb-4">Keep your business flowing</p>
@@ -1103,7 +1103,7 @@ export default function AdminControlCentrePage() {
                             key={row.label}
                             type="button"
                             onClick={row.onClick}
-                            className="w-full py-3.5 flex items-center justify-between hover:bg-[#F8E5C2]/60 px-1 rounded-lg transition-colors cursor-pointer"
+                            className="w-full py-3.5 flex items-center justify-between hover:bg-[#FFF9EF]/60 px-1 rounded-lg transition-colors cursor-pointer"
                           >
                             <span className="flex items-center gap-3 text-xs font-semibold text-[#201B19]">
                               <span className={`w-8 h-8 rounded-xl flex items-center justify-center ${row.iconBg}`}>
@@ -1125,7 +1125,7 @@ export default function AdminControlCentrePage() {
 
               {/* Recent Orders + Revenue by Category */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                <div className="lg:col-span-8 bg-white rounded-2xl border border-[#E6CAA0] shadow-2xs overflow-hidden">
+                <div className="lg:col-span-8 bg-white rounded-2xl border border-[#EED6B3] shadow-2xs overflow-hidden">
                   <div className="p-6 pb-4 flex items-center justify-between">
                     <div>
                       <h3 className="font-serif font-bold text-base text-[#201B19]">Recent orders</h3>
@@ -1143,7 +1143,7 @@ export default function AdminControlCentrePage() {
 
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-[#F8E5C2] text-[#7C6F66] text-[11px] font-semibold border-y border-[#E6CAA0]">
+                      <thead className="bg-[#FFF9EF] text-[#7C6F66] text-[11px] font-semibold border-y border-[#EED6B3]">
                         <tr>
                           <th className="py-2.5 px-6">Order ID</th>
                           <th className="py-2.5 px-4">Customer</th>
@@ -1157,7 +1157,7 @@ export default function AdminControlCentrePage() {
                         {recentOrders.slice(0, 5).map((ord: any) => {
                           const oid = ord.orderNumber || ord.id;
                           return (
-                            <tr key={oid} className="hover:bg-[#F8E5C2]/50">
+                            <tr key={oid} className="hover:bg-[#FFF9EF]/50">
                               <td className="py-3.5 px-6 font-mono font-semibold text-[#201B19]">
                                 <button type="button" onClick={() => setSelectedOrder(ord)} className="hover:text-[#934317] cursor-pointer">
                                   {oid}
@@ -1197,7 +1197,7 @@ export default function AdminControlCentrePage() {
                   </div>
                 </div>
 
-                <div className="lg:col-span-4 bg-white p-6 rounded-2xl border border-[#E6CAA0] shadow-2xs">
+                <div className="lg:col-span-4 bg-white p-6 rounded-2xl border border-[#EED6B3] shadow-2xs">
                   <h3 className="font-serif font-bold text-base text-[#201B19]">Revenue by category</h3>
                   <p className="text-xs text-[#8C7E74] mb-5">Where devotion meets demand</p>
                   <CategoryDonutChart data={overview?.revenueByCategory || []} />
@@ -1206,7 +1206,7 @@ export default function AdminControlCentrePage() {
 
               {/* Catalogue Highlights + Inventory Watch */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                <div className="lg:col-span-8 bg-white p-6 rounded-2xl border border-[#E6CAA0] shadow-2xs">
+                <div className="lg:col-span-8 bg-white p-6 rounded-2xl border border-[#EED6B3] shadow-2xs">
                   <div className="flex items-center justify-between mb-4">
                     <div>
                       <h3 className="font-serif font-bold text-base text-[#201B19]">Catalogue highlights</h3>
@@ -1229,7 +1229,7 @@ export default function AdminControlCentrePage() {
                           <img
                             src={p.images?.[0]?.url || p.image || '/assets/pooja-bhandar-emblem.png'}
                             alt={p.name}
-                            className="w-10 h-10 rounded-xl object-cover border border-[#E6CAA0]"
+                            className="w-10 h-10 rounded-xl object-cover border border-[#EED6B3]"
                           />
                           <div>
                             <p className="font-bold text-[#201B19]">{p.name}</p>
@@ -1242,7 +1242,7 @@ export default function AdminControlCentrePage() {
                   </div>
                 </div>
 
-                <div className="lg:col-span-4 bg-white p-6 rounded-2xl border border-[#E6CAA0] shadow-2xs flex flex-col justify-between">
+                <div className="lg:col-span-4 bg-white p-6 rounded-2xl border border-[#EED6B3] shadow-2xs flex flex-col justify-between">
                   <div>
                     <h3 className="font-serif font-bold text-base text-[#201B19]">Inventory watch</h3>
                     <p className="text-xs text-[#8C7E74] mb-4">A little attention goes a long way</p>
@@ -1257,7 +1257,7 @@ export default function AdminControlCentrePage() {
                               <img
                                 src={p.images?.[0]?.url || p.image || '/assets/pooja-bhandar-emblem.png'}
                                 alt={p.name}
-                                className="w-9 h-9 rounded-lg object-cover border border-[#E6CAA0] shrink-0"
+                                className="w-9 h-9 rounded-lg object-cover border border-[#EED6B3] shrink-0"
                               />
                               <div className="min-w-0">
                                 <p className="font-semibold text-[#201B19] truncate">{p.name}</p>
@@ -1400,7 +1400,7 @@ export default function AdminControlCentrePage() {
         </main>
 
         {/* Footer */}
-        <footer className="px-4 sm:px-7 py-4 border-t border-[#E6CAA0] text-[11px] text-[#8C7E74] flex flex-col sm:flex-row items-center justify-between gap-2">
+        <footer className="px-4 sm:px-7 py-4 border-t border-[#EED6B3] text-[11px] text-[#8C7E74] flex flex-col sm:flex-row items-center justify-between gap-2">
           <span>ॐ Pooja Bhandar · Business Control Centre</span>
           <span>{backendConnected ? 'Connected to Express & MongoDB' : 'Local fallback mode'}</span>
         </footer>

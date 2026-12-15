@@ -297,12 +297,12 @@ export function MobileOtpModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="auth-modal-title"
-        className="bg-[#F8E5C2] rounded-3xl shadow-2xl p-6 sm:p-8 w-full max-w-md border border-[#E6CAA0] relative"
+        className="bg-[#FFF9EF] rounded-3xl shadow-2xl p-6 sm:p-8 w-full max-w-md border border-[#EED6B3] relative"
       >
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white hover:bg-stone-100 border border-[#E6CAA0] flex items-center justify-center text-stone-500 hover:text-stone-800 transition-colors"
+          className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white hover:bg-stone-100 border border-[#EED6B3] flex items-center justify-center text-stone-500 hover:text-stone-800 transition-colors"
           aria-label="Close"
         >
           <X size={16} />
@@ -344,7 +344,7 @@ export function MobileOtpModal({
                 Mobile Number *
               </label>
               <div className="flex">
-                <span className="inline-flex items-center px-3.5 rounded-l-xl border border-r-0 border-[#E6CAA0] bg-stone-100 text-stone-700 font-bold text-xs">
+                <span className="inline-flex items-center px-3.5 rounded-l-xl border border-r-0 border-[#EED6B3] bg-stone-100 text-stone-700 font-bold text-xs">
                   🇮🇳 +91
                 </span>
                 <input
@@ -355,7 +355,7 @@ export function MobileOtpModal({
                   value={phoneNumber}
                   onChange={(e) => setPhoneNumber(e.target.value.replace(/\D/g, '').slice(0, 10))}
                   placeholder="Enter 10-digit number"
-                  className="w-full px-3.5 py-3 rounded-r-xl border border-[#E6CAA0] bg-white font-bold text-sm text-stone-900 placeholder:font-normal placeholder:text-stone-400 focus:outline-none focus:ring-1 focus:ring-[#B75A22]"
+                  className="w-full px-3.5 py-3 rounded-r-xl border border-[#EED6B3] bg-white font-bold text-sm text-stone-900 placeholder:font-normal placeholder:text-stone-400 focus:outline-none focus:ring-1 focus:ring-[#B75A22]"
                 />
               </div>
             </div>
@@ -392,7 +392,7 @@ export function MobileOtpModal({
                     onChange={(e) => handleOtpChange(idx, e.target.value)}
                     onKeyDown={(e) => handleKeyDown(idx, e)}
                     onPaste={handlePasteOtp}
-                    className="w-11 h-12 text-center text-lg font-bold rounded-xl border border-[#E6CAA0] bg-white text-[#B75A22] focus:outline-none focus:ring-2 focus:ring-[#B75A22]"
+                    className="w-11 h-12 text-center text-lg font-bold rounded-xl border border-[#EED6B3] bg-white text-[#B75A22] focus:outline-none focus:ring-2 focus:ring-[#B75A22]"
                   />
                 ))}
               </div>
@@ -453,7 +453,7 @@ export function MobileOtpModal({
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Enter your full name"
-                  className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-[#E6CAA0] bg-white font-medium text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#B75A22]"
+                  className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-[#EED6B3] bg-white font-medium text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#B75A22]"
                 />
               </div>
             </div>
@@ -469,7 +469,7 @@ export function MobileOtpModal({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@example.com"
-                  className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-[#E6CAA0] bg-white font-medium text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#B75A22]"
+                  className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-[#EED6B3] bg-white font-medium text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#B75A22]"
                 />
               </div>
             </div>
@@ -485,7 +485,7 @@ export function MobileOtpModal({
                   value={gotra}
                   onChange={(e) => setGotra(e.target.value)}
                   placeholder="e.g. Kashyap, Bhardwaj, Vashistha"
-                  className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-[#E6CAA0] bg-white font-medium text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#B75A22]"
+                  className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-[#EED6B3] bg-white font-medium text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#B75A22]"
                 />
               </div>
             </div>

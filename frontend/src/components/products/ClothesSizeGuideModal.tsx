@@ -13,9 +13,9 @@ export function ClothesSizeGuideModal({ isOpen, onClose }: ClothesSizeGuideModal
 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl max-w-2xl w-full border border-[#E6CAA0] shadow-2xl overflow-hidden max-h-[90vh] flex flex-col animate-in fade-in zoom-in-95 duration-200">
+      <div className="bg-white rounded-3xl max-w-2xl w-full border border-[#EED6B3] shadow-2xl overflow-hidden max-h-[90vh] flex flex-col animate-in fade-in zoom-in-95 duration-200">
         {/* Header */}
-        <div className="p-5 sm:p-6 bg-gradient-to-r from-[#F8E5C2] to-[#FFF9EF] border-b border-[#E6CAA0] flex items-center justify-between">
+        <div className="p-5 sm:p-6 bg-gradient-to-r from-[#F8E5C2] to-[#FFF9EF] border-b border-[#EED6B3] flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-xl bg-[#B75A22] text-white flex items-center justify-center">
               <Ruler size={18} />
@@ -44,10 +44,10 @@ export function ClothesSizeGuideModal({ isOpen, onClose }: ClothesSizeGuideModal
             <h4 className="font-serif font-bold text-sm text-[#B75A22] flex items-center gap-1.5">
               <span>1. Vedic Kurta Measurements (Inches)</span>
             </h4>
-            <div className="border border-[#E6CAA0] rounded-2xl overflow-hidden">
+            <div className="border border-[#EED6B3] rounded-2xl overflow-hidden">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-[#F8E5C2] text-[11px] font-bold text-stone-800 border-b border-[#E6CAA0]">
+                  <tr className="bg-[#FFF9EF] text-[11px] font-bold text-stone-800 border-b border-[#EED6B3]">
                     <th className="p-2.5">Size</th>
                     <th className="p-2.5">Chest</th>
                     <th className="p-2.5">Shoulder</th>
@@ -102,14 +102,14 @@ export function ClothesSizeGuideModal({ isOpen, onClose }: ClothesSizeGuideModal
               2. Dhoti (धोती) & Angavastram Specifications
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="p-3.5 rounded-2xl bg-[#F8E5C2] border border-[#E6CAA0] space-y-1">
+              <div className="p-3.5 rounded-2xl bg-[#FFF9EF] border border-[#EED6B3] space-y-1">
                 <span className="font-bold text-stone-900 block">Single Dhoti (4.5 Meters)</span>
                 <p className="text-[11px] text-stone-500">
                   Standard length for traditional Veshti and single wrap style. Suitable for heights 5'4" to 6'2". Width: 48 inches (1.22 meters).
                 </p>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-[#F8E5C2] border border-[#E6CAA0] space-y-1">
+              <div className="p-3.5 rounded-2xl bg-[#FFF9EF] border border-[#EED6B3] space-y-1">
                 <span className="font-bold text-stone-900 block">Kacha / 9-Gaj Dhoti (8.2 Meters)</span>
                 <p className="text-[11px] text-stone-500">
                   Extended ceremonial length for Panchakacham and traditional Vedic pleated draping style with back tuck.

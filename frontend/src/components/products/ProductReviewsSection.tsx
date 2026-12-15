@@ -126,7 +126,7 @@ export function ProductReviewsSection({
   };
 
   return (
-    <div className="mt-16 pt-12 border-t border-[#E6CAA0]">
+    <div className="mt-16 pt-12 border-t border-[#EED6B3]">
       {/* Section Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
         <div>
@@ -158,7 +158,7 @@ export function ProductReviewsSection({
 
       {/* Review Form Drawer/Card */}
       {showForm && (
-        <form onSubmit={handleSubmit} className="mb-10 p-6 bg-white rounded-2xl border border-[#E6CAA0] shadow-sm space-y-4">
+        <form onSubmit={handleSubmit} className="mb-10 p-6 bg-white rounded-2xl border border-[#EED6B3] shadow-sm space-y-4">
           <h3 className="font-serif font-bold text-base text-stone-900">
             Share Your Experience with {productName}
           </h3>
@@ -246,7 +246,7 @@ export function ProductReviewsSection({
       {/* Overall Score & Rating Summary Grid */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start mb-10">
         {/* Score Card */}
-        <div className="md:col-span-4 p-6 bg-white rounded-2xl border border-[#E6CAA0] shadow-2xs text-center space-y-2">
+        <div className="md:col-span-4 p-6 bg-white rounded-2xl border border-[#EED6B3] shadow-2xs text-center space-y-2">
           <div className="font-serif font-black text-5xl text-[#B75A22]">
             {averageRating.toFixed(1)}
           </div>
@@ -265,7 +265,7 @@ export function ProductReviewsSection({
         </div>
 
         {/* Breakdown Progress Bars */}
-        <div className="md:col-span-8 p-6 bg-white rounded-2xl border border-[#E6CAA0] shadow-2xs space-y-2.5">
+        <div className="md:col-span-8 p-6 bg-white rounded-2xl border border-[#EED6B3] shadow-2xs space-y-2.5">
           {[
             { stars: 5, pct: 88 },
             { stars: 4, pct: 9 },
@@ -296,11 +296,11 @@ export function ProductReviewsSection({
         {reviews.map((rev, idx) => (
           <div
             key={rev._id || rev.id || idx}
-            className="p-5 bg-white rounded-2xl border border-[#E6CAA0] shadow-2xs space-y-2.5"
+            className="p-5 bg-white rounded-2xl border border-[#EED6B3] shadow-2xs space-y-2.5"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-full bg-[#F8E5C2] border border-[#E6CAA0] flex items-center justify-center font-serif font-bold text-xs text-[#B75A22]">
+                <div className="w-7 h-7 rounded-full bg-[#FFF9EF] border border-[#EED6B3] flex items-center justify-center font-serif font-bold text-xs text-[#B75A22]">
                   {rev.userName.charAt(0)}
                 </div>
                 <div>

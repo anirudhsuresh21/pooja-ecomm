@@ -34,10 +34,10 @@ export function CustomKitSummary({
   const totalComponentsCount = components.reduce((sum, c) => sum + c.qty, 0);
 
   return (
-    <div className="p-4 rounded-2xl bg-white border border-[#E6CAA0] shadow-2xs hover:border-[#F4B65F] transition-all space-y-3">
+    <div className="p-4 rounded-2xl bg-white border border-[#EED6B3] shadow-2xs hover:border-[#F4B65F] transition-all space-y-3">
       {/* Kit Header */}
       <div className="flex gap-4">
-        <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden bg-[#F8E5C2] shrink-0 border border-[#F4B65F]">
+        <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden bg-[#FFF9EF] shrink-0 border border-[#F4B65F]">
           <Image
             src={item.imageUrl || '/assets/products/satyanarayan-pooja-kit.jpg'}
             alt={item.name}
@@ -114,7 +114,7 @@ export function CustomKitSummary({
             {components.map((comp, idx) => (
               <div
                 key={`${comp.productId}-${idx}`}
-                className="flex items-center justify-between text-xs p-2 rounded-xl bg-[#F8E5C2] border border-[#E6CAA0]/60 hover:bg-stone-50 transition-colors"
+                className="flex items-center justify-between text-xs p-2 rounded-xl bg-[#FFF9EF] border border-[#EED6B3]/60 hover:bg-stone-50 transition-colors"
               >
                 <div className="flex items-center gap-2 min-w-0">
                   <div className="relative w-8 h-8 rounded-lg overflow-hidden bg-white shrink-0 border border-stone-200">

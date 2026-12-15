@@ -198,7 +198,7 @@ function ProductCatalogContent() {
   const selectedCatObj = categories.find(c => c.id === selectedCategory || c.slug === selectedCategory);
 
   return (
-    <div className="bg-[#F8E5C2] min-h-screen text-[#201B19]">
+    <div className="bg-[#FFF9EF] min-h-screen text-[#201B19]">
       {/* Unified Page Header */}
       <PageHeader
         eyebrow={sidebarMode === 'categories' ? 'SACRED POOJA ESSENTIALS' : 'A PLACE FOR EVERY TRADITION'}
@@ -232,7 +232,7 @@ function ProductCatalogContent() {
       <div className="pb-container py-8 sm:py-12">
         {/* Brand-Wise Filter Strip (only shown in All Brands mode) */}
         {sidebarMode === 'brands' && (
-          <div className="mb-6 bg-white rounded-2xl p-4 border border-[#E6CAA0] shadow-2xs">
+          <div className="mb-6 bg-white rounded-2xl p-4 border border-[#EED6B3] shadow-2xs">
             <div className="flex items-center justify-between mb-2.5">
               <span className="text-xs font-bold uppercase tracking-wider text-[#B75A22]">
                 Filter by Sacred Brand
@@ -254,7 +254,7 @@ function ProductCatalogContent() {
                 className={`px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 border transition-all cursor-pointer ${
                   selectedBrand === ''
                     ? 'bg-[#B75A22] text-white border-[#B75A22]'
-                    : 'bg-[#F8E5C2] text-stone-700 border-[#E6CAA0] hover:border-[#B75A22]'
+                    : 'bg-[#FFF9EF] text-stone-700 border-[#EED6B3] hover:border-[#B75A22]'
                 }`}
               >
                 All Brands
@@ -272,7 +272,7 @@ function ProductCatalogContent() {
                     className={`px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 border transition-all cursor-pointer ${
                       isActive
                         ? 'bg-[#B75A22] text-white border-[#B75A22]'
-                        : 'bg-white text-stone-700 border-[#E6CAA0] hover:border-[#B75A22]'
+                        : 'bg-white text-stone-700 border-[#EED6B3] hover:border-[#B75A22]'
                     }`}
                   >
                     {b.name}
@@ -287,10 +287,10 @@ function ProductCatalogContent() {
           
           {/* Left Sidebar Filters (Desktop) — Categories for Samagri, Brands for All Brands */}
           <aside className="hidden lg:block lg:col-span-3 space-y-6">
-            <div className="bg-white rounded-2xl p-5 border border-[#E6CAA0] shadow-sm space-y-6">
+            <div className="bg-white rounded-2xl p-5 border border-[#EED6B3] shadow-sm space-y-6">
               
               {/* Header */}
-              <div className="flex items-center justify-between pb-3 border-b border-[#E6CAA0]">
+              <div className="flex items-center justify-between pb-3 border-b border-[#EED6B3]">
                 <h3 className="font-serif text-base font-bold text-[#201B19] flex items-center gap-2">
                   <Filter size={16} className="text-[#B75A22]" />
                   <span>{sidebarMode === 'categories' ? 'Categories' : 'Brands'}</span>
@@ -313,7 +313,7 @@ function ProductCatalogContent() {
                     className={`w-full flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                       selectedCategory === ''
                         ? 'bg-[#B75A22] text-white shadow-xs'
-                        : 'text-stone-700 hover:bg-[#F8E5C2]'
+                        : 'text-stone-700 hover:bg-[#FFF9EF]'
                     }`}
                   >
                     <span className="flex items-center gap-2">
@@ -341,7 +341,7 @@ function ProductCatalogContent() {
                         className={`w-full flex items-center justify-between p-2 rounded-xl text-xs transition-all text-left group cursor-pointer ${
                           isSelected
                             ? 'bg-[#FFF9EF] text-[#B75A22] font-bold border border-[#B75A22]/30 shadow-xs'
-                            : 'text-stone-700 hover:bg-[#F8E5C2]'
+                            : 'text-stone-700 hover:bg-[#FFF9EF]'
                         }`}
                       >
                         <span className="flex items-center gap-2 truncate">
@@ -367,7 +367,7 @@ function ProductCatalogContent() {
                     className={`w-full flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                       selectedBrand === ''
                         ? 'bg-[#B75A22] text-white shadow-xs'
-                        : 'text-stone-700 hover:bg-[#F8E5C2]'
+                        : 'text-stone-700 hover:bg-[#FFF9EF]'
                     }`}
                   >
                     <span className="flex items-center gap-2">
@@ -408,7 +408,7 @@ function ProductCatalogContent() {
                         className={`w-full flex items-center justify-between p-2 rounded-xl text-xs transition-all text-left group cursor-pointer ${
                           isSelected
                             ? 'bg-[#FFF9EF] text-[#B75A22] font-bold border border-[#B75A22]/30 shadow-xs'
-                            : 'text-stone-700 hover:bg-[#F8E5C2]'
+                            : 'text-stone-700 hover:bg-[#FFF9EF]'
                         }`}
                       >
                         <span className="flex items-center gap-2 truncate">
@@ -437,7 +437,7 @@ function ProductCatalogContent() {
               )}
 
               {/* Price Filter */}
-              <div className="pt-4 border-t border-[#E6CAA0]">
+              <div className="pt-4 border-t border-[#EED6B3]">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-[#201B19] mb-3">
                   Price Range
                 </h4>
@@ -456,7 +456,7 @@ function ProductCatalogContent() {
                       className={`py-1.5 px-2 rounded-lg text-xs font-semibold border transition-all text-center ${
                         priceRange === p.val
                           ? 'bg-[#B75A22] text-white border-[#B75A22]'
-                          : 'bg-[#F8E5C2] text-stone-700 border-[#E6CAA0] hover:bg-stone-100'
+                          : 'bg-[#FFF9EF] text-stone-700 border-[#EED6B3] hover:bg-stone-100'
                       }`}
                     >
                       {p.label}
@@ -466,7 +466,7 @@ function ProductCatalogContent() {
               </div>
 
               {/* Material Filter */}
-              <div className="pt-4 border-t border-[#E6CAA0]">
+              <div className="pt-4 border-t border-[#EED6B3]">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-[#201B19] mb-3">
                   Sacred Material
                 </h4>
@@ -477,7 +477,7 @@ function ProductCatalogContent() {
                     className={`px-2.5 py-1 rounded-lg text-xs font-semibold border transition-all ${
                       selectedMaterial === 'all'
                         ? 'bg-[#B75A22] text-white border-[#B75A22]'
-                        : 'bg-[#F8E5C2] text-stone-700 border-[#E6CAA0] hover:bg-stone-100'
+                        : 'bg-[#FFF9EF] text-stone-700 border-[#EED6B3] hover:bg-stone-100'
                     }`}
                   >
                     All
@@ -490,7 +490,7 @@ function ProductCatalogContent() {
                       className={`px-2.5 py-1 rounded-lg text-xs font-semibold border transition-all ${
                         selectedMaterial === mat
                           ? 'bg-[#B75A22] text-white border-[#B75A22]'
-                          : 'bg-[#F8E5C2] text-stone-700 border-[#E6CAA0] hover:bg-stone-100'
+                          : 'bg-[#FFF9EF] text-stone-700 border-[#EED6B3] hover:bg-stone-100'
                       }`}
                     >
                       {mat}
@@ -500,7 +500,7 @@ function ProductCatalogContent() {
               </div>
 
               {/* In-Stock Toggle */}
-              <div className="pt-4 border-t border-[#E6CAA0]">
+              <div className="pt-4 border-t border-[#EED6B3]">
                 <label className="flex items-center gap-2.5 text-xs text-stone-700 cursor-pointer">
                   <input
                     type="checkbox"
@@ -518,7 +518,7 @@ function ProductCatalogContent() {
           <main className="lg:col-span-9 space-y-6">
             
             {/* Search & Sort Controls Bar */}
-            <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#E6CAA0] shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+            <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#EED6B3] shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
               {/* Search Box */}
               <div className="relative flex-1">
                 <Search
@@ -530,7 +530,7 @@ function ProductCatalogContent() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search thali, kalash, ghee, camphor, dhoop..."
-                  className="w-full pl-9 pr-8 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-200 bg-[#F8E5C2] focus:outline-none focus:ring-1 focus:ring-[#B75A22] focus:border-[#B75A22] transition-all"
+                  className="w-full pl-9 pr-8 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-200 bg-[#FFF9EF] focus:outline-none focus:ring-1 focus:ring-[#B75A22] focus:border-[#B75A22] transition-all"
                 />
                 {searchQuery && (
                   <button
@@ -545,14 +545,14 @@ function ProductCatalogContent() {
               {/* Mobile Filter Trigger */}
               <button
                 onClick={() => setMobileFilterOpen(!mobileFilterOpen)}
-                className="lg:hidden flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#E6CAA0] bg-[#F8E5C2] text-xs font-bold text-[#B75A22]"
+                className="lg:hidden flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] text-xs font-bold text-[#B75A22]"
               >
                 <Filter size={15} />
                 <span>Filters {activeFilterCount > 0 ? `(${activeFilterCount})` : ''}</span>
               </button>
 
               {/* Sort Selector */}
-              <div className="flex items-center gap-1.5 text-xs bg-[#F8E5C2] border border-stone-200 rounded-xl px-3 py-2">
+              <div className="flex items-center gap-1.5 text-xs bg-[#FFF9EF] border border-stone-200 rounded-xl px-3 py-2">
                 <ArrowUpDown size={13} className="text-stone-500" />
                 <span className="text-stone-500 font-medium">Sort:</span>
                 <select
@@ -598,7 +598,7 @@ function ProductCatalogContent() {
                 ))}
               </div>
             ) : (
-              <div className="bg-white rounded-3xl p-10 text-center border border-[#E6CAA0] space-y-4">
+              <div className="bg-white rounded-3xl p-10 text-center border border-[#EED6B3] space-y-4">
                 <div className="w-16 h-16 rounded-full bg-[#FFF9EF] text-[#B75A22] flex items-center justify-center mx-auto text-2xl">
                   🪔
                 </div>
@@ -625,7 +625,7 @@ function ProductCatalogContent() {
 
 export default function ProductsPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#F8E5C2]"><SacredLoader /></div>}>
+    <Suspense fallback={<div className="min-h-screen bg-[#FFF9EF]"><SacredLoader /></div>}>
       <ProductCatalogContent />
     </Suspense>
   );

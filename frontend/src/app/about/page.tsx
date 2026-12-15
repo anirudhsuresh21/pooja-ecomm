@@ -17,7 +17,7 @@ import { PageHeader } from '@/components/common/PageHeader';
 
 export default function AboutPage() {
   return (
-    <div className="bg-[#F8E5C2] min-h-screen text-[#201B19]">
+    <div className="bg-[#FFF9EF] min-h-screen text-[#201B19]">
       <PageHeader
         breadcrumbs={[
           { label: 'About Us', href: '/about' },
@@ -47,11 +47,11 @@ export default function AboutPage() {
             </p>
 
             <div className="grid grid-cols-2 gap-4 pt-3">
-              <div className="p-4 rounded-2xl bg-white border border-[#E6CAA0] shadow-xs">
+              <div className="p-4 rounded-2xl bg-white border border-[#EED6B3] shadow-xs">
                 <span className="font-serif text-2xl font-bold text-[#B75A22] block">10,000+</span>
                 <span className="text-xs text-stone-500 font-medium">Sacred Rituals Enriched</span>
               </div>
-              <div className="p-4 rounded-2xl bg-white border border-[#E6CAA0] shadow-xs">
+              <div className="p-4 rounded-2xl bg-white border border-[#EED6B3] shadow-xs">
                 <span className="font-serif text-2xl font-bold text-[#B75A22] block">100%</span>
                 <span className="text-xs text-stone-500 font-medium">Vedic Purity Guarantee</span>
               </div>
@@ -59,7 +59,7 @@ export default function AboutPage() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="relative aspect-[4/3] rounded-3xl overflow-hidden border border-[#E6CAA0] shadow-xl">
+            <div className="relative aspect-[4/3] rounded-3xl overflow-hidden border border-[#EED6B3] shadow-xl">
               <Image
                 src="/assets/panoramic-diya-banner.jpg"
                 alt="Sacred ritual atmosphere"
@@ -80,7 +80,7 @@ export default function AboutPage() {
         </div>
 
         {/* 4 Core Pillars */}
-        <div className="bg-white rounded-3xl p-8 sm:p-12 border border-[#E6CAA0] shadow-sm">
+        <div className="bg-white rounded-3xl p-8 sm:p-12 border border-[#EED6B3] shadow-sm">
           <div className="text-center max-w-xl mx-auto mb-10">
             <span className="text-xs font-bold text-[#B75A22] uppercase tracking-widest block mb-1">
               THE FOUR PILLARS OF POOJA BHANDAR
@@ -91,7 +91,7 @@ export default function AboutPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="p-5 rounded-2xl bg-[#F8E5C2] border border-[#E6CAA0] space-y-2.5">
+            <div className="p-5 rounded-2xl bg-[#FFF9EF] border border-[#EED6B3] space-y-2.5">
               <div className="w-10 h-10 rounded-xl bg-[#B75A22] text-white flex items-center justify-center">
                 <ShieldCheck size={20} />
               </div>
@@ -103,7 +103,7 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#F8E5C2] border border-[#E6CAA0] space-y-2.5">
+            <div className="p-5 rounded-2xl bg-[#FFF9EF] border border-[#EED6B3] space-y-2.5">
               <div className="w-10 h-10 rounded-xl bg-[#B75A22] text-white flex items-center justify-center">
                 <Flower2 size={20} />
               </div>
@@ -115,7 +115,7 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#F8E5C2] border border-[#E6CAA0] space-y-2.5">
+            <div className="p-5 rounded-2xl bg-[#FFF9EF] border border-[#EED6B3] space-y-2.5">
               <div className="w-10 h-10 rounded-xl bg-[#B75A22] text-white flex items-center justify-center">
                 <Award size={20} />
               </div>
@@ -127,7 +127,7 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#F8E5C2] border border-[#E6CAA0] space-y-2.5">
+            <div className="p-5 rounded-2xl bg-[#FFF9EF] border border-[#EED6B3] space-y-2.5">
               <div className="w-10 h-10 rounded-xl bg-[#B75A22] text-white flex items-center justify-center">
                 <HeartHandshake size={20} />
               </div>
@@ -216,7 +216,7 @@ export default function AboutPage() {
             </Link>
             <Link
               href="/products"
-              className="bg-white hover:bg-stone-50 text-[#201B19] border border-[#E6CAA0] text-xs sm:text-sm font-semibold px-6 py-3 rounded-full shadow-xs transition-all"
+              className="bg-white hover:bg-stone-50 text-[#201B19] border border-[#EED6B3] text-xs sm:text-sm font-semibold px-6 py-3 rounded-full shadow-xs transition-all"
             >
               Browse All Products
             </Link>

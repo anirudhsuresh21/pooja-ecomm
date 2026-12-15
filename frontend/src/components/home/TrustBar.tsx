@@ -28,7 +28,7 @@ const TRUST_ITEMS = [
 
 export function TrustBar() {
   return (
-    <section className="w-full bg-[#F8E5C2] border-b border-[#E6CAA0] py-4 md:py-5">
+    <section className="w-full bg-[#FFF9EF] border-b border-[#EED6B3] py-4 md:py-5">
       <div className="pb-container">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
           {TRUST_ITEMS.map((item, index) => {

@@ -5,7 +5,7 @@ import { NotFoundSearch } from '@/components/common/NotFoundSearch';
 
 export default function NotFound() {
   return (
-    <div className="min-h-[75vh] flex items-center justify-center bg-[#F8E5C2] px-4 py-12 sm:py-16 text-[#201B19]">
+    <div className="min-h-[75vh] flex items-center justify-center bg-[#FFF9EF] px-4 py-12 sm:py-16 text-[#201B19]">
       <div className="max-w-2xl w-full text-center space-y-6">
         {/* Sacred Devotional Emblem */}
         <div className="relative inline-flex items-center justify-center">
@@ -37,14 +37,14 @@ export default function NotFound() {
         <NotFoundSearch />
 
         {/* Popular Category Shortcuts */}
-        <div className="pt-4 border-t border-[#E6CAA0]/60">
+        <div className="pt-4 border-t border-[#EED6B3]/60">
           <p className="text-xs font-bold text-stone-500 uppercase tracking-wider mb-3">
             Popular Sacred Destinations
           </p>
           <div className="flex flex-wrap items-center justify-center gap-2.5">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#E6CAA0] text-xs font-bold text-stone-700 hover:text-[#B75A22] hover:border-[#B75A22] transition-colors shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#EED6B3] text-xs font-bold text-stone-700 hover:text-[#B75A22] hover:border-[#B75A22] transition-colors shadow-2xs"
             >
               <Home size={14} className="text-[#B75A22]" />
               <span>Home (होम)</span>
@@ -52,7 +52,7 @@ export default function NotFound() {
 
             <Link
               href="/products"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#E6CAA0] text-xs font-bold text-stone-700 hover:text-[#B75A22] hover:border-[#B75A22] transition-colors shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#EED6B3] text-xs font-bold text-stone-700 hover:text-[#B75A22] hover:border-[#B75A22] transition-colors shadow-2xs"
             >
               <ShoppingBag size={14} className="text-[#B75A22]" />
               <span>All Products (सभी सामग्री)</span>
@@ -60,7 +60,7 @@ export default function NotFound() {
 
             <Link
               href="/flowers"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#E6CAA0] text-xs font-bold text-stone-700 hover:text-[#B75A22] hover:border-[#B75A22] transition-colors shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#EED6B3] text-xs font-bold text-stone-700 hover:text-[#B75A22] hover:border-[#B75A22] transition-colors shadow-2xs"
             >
               <Flower2 size={14} className="text-[#F6C542]" />
               <span>Fresh Flowers (पुष्प सेवा)</span>
@@ -68,7 +68,7 @@ export default function NotFound() {
 
             <Link
               href="/kits"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#E6CAA0] text-xs font-bold text-stone-700 hover:text-[#B75A22] hover:border-[#B75A22] transition-colors shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#EED6B3] text-xs font-bold text-stone-700 hover:text-[#B75A22] hover:border-[#B75A22] transition-colors shadow-2xs"
             >
               <Sparkles size={14} className="text-[#B75A22]" />
               <span>Pooja Kits (पूजा किट)</span>
@@ -76,7 +76,7 @@ export default function NotFound() {
 
             <Link
               href="/pandits"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#E6CAA0] text-xs font-bold text-stone-700 hover:text-[#B75A22] hover:border-[#B75A22] transition-colors shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#EED6B3] text-xs font-bold text-stone-700 hover:text-[#B75A22] hover:border-[#B75A22] transition-colors shadow-2xs"
             >
               <Calendar size={14} className="text-[#B75A22]" />
               <span>Book Pandit (पंडित बुकिंग)</span>

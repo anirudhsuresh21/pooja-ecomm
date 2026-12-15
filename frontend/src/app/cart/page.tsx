@@ -107,10 +107,10 @@ export default function CartPage() {
             return (
               <div
                 key={pid}
-                className="rounded-xl border border-[#E6CAA0] bg-[#F8E5C2]/60 p-2.5 flex flex-col justify-between hover:border-[#B75A22]/40 transition-colors"
+                className="rounded-xl border border-[#EED6B3] bg-[#FFF9EF]/60 p-2.5 flex flex-col justify-between hover:border-[#B75A22]/40 transition-colors"
               >
                 <div>
-                  <Link href={`/products/${p.slug || pid}`} className="block relative aspect-square rounded-lg overflow-hidden bg-white border border-[#E6CAA0] mb-2">
+                  <Link href={`/products/${p.slug || pid}`} className="block relative aspect-square rounded-lg overflow-hidden bg-white border border-[#EED6B3] mb-2">
                     <Image src={imgUrl} alt={p.name} fill unoptimized className="object-cover" />
                   </Link>
                   <span className="text-[10px] font-semibold text-[#8C7E74] block truncate">
@@ -124,7 +124,7 @@ export default function CartPage() {
                   </Link>
                 </div>
 
-                <div className="mt-2.5 pt-2 border-t border-[#E6CAA0]/60 flex items-center justify-between gap-1.5">
+                <div className="mt-2.5 pt-2 border-t border-[#EED6B3]/60 flex items-center justify-between gap-1.5">
                   <div>
                     <span className="font-bold text-xs text-[#B75A22]">{formatPrice(price)}</span>
                     {p.price > price && (
@@ -184,7 +184,7 @@ export default function CartPage() {
 
   if (items.length === 0) {
     return (
-      <div className="min-h-screen bg-[#F8E5C2]">
+      <div className="min-h-screen bg-[#FFF9EF]">
         <PageHeader
           breadcrumbs={[
             { label: 'Cart', href: '/cart' },
@@ -217,7 +217,7 @@ export default function CartPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8E5C2]">
+    <div className="min-h-screen bg-[#FFF9EF]">
       <PageHeader
         breadcrumbs={[
           { label: 'Cart', href: '/cart' },

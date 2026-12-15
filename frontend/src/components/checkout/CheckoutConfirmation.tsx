@@ -28,7 +28,7 @@ export function CheckoutConfirmation({
 }: CheckoutConfirmationProps) {
   return (
     <div className="max-w-2xl mx-auto py-12 px-4 text-center">
-      <div className="bg-white rounded-3xl p-8 sm:p-10 border border-[#E6CAA0] shadow-sm space-y-6">
+      <div className="bg-white rounded-3xl p-8 sm:p-10 border border-[#EED6B3] shadow-sm space-y-6">
         <div className="w-16 h-16 rounded-full bg-emerald-100 text-[#16A34A] flex items-center justify-center mx-auto shadow-inner">
           <CheckCircle2 size={36} />
         </div>
@@ -46,7 +46,7 @@ export function CheckoutConfirmation({
         </div>
 
         {/* Order Details Card */}
-        <div className="bg-[#F8E5C2] p-4 sm:p-5 rounded-2xl border border-[#E6CAA0] text-left text-xs space-y-3">
+        <div className="bg-[#FFF9EF] p-4 sm:p-5 rounded-2xl border border-[#EED6B3] text-left text-xs space-y-3">
           <div className="flex items-center justify-between pb-2 border-b border-stone-200">
             <div>
               <span className="text-[10px] text-stone-500 block">Order Reference</span>
@@ -106,7 +106,7 @@ export function CheckoutConfirmation({
           <Link
             href="/"
             onClick={onReset}
-            className="w-full sm:w-auto py-3 px-6 rounded-xl border border-[#E6CAA0] text-stone-700 hover:bg-[#F8E5C2] font-bold text-xs"
+            className="w-full sm:w-auto py-3 px-6 rounded-xl border border-[#EED6B3] text-stone-700 hover:bg-[#FFF9EF] font-bold text-xs"
           >
             Return to Homepage
           </Link>

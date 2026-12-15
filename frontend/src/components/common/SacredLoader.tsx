@@ -19,7 +19,7 @@ export function SacredLoader({ label, compact = false }: SacredLoaderProps) {
     >
       <div className="relative w-16 h-16 flex items-center justify-center">
         {/* Outer rotating golden chakra ring */}
-        <div className="absolute inset-0 rounded-full border-2 border-[#E6CAA0] border-t-[#B75A22] border-r-[#B75A22] animate-spin" />
+        <div className="absolute inset-0 rounded-full border-2 border-[#EED6B3] border-t-[#B75A22] border-r-[#B75A22] animate-spin" />
         {/* Middle counter-glow ring */}
         <div className="absolute inset-2 rounded-full border border-[#B75A22]/40 animate-pulse" />
         {/* Inner sacred Om emblem */}

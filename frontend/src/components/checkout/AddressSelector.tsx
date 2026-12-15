@@ -124,7 +124,7 @@ export function AddressSelector({
   };
 
   return (
-    <div className="bg-white p-5 rounded-2xl border border-[#E6CAA0] shadow-2xs space-y-4">
+    <div className="bg-white p-5 rounded-2xl border border-[#EED6B3] shadow-2xs space-y-4">
       <div className="flex items-center justify-between pb-2 border-b border-stone-100">
         <div className="flex items-center gap-2">
           <MapPin size={18} className="text-[#B75A22]" />
@@ -155,7 +155,7 @@ export function AddressSelector({
                 onClick={() => onSelectAddress(addr)}
                 className={`p-3.5 rounded-xl border transition-all cursor-pointer flex items-start gap-3 ${
                   isSelected
-                    ? 'border-[#B75A22] bg-[#F8E5C2] shadow-xs'
+                    ? 'border-[#B75A22] bg-[#FFF9EF] shadow-xs'
                     : 'border-stone-200 hover:border-[#F4B65F] bg-white'
                 }`}
               >
@@ -228,7 +228,7 @@ export function AddressSelector({
                 onClick={() => setNewAddr((prev) => ({ ...prev, label: lbl }))}
                 className={`py-1.5 px-3 rounded-lg border font-semibold flex items-center justify-center gap-1.5 transition-all ${
                   newAddr.label === lbl
-                    ? 'border-[#B75A22] bg-[#F8E5C2] text-[#B75A22]'
+                    ? 'border-[#B75A22] bg-[#FFF9EF] text-[#B75A22]'
                     : 'border-stone-200 bg-white text-stone-600'
                 }`}
               >
@@ -248,7 +248,7 @@ export function AddressSelector({
               value={newAddr.line1}
               onChange={(e) => setNewAddr((prev) => ({ ...prev, line1: e.target.value }))}
               placeholder="e.g. Flat 402, Shanti Kunj, Near Shiv Mandir"
-              className="w-full p-2.5 rounded-xl border border-[#E6CAA0] bg-[#F8E5C2] font-medium"
+              className="w-full p-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] font-medium"
             />
           </div>
 
@@ -261,7 +261,7 @@ export function AddressSelector({
               value={newAddr.line2 || ''}
               onChange={(e) => setNewAddr((prev) => ({ ...prev, line2: e.target.value }))}
               placeholder="e.g. Sector 15 / Temple Road"
-              className="w-full p-2.5 rounded-xl border border-[#E6CAA0] bg-[#F8E5C2] font-medium"
+              className="w-full p-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] font-medium"
             />
           </div>
 
@@ -275,7 +275,7 @@ export function AddressSelector({
                 value={newAddr.pincode}
                 onChange={(e) => handlePincodeChange(e.target.value)}
                 placeholder="201301"
-                className="w-full p-2.5 rounded-xl border border-[#E6CAA0] bg-[#F8E5C2] font-bold"
+                className="w-full p-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] font-bold"
               />
               {pinError && <p className="text-[#B75A22] text-[10px] mt-1">{pinError}</p>}
             </div>
@@ -287,7 +287,7 @@ export function AddressSelector({
                 required
                 value={newAddr.city}
                 onChange={(e) => setNewAddr((prev) => ({ ...prev, city: e.target.value }))}
-                className="w-full p-2.5 rounded-xl border border-[#E6CAA0] bg-[#F8E5C2] font-medium"
+                className="w-full p-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] font-medium"
               />
             </div>
 
@@ -296,7 +296,7 @@ export function AddressSelector({
               <select
                 value={newAddr.state}
                 onChange={(e) => setNewAddr((prev) => ({ ...prev, state: e.target.value }))}
-                className="w-full p-2.5 rounded-xl border border-[#E6CAA0] bg-[#F8E5C2] font-semibold"
+                className="w-full p-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] font-semibold"
               >
                 {INDIAN_STATES.map((s) => (
                   <option key={s} value={s}>
@@ -316,7 +316,7 @@ export function AddressSelector({
               value={newAddr.landmark || ''}
               onChange={(e) => setNewAddr((prev) => ({ ...prev, landmark: e.target.value }))}
               placeholder="e.g. Near Big Banyan Tree or Main Ghat Gate"
-              className="w-full p-2.5 rounded-xl border border-[#E6CAA0] bg-[#F8E5C2] font-medium"
+              className="w-full p-2.5 rounded-xl border border-[#EED6B3] bg-[#FFF9EF] font-medium"
             />
           </div>
 
