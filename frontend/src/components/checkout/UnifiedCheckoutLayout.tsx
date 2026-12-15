@@ -311,10 +311,6 @@ export function UnifiedCheckoutLayout({
               {pageSubtitle}
             </p>
           </div>
-          <div className="flex items-center gap-2 text-[11px] text-[#16A34A] font-semibold bg-emerald-50 px-3 py-1.5 rounded-full border border-emerald-200 shrink-0">
-            <Lock size={12} />
-            <span>256-Bit SSL Encrypted Sacred Checkout</span>
-          </div>
         </div>
       </div>
 

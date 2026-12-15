@@ -77,24 +77,6 @@ function PoojaFirstDirectoryContent() {
       />
 
       <div className="pb-container py-8 sm:py-12 space-y-6">
-        {/* Step Progress Indicator */}
-        <div className="bg-white rounded-2xl p-4 border border-[#E8DFD2] shadow-2xs flex flex-wrap items-center justify-center sm:justify-between gap-3 text-xs">
-          <div className="flex items-center gap-2 font-bold text-[#8F1D21]">
-            <span className="w-6 h-6 rounded-full bg-[#8F1D21] text-white flex items-center justify-center text-[11px]">1</span>
-            <span>Select Pooja Ceremony</span>
-          </div>
-          <span className="text-stone-300 hidden sm:inline">→</span>
-          <div className="flex items-center gap-2 text-stone-500 font-medium">
-            <span className="w-6 h-6 rounded-full bg-stone-100 text-stone-600 flex items-center justify-center text-[11px] font-bold">2</span>
-            <span>Pick Auspicious Date, Time & Language</span>
-          </div>
-          <span className="text-stone-300 hidden sm:inline">→</span>
-          <div className="flex items-center gap-2 text-stone-500 font-medium">
-            <span className="w-6 h-6 rounded-full bg-stone-100 text-stone-600 flex items-center justify-center text-[11px] font-bold">3</span>
-            <span>Choose Matching Pandit & Book</span>
-          </div>
-        </div>
-
         {/* Search & Category Filter */}
         <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#E8DFD2] shadow-xs space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
