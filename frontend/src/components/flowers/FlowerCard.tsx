@@ -7,12 +7,14 @@ import { Heart, Sparkles, Repeat, ShoppingCart, Check } from 'lucide-react';
 import { FlowerProduct } from '@/lib/flowersData';
 import { useCartStore } from '@/store/cartStore';
 import { useWishlistStore } from '@/store/wishlistStore';
+import { useLangStore } from '@/store/langStore';
 
 interface FlowerCardProps {
   flower: FlowerProduct;
 }
 
 export function FlowerCard({ flower }: FlowerCardProps) {
+  const { lang } = useLangStore();
   const [selectedQty, setSelectedQty] = useState<number>(
     flower.defaultQuantity || flower.availableQuantities[0] || 50
   );
@@ -95,10 +97,10 @@ export function FlowerCard({ flower }: FlowerCardProps) {
             {/* Product Title */}
             <Link href={`/flowers/${flower.slug}`} className="block group-hover:text-[#B75A22] transition-colors">
               <h3 className="font-serif text-base sm:text-lg font-bold text-[#201B19] leading-snug line-clamp-1">
-                {flower.name}
+                {lang === 'hi' && flower.nameHi ? flower.nameHi : flower.name}
               </h3>
               <p className="text-xs text-[#706862] font-normal line-clamp-1">
-                {flower.nameHi}
+                {lang === 'hi' ? flower.name : flower.nameHi}
               </p>
             </Link>
 
