@@ -20,12 +20,28 @@ import { FlowerCard } from '@/components/flowers/FlowerCard';
 import { PageHeader } from '@/components/common/PageHeader';
 import { SacredLoader } from '@/components/common/SacredLoader';
 
-const FLOWER_CATEGORIES = [
-  { id: 'cat-flower-loose', name: 'Loose Pooja Flowers', nameHi: 'ताजे खुले फूल', icon: '🌼' },
-  { id: 'cat-flower-garlands', name: 'Garlands & Malas', nameHi: 'हार एवं माला', icon: '🪷' },
-  { id: 'cat-flower-leaves', name: 'Sacred Leaves (Patra)', nameHi: 'पवित्र पत्र एवं पत्ते', icon: '🌿' },
-  { id: 'cat-flower-petals', name: 'Fresh Flower Petals', nameHi: 'ताजी पंखुड़ियाँ', icon: '🌹' },
-  { id: 'cat-flower-combos', name: 'Daily Temple Combos', nameHi: 'दैनिक मंदिर कॉम्बो', icon: '💐' },
+const FLOWER_CATEGORIES: Array<{
+  id: string;
+  name: string;
+  nameHi: string;
+  matchIds: string[];
+  matchKeywords?: string[];
+  fallbackImage: string;
+}> = [
+  { id: 'loose-flower', name: 'Loose Flowers', nameHi: 'ताजे खुले फूल', matchIds: ['loose-flower', 'loose-flower-petals'], fallbackImage: '/assets/flowers/loose-flower.svg' },
+  { id: 'mix-flower', name: 'Mix Flower', nameHi: 'मिश्रित पूजा पुष्प', matchIds: ['mix-flower'], fallbackImage: '/assets/flowers/mix-flower.svg' },
+  { id: 'daily-flower', name: 'Daily Base', nameHi: 'दैनिक पूजा फूल', matchIds: ['daily-flower'], fallbackImage: '/assets/flowers/daily-flower.svg' },
+  { id: 'garland', name: 'Garlands', nameHi: 'हार एवं माला', matchIds: ['garland'], fallbackImage: '/assets/flowers/garland.svg' },
+  { id: 'green-leaf', name: 'Green Leaf', nameHi: 'पवित्र पत्र एवं पत्ते', matchIds: ['green-leaf'], fallbackImage: '/assets/flowers/green-leaf.svg' },
+  { id: 'day-today', name: 'Day - Deity', nameHi: 'वार एवं आराध्य पुष्प', matchIds: ['day-today'], fallbackImage: '/assets/flowers/day-today.svg' },
+  { id: 'toran', name: 'Toran', nameHi: 'शुभ तोरण', matchIds: ['toran'], fallbackImage: '/assets/flowers/toran.svg' },
+  { id: 'bouquet', name: 'Bouquet', nameHi: 'पूजा गुलदस्ता', matchIds: ['bouquet'], matchKeywords: ['bouquet', 'combo'], fallbackImage: '/assets/flowers/bouquet.svg' },
+  { id: 'cut-flower', name: 'Cut Flower', nameHi: 'ताजे कट फ्लावर', matchIds: ['cut-flower'], fallbackImage: '/assets/flowers/cut-flower.svg' },
+  { id: 'car-garland', name: 'Car Garlands', nameHi: 'वाहन पूजा माला', matchIds: ['car-garland'], fallbackImage: '/assets/flowers/car-garland.svg' },
+  { id: 'varmala', name: 'Varmala', nameHi: 'वरमाला', matchIds: ['varmala'], fallbackImage: '/assets/flowers/varmala.svg' },
+  { id: 'veni', name: 'Veni', nameHi: 'वेणी गजरा', matchIds: ['veni'], fallbackImage: '/assets/flowers/veni.svg' },
+  { id: 'decor', name: 'Decore', nameHi: 'मंदिर सजावट', matchIds: ['decor'], fallbackImage: '/assets/flowers/decor.svg' },
+  { id: 'deity-thali', name: 'Deity Thali', nameHi: 'देव पूजा पुष्प थाली', matchIds: ['deity-thali'], matchKeywords: ['thali', 'archana', 'deity'], fallbackImage: '/assets/flowers/loose-flower.svg' },
 ];
 
 const POOJA_FILTERS = ['all', 'Temple', 'Regular', 'Hawan'];
@@ -73,20 +89,24 @@ export default function FlowersPage() {
     };
   }, []);
 
+  const matchesCategoryDef = (flower: FlowerProduct, cat: (typeof FLOWER_CATEGORIES)[number]) => {
+    if (cat.matchIds.includes(flower.categoryId)) return true;
+    if (cat.matchKeywords && cat.matchKeywords.length > 0) {
+      const hay = `${flower.name} ${flower.description} ${(flower.tags || []).join(' ')}`.toLowerCase();
+      return cat.matchKeywords.some((kw) => hay.includes(kw));
+    }
+    return false;
+  };
+
   const flowerCategories = useMemo(() => {
-    const counts = new Map<string, number>();
-    const firstImg = new Map<string, string>();
-    flowerProducts.forEach((f) => {
-      counts.set(f.categoryId, (counts.get(f.categoryId) || 0) + 1);
-      if (!firstImg.has(f.categoryId) && f.images?.[0]?.url) {
-        firstImg.set(f.categoryId, f.images[0].url);
-      }
+    return FLOWER_CATEGORIES.map((c) => {
+      const matching = flowerProducts.filter((f) => matchesCategoryDef(f, c));
+      return {
+        ...c,
+        image: matching[0]?.images?.[0]?.url || c.fallbackImage || '/assets/fresh-flowers-market.jpg',
+        productCount: matching.length,
+      };
     });
-    return FLOWER_CATEGORIES.map((c) => ({
-      ...c,
-      image: firstImg.get(c.id) || '/assets/fresh-flowers-market.jpg',
-      productCount: counts.get(c.id) || 0,
-    }));
   }, [flowerProducts]);
 
   // Dynamic Deities list based on selectedDay (from backend FlowerDayRule)
@@ -133,8 +153,11 @@ export default function FlowersPage() {
     return flowerProducts
       .filter((flower) => {
         // Category Filter
-        if (selectedCategory !== 'all' && flower.categoryId !== selectedCategory) {
-          return false;
+        if (selectedCategory !== 'all') {
+          const catDef = FLOWER_CATEGORIES.find((c) => c.id === selectedCategory);
+          if (catDef ? !matchesCategoryDef(flower, catDef) : flower.categoryId !== selectedCategory) {
+            return false;
+          }
         }
 
         const hay = `${flower.name} ${flower.description} ${(flower.deityOffering || []).join(' ')} ${(flower.tags || []).join(' ')}`.toLowerCase();
