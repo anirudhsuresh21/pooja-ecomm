@@ -15,7 +15,7 @@ import {
   CalendarHeart,
 } from 'lucide-react';
 import type { FlowerProduct } from '@/lib/flowersData';
-import { getPublicFlowers } from '@/lib/api';
+import { getPublicFlowers, getFlowerWorshipRules } from '@/lib/api';
 import { FlowerCard } from '@/components/flowers/FlowerCard';
 import { PageHeader } from '@/components/common/PageHeader';
 import { SacredLoader } from '@/components/common/SacredLoader';
@@ -28,166 +28,16 @@ const FLOWER_CATEGORIES = [
   { id: 'cat-flower-combos', name: 'Daily Temple Combos', nameHi: 'दैनिक मंदिर कॉम्बो', icon: '💐' },
 ];
 
-const DAY_DEITY_FLOWERS: Record<string, Array<{ deity: string; flowers: string[] }>> = {
-  sunday: [
-    {
-      deity: 'Surya Dev',
-      flowers: ['marigold', 'rose', 'hibiscus', 'lotus', 'tuberose', 'kaner', 'chrysanthemum', 'sunflower', 'champa', 'jasmine', 'mogra', 'aparajita'],
-    },
-  ],
-  monday: [
-    {
-      deity: 'Chandra Dev',
-      flowers: ['marigold', 'rose', 'white lotus', 'lotus', 'jasmine', 'mogra', 'parijat', 'tuberose'],
-    },
-    {
-      deity: 'Lord Shiva',
-      flowers: ['bel', 'bilva', 'dhatura', 'datura', 'akanda', 'arka', 'kaner', 'hibiscus', 'marigold', 'rose', 'jasmine', 'mogra', 'banana', 'aparajita', 'parijat', 'sevanthi'],
-    },
-  ],
-  tuesday: [
-    {
-      deity: 'Mangal Dev',
-      flowers: ['marigold', 'rose', 'hibiscus', 'arka', 'kaner', 'jasmine', 'chrysanthemum', 'parijat', 'aparajita'],
-    },
-    {
-      deity: 'Hanuman',
-      flowers: ['marigold', 'rose', 'jasmine', 'mogra', 'hibiscus', 'aparajita', 'arka'],
-    },
-    {
-      deity: 'Lord Kartikeya / Murugan',
-      flowers: ['red rose', 'rose', 'jasmine', 'arka', 'kaner'],
-    },
-    {
-      deity: 'Narasimha',
-      flowers: ['red lotus', 'lotus', 'jasmine', 'marigold'],
-    },
-  ],
-  wednesday: [
-    {
-      deity: 'Budh Dev',
-      flowers: ['lotus', 'jasmine', 'marigold', 'rose', 'tuberose'],
-    },
-    {
-      deity: 'Lord Ganesha',
-      flowers: ['durva', 'hibiscus', 'marigold', 'lotus', 'rose', 'jasmine', 'mogra', 'aparajita', 'parijat', 'chrysanthemum', 'tuberose', 'banana'],
-    },
-    {
-      deity: 'Lord Vishnu',
-      flowers: ['tulsi', 'lotus', 'rose', 'marigold', 'jasmine', 'mogra', 'parijat', 'tuberose', 'aparajita', 'juhi', 'kevda', 'kewda', 'chrysanthemum', 'banana'],
-    },
-    {
-      deity: 'Lord Krishna',
-      flowers: ['tulsi', 'lotus', 'marigold', 'parijat', 'kadamba', 'jasmine', 'mogra'],
-    },
-    {
-      deity: 'Lord Balaji (Venkateswara)',
-      flowers: ['tulsi', 'lotus', 'jasmine', 'mogra', 'marigold'],
-    },
-  ],
-  thursday: [
-    {
-      deity: 'Brihaspati Dev',
-      flowers: ['marigold', 'lotus', 'rose', 'jasmine', 'mogra', 'tuberose', 'parijat', 'aparajita', 'juhi', 'chrysanthemum', 'banana', 'kaner', 'kevda', 'kewda'],
-    },
-    {
-      deity: 'Lord Vishnu',
-      flowers: ['tulsi', 'lotus', 'marigold', 'rose', 'jasmine', 'mogra', 'parijat', 'juhi', 'aparajita', 'kevda', 'kewda', 'tuberose', 'chrysanthemum'],
-    },
-    {
-      deity: 'Saraswati Mata',
-      flowers: ['white lotus', 'lotus', 'white rose', 'rose', 'jasmine', 'white chrysanthemum', 'chrysanthemum'],
-    },
-    {
-      deity: 'Lord Dattatreya',
-      flowers: ['lotus', 'juhi', 'jasmine', 'champa'],
-    },
-    {
-      deity: 'Lord Jagannath',
-      flowers: ['champa', 'lotus', 'marigold', 'jasmine'],
-    },
-    {
-      deity: 'Sai Baba',
-      flowers: ['lotus', 'jasmine', 'rose'],
-    },
-  ],
-  friday: [
-    {
-      deity: 'Shukra Dev',
-      flowers: ['lotus', 'marigold', 'rose', 'jasmine'],
-    },
-    {
-      deity: 'Lakshmi Mata',
-      flowers: ['lotus', 'marigold', 'rose', 'jasmine', 'mogra', 'tuberose', 'parijat', 'kaner', 'juhi', 'chrysanthemum', 'banana'],
-    },
-    {
-      deity: 'Santoshi Mata',
-      flowers: ['marigold', 'rose', 'jasmine', 'tuberose', 'juhi', 'chrysanthemum', 'parijat'],
-    },
-    {
-      deity: 'Durga Mata',
-      flowers: ['hibiscus', 'lotus', 'marigold', 'rose', 'jasmine', 'mogra', 'tuberose', 'parijat', 'kaner', 'aparajita', 'juhi', 'chrysanthemum', 'banana'],
-    },
-    {
-      deity: 'Kali Mata',
-      flowers: ['red hibiscus', 'hibiscus', 'red rose', 'rose', 'lotus', 'parijat', 'jasmine', 'marigold', 'kaner', 'chrysanthemum', 'tuberose', 'juhi', 'banana'],
-    },
-    {
-      deity: 'Gayatri Mata',
-      flowers: ['lotus', 'jasmine', 'marigold', 'rose'],
-    },
-  ],
-  saturday: [
-    {
-      deity: 'Shani Dev',
-      flowers: ['blue aparajita', 'aparajita', 'yellow marigold', 'marigold', 'white chrysanthemum', 'chrysanthemum', 'sevanthi', 'kaner', 'arka'],
-    },
-    {
-      deity: 'Hanuman',
-      flowers: ['marigold', 'jasmine', 'rose', 'hibiscus', 'aparajita'],
-    },
-    {
-      deity: 'Lord Rama',
-      flowers: ['lotus', 'marigold', 'rose', 'jasmine', 'mogra', 'tuberose', 'parijat', 'banana'],
-    },
-    {
-      deity: 'Sita Mata',
-      flowers: ['lotus', 'jasmine', 'rose'],
-    },
-    {
-      deity: 'Lakshman',
-      flowers: ['lotus', 'jasmine', 'marigold'],
-    },
-    {
-      deity: 'Lord Vishwakarma',
-      flowers: ['lotus', 'jasmine', 'marigold', 'rose'],
-    },
-  ],
-  daily: [
-    { deity: 'Tulsi Mata', flowers: ['tulsi', 'lotus', 'marigold'] },
-    { deity: 'Ganga Mata', flowers: ['white lotus', 'lotus', 'jasmine', 'white rose', 'rose'] },
-    { deity: 'Lord Rishabhdev', flowers: ['lotus', 'jasmine', 'champa'] },
-    { deity: 'Lord Ayyappa', flowers: ['lotus', 'jasmine', 'marigold', 'tulsi'] },
-    { deity: 'Lord Bhairav', flowers: ['red hibiscus', 'hibiscus', 'red rose', 'rose', 'marigold'] },
-  ],
-};
-
-const DAY_FILTERS: Array<{ label: string; value: string }> = [
-  { label: 'All Days', value: 'all' },
-  { label: 'Sunday (Ravivar)', value: 'sunday' },
-  { label: 'Monday (Somvar)', value: 'monday' },
-  { label: 'Tuesday (Mangalvar)', value: 'tuesday' },
-  { label: 'Wednesday (Budhvar)', value: 'wednesday' },
-  { label: 'Thursday (Guruvar)', value: 'thursday' },
-  { label: 'Friday (Shukravar)', value: 'friday' },
-  { label: 'Saturday (Shanivar)', value: 'saturday' },
-  { label: 'Daily (Universal Worship)', value: 'daily' },
-];
-
 const POOJA_FILTERS = ['all', 'Temple', 'Regular', 'Hawan'];
 
 export default function FlowersPage() {
   const [flowerProducts, setFlowerProducts] = useState<FlowerProduct[]>([]);
+  const [dayFilters, setDayFilters] = useState<Array<{ label: string; value: string }>>([
+    { label: 'All Days', value: 'all' },
+  ]);
+  const [dayDeityRules, setDayDeityRules] = useState<
+    Record<string, Array<{ deity: string; flowers: string[] }>>
+  >({});
   const [loading, setLoading] = useState<boolean>(true);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedDay, setSelectedDay] = useState<string>('all');
@@ -199,13 +49,22 @@ export default function FlowersPage() {
 
   useEffect(() => {
     let active = true;
-    getPublicFlowers()
-      .then((res) => {
-        if (active && res?.data && Array.isArray(res.data)) {
-          setFlowerProducts(res.data);
+    Promise.all([
+      getPublicFlowers().catch(() => ({ data: [] })),
+      getFlowerWorshipRules().catch(() => ({ days: [], rulesByDay: {} })),
+    ])
+      .then(([flRes, rulesRes]) => {
+        if (!active) return;
+        if (flRes?.data && Array.isArray(flRes.data)) {
+          setFlowerProducts(flRes.data);
+        }
+        if (rulesRes?.days && Array.isArray(rulesRes.days) && rulesRes.days.length > 0) {
+          setDayFilters(rulesRes.days);
+        }
+        if (rulesRes?.rulesByDay) {
+          setDayDeityRules(rulesRes.rulesByDay);
         }
       })
-      .catch(() => {})
       .finally(() => {
         if (active) setLoading(false);
       });
@@ -230,12 +89,12 @@ export default function FlowersPage() {
     }));
   }, [flowerProducts]);
 
-  // Dynamic Deities list based on selectedDay
+  // Dynamic Deities list based on selectedDay (from backend FlowerDayRule)
   const availableDeities = useMemo(() => {
     if (selectedDay === 'all') {
       const seen = new Set<string>();
       const all: string[] = [];
-      Object.values(DAY_DEITY_FLOWERS).forEach((entries) => {
+      Object.values(dayDeityRules).forEach((entries) => {
         entries.forEach((e) => {
           if (!seen.has(e.deity)) {
             seen.add(e.deity);
@@ -245,28 +104,28 @@ export default function FlowersPage() {
       });
       return ['all', ...all];
     }
-    const dayEntries = DAY_DEITY_FLOWERS[selectedDay] || [];
+    const dayEntries = dayDeityRules[selectedDay] || [];
     return ['all', ...dayEntries.map((e) => e.deity)];
-  }, [selectedDay]);
+  }, [dayDeityRules, selectedDay]);
 
   const handleDayChange = (day: string) => {
     setSelectedDay(day);
     if (day !== 'all') {
-      const valid = (DAY_DEITY_FLOWERS[day] || []).some((e) => e.deity === selectedDeity);
+      const valid = (dayDeityRules[day] || []).some((e) => e.deity === selectedDeity);
       if (!valid) setSelectedDeity('all');
     }
   };
 
   // Filter & Sort Logic
   const filteredFlowers = useMemo(() => {
-    const dayEntries = selectedDay !== 'all' ? DAY_DEITY_FLOWERS[selectedDay] || [] : [];
+    const dayEntries = selectedDay !== 'all' ? dayDeityRules[selectedDay] || [] : [];
     const dayFlowerKeywords = dayEntries.flatMap((e) => e.flowers);
 
     const deityEntry =
       selectedDeity !== 'all'
         ? (selectedDay !== 'all'
             ? dayEntries.find((e) => e.deity === selectedDeity)
-            : Object.values(DAY_DEITY_FLOWERS)
+            : Object.values(dayDeityRules)
                 .flat()
                 .find((e) => e.deity === selectedDeity))
         : undefined;
@@ -347,7 +206,7 @@ export default function FlowersPage() {
         if (sortBy === 'rating') return b.rating - a.rating;
         return 0; // featured default
       });
-  }, [flowerProducts, selectedCategory, selectedDay, selectedDeity, selectedPooja, searchQuery, sortBy, priceRange]);
+  }, [flowerProducts, dayDeityRules, selectedCategory, selectedDay, selectedDeity, selectedPooja, searchQuery, sortBy, priceRange]);
 
   const activeCategoryObj = flowerCategories.find((c) => c.id === selectedCategory);
 
@@ -381,7 +240,7 @@ export default function FlowersPage() {
                   onChange={(e) => handleDayChange(e.target.value)}
                   className="w-full px-3 py-2 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] text-xs font-semibold text-[#201B19] focus:outline-none focus:ring-1 focus:ring-[#8F1D21] cursor-pointer"
                 >
-                  {DAY_FILTERS.map((d) => (
+                  {dayFilters.map((d) => (
                     <option key={d.value} value={d.value}>
                       {d.label}
                     </option>

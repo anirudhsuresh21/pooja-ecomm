@@ -463,6 +463,10 @@ export async function getFlowerBySlugApi(slug: string) {
   return fetchFromApi(`/api/flowers/${encodeURIComponent(slug)}`);
 }
 
+export async function getFlowerWorshipRules() {
+  return fetchFromApi('/api/flowers/worship-rules');
+}
+
 export async function getPublicCeremonies() {
   return fetchFromApi('/api/pandits/ceremonies');
 }

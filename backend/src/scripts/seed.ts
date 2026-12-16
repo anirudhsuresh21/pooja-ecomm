@@ -6,6 +6,7 @@ import { Category } from '../models/Category';
 import { Brand } from '../models/Brand';
 import { Product } from '../models/Product';
 import { Flower } from '../models/Flower';
+import { FlowerDayRule } from '../models/FlowerDayRule';
 import { Kit } from '../models/Kit';
 import { Pandit } from '../models/Pandit';
 import { Ceremony } from '../models/Ceremony';
@@ -292,7 +293,49 @@ async function seedDatabase() {
   const insertedReviews = await Review.insertMany(reviewDocs);
   console.log(`Seeded ${insertedReviews.length} reviews.`);
 
-  // 11. Default StoreSettings (Auspicious Muhurat dates)
+  // 11. Seed Flower Day -> Deity -> Offering Flowers Rules
+  const flowerDayRules = [
+    { day: 'sunday', dayLabel: 'Sunday (Ravivar)', sortOrder: 1, deity: 'Surya Dev', flowers: ['marigold', 'rose', 'hibiscus', 'lotus', 'tuberose', 'kaner', 'chrysanthemum', 'sunflower', 'champa', 'jasmine', 'mogra', 'aparajita'] },
+    { day: 'monday', dayLabel: 'Monday (Somvar)', sortOrder: 2, deity: 'Chandra Dev', flowers: ['marigold', 'rose', 'white lotus', 'lotus', 'jasmine', 'mogra', 'parijat', 'tuberose'] },
+    { day: 'monday', dayLabel: 'Monday (Somvar)', sortOrder: 2, deity: 'Lord Shiva', flowers: ['bel', 'bilva', 'dhatura', 'datura', 'akanda', 'arka', 'kaner', 'hibiscus', 'marigold', 'rose', 'jasmine', 'mogra', 'banana', 'aparajita', 'parijat', 'sevanthi'] },
+    { day: 'tuesday', dayLabel: 'Tuesday (Mangalvar)', sortOrder: 3, deity: 'Mangal Dev', flowers: ['marigold', 'rose', 'hibiscus', 'arka', 'kaner', 'jasmine', 'chrysanthemum', 'parijat', 'aparajita'] },
+    { day: 'tuesday', dayLabel: 'Tuesday (Mangalvar)', sortOrder: 3, deity: 'Hanuman', flowers: ['marigold', 'rose', 'jasmine', 'mogra', 'hibiscus', 'aparajita', 'arka'] },
+    { day: 'tuesday', dayLabel: 'Tuesday (Mangalvar)', sortOrder: 3, deity: 'Lord Kartikeya / Murugan', flowers: ['red rose', 'rose', 'jasmine', 'arka', 'kaner'] },
+    { day: 'tuesday', dayLabel: 'Tuesday (Mangalvar)', sortOrder: 3, deity: 'Narasimha', flowers: ['red lotus', 'lotus', 'jasmine', 'marigold'] },
+    { day: 'wednesday', dayLabel: 'Wednesday (Budhvar)', sortOrder: 4, deity: 'Budh Dev', flowers: ['lotus', 'jasmine', 'marigold', 'rose', 'tuberose'] },
+    { day: 'wednesday', dayLabel: 'Wednesday (Budhvar)', sortOrder: 4, deity: 'Lord Ganesha', flowers: ['durva', 'hibiscus', 'marigold', 'lotus', 'rose', 'jasmine', 'mogra', 'aparajita', 'parijat', 'chrysanthemum', 'tuberose', 'banana'] },
+    { day: 'wednesday', dayLabel: 'Wednesday (Budhvar)', sortOrder: 4, deity: 'Lord Vishnu', flowers: ['tulsi', 'lotus', 'rose', 'marigold', 'jasmine', 'mogra', 'parijat', 'tuberose', 'aparajita', 'juhi', 'kevda', 'kewda', 'chrysanthemum', 'banana'] },
+    { day: 'wednesday', dayLabel: 'Wednesday (Budhvar)', sortOrder: 4, deity: 'Lord Krishna', flowers: ['tulsi', 'lotus', 'marigold', 'parijat', 'kadamba', 'jasmine', 'mogra'] },
+    { day: 'wednesday', dayLabel: 'Wednesday (Budhvar)', sortOrder: 4, deity: 'Lord Balaji (Venkateswara)', flowers: ['tulsi', 'lotus', 'jasmine', 'mogra', 'marigold'] },
+    { day: 'thursday', dayLabel: 'Thursday (Guruvar)', sortOrder: 5, deity: 'Brihaspati Dev', flowers: ['marigold', 'lotus', 'rose', 'jasmine', 'mogra', 'tuberose', 'parijat', 'aparajita', 'juhi', 'chrysanthemum', 'banana', 'kaner', 'kevda', 'kewda'] },
+    { day: 'thursday', dayLabel: 'Thursday (Guruvar)', sortOrder: 5, deity: 'Lord Vishnu', flowers: ['tulsi', 'lotus', 'marigold', 'rose', 'jasmine', 'mogra', 'parijat', 'juhi', 'aparajita', 'kevda', 'kewda', 'tuberose', 'chrysanthemum'] },
+    { day: 'thursday', dayLabel: 'Thursday (Guruvar)', sortOrder: 5, deity: 'Saraswati Mata', flowers: ['white lotus', 'lotus', 'white rose', 'rose', 'jasmine', 'white chrysanthemum', 'chrysanthemum'] },
+    { day: 'thursday', dayLabel: 'Thursday (Guruvar)', sortOrder: 5, deity: 'Lord Dattatreya', flowers: ['lotus', 'juhi', 'jasmine', 'champa'] },
+    { day: 'thursday', dayLabel: 'Thursday (Guruvar)', sortOrder: 5, deity: 'Lord Jagannath', flowers: ['champa', 'lotus', 'marigold', 'jasmine'] },
+    { day: 'thursday', dayLabel: 'Thursday (Guruvar)', sortOrder: 5, deity: 'Sai Baba', flowers: ['lotus', 'jasmine', 'rose'] },
+    { day: 'friday', dayLabel: 'Friday (Shukravar)', sortOrder: 6, deity: 'Shukra Dev', flowers: ['lotus', 'marigold', 'rose', 'jasmine'] },
+    { day: 'friday', dayLabel: 'Friday (Shukravar)', sortOrder: 6, deity: 'Lakshmi Mata', flowers: ['lotus', 'marigold', 'rose', 'jasmine', 'mogra', 'tuberose', 'parijat', 'kaner', 'juhi', 'chrysanthemum', 'banana'] },
+    { day: 'friday', dayLabel: 'Friday (Shukravar)', sortOrder: 6, deity: 'Santoshi Mata', flowers: ['marigold', 'rose', 'jasmine', 'tuberose', 'juhi', 'chrysanthemum', 'parijat'] },
+    { day: 'friday', dayLabel: 'Friday (Shukravar)', sortOrder: 6, deity: 'Durga Mata', flowers: ['hibiscus', 'lotus', 'marigold', 'rose', 'jasmine', 'mogra', 'tuberose', 'parijat', 'kaner', 'aparajita', 'juhi', 'chrysanthemum', 'banana'] },
+    { day: 'friday', dayLabel: 'Friday (Shukravar)', sortOrder: 6, deity: 'Kali Mata', flowers: ['red hibiscus', 'hibiscus', 'red rose', 'rose', 'lotus', 'parijat', 'jasmine', 'marigold', 'kaner', 'chrysanthemum', 'tuberose', 'juhi', 'banana'] },
+    { day: 'friday', dayLabel: 'Friday (Shukravar)', sortOrder: 6, deity: 'Gayatri Mata', flowers: ['lotus', 'jasmine', 'marigold', 'rose'] },
+    { day: 'saturday', dayLabel: 'Saturday (Shanivar)', sortOrder: 7, deity: 'Shani Dev', flowers: ['blue aparajita', 'aparajita', 'yellow marigold', 'marigold', 'white chrysanthemum', 'chrysanthemum', 'sevanthi', 'kaner', 'arka'] },
+    { day: 'saturday', dayLabel: 'Saturday (Shanivar)', sortOrder: 7, deity: 'Hanuman', flowers: ['marigold', 'jasmine', 'rose', 'hibiscus', 'aparajita'] },
+    { day: 'saturday', dayLabel: 'Saturday (Shanivar)', sortOrder: 7, deity: 'Lord Rama', flowers: ['lotus', 'marigold', 'rose', 'jasmine', 'mogra', 'tuberose', 'parijat', 'banana'] },
+    { day: 'saturday', dayLabel: 'Saturday (Shanivar)', sortOrder: 7, deity: 'Sita Mata', flowers: ['lotus', 'jasmine', 'rose'] },
+    { day: 'saturday', dayLabel: 'Saturday (Shanivar)', sortOrder: 7, deity: 'Lakshman', flowers: ['lotus', 'jasmine', 'marigold'] },
+    { day: 'saturday', dayLabel: 'Saturday (Shanivar)', sortOrder: 7, deity: 'Lord Vishwakarma', flowers: ['lotus', 'jasmine', 'marigold', 'rose'] },
+    { day: 'daily', dayLabel: 'Daily (Universal Worship)', sortOrder: 8, deity: 'Tulsi Mata', flowers: ['tulsi', 'lotus', 'marigold'] },
+    { day: 'daily', dayLabel: 'Daily (Universal Worship)', sortOrder: 8, deity: 'Ganga Mata', flowers: ['white lotus', 'lotus', 'jasmine', 'white rose', 'rose'] },
+    { day: 'daily', dayLabel: 'Daily (Universal Worship)', sortOrder: 8, deity: 'Lord Rishabhdev', flowers: ['lotus', 'jasmine', 'champa'] },
+    { day: 'daily', dayLabel: 'Daily (Universal Worship)', sortOrder: 8, deity: 'Lord Ayyappa', flowers: ['lotus', 'jasmine', 'marigold', 'tulsi'] },
+    { day: 'daily', dayLabel: 'Daily (Universal Worship)', sortOrder: 8, deity: 'Lord Bhairav', flowers: ['red hibiscus', 'hibiscus', 'red rose', 'rose', 'marigold'] },
+  ];
+  await FlowerDayRule.deleteMany({});
+  const insertedFlowerRules = await FlowerDayRule.insertMany(flowerDayRules);
+  console.log(`Seeded ${insertedFlowerRules.length} flower day-deity rules.`);
+
+  // 12. Default StoreSettings (Auspicious Muhurat dates)
   await StoreSettings.findOneAndUpdate(
     { key: 'default' },
     {
