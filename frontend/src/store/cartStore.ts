@@ -72,6 +72,11 @@ export interface CartItem {
   kitDetails?: {
     occasion?: string;
     kitType?: string;
+    poojaDate?: string;
+    poojaTime?: string;
+    withFlower?: boolean;
+    withPandit?: boolean;
+    paymentOption?: 'upi' | 'cod';
     components: KitComponentDetail[];
     kitDiscount?: number;
   };
