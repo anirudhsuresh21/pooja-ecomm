@@ -71,7 +71,7 @@ function PoojaKitBookContent() {
   useEffect(() => {
     let active = true;
     Promise.all([
-      getPublicKits().catch(() => ({ kits: [] })),
+      getPublicKits({ all: true }).catch(() => ({ kits: [] })),
       getApiProducts({ limit: 100 }).catch(() => ({ data: [] })),
     ])
       .then(([kitsRes, prodRes]) => {

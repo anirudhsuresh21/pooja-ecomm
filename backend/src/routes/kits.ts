@@ -40,15 +40,48 @@ const DEFAULT_KITS = [
   },
 ];
 
+const MONTH_NAMES = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+];
+
 // GET /api/kits
-router.get('/', async (_req: Request, res: Response) => {
+router.get('/', async (req: Request, res: Response) => {
   try {
-    let kits = await Kit.find({ isActive: true }).populate('components.product').sort({ isFeatured: -1, createdAt: -1 }).lean();
-    if (kits.length === 0) {
+    const showAll = req.query.all === 'true';
+    const parsedMonth = req.query.month ? parseInt(String(req.query.month), 10) : NaN;
+    const currentMonth =
+      Number.isInteger(parsedMonth) && parsedMonth >= 1 && parsedMonth <= 12
+        ? parsedMonth
+        : new Date().getMonth() + 1;
+
+    let allActive = await Kit.find({ isActive: true })
+      .populate('components.product')
+      .sort({ isFeatured: -1, createdAt: -1 })
+      .lean();
+
+    if (allActive.length === 0) {
       await Kit.insertMany(DEFAULT_KITS, { ordered: false }).catch(() => {});
-      kits = await Kit.find({ isActive: true }).populate('components.product').sort({ isFeatured: -1, createdAt: -1 }).lean();
+      allActive = await Kit.find({ isActive: true })
+        .populate('components.product')
+        .sort({ isFeatured: -1, createdAt: -1 })
+        .lean();
     }
-    return res.json({ success: true, kits });
+
+    const kits = showAll
+      ? allActive
+      : allActive.filter((k: any) => {
+          const months: number[] = Array.isArray(k.activeMonths) ? k.activeMonths : [];
+          // Empty activeMonths means year-round kit; otherwise only show in matching calendar months
+          return months.length === 0 || months.includes(currentMonth);
+        });
+
+    return res.json({
+      success: true,
+      currentMonth,
+      currentMonthName: MONTH_NAMES[currentMonth - 1],
+      kits,
+    });
   } catch (error: any) {
     return res.status(500).json({ error: error.message || 'Failed to fetch pooja kits.' });
   }

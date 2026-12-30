@@ -179,30 +179,147 @@ async function seedDatabase() {
   );
   console.log(`Seeded ${insertedFlowers.length} flowers.`);
 
-  // 5. Pooja Kits
+  // 5. Pooja Kits (with Festival Calendar activeMonths)
   await Kit.deleteMany({});
-  const kitDocs = (seedData.poojaKits || []).map((k: any) => ({
-    name: k.name,
-    nameHi: k.nameHi || k.name,
-    slug: k.slug || k.id,
-    occasion: k.occasion || 'Sacred Pooja',
-    description: k.description || '',
-    image: k.imageUrl || '/assets/products/satyanarayan-pooja-kit.jpg',
-    discountPercent: 10,
-    allowAllProductsAsOptional: true,
-    components: (k.components || []).map((c: any) => ({
-      productId: c.productId,
-      productName: c.productName,
-      price: Number(c.price || 0),
-      defaultQty: Number(c.quantity || 1),
-      minQty: Number(c.minQty ?? 1),
-      maxQty: Number(c.maxQty ?? 5),
-      isMandatory: Boolean(c.isMandatory),
-      isOptional: !Boolean(c.isMandatory),
-    })),
-    isActive: true,
-    isFeatured: true,
-  }));
+  const kitDocs = (seedData.poojaKits || []).map((k: any) => {
+    const slugLow = String(k.slug || k.id || '').toLowerCase();
+    let activeMonths: number[] = [];
+    let category = 'Daily & Vrat';
+    let deities = ['Lord Ganesha', 'Lord Vishnu'];
+    if (slugLow.includes('diwali') || slugLow.includes('lakshmi')) {
+      activeMonths = [10, 11];
+      category = 'Festival Kits';
+      deities = ['Maa Lakshmi', 'Lord Ganesha', 'Lord Kuber'];
+    } else if (slugLow.includes('ganesh')) {
+      activeMonths = [8, 9];
+      category = 'Festival Kits';
+      deities = ['Lord Ganesha', 'Riddhi-Siddhi'];
+    } else if (slugLow.includes('satyanarayan')) {
+      activeMonths = [];
+      category = 'Daily & Vrat';
+      deities = ['Lord Vishnu', 'Lord Ganesha', 'Maa Lakshmi'];
+    }
+    return {
+      name: k.name,
+      nameHi: k.nameHi || k.name,
+      slug: k.slug || k.id,
+      occasion: k.occasion || 'Sacred Pooja',
+      category,
+      duration: k.estimatedDuration || '2 – 3 Hours',
+      deities,
+      activeMonths,
+      description: k.description || '',
+      image: k.imageUrl || '/assets/products/satyanarayan-pooja-kit.jpg',
+      discountPercent: 10,
+      allowAllProductsAsOptional: true,
+      components: (k.components || []).map((c: any) => ({
+        productId: c.productId,
+        productName: c.productName,
+        price: Number(c.price || 0),
+        defaultQty: Number(c.quantity || 1),
+        minQty: Number(c.minQty ?? 1),
+        maxQty: Number(c.maxQty ?? 5),
+        isMandatory: Boolean(c.isMandatory),
+        isOptional: !Boolean(c.isMandatory),
+      })),
+      isActive: true,
+      isFeatured: true,
+    };
+  });
+
+  const extraCalendarKits = [
+    {
+      name: 'Griha Pravesh & Vastu Shanti Kit',
+      nameHi: 'गृह प्रवेश एवं वास्तु शांति किट',
+      slug: 'griha-pravesh-vastu-kit',
+      occasion: 'Griha Pravesh',
+      category: 'Griha Pravesh',
+      duration: '3 – 4 Hours',
+      deities: ['Vastu Purush', 'Lord Ganesha', 'Navagraha'],
+      activeMonths: [], // Year-round
+      description: 'Complete housewarming samagri kit with Brass Kalash, Navagraha Samidha, Cow Ghee, and Vastu purification essentials.',
+      image: '/assets/products/satyanarayan-pooja-kit.jpg',
+      discountPercent: 10,
+      allowAllProductsAsOptional: true,
+      components: [
+        { productId: 'kalash-nariyal', productName: 'Pure Copper Kalash & Coconut', price: 499, defaultQty: 1, minQty: 1, maxQty: 2, isMandatory: true, isOptional: false },
+        { productId: 'havan-samagri', productName: 'Vedic Havan Samagri (500g) & Samidha', price: 249, defaultQty: 1, minQty: 1, maxQty: 4, isMandatory: true, isOptional: false },
+        { productId: 'pure-desi-ghee', productName: 'Pure Desi Cow Ghee (500ml)', price: 399, defaultQty: 1, minQty: 1, maxQty: 3, isMandatory: true, isOptional: false },
+        { productId: 'navgraha-samidha', productName: 'Navgraha 9-Wood Samidha Bundle', price: 199, defaultQty: 1, minQty: 0, maxQty: 2, isMandatory: false, isOptional: true },
+      ],
+      isActive: true,
+      isFeatured: true,
+    },
+    {
+      name: 'Pausha & Makar Sankranti Pooja Kit',
+      nameHi: 'पौष एवं मकर संक्रांति पूजा किट',
+      slug: 'pausha-makar-sankranti-kit',
+      occasion: 'Makar Sankranti & Pausha',
+      category: 'Festival Kits',
+      duration: '1.5 – 2 Hours',
+      deities: ['Surya Dev', 'Lord Vishnu', 'Shani Dev'],
+      activeMonths: [12, 1], // December & January
+      description: 'Auspicious winter solstice & Surya Arghya kit with Copper Kalash, Black & White Til, Pure Ghee, and Roli-Akshat.',
+      image: '/assets/products/ganesh-kit-curated.jpg',
+      discountPercent: 12,
+      allowAllProductsAsOptional: true,
+      components: [
+        { productId: 'copper-kalash', productName: 'Pure Copper Surya Arghya Kalash', price: 449, defaultQty: 1, minQty: 1, maxQty: 2, isMandatory: true, isOptional: false },
+        { productId: 'pooja-til', productName: 'Sacred Black & White Til (250g)', price: 79, defaultQty: 1, minQty: 1, maxQty: 4, isMandatory: true, isOptional: false },
+        { productId: 'pure-desi-ghee', productName: 'Pure Desi Cow Ghee (250ml)', price: 249, defaultQty: 1, minQty: 1, maxQty: 3, isMandatory: true, isOptional: false },
+        { productId: 'camphor-100g', productName: 'Bhimseni Kapoor (100g)', price: 99, defaultQty: 1, minQty: 0, maxQty: 2, isMandatory: false, isOptional: true },
+      ],
+      isActive: true,
+      isFeatured: true,
+    },
+    {
+      name: 'Maha Shivratri Rudrabhishek Kit',
+      nameHi: 'महाशिवरात्रि रुद्राभिषेक पूजा किट',
+      slug: 'maha-shivratri-rudrabhishek-kit',
+      occasion: 'Maha Shivratri',
+      category: 'Festival Kits',
+      duration: '2.5 – 3.5 Hours',
+      deities: ['Lord Shiva', 'Maa Parvati', 'Nandi Dev'],
+      activeMonths: [2, 3], // February & March
+      description: 'Sacred Shiva Rudrabhishek kit featuring Shiv Chandan, Gangajal, Pure Honey, Bilva essence, and Panchamrit bowls.',
+      image: '/assets/products/satyanarayan-pooja-kit.jpg',
+      discountPercent: 10,
+      allowAllProductsAsOptional: true,
+      components: [
+        { productId: 'gangajal-500ml', productName: 'Pure Haridwar Gangajal (500ml)', price: 95, defaultQty: 1, minQty: 1, maxQty: 4, isMandatory: true, isOptional: false },
+        { productId: 'shiv-chandan', productName: 'Shiv Chandan Tripundra Paste (100g)', price: 99, defaultQty: 1, minQty: 1, maxQty: 3, isMandatory: true, isOptional: false },
+        { productId: 'pooja-honey', productName: 'Pure Forest Pooja Honey (250g)', price: 179, defaultQty: 1, minQty: 1, maxQty: 3, isMandatory: true, isOptional: false },
+      ],
+      isActive: true,
+      isFeatured: true,
+    },
+    {
+      name: 'Navratri Durga Sthapana Kit',
+      nameHi: 'नवरात्रि माँ दुर्गा स्थापना किट',
+      slug: 'navratri-durga-sthapana-kit',
+      occasion: 'Navratri',
+      category: 'Festival Kits',
+      duration: '2 – 3 Hours',
+      deities: ['Maa Durga', 'Maa Kali', 'Maa Saraswati'],
+      activeMonths: [3, 4, 9, 10], // Chaitra & Sharad Navratri
+      description: 'Complete 9-night Ghatasthapana kit with Sacred Jau, Red Chunri, Sindoor-Kumkum, Akhand Diya, and Havan Samagri.',
+      image: '/assets/products/ganesh-kit-curated.jpg',
+      discountPercent: 15,
+      allowAllProductsAsOptional: true,
+      components: [
+        { productId: 'sacred-jau', productName: 'Sacred Jau (Barley) 250g', price: 59, defaultQty: 1, minQty: 1, maxQty: 3, isMandatory: true, isOptional: false },
+        { productId: 'sindoor-kumkum', productName: 'Sindoor, Kumkum & Chunri Set', price: 149, defaultQty: 1, minQty: 1, maxQty: 3, isMandatory: true, isOptional: false },
+        { productId: 'havan-samagri', productName: 'Vedic Havan Samagri (500g)', price: 220, defaultQty: 1, minQty: 0, maxQty: 3, isMandatory: false, isOptional: true },
+      ],
+      isActive: true,
+      isFeatured: true,
+    },
+  ];
+
+  const existingSlugs = new Set(kitDocs.map((k: any) => k.slug));
+  for (const ek of extraCalendarKits) {
+    if (!existingSlugs.has(ek.slug)) kitDocs.push(ek);
+  }
   const insertedKits = await Kit.insertMany(kitDocs);
   console.log(`Seeded ${insertedKits.length} pooja kits.`);
 

@@ -17,6 +17,10 @@ export interface IKit extends Document {
   nameHi?: string;
   slug: string;
   occasion: string;
+  category: string;
+  duration: string;
+  deities: string[];
+  activeMonths: number[];
   description: string;
   image: string;
   discountPercent: number;
@@ -49,6 +53,10 @@ const KitSchema = new Schema<IKit>(
     nameHi: { type: String, trim: true },
     slug: { type: String, required: true, unique: true, lowercase: true },
     occasion: { type: String, required: true, trim: true },
+    category: { type: String, default: 'Daily & Vrat', trim: true },
+    duration: { type: String, default: '60 – 90 mins', trim: true },
+    deities: [{ type: String }],
+    activeMonths: [{ type: Number, min: 1, max: 12 }],
     description: { type: String, default: '' },
     image: { type: String, default: '/assets/products/satyanarayan-pooja-kit.jpg' },
     discountPercent: { type: Number, default: 10, min: 0, max: 80 },

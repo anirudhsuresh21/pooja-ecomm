@@ -354,8 +354,12 @@ export async function mapBrandProducts(brandId: string, productIds: string[], ac
   });
 }
 
-export async function getPublicKits() {
-  return fetchFromApi('/api/kits');
+export async function getPublicKits(params: { month?: number; all?: boolean } = {}) {
+  const q = new URLSearchParams();
+  if (params.month) q.set('month', String(params.month));
+  if (params.all) q.set('all', 'true');
+  const qStr = q.toString();
+  return fetchFromApi(`/api/kits${qStr ? `?${qStr}` : ''}`);
 }
 
 export async function getAdminKits() {
