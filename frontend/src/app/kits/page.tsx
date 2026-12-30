@@ -34,9 +34,10 @@ interface CalendarKitItem {
 const KIT_CATEGORIES = [
   { id: 'all', label: 'All Kits' },
   { id: 'Festival Kits', label: 'Festival Kits' },
+  { id: 'Vrat & Upvas', label: 'Vrat & Upvas' },
+  { id: 'Havan & Homam', label: 'Havan & Homam' },
   { id: 'Daily & Vrat', label: 'Daily & Vrat' },
   { id: 'Griha Pravesh', label: 'Griha Pravesh' },
-  { id: 'Havan & Homam', label: 'Havan & Homam' },
 ];
 
 function PoojaKitsDirectoryContent() {
