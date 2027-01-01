@@ -75,11 +75,11 @@ router.post('/verify-otp', async (req: Request, res: Response) => {
 
 /**
  * PATCH /api/auth/profile
- * Update profile details (name, email, gotra) after mobile login
+ * Update profile details (name, email) after mobile login
  */
 router.patch('/profile', async (req: Request, res: Response) => {
   try {
-    const { phone, name, email, gotra } = req.body;
+    const { phone, name, email } = req.body;
     if (!phone) {
       return res.status(400).json({ error: 'Phone number is required.' });
     }
@@ -92,7 +92,6 @@ router.patch('/profile', async (req: Request, res: Response) => {
     const updateFields: any = {};
     if (name?.trim()) updateFields.name = name.trim();
     if (email?.trim()) updateFields.email = email.trim();
-    if (gotra?.trim()) updateFields.gotra = gotra.trim();
 
     const user = await User.findOneAndUpdate(
       { phone: formattedPhone },
@@ -115,7 +114,6 @@ router.patch('/profile', async (req: Request, res: Response) => {
         phone: user.phone,
         name: user.name,
         email: user.email,
-        gotra: (user as any).gotra,
         role: user.role,
       },
     });

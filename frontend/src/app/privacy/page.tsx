@@ -20,7 +20,7 @@ export default function PrivacyPolicyPage() {
             <h1 className="text-2xl font-serif font-bold">Privacy & Sacred Devotee Data Protection</h1>
           </div>
           <p className="text-stone-700 text-sm leading-relaxed">
-            At Pooja Bhandar, we deeply respect your personal privacy and religious sanctum. Information collected for pooja booking (such as Yajman names, Gotra, address, and contact numbers) is strictly used to conduct authentic Vedic rituals and fulfill sacred samagri deliveries.
+            At Pooja Bhandar, we deeply respect your personal privacy and religious sanctum. Information collected for pooja booking (such as Yajman names, address, and contact numbers) is strictly used to conduct authentic Vedic rituals and fulfill sacred samagri deliveries.
           </p>
           <h2 className="text-lg font-serif font-bold text-stone-900">1. Information We Collect</h2>
           <p className="text-stone-600 text-sm leading-relaxed">

@@ -211,20 +211,61 @@ export function AdminOrderInspectorModal({
                 Line Items ({order.items?.length || 1})
               </h4>
               <div className="divide-y divide-[#FAF7F0] border border-[#E8DFD2] rounded-2xl overflow-hidden bg-white text-xs">
-                {(order.items || []).map((it: any, idx: number) => (
-                  <div key={idx} className="p-3 flex items-center justify-between">
-                    <div>
-                      <p className="font-bold text-[#201B19]">{it.name}</p>
-                      <p className="text-[11px] text-[#8C7E74]">Unit: {formatPrice(it.price || 0)}</p>
+                {(order.items || []).map((it: any, idx: number) => {
+                  const details = it.details || {};
+                  return (
+                    <div key={idx} className="p-3 space-y-2">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <p className="font-bold text-[#201B19]">{it.name}</p>
+                          <p className="text-[11px] text-[#8C7E74]">Unit: {formatPrice(it.price || 0)}</p>
+                        </div>
+                        <div className="text-right">
+                          <span className="font-semibold text-[#5C4E46] block">Qty: {it.qty || it.quantity || 1}</span>
+                          <span className="font-bold text-[#68171B]">
+                            {formatPrice((it.price || 0) * (it.qty || it.quantity || 1))}
+                          </span>
+                        </div>
+                      </div>
+                      {(details.preferredLanguage || details.panditPreference || details.poojaDate) && (
+                        <div className="p-2.5 rounded-xl bg-[#FAF7F0] border border-[#E8DFD2] text-[11px] space-y-1 text-[#3C312B]">
+                          {details.poojaDate && (
+                            <div>
+                              <strong>Pooja Date/Time:</strong> {details.poojaDate} {details.poojaTime || ''}
+                            </div>
+                          )}
+                          {details.preferredLanguage && (
+                            <div>
+                              <strong>Preferred Pandit Language:</strong> {details.preferredLanguage}
+                            </div>
+                          )}
+                          {details.panditPreference && (
+                            <div>
+                              <strong>Pandit Preference:</strong>{' '}
+                              {details.panditPreference === 'preferred' && details.selectedPandit
+                                ? `Preferred — ${details.selectedPandit.name}`
+                                : details.panditPreference === 'assign'
+                                ? 'Assign Available Pandit'
+                                : 'No Pandit Required'}
+                            </div>
+                          )}
+                          {Array.isArray(details.selectedFlowers) && details.selectedFlowers.length > 0 && (
+                            <div>
+                              <strong>Selected Flowers:</strong>{' '}
+                              {details.selectedFlowers.map((f: any) => `${f.name} (x${f.qty})`).join(', ')}
+                            </div>
+                          )}
+                          {Array.isArray(details.extraSamagri) && details.extraSamagri.length > 0 && (
+                            <div>
+                              <strong>Extra Samagri:</strong>{' '}
+                              {details.extraSamagri.map((e: any) => `${e.name} (x${e.qty})`).join(', ')}
+                            </div>
+                          )}
+                        </div>
+                      )}
                     </div>
-                    <div className="text-right">
-                      <span className="font-semibold text-[#5C4E46] block">Qty: {it.qty || it.quantity || 1}</span>
-                      <span className="font-bold text-[#68171B]">
-                        {formatPrice((it.price || 0) * (it.qty || it.quantity || 1))}
-                      </span>
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
 

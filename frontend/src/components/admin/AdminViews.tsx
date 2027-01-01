@@ -1520,12 +1520,14 @@ export function HelpSupportView() {
 export function PoojaKitsManagerView({
   kits,
   products,
+  flowers = [],
   onCreateKit,
   onUpdateKit,
   onDeleteKit,
 }: {
   kits: any[];
   products: any[];
+  flowers?: any[];
   onCreateKit: (payload: any) => Promise<void>;
   onUpdateKit: (id: string, payload: any) => Promise<void>;
   onDeleteKit: (id: string) => Promise<void>;
@@ -1538,8 +1540,11 @@ export function PoojaKitsManagerView({
   const [description, setDescription] = useState('');
   const [discountPercent, setDiscountPercent] = useState(10);
   const [allowAllProductsAsOptional, setAllowAllProductsAsOptional] = useState(true);
+  const [enableFlowerRecommendations, setEnableFlowerRecommendations] = useState(true);
   const [components, setComponents] = useState<any[]>([]);
+  const [recommendedFlowers, setRecommendedFlowers] = useState<any[]>([]);
   const [productSearch, setProductSearch] = useState('');
+  const [flowerSearch, setFlowerSearch] = useState('');
   const [saving, setSaving] = useState(false);
 
   const openNewBuilder = () => {
@@ -1550,7 +1555,10 @@ export function PoojaKitsManagerView({
     setDescription('');
     setDiscountPercent(10);
     setAllowAllProductsAsOptional(true);
+    setEnableFlowerRecommendations(true);
     setComponents([]);
+    setRecommendedFlowers([]);
+    setFlowerSearch('');
     setShowBuilder(true);
   };
 
@@ -1562,7 +1570,20 @@ export function PoojaKitsManagerView({
     setDescription(kit.description || '');
     setDiscountPercent(kit.discountPercent ?? 10);
     setAllowAllProductsAsOptional(kit.allowAllProductsAsOptional !== false);
+    setEnableFlowerRecommendations(kit.enableFlowerRecommendations !== false);
     setComponents(kit.components || []);
+    setRecommendedFlowers(
+      (kit.recommendedFlowers || []).map((rf: any, idx: number) => ({
+        flower: rf.flower?._id || rf.flower || undefined,
+        flowerId: String(rf.flowerId || rf.flower?.id || rf.flower?.slug || ''),
+        flowerName: rf.flowerName || rf.flower?.name || 'Sacred Flower',
+        defaultQty: Number(rf.defaultQty ?? 1),
+        isMandatory: Boolean(rf.isMandatory),
+        sortOrder: Number(rf.sortOrder ?? idx),
+        isActive: rf.isActive !== false,
+      }))
+    );
+    setFlowerSearch('');
     setShowBuilder(true);
   };
 
@@ -1615,6 +1636,46 @@ export function PoojaKitsManagerView({
     setComponents((prev) => [...prev, ...additions]);
   };
 
+  const toggleFlowerInKit = (fl: any) => {
+    const fid = String(fl.id || fl.slug || fl._id);
+    const exists = recommendedFlowers.find((rf) => rf.flowerId === fid);
+    if (exists) {
+      setRecommendedFlowers((prev) =>
+        prev.filter((rf) => rf.flowerId !== fid).map((rf, idx) => ({ ...rf, sortOrder: idx }))
+      );
+    } else {
+      setRecommendedFlowers((prev) => [
+        ...prev,
+        {
+          flower: fl._id && String(fl._id).length === 24 ? fl._id : undefined,
+          flowerId: fid,
+          flowerName: fl.name,
+          defaultQty: 1,
+          isMandatory: false,
+          sortOrder: prev.length,
+          isActive: true,
+        },
+      ]);
+    }
+  };
+
+  const updateRecommendedFlower = (fid: string, patch: Record<string, any>) => {
+    setRecommendedFlowers((prev) =>
+      prev.map((rf) => (rf.flowerId === fid ? { ...rf, ...patch } : rf))
+    );
+  };
+
+  const moveRecommendedFlower = (index: number, direction: -1 | 1) => {
+    const target = index + direction;
+    if (target < 0 || target >= recommendedFlowers.length) return;
+    setRecommendedFlowers((prev) => {
+      const next = [...prev];
+      const [moved] = next.splice(index, 1);
+      next.splice(target, 0, moved);
+      return next.map((rf, idx) => ({ ...rf, sortOrder: idx }));
+    });
+  };
+
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) return;
@@ -1627,7 +1688,9 @@ export function PoojaKitsManagerView({
         description: description.trim(),
         discountPercent: Number(discountPercent) || 0,
         allowAllProductsAsOptional,
+        enableFlowerRecommendations,
         components,
+        recommendedFlowers: recommendedFlowers.map((rf, idx) => ({ ...rf, sortOrder: idx })),
       };
       if (editingKit) {
         await onUpdateKit(editingKit._id || editingKit.slug, payload);
@@ -1642,6 +1705,13 @@ export function PoojaKitsManagerView({
 
   const filteredCatalog = products.filter((p) =>
     !productSearch.trim() ? true : p.name.toLowerCase().includes(productSearch.toLowerCase())
+  );
+  const filteredFlowers = flowers.filter((f) =>
+    !flowerSearch.trim()
+      ? true
+      : `${f.name || ''} ${(f.deityOffering || []).join(' ')} ${f.categoryName || ''}`
+          .toLowerCase()
+          .includes(flowerSearch.toLowerCase())
   );
 
   return (
@@ -1710,6 +1780,11 @@ export function PoojaKitsManagerView({
                       ✓ All Catalogue Products Allowed
                     </span>
                   )}
+                  <span className="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 font-semibold text-[10px]">
+                    {(kit.recommendedFlowers || []).length > 0
+                      ? `${kit.recommendedFlowers.length} Curated Flowers`
+                      : 'Auto Contextual Flowers'}
+                  </span>
                 </div>
               </div>
             );
@@ -1868,6 +1943,141 @@ export function PoojaKitsManagerView({
                       </div>
                     );
                   })}
+                </div>
+              </div>
+
+              {/* Recommended Flowers and Offerings Section */}
+              <div className="space-y-3 pt-3 border-t border-[#E8DFD2]">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <h4 className="font-serif font-bold text-sm text-[#8F1D21]">
+                      Recommended Flowers and Offerings ({recommendedFlowers.length} selected)
+                    </h4>
+                    <p className="text-[11px] text-[#8C7E74]">
+                      Link flower catalogue items for this pooja. Leave empty to use contextual deity matching automatically.
+                    </p>
+                  </div>
+                  <label className="flex items-center gap-2 font-bold text-[#201B19] cursor-pointer shrink-0">
+                    <input
+                      type="checkbox"
+                      checked={enableFlowerRecommendations}
+                      onChange={(e) => setEnableFlowerRecommendations(e.target.checked)}
+                      className="w-4 h-4 accent-[#8F1D21]"
+                    />
+                    <span>Enable Recommendations</span>
+                  </label>
+                </div>
+
+                {recommendedFlowers.length > 0 && (
+                  <div className="space-y-1.5 bg-[#FAF7F0] p-3 rounded-2xl border border-[#E8DFD2]">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#8C7E74] block">
+                      Selected Flowers Order & Rules
+                    </span>
+                    {recommendedFlowers.map((rf, idx) => (
+                      <div
+                        key={rf.flowerId}
+                        className="flex flex-wrap items-center justify-between gap-2 bg-white px-3 py-2 rounded-xl border border-[#E8DFD2]"
+                      >
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className="text-[10px] font-bold text-[#8C7E74] w-5">#{idx + 1}</span>
+                          <span className="font-semibold text-[#201B19] truncate">{rf.flowerName}</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <label className="flex items-center gap-1 text-[10px] text-[#5C4E46]">
+                            <span>Qty:</span>
+                            <input
+                              type="number"
+                              min={1}
+                              max={20}
+                              value={rf.defaultQty}
+                              onChange={(e) =>
+                                updateRecommendedFlower(rf.flowerId, {
+                                  defaultQty: Math.max(1, Number(e.target.value) || 1),
+                                })
+                              }
+                              className="w-12 px-1.5 py-0.5 rounded border border-[#E8DFD2] bg-[#FAF7F0] text-center font-bold"
+                            />
+                          </label>
+                          <button
+                            type="button"
+                            onClick={() => updateRecommendedFlower(rf.flowerId, { isMandatory: !rf.isMandatory })}
+                            className={`px-2 py-0.5 rounded text-[10px] font-bold cursor-pointer ${
+                              rf.isMandatory ? 'bg-emerald-600 text-white' : 'bg-stone-100 text-stone-700'
+                            }`}
+                          >
+                            {rf.isMandatory ? 'Mandatory' : 'Optional'}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => moveRecommendedFlower(idx, -1)}
+                            disabled={idx === 0}
+                            className="px-1.5 py-0.5 rounded border border-[#E8DFD2] disabled:opacity-30 cursor-pointer"
+                            title="Move up"
+                          >
+                            ↑
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => moveRecommendedFlower(idx, 1)}
+                            disabled={idx === recommendedFlowers.length - 1}
+                            className="px-1.5 py-0.5 rounded border border-[#E8DFD2] disabled:opacity-30 cursor-pointer"
+                            title="Move down"
+                          >
+                            ↓
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => toggleFlowerInKit({ id: rf.flowerId })}
+                            className="text-rose-600 hover:underline text-[10px] font-bold cursor-pointer"
+                          >
+                            Remove
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-bold text-[#201B19]">Search Flower Catalogue</span>
+                  <input
+                    type="text"
+                    value={flowerSearch}
+                    onChange={(e) => setFlowerSearch(e.target.value)}
+                    placeholder="Search hibiscus, lotus, durva, bel..."
+                    className="px-3 py-1 rounded-lg border border-[#E8DFD2] bg-[#FAF7F0] w-60"
+                  />
+                </div>
+                <div className="max-h-48 overflow-y-auto border border-[#E8DFD2] rounded-2xl divide-y divide-[#FAF7F0]">
+                  {filteredFlowers.slice(0, 40).map((fl) => {
+                    const fid = String(fl.id || fl.slug || fl._id);
+                    const isSelected = recommendedFlowers.some((rf) => rf.flowerId === fid);
+                    return (
+                      <label
+                        key={fid}
+                        className="px-3 py-2 flex items-center justify-between gap-2 hover:bg-[#FAF7F0]/50 cursor-pointer"
+                      >
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <input
+                            type="checkbox"
+                            checked={isSelected}
+                            onChange={() => toggleFlowerInKit(fl)}
+                            className="w-4 h-4 accent-[#8F1D21] shrink-0"
+                          />
+                          <span className="font-semibold text-[#201B19] truncate">{fl.name}</span>
+                          <span className="text-[10px] text-[#8C7E74] shrink-0">
+                            {fl.categoryName}
+                          </span>
+                        </div>
+                        <span className="font-bold text-[#8F1D21] shrink-0">
+                          {formatPrice(fl.discountedPrice ?? fl.price ?? 0)}
+                        </span>
+                      </label>
+                    );
+                  })}
+                  {filteredFlowers.length === 0 && (
+                    <div className="p-4 text-center text-[#8C7E74]">No matching flowers found.</div>
+                  )}
                 </div>
               </div>
             </div>

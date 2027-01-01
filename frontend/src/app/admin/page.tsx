@@ -73,6 +73,7 @@ import {
   createAdminKit,
   updateAdminKit,
   deleteAdminKit,
+  getPublicFlowers,
 } from '@/lib/api';
 import { SalesPerformanceChart, CategoryDonutChart } from '@/components/admin/AdminCharts';
 import { AdminOrderInspectorModal } from '@/components/admin/AdminOrderInspectorModal';
@@ -188,6 +189,7 @@ export default function AdminControlCentrePage() {
   const [categories, setCategories] = useState<any[]>([]);
   const [brands, setBrands] = useState<any[]>([]);
   const [kits, setKits] = useState<any[]>([]);
+  const [flowers, setFlowers] = useState<any[]>([]);
   const [customers, setCustomers] = useState<any[]>([]);
   const [campaigns, setCampaigns] = useState<any[]>([]);
   const [auditLogs, setAuditLogs] = useState<any[]>([]);
@@ -218,13 +220,14 @@ export default function AdminControlCentrePage() {
   const loadDashboardData = useCallback(async () => {
     setLoadingData(true);
     try {
-      const [ovRes, ordRes, prodRes, catRes, brandRes, kitRes] = await Promise.all([
+      const [ovRes, ordRes, prodRes, catRes, brandRes, kitRes, flRes] = await Promise.all([
         getAdminOverview(daysFilter),
         getAdminOrders(),
         getAdminProducts(),
         getAdminCategories(),
         getAdminBrands().catch(() => ({ brands: [] })),
         getAdminKits().catch(() => ({ kits: [] })),
+        getPublicFlowers().catch(() => ({ data: [] })),
       ]);
       setBackendConnected(true);
       if (ovRes?.success) setOverview(ovRes);
@@ -233,6 +236,7 @@ export default function AdminControlCentrePage() {
       if (catRes?.categories) setCategories(catRes.categories);
       if (brandRes?.brands) setBrands(brandRes.brands);
       if (kitRes?.kits) setKits(kitRes.kits);
+      if (flRes?.data) setFlowers(flRes.data);
     } catch {
       setBackendConnected(false);
       // Graceful fallback if offline
@@ -1328,6 +1332,7 @@ export default function AdminControlCentrePage() {
             <PoojaKitsManagerView
               kits={kits}
               products={products}
+              flowers={flowers}
               onCreateKit={handleCreateKit}
               onUpdateKit={handleUpdateKit}
               onDeleteKit={handleDeleteKit}

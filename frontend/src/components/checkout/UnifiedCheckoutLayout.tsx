@@ -23,6 +23,9 @@ export interface UnifiedCheckoutProps {
   customSubtotal?: number;
   customShipping?: number;
   workflowType?: 'ecommerce' | 'kit' | 'subscription' | 'pandit' | 'clothes';
+  bookingSessionId?: string;
+  initialPreferredDate?: string;
+  initialPreferredTime?: string;
   onOrderSuccess?: (orderId: string) => void;
   pageTitle?: string;
   pageSubtitle?: string;
@@ -34,6 +37,9 @@ export function UnifiedCheckoutLayout({
   customSubtotal,
   customShipping,
   workflowType,
+  bookingSessionId,
+  initialPreferredDate,
+  initialPreferredTime,
   onOrderSuccess,
   pageTitle = 'Sacred Checkout & Booking Confirmation',
   pageSubtitle = 'Review order details and confirm delivery / ceremony muhurat',
@@ -71,12 +77,13 @@ export function UnifiedCheckoutLayout({
 
   // Delivery & Ritual Preferences
   const [preferredDate, setPreferredDate] = useState<string>(() => {
+    if (initialPreferredDate) return initialPreferredDate;
     const d = new Date();
     d.setDate(d.getDate() + 2);
     return d.toISOString().split('T')[0];
   });
   const [preferredTimeSlot, setPreferredTimeSlot] = useState<string>(
-    'Morning Muhurat (07:00 AM – 09:30 AM)'
+    initialPreferredTime || 'Morning Muhurat (07:00 AM – 09:30 AM)'
   );
   const [deliveryInstructions, setDeliveryInstructions] = useState<string>('');
   const [bookingNotes, setBookingNotes] = useState<string>('');
@@ -123,7 +130,12 @@ export function UnifiedCheckoutLayout({
   const effectiveTotal = Math.max(0, rawSubtotal - effectiveDiscount + rawShipping);
 
   // Check types of items in cart
-  const hasCeremony = items.some((i) => i.type === 'pandit' || !!i.panditDetails);
+  const hasCeremony = items.some(
+    (i) =>
+      i.type === 'pandit' ||
+      !!i.panditDetails ||
+      (i.kitDetails?.panditPreference && i.kitDetails.panditPreference !== 'none')
+  );
   const hasSubscription = items.some((i) => i.type === 'subscription' || !!i.subscriptionDetails);
 
   // First subscription item details if any
@@ -188,6 +200,7 @@ export function UnifiedCheckoutLayout({
           clothesDetails: i.clothesDetails,
         })),
         discountCode: appliedCoupon?.code,
+        bookingSessionId,
         paymentMethod: 'UPI QR',
         paymentProof: {
           utrNumber: paymentProof.utrNumber.trim(),

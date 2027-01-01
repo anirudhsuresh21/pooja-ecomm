@@ -31,7 +31,6 @@ interface UserProfile {
   name: string;
   email: string;
   phone: string;
-  gotra?: string;
   isLoggedIn: boolean;
 }
 
@@ -50,7 +49,6 @@ function AccountContent() {
   const [phoneInput, setPhoneInput] = useState<string>('');
   const [nameInput, setNameInput] = useState<string>('');
   const [emailInput, setEmailInput] = useState<string>('');
-  const [gotraInput, setGotraInput] = useState<string>('');
   const [otpDigits, setOtpDigits] = useState<string[]>(['', '', '', '', '', '']);
   const [authLoading, setAuthLoading] = useState<boolean>(false);
   const [authError, setAuthError] = useState<string | null>(null);
@@ -199,13 +197,12 @@ function AccountContent() {
     }
     setAuthLoading(true);
     try {
-      await updateProfileApi(phoneInput, nameInput.trim(), emailInput.trim(), gotraInput.trim()).catch(() => null);
+      await updateProfileApi(phoneInput, nameInput.trim(), emailInput.trim()).catch(() => null);
     } catch {}
 
     updateProfile({
       name: nameInput.trim(),
       email: emailInput.trim(),
-      gotra: gotraInput.trim(),
     });
     setAuthLoading(false);
     setAuthStep('phone');
@@ -676,19 +673,6 @@ function AccountContent() {
                     value={emailInput}
                     onChange={(e) => setEmailInput(e.target.value)}
                     placeholder="name@example.com"
-                    className="w-full p-3 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] font-medium text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#8F1D21]"
-                  />
-                </div>
-
-                <div>
-                  <label className="font-bold text-stone-700 block mb-1">
-                    Gotra (Optional)
-                  </label>
-                  <input
-                    type="text"
-                    value={gotraInput}
-                    onChange={(e) => setGotraInput(e.target.value)}
-                    placeholder="e.g. Kashyap, Bhardwaj"
                     className="w-full p-3 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] font-medium text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#8F1D21]"
                   />
                 </div>

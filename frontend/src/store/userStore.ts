@@ -22,7 +22,6 @@ export interface UserProfile {
   phone: string;
   name: string;
   email?: string;
-  gotra?: string;
   role: 'customer' | 'admin';
   isLoggedIn: boolean;
   isProfileComplete: boolean;
@@ -33,7 +32,7 @@ interface UserState {
   addresses: SavedAddress[];
   setUser: (user: UserProfile | null) => void;
   loginWithPhone: (phone: string, existingName?: string) => { isNewUser: boolean };
-  updateProfile: (details: { name: string; email?: string; gotra?: string }) => void;
+  updateProfile: (details: { name: string; email?: string }) => void;
   logout: () => void;
   addAddress: (addr: Omit<SavedAddress, 'id'>) => SavedAddress;
   editAddress: (id: string, addr: Partial<SavedAddress>) => void;
@@ -66,7 +65,6 @@ export const useUserStore = create<UserState>()(
           phone: formattedPhone,
           name: nameToUse,
           email: current?.email || '',
-          gotra: current?.gotra || '',
           role: 'customer',
           isLoggedIn: true,
           isProfileComplete,
@@ -76,7 +74,7 @@ export const useUserStore = create<UserState>()(
         return { isNewUser: !isProfileComplete };
       },
 
-      updateProfile: (details: { name: string; email?: string; gotra?: string }) => {
+      updateProfile: (details: { name: string; email?: string }) => {
         set((state) => {
           if (!state.user) return state;
           return {
@@ -84,7 +82,6 @@ export const useUserStore = create<UserState>()(
               ...state.user,
               name: details.name.trim(),
               email: details.email?.trim() || state.user.email,
-              gotra: details.gotra?.trim() || state.user.gotra,
               isProfileComplete: Boolean(details.name.trim().length > 0),
             },
           };

@@ -7,21 +7,78 @@ import { StoreSettings } from '../models/StoreSettings';
 
 const router = Router();
 
+// GET /api/pandits/languages
+router.get('/languages', async (_req: Request, res: Response) => {
+  try {
+    const pandits = await Pandit.find({ isActive: true }).select('languages').lean();
+    const counts = new Map<string, number>();
+    for (const p of pandits) {
+      for (const lang of p.languages || []) {
+        const clean = String(lang).trim();
+        if (clean) counts.set(clean, (counts.get(clean) || 0) + 1);
+      }
+    }
+    const languages = Array.from(counts.entries())
+      .map(([name, count]) => ({ name, count }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+    return res.json({ success: true, languages });
+  } catch (error: any) {
+    return res.status(500).json({ error: error.message || 'Failed to fetch supported languages' });
+  }
+});
+
 // GET /api/pandits
 router.get('/', async (req: Request, res: Response) => {
   try {
-    const { language, location } = req.query;
+    const { language, location, date, timeSlot, pooja } = req.query;
     const filter: any = { isActive: true };
 
-    if (language && language !== 'all') {
-      filter.languages = language;
+    if (language && language !== 'all' && language !== 'No Preference') {
+      filter.languages = { $regex: `^${String(language).trim()}$`, $options: 'i' };
     }
     if (location && location !== 'all') {
-      filter.location = { $regex: location, $options: 'i' };
+      filter.location = { $regex: String(location).trim(), $options: 'i' };
     }
 
-    const pandits = await Pandit.find(filter).sort({ rating: -1 }).lean();
-    return res.json({ success: true, pandits });
+    let pandits = await Pandit.find(filter).sort({ rating: -1 }).lean();
+
+    if (pooja && String(pooja).trim() && String(pooja) !== 'all') {
+      const pLower = String(pooja).trim().toLowerCase();
+      const words = pLower.split(/\s+/).filter((w) => w.length > 3);
+      pandits.sort((a: any, b: any) => {
+        const aSpecs = (a.specialties || []).join(' ').toLowerCase();
+        const bSpecs = (b.specialties || []).join(' ').toLowerCase();
+        const aScore = words.filter((w) => aSpecs.includes(w)).length;
+        const bScore = words.filter((w) => bSpecs.includes(w)).length;
+        return bScore - aScore || (b.rating || 0) - (a.rating || 0);
+      });
+    }
+
+    let bookedPanditIds = new Set<string>();
+    if (date && timeSlot) {
+      const bookedOrders = await Order.find({
+        'deliveryPreferences.preferredDate': String(date),
+        'deliveryPreferences.preferredTimeSlot': String(timeSlot),
+        status: { $in: ['Pending', 'Confirmed'] },
+      })
+        .select('items.productId items.details')
+        .lean();
+
+      for (const ord of bookedOrders) {
+        for (const it of ord.items || []) {
+          if (it.productId) bookedPanditIds.add(String(it.productId));
+          const selectedPanditId = (it as any).details?.selectedPandit?.id;
+          if (selectedPanditId) bookedPanditIds.add(String(selectedPanditId));
+        }
+      }
+    }
+
+    const enriched = pandits.map((p: any) => ({
+      ...p,
+      isAvailableForSlot: !bookedPanditIds.has(String(p.id)) && !bookedPanditIds.has(String(p._id)),
+    }));
+
+    return res.json({ success: true, pandits: enriched });
   } catch (error: any) {
     return res.status(500).json({ error: error.message || 'Failed to fetch pandits' });
   }

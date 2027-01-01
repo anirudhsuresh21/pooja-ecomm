@@ -734,7 +734,11 @@ router.put('/settings', async (req: Request, res: Response) => {
  */
 router.get('/kits', async (_req: Request, res: Response) => {
   try {
-    const kits = await Kit.find().populate('components.product').sort({ createdAt: -1 }).lean();
+    const kits = await Kit.find()
+      .populate('components.product')
+      .populate('recommendedFlowers.flower')
+      .sort({ createdAt: -1 })
+      .lean();
     return res.json({ success: true, kits });
   } catch (error: any) {
     return res.status(500).json({ error: error.message || 'Failed to fetch kits.' });
@@ -747,7 +751,20 @@ router.get('/kits', async (_req: Request, res: Response) => {
  */
 router.post('/kits', async (req: Request, res: Response) => {
   try {
-    const { name, nameHi, occasion, description, image, discountPercent, allowAllProductsAsOptional, components, isFeatured, actor } = req.body;
+    const {
+      name,
+      nameHi,
+      occasion,
+      description,
+      image,
+      discountPercent,
+      allowAllProductsAsOptional,
+      enableFlowerRecommendations,
+      components,
+      recommendedFlowers,
+      isFeatured,
+      actor,
+    } = req.body;
     if (!name || !occasion) {
       return res.status(400).json({ error: 'Kit name and occasion are required.' });
     }
@@ -761,7 +778,9 @@ router.post('/kits', async (req: Request, res: Response) => {
       image: image || '/assets/products/satyanarayan-pooja-kit.jpg',
       discountPercent: Number(discountPercent ?? 10),
       allowAllProductsAsOptional: allowAllProductsAsOptional !== false,
+      enableFlowerRecommendations: enableFlowerRecommendations !== false,
       components: Array.isArray(components) ? components : [],
+      recommendedFlowers: Array.isArray(recommendedFlowers) ? recommendedFlowers : [],
       isFeatured: Boolean(isFeatured),
       isActive: true,
     });
@@ -785,7 +804,9 @@ router.put('/kits/:id', async (req: Request, res: Response) => {
       { $or: [{ slug: req.params.id }, ...(isObjId ? [{ _id: req.params.id }] : [])] },
       { $set: payload },
       { new: true }
-    );
+    )
+      .populate('components.product')
+      .populate('recommendedFlowers.flower');
     if (!kit) return res.status(404).json({ error: 'Kit not found.' });
 
     await recordAudit(actor || 'Admin', 'KIT_UPDATED', 'product', kit.slug, `Updated Pooja Kit "${kit.name}"`);

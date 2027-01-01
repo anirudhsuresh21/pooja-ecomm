@@ -2,6 +2,9 @@ import { Router, Request, Response } from 'express';
 import mongoose from 'mongoose';
 import { Order } from '../models/Order';
 import { Product } from '../models/Product';
+import { Kit } from '../models/Kit';
+import { Flower } from '../models/Flower';
+import { Pandit } from '../models/Pandit';
 import { Coupon } from '../models/Coupon';
 import { User } from '../models/User';
 import { StoreSettings } from '../models/StoreSettings';
@@ -45,6 +48,172 @@ router.post('/scan-upi-screenshot', async (req: Request, res: Response) => {
 });
 
 /**
+ * Authoritative Kit Pricing & Inventory Resolver
+ */
+async function resolveAuthoritativeKitItem(item: any, checkStock = false) {
+  const details = item.kitDetails || {};
+  const kitSlugOrId = details.kitSlug || details.kitId || item.kitSlug;
+  const kitDoc: any = kitSlugOrId
+    ? await Kit.findOne({
+        $or: [
+          { slug: kitSlugOrId },
+          ...(mongoose.isValidObjectId(kitSlugOrId) ? [{ _id: kitSlugOrId }] : []),
+        ],
+        isActive: true,
+      })
+        .populate('components.product')
+        .lean()
+    : null;
+
+  const selectedComponents = Array.isArray(details.components) ? details.components : [];
+  const selectedExtraSamagri = Array.isArray(details.extraSamagri) ? details.extraSamagri : [];
+  const selectedFlowers = Array.isArray(details.selectedFlowers) ? details.selectedFlowers : [];
+
+  let componentsSubtotal = 0;
+  const includedProductKeys = new Set<string>();
+  const stockUpdates: Array<{ model: 'product' | 'flower'; doc: any; qty: number }> = [];
+
+  for (const comp of selectedComponents) {
+    const qty = Math.max(1, parseInt(comp.qty || 1, 10));
+    const compKey = String(comp.productId || '');
+    if (compKey) includedProductKeys.add(compKey.toLowerCase());
+    if (comp.name) includedProductKeys.add(String(comp.name).trim().toLowerCase());
+
+    let unitPrice = Number(comp.price || 0);
+    if (kitDoc) {
+      const dbComp = (kitDoc.components || []).find(
+        (c: any) => String(c.productId) === compKey || String(c.product?._id) === compKey
+      );
+      if (dbComp) {
+        unitPrice = Number(dbComp.price ?? dbComp.product?.discountedPrice ?? dbComp.product?.price ?? unitPrice);
+      }
+    }
+    if (compKey) {
+      const prodDoc = await Product.findOne({
+        $or: [
+          { slug: compKey },
+          { id: compKey },
+          ...(mongoose.isValidObjectId(compKey) ? [{ _id: compKey }] : []),
+        ],
+      });
+      if (prodDoc) {
+        unitPrice = Number(prodDoc.discountedPrice ?? prodDoc.price ?? unitPrice);
+        if (checkStock && prodDoc.stock > 0 && prodDoc.stock < qty) {
+          throw new Error(`Insufficient stock for "${prodDoc.name}". Only ${prodDoc.stock} left.`);
+        }
+        if (checkStock) stockUpdates.push({ model: 'product', doc: prodDoc, qty });
+      }
+    }
+    componentsSubtotal += unitPrice * qty;
+  }
+
+  let extraSamagriSubtotal = 0;
+  for (const extra of selectedExtraSamagri) {
+    const qty = Math.max(1, parseInt(extra.qty || 1, 10));
+    const key = String(extra.productId || '');
+    let unitPrice = Number(extra.price || 0);
+    if (key) {
+      const prodDoc = await Product.findOne({
+        $or: [
+          { slug: key },
+          { id: key },
+          ...(mongoose.isValidObjectId(key) ? [{ _id: key }] : []),
+        ],
+      });
+      if (prodDoc) {
+        unitPrice = Number(prodDoc.discountedPrice ?? prodDoc.price ?? unitPrice);
+        if (checkStock && prodDoc.availability === 'out_of_stock') {
+          throw new Error(`"${prodDoc.name}" is currently out of stock.`);
+        }
+        if (checkStock && prodDoc.stock < qty) {
+          throw new Error(`Insufficient stock for "${prodDoc.name}". Only ${prodDoc.stock} available.`);
+        }
+        if (checkStock) stockUpdates.push({ model: 'product', doc: prodDoc, qty });
+      }
+    }
+    extraSamagriSubtotal += unitPrice * qty;
+  }
+
+  let flowersSubtotal = 0;
+  for (const fl of selectedFlowers) {
+    const qty = Math.max(1, parseInt(fl.qty || 1, 10));
+    const key = String(fl.flowerId || fl.slug || '');
+    const flNameLow = String(fl.name || '').trim().toLowerCase();
+    // Prevent accidental duplicate charge if already included as a kit component
+    if ((key && includedProductKeys.has(key.toLowerCase())) || (flNameLow && includedProductKeys.has(flNameLow))) {
+      continue;
+    }
+
+    let unitPrice = Number(fl.price || 0);
+    if (key) {
+      const flowerDoc = await Flower.findOne({
+        $or: [
+          { id: key },
+          { slug: key },
+          ...(mongoose.isValidObjectId(key) ? [{ _id: key }] : []),
+        ],
+      });
+      if (flowerDoc) {
+        unitPrice = Number(flowerDoc.discountedPrice ?? flowerDoc.price ?? unitPrice);
+        if (checkStock && flowerDoc.availability === 'out_of_stock') {
+          throw new Error(`"${flowerDoc.name}" is currently out of stock.`);
+        }
+        if (checkStock && flowerDoc.stock < qty) {
+          throw new Error(`Insufficient stock for "${flowerDoc.name}". Only ${flowerDoc.stock} available.`);
+        }
+        if (checkStock) stockUpdates.push({ model: 'flower', doc: flowerDoc, qty });
+      }
+    }
+    flowersSubtotal += unitPrice * qty;
+  }
+
+  let panditCharge = 0;
+  const panditPref = details.panditPreference || (details.withPandit ? 'assign' : 'none');
+  if (panditPref === 'preferred' && details.selectedPandit?.id) {
+    const pKey = String(details.selectedPandit.id);
+    const panditDoc: any = await Pandit.findOne({
+      $or: [{ id: pKey }, ...(mongoose.isValidObjectId(pKey) ? [{ _id: pKey }] : [])],
+      isActive: true,
+    }).lean();
+    if (!panditDoc) {
+      throw new Error('Selected Pandit is no longer available.');
+    }
+    if (checkStock && details.poojaDate && details.poojaTime) {
+      const conflict = await Order.findOne({
+        $or: [
+          { 'items.productId': panditDoc.id },
+          { 'items.details.selectedPandit.id': panditDoc.id },
+        ],
+        'deliveryPreferences.preferredDate': details.poojaDate,
+        'deliveryPreferences.preferredTimeSlot': details.poojaTime,
+        status: { $in: ['Pending', 'Confirmed'] },
+      }).lean();
+      if (conflict) {
+        throw new Error(`${panditDoc.name} is already booked for ${details.poojaDate} at ${details.poojaTime}. Please choose another Pandit or time.`);
+      }
+    }
+    panditCharge = Number(panditDoc.priceWithoutSamagri || 2100);
+  } else if (panditPref === 'assign') {
+    panditCharge = 2100;
+  }
+
+  const hasStructuredItems =
+    selectedComponents.length > 0 ||
+    selectedExtraSamagri.length > 0 ||
+    selectedFlowers.length > 0 ||
+    panditCharge > 0;
+
+  const authoritativePrice = hasStructuredItems
+    ? componentsSubtotal + extraSamagriSubtotal + flowersSubtotal + panditCharge
+    : Number(item.price || 1499);
+
+  return {
+    authoritativePrice,
+    stockUpdates,
+  };
+}
+
+/**
  * POST /api/checkout/calculate
  * Authoritative Backend Price Calculation.
  */
@@ -59,21 +228,29 @@ router.post('/calculate', async (req: Request, res: Response) => {
   let hasCeremony = false;
   let hasSubscription = false;
 
-  for (const item of items) {
-    const qty = Math.max(1, parseInt(item.quantity || item.qty || 1, 10));
+  try {
+    for (const item of items) {
+      const qty = Math.max(1, parseInt(item.quantity || item.qty || 1, 10));
 
-    if (item.type === 'pandit') {
-      hasCeremony = true;
-      subtotal += (item.price || 2100) * qty;
-    } else if (item.type === 'subscription') {
-      hasSubscription = true;
-      subtotal += (item.price || 936) * qty;
-    } else if (item.type === 'kit') {
-      subtotal += (item.price || 1499) * qty;
-    } else {
-      const unitPrice = item.price || 199;
-      subtotal += unitPrice * qty;
+      if (item.type === 'pandit') {
+        hasCeremony = true;
+        subtotal += (item.price || 2100) * qty;
+      } else if (item.type === 'subscription') {
+        hasSubscription = true;
+        subtotal += (item.price || 936) * qty;
+      } else if (item.type === 'kit') {
+        if (item.kitDetails?.panditPreference && item.kitDetails.panditPreference !== 'none') {
+          hasCeremony = true;
+        }
+        const resolved = await resolveAuthoritativeKitItem(item, false);
+        subtotal += resolved.authoritativePrice * qty;
+      } else {
+        const unitPrice = item.price || 199;
+        subtotal += unitPrice * qty;
+      }
     }
+  } catch (err: any) {
+    return res.status(400).json({ error: err.message || 'Invalid kit configuration.' });
   }
 
   const deliveryCharge = hasSubscription || subtotal >= 499 ? 0 : 49;
@@ -118,7 +295,7 @@ router.post('/calculate', async (req: Request, res: Response) => {
  * Saves authoritative order to MongoDB and updates stock
  */
 router.post('/orders', async (req: Request, res: Response) => {
-  const { customer, shippingAddress, deliveryPreferences, items, paymentMethod, discountCode, paymentProof } = req.body;
+  const { customer, shippingAddress, deliveryPreferences, items, paymentMethod, discountCode, paymentProof, bookingSessionId } = req.body;
 
   if (!customer?.phone || !shippingAddress?.line1) {
     return res.status(400).json({ error: 'Customer phone and shipping address are required.' });
@@ -129,11 +306,42 @@ router.post('/orders', async (req: Request, res: Response) => {
   }
 
   try {
+    // 0. Prevent duplicate booking submissions for dedicated booking sessions
+    if (bookingSessionId) {
+      const existingBooking = await Order.findOne({
+        'items.details.bookingSessionId': String(bookingSessionId),
+      }).lean();
+      if (existingBooking) {
+        return res.status(200).json({
+          success: true,
+          duplicatePrevented: true,
+          order: existingBooking,
+        });
+      }
+    }
+
     // 1. Calculate authoritative pricing & validate inventory
     let subtotal = 0;
+    const kitStockUpdates: Array<{ model: 'product' | 'flower'; doc: any; qty: number }> = [];
+    const normalizedItems: any[] = [];
+
     for (const item of items) {
       const qty = Math.max(1, parseInt(item.quantity || item.qty || 1, 10));
+
+      if (item.type === 'kit') {
+        const resolved = await resolveAuthoritativeKitItem(item, true);
+        kitStockUpdates.push(...resolved.stockUpdates);
+        subtotal += resolved.authoritativePrice * qty;
+        normalizedItems.push({
+          ...item,
+          price: resolved.authoritativePrice,
+          qty,
+        });
+        continue;
+      }
+
       subtotal += (item.price || 99) * qty;
+      normalizedItems.push({ ...item, qty });
 
       // Real-time inventory check and decrement
       const productSlugOrId = item.id || item.productId;
@@ -148,7 +356,6 @@ router.post('/orders', async (req: Request, res: Response) => {
               error: `Insufficient stock for "${product.name}". Only ${product.stock} left in stock.`,
             });
           }
-          // Decrement stock
           product.stock = Math.max(0, product.stock - qty);
           if (product.stock === 0) {
             product.availability = 'out_of_stock';
@@ -156,6 +363,15 @@ router.post('/orders', async (req: Request, res: Response) => {
           await product.save();
         }
       }
+    }
+
+    // Decrement authoritative stock for kit extra Samagri & selected flowers
+    for (const upd of kitStockUpdates) {
+      upd.doc.stock = Math.max(0, upd.doc.stock - upd.qty);
+      if (upd.doc.stock === 0) {
+        upd.doc.availability = 'out_of_stock';
+      }
+      await upd.doc.save();
     }
 
     // Coupon discount with expiration & maxDiscount cap
@@ -287,14 +503,17 @@ router.post('/orders', async (req: Request, res: Response) => {
       customer,
       shippingAddress,
       deliveryPreferences,
-      items: items.map((i: any) => ({
+      items: normalizedItems.map((i: any) => ({
         productId: i.id || i.productId,
         name: i.name,
-        price: i.price,
-        qty: i.quantity || i.qty || 1,
+        price: Number(i.price || 0),
+        qty: Number(i.qty || i.quantity || 1),
         type: i.type || 'product',
         variant: i.variant,
-        details: i.kitDetails || i.subscriptionDetails || i.panditDetails || i.clothesDetails,
+        details: {
+          ...(i.kitDetails || i.subscriptionDetails || i.panditDetails || i.clothesDetails || i.details || {}),
+          ...(bookingSessionId ? { bookingSessionId } : {}),
+        },
       })),
       pricing: {
         subtotal,

@@ -34,7 +34,6 @@ export function MobileOtpModal({
   // Profile completion states
   const [fullName, setFullName] = useState<string>('');
   const [email, setEmail] = useState<string>('');
-  const [gotra, setGotra] = useState<string>('');
 
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
   const recaptchaVerifierRef = useRef<RecaptchaVerifier | null>(null);
@@ -48,7 +47,6 @@ export function MobileOtpModal({
       setError(null);
       setFullName('');
       setEmail('');
-      setGotra('');
       setCountdown(30);
       setConfirmationResult(null);
     }
@@ -272,13 +270,12 @@ export function MobileOtpModal({
 
     setLoading(true);
     try {
-      await updateProfileApi(phoneNumber, fullName.trim(), email.trim(), gotra.trim()).catch(() => null);
+      await updateProfileApi(phoneNumber, fullName.trim(), email.trim()).catch(() => null);
     } catch {}
 
     updateProfile({
       name: fullName.trim(),
       email: email.trim(),
-      gotra: gotra.trim(),
     });
     setLoading(false);
     setStep('success');
@@ -469,22 +466,6 @@ export function MobileOtpModal({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@example.com"
-                  className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-[#E8DFD2] bg-white font-medium text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#8F1D21]"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block font-bold text-stone-700 mb-1">
-                Gotra / Family Tradition <span className="text-stone-400 font-normal">(Optional, for rituals)</span>
-              </label>
-              <div className="relative">
-                <Sparkles size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" />
-                <input
-                  type="text"
-                  value={gotra}
-                  onChange={(e) => setGotra(e.target.value)}
-                  placeholder="e.g. Kashyap, Bhardwaj, Vashistha"
                   className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-[#E8DFD2] bg-white font-medium text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#8F1D21]"
                 />
               </div>

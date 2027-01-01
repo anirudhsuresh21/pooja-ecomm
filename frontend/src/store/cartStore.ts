@@ -70,15 +70,49 @@ export interface CartItem {
   // Rich workflow specific details
   kitComponents?: { productId: string; name: string; qty: number }[];
   kitDetails?: {
+    bookingSessionId?: string;
+    kitId?: string;
+    kitSlug?: string;
     occasion?: string;
     kitType?: string;
     poojaDate?: string;
+    poojaDateIso?: string;
     poojaTime?: string;
     withFlower?: boolean;
     withPandit?: boolean;
+    preferredLanguage?: string;
+    panditPreference?: 'none' | 'assign' | 'preferred';
+    selectedPandit?: any;
+    extraSamagri?: Array<{
+      productId: string;
+      name: string;
+      price: number;
+      qty: number;
+      weight?: string;
+      imageUrl?: string;
+    }>;
+    selectedFlowers?: Array<{
+      flowerId: string;
+      slug?: string;
+      name: string;
+      price: number;
+      qty: number;
+      quantityUnit?: string;
+      isMandatory?: boolean;
+      imageUrl?: string;
+    }>;
     paymentOption?: 'upi' | 'cod';
     components: KitComponentDetail[];
     kitDiscount?: number;
+    priceBreakdown?: {
+      kitItemsTotal: number;
+      extraSamagriTotal: number;
+      flowersTotal: number;
+      panditCharge: number;
+      subtotal: number;
+      deliveryCharge: number;
+      total: number;
+    };
   };
   subscriptionDetails?: SubscriptionDetail;
   panditDetails?: PanditBookingDetail;

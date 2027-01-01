@@ -59,10 +59,10 @@ export async function verifyOtpApi(phone: string, otp: string, name?: string) {
   });
 }
 
-export async function updateProfileApi(phone: string, name: string, email?: string, gotra?: string) {
+export async function updateProfileApi(phone: string, name: string, email?: string) {
   return fetchFromApi('/api/auth/profile', {
     method: 'PATCH',
-    body: JSON.stringify({ phone, name, email, gotra }),
+    body: JSON.stringify({ phone, name, email }),
   });
 }
 
@@ -479,8 +479,32 @@ export async function getCeremonyByIdApi(id: string) {
   return fetchFromApi(`/api/pandits/ceremonies/${encodeURIComponent(id)}`);
 }
 
-export async function getPublicPandits() {
-  return fetchFromApi('/api/pandits');
+export async function getPanditLanguages() {
+  return fetchFromApi('/api/pandits/languages');
+}
+
+export async function getPublicPandits(params: {
+  language?: string;
+  location?: string;
+  date?: string;
+  timeSlot?: string;
+  pooja?: string;
+} = {}) {
+  const query = new URLSearchParams();
+  if (params.language) query.set('language', params.language);
+  if (params.location) query.set('location', params.location);
+  if (params.date) query.set('date', params.date);
+  if (params.timeSlot) query.set('timeSlot', params.timeSlot);
+  if (params.pooja) query.set('pooja', params.pooja);
+  const qStr = query.toString();
+  return fetchFromApi(`/api/pandits${qStr ? `?${qStr}` : ''}`);
+}
+
+export async function calculateCheckoutTotals(items: any[], discountCode?: string) {
+  return fetchFromApi('/api/checkout/calculate', {
+    method: 'POST',
+    body: JSON.stringify({ items, discountCode }),
+  });
 }
 
 export async function getPublicPanditById(id: string) {

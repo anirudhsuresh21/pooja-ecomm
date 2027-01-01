@@ -89,7 +89,7 @@ export function DeliveryPreferences({
         {/* Instructions */}
         <div>
           <label className="block font-bold text-stone-700 mb-1">
-            {isCeremony ? 'Devotee Gotra & Special Chanting Notes' : 'Sacred Handling / Altar Delivery Instructions'}
+            {isCeremony ? 'Special Ritual & Chanting Notes' : 'Sacred Handling / Altar Delivery Instructions'}
           </label>
           <div className="relative">
             <textarea
@@ -98,7 +98,7 @@ export function DeliveryPreferences({
               onChange={(e) => onChangeDeliveryInstructions(e.target.value)}
               placeholder={
                 isCeremony
-                  ? 'e.g. Kashyap Gotra, please include special Sankalp for family health and new business...'
+                  ? 'e.g. Please include special Sankalp for family health and new home...'
                   : 'e.g. Please ring bell twice and leave flowers basket outside mandir door...'
               }
               className="w-full p-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF7F0] font-medium text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#8F1D21]"
